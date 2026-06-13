@@ -1,0 +1,66 @@
+{
+  "qualities": [
+    {
+      "id": "normal",
+      "name": "Normal",
+      "description": "A basic item with no special properties",
+      "implicit_mods": 0,
+      "explicit_mods": 0,
+      "sockets": 0,
+      "level_requirement": 0,
+      "visual": "gray"
+    },
+    {
+      "id": "magic",
+      "name": "Magic",
+      "description": "An item with magical properties",
+      "implicit_mods": 1,
+      "explicit_mods": 1,
+      "sockets": 1,
+      "level_requirement": 1,
+      "visual": "blue"
+    },
+    {
+      "id": "rare",
+      "name": "Rare",
+      "description": "A rare item with powerful properties",
+      "implicit_mods": 1,
+      "explicit_mods": 3,
+      "sockets": 2,
+      "level_requirement": 5,
+      "visual": "yellow"
+    },
+    {
+      "id": "unique",
+      "name": "Unique",
+      "description": "A one-of-a-kind item with legendary properties",
+      "implicit_mods": 2,
+      "explicit_mods": 5,
+      "sockets": 3,
+      "level_requirement": 10,
+      "visual": "orange"
+    }
+  ],
+  "socket_colors": [
+    { "id": "red", "type": "Strength", "linked_classes": ["Barbarian", "Paladin", "Berserker", "Templar", "Guardian"] },
+    { "id": "blue", "type": "Intelligence", "linked_classes": ["Wizard", "Necromancer", "Warlock"] },
+    { "id": "green", "type": "Dexterity", "linked_classes": ["Rogue", "Ranger", "Monk"] },
+    { "id": "white", "type": "All Attributes", "linked_classes": ["All"] }
+  ],
+  "item_types": {
+    "weapons": [
+      "OneHandSword", "TwoHandSword", "OneHandAxe", "TwoHandAxe", 
+      "OneHandMace", "TwoHandMace", "Dagger", "Scepter", "Staff", 
+      "Wand", "Shortbow", "Longbow", "Crossbow"
+    ],
+    "armor": [
+      "Helmet", "Chest", "Gloves", "Boots", "Shield", "Belt"
+    ],
+    "accessories": [
+      "Ring", "Amulet"
+    ]
+  },
+  "item_slots": [
+    "MainHand", "OffHand", "Head", "Body", "Gloves", "Boots", "Ring1", "Ring2", "Amulet", "Belt"
+  ]
+}

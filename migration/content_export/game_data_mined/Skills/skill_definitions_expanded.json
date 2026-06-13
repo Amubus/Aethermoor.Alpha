@@ -1,0 +1,827 @@
+{
+  "attribute_system": {
+    "primary_attributes": [
+      {
+        "id": "strength",
+        "name": "Strength",
+        "stat_type": "primary",
+        "base_value": 10,
+        "per_level_gain": 2,
+        "effects": {
+          "health": 10,
+          "melee_damage": 2,
+          "physical_damage": 1,
+          "armor": 2,
+          "block": 1
+        },
+        "description": "Increases health, melee damage, and armor"
+      },
+      {
+        "id": "dexterity",
+        "name": "Dexterity",
+        "stat_type": "primary",
+        "base_value": 10,
+        "per_level_gain": 2,
+        "effects": {
+          "evasion": 2,
+          "dodge": 1,
+          "ranged_damage": 2,
+          "attack_speed": 1,
+          "critical_chance": 0.5
+        },
+        "description": "Increases evasion, dodge, and ranged damage"
+      },
+      {
+        "id": "intelligence",
+        "name": "Intelligence",
+        "stat_type": "primary",
+        "base_value": 10,
+        "per_level_gain": 2,
+        "effects": {
+          "mana": 15,
+          "spell_damage": 2,
+          "energy_shield": 5,
+          "mana_regen": 0.5
+        },
+        "description": "Increases mana, spell damage, and energy shield"
+      },
+      {
+        "id": "vitality",
+        "name": "Vitality",
+        "stat_type": "primary",
+        "base_value": 10,
+        "per_level_gain": 2,
+        "effects": {
+          "health": 15,
+          "health_regen": 0.5,
+          "lifesteal": 1,
+          "endurance": 2
+        },
+        "description": "Increases health, health regen, and endurance"
+      },
+      {
+        "id": "wisdom",
+        "name": "Wisdom",
+        "stat_type": "primary",
+        "base_value": 10,
+        "per_level_gain": 2,
+        "effects": {
+          "mana": 10,
+          "mana_regen": 1,
+          "skill_point_bonus": 0.1,
+          "cooldown_reduction": 1
+        },
+        "description": "Increases mana, mana regen, and reduces cooldowns"
+      }
+    ],
+    "derived_attributes": [
+      {
+        "id": "health",
+        "name": "Health",
+        "calculation": "vitality * 10 + strength * 5 + base_health + level * health_per_level"
+      },
+      {
+        "id": "mana",
+        "name": "Mana",
+        "calculation": "intelligence * 15 + wisdom * 10 + base_mana + level * mana_per_level"
+      },
+      {
+        "id": "energy_shield",
+        "name": "Energy Shield",
+        "calculation": "intelligence * 5 + gear_energy_shield + passive_bonuses"
+      },
+      {
+        "id": "evasion",
+        "name": "Evasion",
+        "calculation": "dexterity * 2 + gear_evasion + armor_evasion"
+      },
+      {
+        "id": "dodge",
+        "name": "Dodge",
+        "calculation": "dexterity + armor_dodge + passive_bonuses"
+      },
+      {
+        "id": "armor",
+        "name": "Armor",
+        "calculation": "strength * 2 + gear_armor + armor_armor"
+      },
+      {
+        "id": "block",
+        "name": "Block Chance",
+        "calculation": "strength + shield_block + gear_block + passive_bonuses"
+      },
+      {
+        "id": "movement_speed",
+        "name": "Movement Speed",
+        "calculation": "base_speed + dex_bonus + gear_speed + buff_modifiers"
+      },
+      {
+        "id": "attack_speed",
+        "name": "Attack Speed",
+        "calculation": "base_attack_speed + dex_bonus + weapon_speed + passive_bonuses"
+      },
+      {
+        "id": "cast_speed",
+        "name": "Cast Speed",
+        "calculation": "base_cast_speed + int_bonus + gear_caste_speed + passive_bonuses"
+      }
+    ],
+    "damage_attributes": [
+      {
+        "id": "physical_damage",
+        "name": "Physical Damage",
+        "calculation": "weapon_damage * str_modifier + strength * 2 + passive_bonuses"
+      },
+      {
+        "id": "spell_damage",
+        "name": "Spell Damage",
+        "calculation": "spell_power * int_modifier + intelligence * 2 + passive_bonuses"
+      },
+      {
+        "id": "ranged_damage",
+        "name": "Ranged Damage",
+        "calculation": "weapon_damage * dex_modifier + dexterity * 2 + passive_bonuses"
+      },
+      {
+        "id": "fire_damage",
+        "name": "Fire Damage",
+        "calculation": "base_fire + int_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "cold_damage",
+        "name": "Cold Damage",
+        "calculation": "base_cold + int_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "lightning_damage",
+        "name": "Lightning Damage",
+        "calculation": "base_lightning + int_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "wind_damage",
+        "name": "Wind Damage",
+        "calculation": "base_wind + dex_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "poison_damage",
+        "name": "Poison Damage",
+        "calculation": "base_poison + dex_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "holy_damage",
+        "name": "Holy Damage",
+        "calculation": "base_holy + wis_bonus * conversion_rate + gear_bonus"
+      },
+      {
+        "id": "chaos_damage",
+        "name": "Chaos Damage",
+        "calculation": "base_chaos + gear_bonus + passive_bonuses"
+      }
+    ],
+    "resistances": [
+      { "id": "physical_resistance", "name": "Physical Resistance", "max": 75 },
+      { "id": "fire_resistance", "name": "Fire Resistance", "max": 75 },
+      { "id": "cold_resistance", "name": "Cold Resistance", "max": 75 },
+      { "id": "lightning_resistance", "name": "Lightning Resistance", "max": 75 },
+      { "id": "wind_resistance", "name": "Wind Resistance", "max": 75 },
+      { "id": "chaos_resistance", "name": "Chaos Resistance", "max": 50 },
+      { "id": "holy_resistance", "name": "Holy Resistance", "max": 75 }
+    ],
+    "point_allocation": {
+      "attribute_points_per_level": 5,
+      "skill_points_per_level": 1,
+      "bonus_points_from_quests": [5, 10, 15, 20, 25],
+      "ascendancy_points": [
+        { "level": 70, "points": 1 },
+        { "level": 80, "points": 2 },
+        { "level": 90, "points": 3 }
+      ]
+    }
+  },
+  "skill_trees": [
+    {
+      "id": "strength_tree",
+      "name": "Strength Skills",
+      "primary_attribute": "strength",
+      "skills": [
+        {
+          "id": "power_strike",
+          "name": "Power Strike",
+          "category": "Primary",
+          "level_requirement": 1,
+          "mana_cost": 10,
+          "cooldown": 3,
+          "damage_modifier": 150,
+          "description": "A powerful strike dealing increased damage",
+          "effects": {
+            "physical_damage": "150%",
+            "stun_chance": 20
+          },
+          "upgrades": [
+            { "level": 5, "bonus": "stun_duration +1s" },
+            { "level": 10, "bonus": "damage +20%" },
+            { "level": 15, "bonus": "bleed_on_stun" },
+            { "level": 20, "bonus": "area_of_effect" }
+          ]
+        },
+        {
+          "id": "shield_bash",
+          "name": "Shield Bash",
+          "category": "Secondary",
+          "level_requirement": 3,
+          "mana_cost": 15,
+          "cooldown": 5,
+          "damage_modifier": 80,
+          "description": "Bash enemies with your shield",
+          "effects": {
+            "physical_damage": "80%",
+            "block_reduction": 30
+          },
+          "upgrades": [
+            { "level": 8, "bonus": "knockback" },
+            { "level": 13, "bonus": "stun" },
+            { "level": 18, "bonus": "counter_attack" }
+          ]
+        },
+        {
+          "id": "war_cry",
+          "name": "War Cry",
+          "category": "Utility",
+          "level_requirement": 5,
+          "mana_cost": 25,
+          "cooldown": 15,
+          "duration": 10,
+          "description": "Boost allies' damage and intimidate enemies",
+          "effects": {
+            "ally_damage": 15,
+            "enemy_fear": 10
+          },
+          "upgrades": [
+            { "level": 10, "bonus": "duration +5s" },
+            { "level": 15, "bonus": "armor_pen +15%" },
+            { "level": 20, "bonus": "radius_increase" }
+          ]
+        },
+        {
+          "id": "whirlwind",
+          "name": "Whirlwind",
+          "category": "Secondary",
+          "level_requirement": 10,
+          "mana_cost": 20,
+          "cooldown": 8,
+          "duration": 4,
+          "damage_modifier": 60,
+          "description": "Spin continuously, damaging all nearby enemies",
+          "effects": {
+            "physical_damage": "60% per_hit",
+            "tick_rate": 0.5
+          },
+          "upgrades": [
+            { "level": 15, "bonus": "movement_while_spinning" },
+            { "level": 20, "bonus": "pull_enemies" },
+            { "level": 25, "bonus": "bleed_on_hit" }
+          ]
+        },
+        {
+          "id": "armor_specialization",
+          "name": "Armor Specialization",
+          "category": "Passive",
+          "level_requirement": 8,
+          "description": "Specialize in heavy armor",
+          "effects": {
+            "armor_bonus": 20,
+            "block_bonus": 10
+          },
+          "upgrades": [
+            { "level": 13, "bonus": "armor +10" },
+            { "level": 18, "bonus": "damage_reflect" }
+          ]
+        },
+        {
+          "id": "blood_rage",
+          "name": "Blood Rage",
+          "category": "Utility",
+          "level_requirement": 15,
+          "mana_cost": 0,
+          "cooldown": 30,
+          "duration": 10,
+          "description": "Enter a rage that increases damage but drains health",
+          "effects": {
+            "damage_bonus": 30,
+            "health_cost": 5
+          },
+          "upgrades": [
+            { "level": 20, "bonus": "lifesteal" },
+            { "level": 25, "bonus": "duration +5s" },
+            { "level": 30, "bonus": "rage_accumulation" }
+          ]
+        },
+        {
+          "id": "leap_slam",
+          "name": "Leap Slam",
+          "category": "Primary",
+          "level_requirement": 12,
+          "mana_cost": 18,
+          "cooldown": 6,
+          "damage_modifier": 100,
+          "description": "Leap into the air and slam down on enemies",
+          "effects": {
+            "physical_damage": "100%",
+            "stun_radius": 8
+          },
+          "upgrades": [
+            { "level": 17, "bonus": "knockback" },
+            { "level": 22, "bonus": "aoe_damage" },
+            { "level": 27, "bonus": "quake_effect" }
+          ]
+        },
+        {
+          "id": "call_to_arms",
+          "name": "Call to Arms",
+          "category": "Ultimate",
+          "level_requirement": 25,
+          "mana_cost": 50,
+          "cooldown": 60,
+          "duration": 20,
+          "description": "Call forth allies to fight for you",
+          "effects": {
+            "allies_summoned": 3,
+            "ally_damage": 50
+          },
+          "upgrades": [
+            { "level": 30, "bonus": "allies +2" },
+            { "level": 35, "bonus": "duration +10s" },
+            { "level": 40, "bonus": "ally_type_upgrade" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dexterity_tree",
+      "name": "Dexterity Skills",
+      "primary_attribute": "dexterity",
+      "skills": [
+        {
+          "id": "double_strike",
+          "name": "Double Strike",
+          "category": "Primary",
+          "level_requirement": 1,
+          "mana_cost": 8,
+          "cooldown": 2,
+          "damage_modifier": 100,
+          "description": "Strike twice in rapid succession",
+          "effects": {
+            "physical_damage": "100% per_strike",
+            "second_strike_chance": 100
+          },
+          "upgrades": [
+            { "level": 5, "bonus": "lifesteal" },
+            { "level": 10, "bonus": "critical_boost" },
+            { "level": 15, "bonus": "bleed_on_hit" }
+          ]
+        },
+        {
+          "id": "phase_acrobatic",
+          "name": "Phase Acrobatics",
+          "category": "Utility",
+          "level_requirement": 4,
+          "mana_cost": 15,
+          "cooldown": 12,
+          "description": "Roll through enemies, gaining evasion bonus",
+          "effects": {
+            "evasion_bonus": 50,
+            "duration": 5
+          },
+          "upgrades": [
+            { "level": 9, "bonus": "damage_while_dodging" },
+            { "level": 14, "bonus": "immunity_frames" },
+            { "level": 19, "bonus": "shadow_step" }
+          ]
+        },
+        {
+          "id": "rain_of_arrows",
+          "name": "Rain of Arrows",
+          "category": "Secondary",
+          "level_requirement": 8,
+          "mana_cost": 25,
+          "cooldown": 10,
+          "damage_modifier": 50,
+          "description": "Fire a volley of arrows that rain down on an area",
+          "effects": {
+            "physical_damage": "50% per_arrow",
+            "arrow_count": 20
+          },
+          "upgrades": [
+            { "level": 13, "bonus": "elemental_arrows" },
+            { "level": 18, "bonus": "piercing_arrows" },
+            { "level": 23, "bonus": "cluster_bomb" }
+          ]
+        },
+        {
+          "id": "evasion_mastery",
+          "name": "Evasion Mastery",
+          "category": "Passive",
+          "level_requirement": 6,
+          "description": "Master the art of dodging attacks",
+          "effects": {
+            "evasion": 15,
+            "dodge": 10
+          },
+          "upgrades": [
+            { "level": 11, "bonus": "dodge_attacks" },
+            { "level": 16, "bonus": "counter_strike" },
+            { "level": 21, "bonus": "phase_shift" }
+          ]
+        },
+        {
+          "id": "lethal_precision",
+          "name": "Lethal Precision",
+          "category": "Passive",
+          "level_requirement": 12,
+          "description": "Precision strikes that find weak points",
+          "effects": {
+            "critical_chance": 10,
+            "critical_damage": 25
+          },
+          "upgrades": [
+            { "level": 17, "bonus": "crit_bleed" },
+            { "level": 22, "bonus": "deadly_aim" },
+            { "level": 27, "bonus": "assassinate" }
+          ]
+        },
+        {
+          "id": "blade_flurry",
+          "name": "Blade Flurry",
+          "category": "Secondary",
+          "level_requirement": 15,
+          "mana_cost": 20,
+          "cooldown": 8,
+          "duration": 3,
+          "damage_modifier": 70,
+          "description": "Unleash a rapid series of blade strikes",
+          "effects": {
+            "physical_damage": "70% per_hit",
+            "hit_count": 6
+          },
+          "upgrades": [
+            { "level": 20, "bonus": "bleed_buildup" },
+            { "level": 25, "bonus": "movement" },
+            { "level": 30, "bonus": "blade_storm" }
+          ]
+        },
+        {
+          "id": "shadow_step",
+          "name": "Shadow Step",
+          "category": "Utility",
+          "level_requirement": 18,
+          "mana_cost": 15,
+          "cooldown": 8,
+          "description": "Teleport behind target for a backstab",
+          "effects": {
+            "backstab_bonus": 100,
+            "stealth_required": false
+          },
+          "upgrades": [
+            { "level": 23, "bonus": "stealth_usage" },
+            { "level": 28, "bonus": "multiple_targets" },
+            { "level": 33, "bonus": "invisibility" }
+          ]
+        },
+        {
+          "id": "arrow_storm",
+          "name": "Arrow Storm",
+          "category": "Ultimate",
+          "level_requirement": 28,
+          "mana_cost": 60,
+          "cooldown": 90,
+          "duration": 8,
+          "damage_modifier": 80,
+          "description": "Unleash a continuous storm of arrows",
+          "effects": {
+            "physical_damage": "80% per_arrow",
+            "arrows_per_second": 5
+          },
+          "upgrades": [
+            { "level": 33, "bonus": "homing_arrows" },
+            { "level": 38, "bonus": "elemental_arrow_types" },
+            { "level": 43, "bonus": "piercing_rain" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence_tree",
+      "name": "Intelligence Skills",
+      "primary_attribute": "intelligence",
+      "skills": [
+        {
+          "id": "arcane_bolt",
+          "name": "Arcane Bolt",
+          "category": "Primary",
+          "level_requirement": 1,
+          "mana_cost": 12,
+          "cooldown": 0.5,
+          "damage_modifier": 120,
+          "description": "Fire a bolt of pure arcane energy",
+          "effects": {
+            "spell_damage": "120%",
+            "mana_on_hit": 3
+          },
+          "upgrades": [
+            { "level": 5, "bonus": "arcane_chain" },
+            { "level": 10, "bonus": "power_charge" },
+            { "level": 15, "bonus": "piercing_arcane" }
+          ]
+        },
+        {
+          "id": "frost_bolt",
+          "name": "Frost Bolt",
+          "category": "Primary",
+          "level_requirement": 3,
+          "mana_cost": 15,
+          "cooldown": 1,
+          "damage_modifier": 100,
+          "description": "Fire a bolt of ice that slows and damages",
+          "effects": {
+            "cold_damage": "100%",
+            "slow": 30
+          },
+          "upgrades": [
+            { "level": 8, "bonus": "freeze_chance" },
+            { "level": 13, "bonus": "shatter_frozen" },
+            { "level": 18, "bonus": "ice_chain" }
+          ]
+        },
+        {
+          "id": "fire_bolt",
+          "name": "Fire Bolt",
+          "category": "Primary",
+          "level_requirement": 2,
+          "mana_cost": 14,
+          "cooldown": 0.8,
+          "damage_modifier": 110,
+          "description": "Fire a bolt of fire that burns enemies",
+          "effects": {
+            "fire_damage": "110%",
+            "burn_duration": 3
+          },
+          "upgrades": [
+            { "level": 7, "bonus": "ignite_chance" },
+            { "level": 12, "bonus": "burn_spread" },
+            { "level": 17, "bonus": "phoenix_fire" }
+          ]
+        },
+        {
+          "id": "energy_shield_skill",
+          "name": "Energy Shield",
+          "category": "Utility",
+          "level_requirement": 6,
+          "mana_cost": 40,
+          "cooldown": 30,
+          "duration": 15,
+          "description": "Activate an energy shield that absorbs damage",
+          "effects": {
+            "shield_absorption": "30%",
+            "shield_duration": 15
+          },
+          "upgrades": [
+            { "level": 11, "bonus": "absorption +10%" },
+            { "level": 16, "bonus": "shield_regen" },
+            { "level": 21, "bonus": "spell_while_shielded" }
+          ]
+        },
+        {
+          "id": "arcane_surge_skill",
+          "name": "Arcane Surge",
+          "category": "Secondary",
+          "level_requirement": 10,
+          "mana_cost": 50,
+          "cooldown": 20,
+          "duration": 8,
+          "description": "Enter a state of magical enhancement",
+          "effects": {
+            "spell_damage_bonus": 40,
+            "cast_speed_bonus": 30
+          },
+          "upgrades": [
+            { "level": 15, "bonus": "mana_efficiency" },
+            { "level": 20, "bonus": "surge_explosion" },
+            { "level": 25, "bonus": "channeled_surge" }
+          ]
+        },
+        {
+          "id": "ice_barrier",
+          "name": "Ice Barrier",
+          "category": "Utility",
+          "level_requirement": 12,
+          "mana_cost": 35,
+          "cooldown": 25,
+          "duration": 12,
+          "description": "Create a barrier of ice that freezes attackers",
+          "effects": {
+            "freeze_attackers": true,
+            "cold_aura_radius": 10
+          },
+          "upgrades": [
+            { "level": 17, "bonus": "barrier_health" },
+            { "level": 22, "bonus": "reflect_damage" },
+            { "level": 27, "bonus": "frost_nova_on_break" }
+          ]
+        },
+        {
+          "id": "meteor",
+          "name": "Meteor",
+          "category": "Secondary",
+          "level_requirement": 22,
+          "mana_cost": 60,
+          "cooldown": 15,
+          "damage_modifier": 200,
+          "description": "Summon a meteor that impacts with explosive force",
+          "effects": {
+            "fire_damage": "200%",
+            "radius": 15
+          },
+          "upgrades": [
+            { "level": 27, "bonus": "meteor_count" },
+            { "level": 32, "bonus": "meteor_rain" },
+            { "level": 37, "bonus": "meteor_strike_enhanced" }
+          ]
+        },
+        {
+          "id": "arcanist_cataclysm",
+          "name": "Arcanist Cataclysm",
+          "category": "Ultimate",
+          "level_requirement": 30,
+          "mana_cost": 150,
+          "cooldown": 120,
+          "damage_modifier": 300,
+          "description": "Unleash a cataclysmic arcane event",
+          "effects": {
+            "all_elemental_damage": "300%",
+            "area_radius": 30
+          },
+          "upgrades": [
+            { "level": 35, "bonus": "elemental_rotation" },
+            { "level": 40, "bonus": "elemental_convergence" },
+            { "level": 45, "bonus": "ascendant_elements" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "necromancer_tree",
+      "name": "Necromancer Skills",
+      "primary_attribute": "intelligence",
+      "skills": [
+        {
+          "id": "raise_skeleton",
+          "name": "Raise Skeleton",
+          "category": "Primary",
+          "level_requirement": 1,
+          "mana_cost": 30,
+          "cooldown": 10,
+          "summon_count": 3,
+          "description": "Raise skeletal warriors from the dead",
+          "effects": {
+            "summon_health": 50,
+            "summon_damage": 8
+          },
+          "upgrades": [
+            { "level": 5, "bonus": "skeleton_mage" },
+            { "level": 10, "bonus": "skeleton_archer" },
+            { "level": 15, "bonus": "bone_golem" }
+          ]
+        },
+        {
+          "id": "corpse_explosion",
+          "name": "Corpse Explosion",
+          "category": "Secondary",
+          "level_requirement": 8,
+          "mana_cost": 25,
+          "cooldown": 6,
+          "damage_modifier": 150,
+          "description": "Explode nearby corpses for massive damage",
+          "effects": {
+            "chaos_damage": "150%",
+            "radius": 12
+          },
+          "upgrades": [
+            { "level": 13, "bonus": "chain_explosion" },
+            { "level": 18, "bonus": "corruption_spread" },
+            { "level": 23, "bonus": "soulharvest" }
+          ]
+        },
+        {
+          "id": "soul_drain",
+          "name": "Soul Drain",
+          "category": "Primary",
+          "level_requirement": 5,
+          "mana_cost": 20,
+          "cooldown": 4,
+          "damage_modifier": 80,
+          "description": "Drain souls from enemies to power your minions",
+          "effects": {
+            "chaos_damage": "80%",
+            "minion_health_regen": 5
+          },
+          "upgrades": [
+            { "level": 10, "bonus": "soul_storage" },
+            { "level": 15, "bonus": "soul_empower" },
+            { "level": 20, "bonus": "soul_storm" }
+          ]
+        },
+        {
+          "id": "bone_armor",
+          "name": "Bone Armor",
+          "category": "Utility",
+          "level_requirement": 7,
+          "mana_cost": 35,
+          "cooldown": 20,
+          "duration": 20,
+          "description": "Surround yourself with protective bone",
+          "effects": {
+            "armor_bonus": 30,
+            "reflect_physical": 20
+          },
+          "upgrades": [
+            { "level": 12, "bonus": "bone_spikes" },
+            { "level": 17, "bonus": "bone_shield" },
+            { "level": 22, "bonus": "ossify" }
+          ]
+        },
+        {
+          "id": "curse_of_weakness",
+          "name": "Curse of Weakness",
+          "category": "Utility",
+          "level_requirement": 10,
+          "mana_cost": 40,
+          "cooldown": 15,
+          "duration": 15,
+          "description": "Curse enemies with weakness",
+          "effects": {
+            "enemy_damage": -25,
+            "enemy_armor": -20
+          },
+          "upgrades": [
+            { "level": 15, "bonus": "curse_spread" },
+            { "level": 20, "bonus": "curse_aura" },
+            { "level": 25, "bonus": "enhanced_curses" }
+          ]
+        },
+        {
+          "id": "death_ward",
+          "name": "Death Ward",
+          "category": "Passive",
+          "level_requirement": 14,
+          "description": "Ward yourself against death itself",
+          "effects": {
+            "minion_life_link": true,
+            "death_prevention": 1
+          },
+          "upgrades": [
+            { "level": 19, "bonus": "resurrect_on_death" },
+            { "level": 24, "bonus": "bone_shield_from_death" },
+            { "level": 29, "bonus": "undying" }
+          ]
+        },
+        {
+          "id": "summon_spirit",
+          "name": "Summon Spirit",
+          "category": "Secondary",
+          "level_requirement": 18,
+          "mana_cost": 50,
+          "cooldown": 30,
+          "description": "Summon a powerful spirit to fight",
+          "effects": {
+            "spirit_type": "wraith",
+            "spirit_damage": 30,
+            "spirit_health": 150
+          },
+          "upgrades": [
+            { "level": 23, "bonus": "spirit_king" },
+            { "level": 28, "bonus": "spirit_army" },
+            { "level": 33, "bonus": "spirit_ascendant" }
+          ]
+        },
+        {
+          "id": "army_of_the_dead",
+          "name": "Army of the Dead",
+          "category": "Ultimate",
+          "level_requirement": 32,
+          "mana_cost": 200,
+          "cooldown": 180,
+          "description": "Raise an army of the dead to conquer all",
+          "effects": {
+            "summon_count": 30,
+            "army_type": "mixed"
+          },
+          "upgrades": [
+            { "level": 37, "bonus": "army_health" },
+            { "level": 42, "bonus": "army_damage" },
+            { "level": 47, "bonus": "army_eternal" }
+          ]
+        }
+      ]
+    }
+  ]
+}

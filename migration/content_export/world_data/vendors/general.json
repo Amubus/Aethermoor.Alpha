@@ -1,0 +1,7 @@
+{
+  "_comment": "Aethermoor - General Vendor Definitions",
+  "vendors": [
+    {"id": "vendor_general_coastal", "name": "Coastal General Store", "location": "coastal_village", "type": "general", "inventory": [{"item_id": "flask_health_small", "stock": 50, "price": 5}, {"item_id": "flask_mana_small", "stock": 50, "price": 5}, {"item_id": "portal_scroll", "stock": 20, "price": 10}], "restock_time": 3600, "buy_multiplier": 0.4},
+    {"id": "vendor_general_crossroads", "name": "Crossroads General Store", "location": "crossroads", "type": "general", "inventory": [{"item_id": "flask_health_small", "stock": 100, "price": 5}, {"item_id": "flask_health_medium", "stock": 50, "price": 15}, {"item_id": "flask_mana_small", "stock": 100, "price": 5}, {"item_id": "flask_mana_medium", "stock": 50, "price": 15}, {"item_id": "portal_scroll", "stock": 50, "price": 10}, {"item_id": "currency_gold", "stock": 99999, "price": 1}], "restock_time": 1800, "buy_multiplier": 0.4}
+  ]
+}

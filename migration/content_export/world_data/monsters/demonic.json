@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Demonic Zone Monster Definitions",
+  "zone_id": "abyssal_gates",
+  "zone_name": "Abyssal Gates",
+  "spawn_groups": [
+    {"group_id": "demonic_outer", "monsters": [{"monster_id": "demonic_imp", "weight": 40, "min_count": 3, "max_count": 5}, {"monster_id": "demonic_hellhound", "weight": 25, "min_count": 1, "max_count": 3}], "spawn_rate": 25, "max_groups": 10},
+    {"group_id": "demonic_inner", "monsters": [{"monster_id": "demonic_succubus", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "demonic_pit_lord", "weight": 15, "min_count": 1, "max_count": 1}, {"monster_id": "demonic_imp", "weight": 30, "min_count": 2, "max_count": 4}], "spawn_rate": 40, "max_groups": 7},
+    {"group_id": "demonic_boss", "monsters": [{"monster_id": "demonic_balrog", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "fire_pits", "damage": 20, "interval": 1, "zones": ["infernal_halls"]}, {"type": "corruption", "effect": "chaos_resistance", "value": -15, "zones": ["all"]}],
+  "special_behaviors": {"demonic_imp": "teleport_away_on_low_hp", "demonic_succubus": "charm_nearest_player", "demonic_balrog": "summon_imps_at_50_percent"}
+}

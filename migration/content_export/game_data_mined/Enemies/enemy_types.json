@@ -1,0 +1,178 @@
+{
+  "enemies": [
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "biomeId": 1,
+      "type": "Normal",
+      "level": 1,
+      "baseStats": {
+        "hp": 30,
+        "damage": 8,
+        "armor": 0,
+        "resistances": { "fire": 0, "cold": 0, "lightning": 0, "chaos": 0 }
+      },
+      "behavior": "Melee",
+      "attackSpeed": 1.0,
+      "moveSpeed": 60,
+      "detectionRange": 100,
+      "xpValue": 10,
+      "goldMin": 1,
+      "goldMax": 5,
+      "drops": ["bone", "skull"]
+    },
+    {
+      "id": "skeleton_warrior",
+      "name": "Skeleton Warrior",
+      "biomeId": 1,
+      "type": "Normal",
+      "level": 3,
+      "baseStats": {
+        "hp": 60,
+        "damage": 15,
+        "armor": 5,
+        "resistances": { "fire": 0, "cold": 0, "lightning": 0, "chaos": 0 }
+      },
+      "behavior": "Melee",
+      "attackSpeed": 0.9,
+      "moveSpeed": 50,
+      "detectionRange": 120,
+      "xpValue": 25,
+      "goldMin": 3,
+      "goldMax": 10,
+      "drops": ["bone", "rusty_sword", "leather_scrap"]
+    },
+    {
+      "id": "cultist",
+      "name": "Dark Cultist",
+      "biomeId": 1,
+      "type": "Normal",
+      "level": 5,
+      "baseStats": {
+        "hp": 45,
+        "damage": 20,
+        "armor": 2,
+        "resistances": { "fire": 10, "cold": 10, "lightning": 10, "chaos": 20 }
+      },
+      "behavior": "Ranged",
+      "attackSpeed": 0.8,
+      "moveSpeed": 70,
+      "detectionRange": 150,
+      "skills": ["dark_bolt"],
+      "xpValue": 35,
+      "goldMin": 5,
+      "goldMax": 15,
+      "drops": ["cultist_robes", "dark_essence"]
+    },
+    {
+      "id": "ghost",
+      "name": "Pale Ghost",
+      "biomeId": 1,
+      "type": "Normal",
+      "level": 7,
+      "baseStats": {
+        "hp": 35,
+        "damage": 25,
+        "armor": 0,
+        "resistances": { "fire": -50, "cold": 50, "lightning": 0, "chaos": 30 }
+      },
+      "behavior": "Phase",
+      "attackSpeed": 1.2,
+      "moveSpeed": 80,
+      "detectionRange": 120,
+      "skills": ["soul_drain"],
+      "xpValue": 50,
+      "goldMin": 8,
+      "goldMax": 20,
+      "drops": ["ectoplasm", "ghost_essence"]
+    },
+    {
+      "id": "roman_soldier",
+      "name": "Roman Legionnaire",
+      "biomeId": 1,
+      "type": "Elite",
+      "level": 10,
+      "baseStats": {
+        "hp": 150,
+        "damage": 30,
+        "armor": 20,
+        "resistances": { "fire": 10, "cold": 10, "lightning": 10, "chaos": 10 }
+      },
+      "behavior": "Melee",
+      "attackSpeed": 0.7,
+      "moveSpeed": 45,
+      "detectionRange": 100,
+      "skills": ["shield_bash", "formation_attack"],
+      "xpValue": 100,
+      "goldMin": 20,
+      "goldMax": 50,
+      "drops": ["roman_helmet", "gladius", "scutum"]
+    },
+    {
+      "id": "ice_wraith",
+      "name": "Ice Wraith",
+      "biomeId": 2,
+      "type": "Normal",
+      "level": 15,
+      "baseStats": {
+        "hp": 80,
+        "damage": 25,
+        "armor": 5,
+        "resistances": { "fire": -30, "cold": 50, "lightning": 10, "chaos": 10 }
+      },
+      "behavior": "Phase",
+      "attackSpeed": 1.1,
+      "moveSpeed": 90,
+      "detectionRange": 130,
+      "skills": ["ice_shard", "frost_touch"],
+      "xpValue": 80,
+      "goldMin": 15,
+      "goldMax": 35,
+      "drops": ["frost_essence", "ice_shard"]
+    },
+    {
+      "id": "valkyrie",
+      "name": "Fallen Valkyrie",
+      "biomeId": 2,
+      "type": "Elite",
+      "level": 20,
+      "baseStats": {
+        "hp": 200,
+        "damage": 45,
+        "armor": 15,
+        "resistances": { "fire": 0, "cold": 40, "lightning": 20, "chaos": 10 }
+      },
+      "behavior": "Melee",
+      "attackSpeed": 0.9,
+      "moveSpeed": 70,
+      "detectionRange": 150,
+      "skills": ["spear_thrust", "summon_spectral_mount"],
+      "xpValue": 200,
+      "goldMin": 30,
+      "goldMax": 70,
+      "drops": ["valkyrie_plume", "spear_of_frozen_glory"]
+    },
+    {
+      "id": "frost_giant",
+      "name": "Frost Giant",
+      "biomeId": 2,
+      "type": "Boss",
+      "level": 25,
+      "baseStats": {
+        "hp": 1500,
+        "damage": 80,
+        "armor": 30,
+        "resistances": { "fire": -20, "cold": 60, "lightning": 10, "chaos": 20 }
+      },
+      "behavior": "Melee",
+      "attackSpeed": 0.5,
+      "moveSpeed": 30,
+      "detectionRange": 200,
+      "skills": ["frost_stomp", "ice_boulder", "frost_nova_aura"],
+      "xpValue": 1000,
+      "goldMin": 200,
+      "goldMax": 500,
+      "drops": ["giants_heart", "frost_crown", "ice_armor_schematic"]
+    }
+  ]
+}

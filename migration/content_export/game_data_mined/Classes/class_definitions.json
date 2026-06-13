@@ -1,0 +1,528 @@
+{
+  "classes": [
+    {
+      "id": "barbarian",
+      "name": "Barbarian",
+      "description": "Mighty warrior wielding devastating two-handed weapons. High health, physical damage.",
+      "role": "Melee Damage Dealer",
+      "primary_stat": "Strength",
+      "base_health": 150,
+      "base_mana": 50,
+      "health_per_level": 15,
+      "mana_per_level": 3,
+      "attribute_bonuses": { "strength": 3, "vitality": 2 },
+      "subclasses": [
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "description": "Rage-filled warrior sacrificing defense for maximum offense. Glass cannon.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Fury",
+          "role": "High Burst Damage",
+          "bonus_stats": { "critical_chance": 5, "attack_speed": 10, "physical_damage": 15 },
+          "attribute_bonuses": { "strength": 5, "dexterity": 2 },
+          "signature_skill": "Zealotry of Rage"
+        },
+        {
+          "id": "titan",
+          "name": "Titan",
+          "description": "Colossal juggernaut who crushes all opposition. Ultimate tank.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Stone",
+          "role": "Tank",
+          "bonus_stats": { "armor": 50, "block_chance": 10, "health": 50 },
+          "attribute_bonuses": { "strength": 5, "vitality": 5 },
+          "signature_skill": "Earthen Fortress"
+        }
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "description": "Holy knight blending melee prowess with divine magic. Balanced tank.",
+      "role": "Hybrid Tank",
+      "primary_stat": "Vitality",
+      "base_health": 140,
+      "base_mana": 80,
+      "health_per_level": 12,
+      "mana_per_level": 6,
+      "attribute_bonuses": { "vitality": 3, "wisdom": 2 },
+      "subclasses": [
+        {
+          "id": "templar",
+          "name": "Templar",
+          "description": "Devoted protector with healing abilities. Defensive support.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Light",
+          "role": "Healer/Tank",
+          "bonus_stats": { "healing_received": 15, "health": 30, "shield": 20 },
+          "attribute_bonuses": { "vitality": 4, "wisdom": 4 },
+          "signature_skill": "Divine Intervention"
+        },
+        {
+          "id": "inquisitor",
+          "name": "Inquisitor",
+          "description": "Righteous hunter of darkness with smiting holy magic.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Justice",
+          "role": "Magic Damage Dealer",
+          "bonus_stats": { "holy_damage": 20, "crit_chance": 3, "spell_damage": 10 },
+          "attribute_bonuses": { "wisdom": 5, "strength": 3 },
+          "signature_skill": "Smite the Wicked"
+        }
+      ]
+    },
+    {
+      "id": "necromancer",
+      "name": "Necromancer",
+      "description": "Master of death who raises minions from fallen enemies. Caster summoner.",
+      "role": "Summoner",
+      "primary_stat": "Intelligence",
+      "base_health": 100,
+      "base_mana": 150,
+      "health_per_level": 8,
+      "mana_per_level": 12,
+      "attribute_bonuses": { "intelligence": 3, "wisdom": 2 },
+      "subclasses": [
+        {
+          "id": "deathknight",
+          "name": "Death Knight",
+          "description": "Undead warrior combining melee prowess with dark magic.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Undeath",
+          "role": "Melee Caster",
+          "bonus_stats": { "minion_damage": 20, "physical_damage": 10, "health": 20 },
+          "attribute_bonuses": { "strength": 4, "intelligence": 3 },
+          "signature_skill": "Legion of the Damned"
+        },
+        {
+          "id": "spiritmaster",
+          "name": "Spirit Master",
+          "description": "Wielder of soul magic with devastating area Effects.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Souls",
+          "role": "Area Control",
+          "bonus_stats": { "area_damage": 25, "mana": 30, "curse_duration": 20 },
+          "attribute_bonuses": { "intelligence": 5, "wisdom": 3 },
+          "signature_skill": "Soul Storm"
+        }
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "description": "Arcane scholar unleashing devastating elemental spells. High burst damage.",
+      "role": "Spell Caster",
+      "primary_stat": "Intelligence",
+      "base_health": 90,
+      "base_mana": 180,
+      "health_per_level": 6,
+      "mana_per_level": 15,
+      "attribute_bonuses": { "intelligence": 3 },
+      "subclasses": [
+        {
+          "id": "pyromancer",
+          "name": "Pyromancer",
+          "description": "Master of fire magic with devastating burn Effects.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Flames",
+          "role": "Burst Fire Damage",
+          "bonus_stats": { "fire_damage": 25, "crit_chance": 5, "burn_duration": 30 },
+          "attribute_bonuses": { "intelligence": 5 },
+          "signature_skill": "Inferno"
+        },
+        {
+          "id": "cryomancer",
+          "name": "Cryomancer",
+          "description": "Master of ice with crowd control capabilities.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Frost",
+          "role": "Control Mage",
+          "bonus_stats": { "cold_damage": 20, "freeze_duration": 15, "mana": 25 },
+          "attribute_bonuses": { "intelligence": 4, "wisdom": 3 },
+          "signature_skill": "Frozen Domain"
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "description": "Cunning assassin excelling in critical strikes and evasion. Single-target DPS.",
+      "role": "Single-Target DPS",
+      "primary_stat": "Dexterity",
+      "base_health": 110,
+      "base_mana": 100,
+      "health_per_level": 10,
+      "mana_per_level": 8,
+      "attribute_bonuses": { "dexterity": 3 },
+      "subclasses": [
+        {
+          "id": "assassin",
+          "name": "Assassin",
+          "description": "Deadly killer specializing in critical strikes and stealth.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Shadows",
+          "role": "Burst DPS",
+          "bonus_stats": { "critical_chance": 8, "critical_damage": 20, "evasion": 10 },
+          "attribute_bonuses": { "dexterity": 5 },
+          "signature_skill": "Death's Embrace"
+        },
+        {
+          "id": "trickster",
+          "name": "Trickster",
+          "description": "Master of deception with mirror image and trick abilities.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Illusion",
+          "role": "Utility",
+          "bonus_stats": { "dodge": 15, "evasion": 15, "cooldown_reduction": 10 },
+          "attribute_bonuses": { "dexterity": 4, "wisdom": 3 },
+          "signature_skill": "Mirror Image"
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "description": "Deadly marksman with pet companions. Ranged physical damage.",
+      "role": "Ranged DPS",
+      "primary_stat": "Dexterity",
+      "base_health": 110,
+      "base_mana": 100,
+      "health_per_level": 10,
+      "mana_per_level": 8,
+      "attribute_bonuses": { "dexterity": 2, "wisdom": 1 },
+      "subclasses": [
+        {
+          "id": "pathfinder",
+          "name": "Pathfinder",
+          "description": "Wilderness expert with enhanced pet synergy.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of the Wild",
+          "role": "Pet Master",
+          "bonus_stats": { "pet_damage": 25, "pet_health": 20, "ranged_damage": 10 },
+          "attribute_bonuses": { "dexterity": 4, "wisdom": 3 },
+          "signature_skill": "Pack Leader"
+        },
+        {
+          "id": "sniper",
+          "name": "Sniper",
+          "description": "Precision marksman with devastating long-range attacks.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Precision",
+          "role": "Long Range DPS",
+          "bonus_stats": { "ranged_damage": 20, "critical_chance": 5, "range": 25 },
+          "attribute_bonuses": { "dexterity": 5 },
+          "signature_skill": "Headshot"
+        }
+      ]
+    },
+    {
+      "id": "monk",
+      "name": "Monk",
+      "description": "Martial artist flowing with chi. Fast melee, crowd control.",
+      "role": "Battle Mage",
+      "primary_stat": "Dexterity",
+      "base_health": 130,
+      "base_mana": 90,
+      "health_per_level": 12,
+      "mana_per_level": 7,
+      "attribute_bonuses": { "dexterity": 2, "wisdom": 2 },
+      "subclasses": [
+        {
+          "id": "shadow_monk",
+          "name": "Shadow Monk",
+          "description": "Assassin monk with chi-fueled deadly Techniques.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Shadow",
+          "role": "Melee Burst",
+          "bonus_stats": { "critical_chance": 6, "attack_speed": 12, "chi": 25 },
+          "attribute_bonuses": { "dexterity": 5 },
+          "signature_skill": "Fist of Darkness"
+        },
+        {
+          "id": "master monk",
+          "name": "Master Monk",
+          "description": "Enlightened monk with channeled chi for area devastation.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Enlightenment",
+          "role": "Area Control",
+          "bonus_stats": { "area_damage": 20, "stun_duration": 20, "chi": 30 },
+          "attribute_bonuses": { "wisdom": 5 },
+          "signature_skill": "Chi Explosion"
+        }
+      ]
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "description": "Charismatic performer who buffs allies with songs. Support.",
+      "role": "Support",
+      "primary_stat": "Wisdom",
+      "base_health": 100,
+      "base_mana": 140,
+      "health_per_level": 8,
+      "mana_per_level": 11,
+      "attribute_bonuses": { "wisdom": 3 },
+      "subclasses": [
+        {
+          "id": "war poet",
+          "name": "War Poet",
+          "description": "Bard of battle whose songs empower warriors.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Song",
+          "role": "Buff Support",
+          "bonus_stats": { "buff_duration": 25, "ally_damage": 15, "mana": 20 },
+          "attribute_bonuses": { "wisdom": 5 },
+          "signature_skill": "Battle Hymn"
+        },
+        {
+          "id": "enchanter",
+          "name": "Enchanter",
+          "description": "Mesmerizing performer with debuff and Charm abilities.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Charms",
+          "role": "Debuff Support",
+          "bonus_stats": { "charm_duration": 30, "debuff_duration": 20, "mana": 25 },
+          "attribute_bonuses": { "wisdom": 4, "intelligence": 3 },
+          "signature_skill": "Siren's Song"
+        }
+      ]
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "description": "Shape-shifter commanding nature and beasts. Hybrid versatile.",
+      "role": "Hybrid",
+      "primary_stat": "Wisdom",
+      "base_health": 120,
+      "base_mana": 120,
+      "health_per_level": 10,
+      "mana_per_level": 10,
+      "attribute_bonuses": { "wisdom": 2, "vitality": 2 },
+      "subclasses": [
+        {
+          "id": "moonkin",
+          "name": "Moonkin",
+          "description": "Celestial form wielding stellar magic.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Stars",
+          "role": "Caster",
+          "bonus_stats": { "nature_damage": 20, "spell_damage": 15, "mana": 25 },
+          "attribute_bonuses": { "wisdom": 5 },
+          "signature_skill": "Celestial Form"
+        },
+        {
+          "id": "wildhunter",
+          "name": "Wild Hunter",
+          "description": "Beast form warrior with feral instincts.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Beasts",
+          "role": "Melee DPS",
+          "bonus_stats": { "beast_damage": 25, "health": 20, "lifesteal": 10 },
+          "attribute_bonuses": { "vitality": 4, "dexterity": 3 },
+          "signature_skill": "Primal Rage"
+        }
+      ]
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "description": "Spirit walker wielding elemental totems. Control/support.",
+      "role": "Support/Control",
+      "primary_stat": "Wisdom",
+      "base_health": 110,
+      "base_mana": 130,
+      "health_per_level": 9,
+      "mana_per_level": 10,
+      "attribute_bonuses": { "wisdom": 3 },
+      "subclasses": [
+        {
+          "id": "totem shaman",
+          "name": "Totem Shaman",
+          "description": "Master of elemental totems giving area buffs.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Totems",
+          "role": "Area Buffer",
+          "bonus_stats": { "totem_duration": 30, "aura_radius": 20, "mana": 20 },
+          "attribute_bonuses": { "wisdom": 5 },
+          "signature_skill": "Totemic Resonance"
+        },
+        {
+          "id": "blood shaman",
+          "name": "Blood Shaman",
+          "description": "Sacrificial shaman exchanging health for power.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Blood",
+          "role": "Damage Dealer",
+          "bonus_stats": { "blood_damage": 25, "sacrifice_damage": 20, "lifesteal": 15 },
+          "attribute_bonuses": { "vitality": 5 },
+          "signature_skill": "Blood Rite"
+        }
+      ]
+    },
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "description": "Rage-filled warrior sacrificing defense for offense. Glass cannon.",
+      "role": "Glass Cannon",
+      "primary_stat": "Strength",
+      "base_health": 160,
+      "base_mana": 40,
+      "health_per_level": 16,
+      "mana_per_level": 2,
+      "attribute_bonuses": { "strength": 3, "vitality": 1 },
+      "subclasses": [
+        {
+          "id": "marauder",
+          "name": "Marauder",
+          "description": "Savage warrior leaving only destruction in wake.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Carnage",
+          "role": "Sustained DPS",
+          "bonus_stats": { "damage_reflect": 10, "lifesteal": 15, "rage_gain": 20 },
+          "attribute_bonuses": { "strength": 5 },
+          "signature_skill": "Unending Fury"
+        },
+        {
+          "id": "ravager",
+          "name": "Ravager",
+          "description": "Relentless attacker with bleed-focused combat style.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Bloodshed",
+          "role": "Dot Dealer",
+          "bonus_stats": { "bleed_damage": 25, "attack_speed": 10, "health": 15 },
+          "attribute_bonuses": { "strength": 4, "dexterity": 3 },
+          "signature_skill": "Rend"
+        }
+      ]
+    },
+    {
+      "id": "templar",
+      "name": "Templar",
+      "description": "Devoted protector with healing abilities. Defensive support.",
+      "role": "Defensive Support",
+      "primary_stat": "Vitality",
+      "base_health": 145,
+      "base_mana": 70,
+      "health_per_level": 14,
+      "mana_per_level": 5,
+      "attribute_bonuses": { "vitality": 2, "wisdom": 2 },
+      "subclasses": [
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "description": "Stout defender protecting allies at all costs.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Shield",
+          "role": "Main Tank",
+          "bonus_stats": { "taunt_radius": 30, "damage_reduction": 15, "block": 20 },
+          "attribute_bonuses": { "vitality": 5 },
+          "signature_skill": "Aegis of Faith"
+        },
+        {
+          "id": "crusader",
+          "name": "Crusader",
+          "description": "Holy warrior combining offense with sacred defense.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Faith",
+          "role": "Battle Healer",
+          "bonus_stats": { "holy_damage": 15, "healing_done": 20, "health": 20 },
+          "attribute_bonuses": { "wisdom": 4, "strength": 3 },
+          "signature_skill": "Holy Renewal"
+        }
+      ]
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "description": "Forbidden arts user with life drain. Sustainable damage dealer.",
+      "role": "Life Drain",
+      "primary_stat": "Intelligence",
+      "base_health": 95,
+      "base_mana": 160,
+      "health_per_level": 7,
+      "mana_per_level": 14,
+      "attribute_bonuses": { "intelligence": 2, "wisdom": 2 },
+      "subclasses": [
+        {
+          "id": "demonology",
+          "name": "Demonologist",
+          "description": "Master of demonic summons with pet army.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Demons",
+          "role": "Pet Summoner",
+          "bonus_stats": { "demon_damage": 25, "demon_health": 25, "infernal_duration": 30 },
+          "attribute_bonuses": { "intelligence": 5 },
+          "signature_skill": "Infernal Commander"
+        },
+        {
+          "id": "afflictor",
+          "name": "Afflictor",
+          "description": "Curse specialist with devastating DOT Effects.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Curses",
+          "role": "Dot Controller",
+          "bonus_stats": { "curse_damage": 30, "affliction_duration": 25, "mana": 25 },
+          "attribute_bonuses": { "intelligence": 4, "wisdom": 3 },
+          "signature_skill": "Corruption Unleashed"
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "description": "Stout defender protecting allies. Ultimate tank.",
+      "role": "Tank",
+      "primary_stat": "Vitality",
+      "base_health": 170,
+      "base_mana": 60,
+      "health_per_level": 18,
+      "mana_per_level": 4,
+      "attribute_bonuses": { "vitality": 3 },
+      "subclasses": [
+        {
+          "id": "sentinel",
+          "name": "Sentinel",
+          "description": "Eternal guardian with indestructible shield wall.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Eternity",
+          "role": "Immortal Tank",
+          "bonus_stats": { "damage_reduction": 20, "armor": 40, "health": 30 },
+          "attribute_bonuses": { "vitality": 5 },
+          "signature_skill": "Unbreakable Will"
+        },
+        {
+          "id": "warden",
+          "name": "Warden",
+          "description": "Protector of realms with area protection abilities.",
+          "unlock_level": 30,
+          "unlock_quest": "Trial of Wards",
+          "role": "Area Tank",
+          "bonus_stats": { "ward_radius": 35, "ally_shield": 25, "armor": 25 },
+          "attribute_bonuses": { "vitality": 4, "wisdom": 3 },
+          "signature_skill": "Sacred Ward"
+        }
+      ]
+    }
+  ],
+  "ascendancy_bonuses": [
+    {
+      "name": "Exalted",
+      "description": "Transcend mortality and gain divine power",
+      "unlock_requirement": "Complete all 4 Trials at level 70",
+      "stat_bonuses": { "all_attributes": 10, "damage": 15, "health": 50, "mana": 50 }
+    },
+    {
+      "name": "Mythic",
+      "description": "Achieve legendary status beyond mortal limits",
+      "unlock_requirement": "Reach level 80 with maxed subclass",
+      "stat_bonuses": { "all_attributes": 15, "critical_chance": 10, "health": 75, "mana": 75 }
+    },
+    {
+      "name": "Eternal",
+      "description": "Become one with the Elder Gods",
+      "unlock_requirement": "Defeat all 13 Elder Gods in their realms",
+      "stat_bonuses": { "all_attributes": 25, "damage": 25, "health": 100, "mana": 100 }
+    }
+  ]
+}

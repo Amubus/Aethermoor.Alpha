@@ -1,0 +1,351 @@
+{
+  "damage_types": [
+    {
+      "id": "physical",
+      "name": "Physical",
+      "description": "Basic physical damage from weapons and strikes",
+      "elemental": false,
+      "can_bleed": true,
+      "can_crit": true,
+      "resistance_stat": "physical_resistance",
+      "conversion_targets": ["fire", "cold", "lightning", "chaos"]
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "description": "Fire damage that can burn enemies over time",
+      "elemental": true,
+      "status_effect": "burning",
+      "status_duration": 3,
+      "status_damage": "fire_damage * 0.5",
+      "resistance_stat": "fire_resistance",
+      "conversion_targets": ["physical", "cold", "lightning", "chaos"]
+    },
+    {
+      "id": "cold",
+      "name": "Cold",
+      "description": "Cold damage that can freeze or slow enemies",
+      "elemental": true,
+      "status_effect": "chilled",
+      "status_duration": 2,
+      "status_modifier": "movement_speed -30%, attack_speed -15%",
+      "resistance_stat": "cold_resistance",
+      "conversion_targets": ["physical", "fire", "lightning", "chaos"]
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "description": "Lightning damage that can shock enemies",
+      "elemental": true,
+      "status_effect": "shocked",
+      "status_duration": 1.5,
+      "status_modifier": "all_damage_taken +10%",
+      "resistance_stat": "lightning_resistance",
+      "conversion_targets": ["physical", "fire", "cold", "chaos"]
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "description": "Wind damage that can knock back and Pierce",
+      "elemental": true,
+      "status_effect": "blown_away",
+      "status_duration": 0.5,
+      "status_modifier": "knockback",
+      "resistance_stat": "wind_resistance",
+      "conversion_targets": ["physical", "fire", "cold", "lightning", "chaos"]
+    },
+    {
+      "id": "poison",
+      "name": "Poison",
+      "description": "Chaos poison damage that deals damage over time",
+      "elemental": false,
+      "status_effect": "poisoned",
+      "status_duration": 4,
+      "status_damage": "poison_damage * 0.6",
+      "resistance_stat": "chaos_resistance",
+      "conversion_targets": ["physical", "fire", "cold", "lightning"],
+      "stack_limit": 10,
+      "stacking_behavior": "refreshes_duration"
+    },
+    {
+      "id": "bleed",
+      "name": "Bleed",
+      "description": "Physical bleeding damage over time",
+      "elemental": false,
+      "status_effect": "bleeding",
+      "status_duration": 3,
+      "status_damage": "physical_damage * 0.4",
+      "resistance_stat": "physical_resistance",
+      "conversion_targets": ["fire", "cold", "lightning"],
+      "stack_limit": 3,
+      "stacking_behavior": "only_highest_applies"
+    },
+    {
+      "id": "holy",
+      "name": "Holy",
+      "description": "Sacred holy damage against undead and demons",
+      "elemental": false,
+      "bonus_against": ["undead", "demon"],
+      "bonus_damage": 50,
+      "resistance_stat": "holy_resistance",
+      "conversion_targets": ["physical", "fire", "chaos"]
+    },
+    {
+      "id": "chaos",
+      "name": "Chaos",
+      "description": "Unstable chaos damage that ignores most resistances",
+      "elemental": false,
+      "ignores_resistances": true,
+      "resistance_stat": "chaos_resistance",
+      "conversion_targets": ["physical", "fire", "cold", "lightning"]
+    }
+  ],
+  "status_effects": {
+    "burning": {
+      "name": "Burning",
+      "icon": "fire_16",
+      "duration": 3,
+      "damage_per_tick": "fire_damage * 0.33",
+      "tick_rate": 0.5,
+      "stacks": false,
+      "visual": "fire_particles"
+    },
+    "chilled": {
+      "name": "Chilled",
+      "icon": "snowflake_16",
+      "duration": 2,
+      "movement_speed": -30,
+      "attack_speed": -15,
+      "stacks": false,
+      "visual": "ice_blue"
+    },
+    "frozen": {
+      "name": "Frozen",
+      "icon": "ice_block_16",
+      "duration": 1.5,
+      "cannot_move": true,
+      "cannot_attack": true,
+      "break_on_damage": true,
+      "break_damage_threshold": "cold_damage * 0.5",
+      "stacks": false,
+      "visual": "ice_crystal"
+    },
+    "shocked": {
+      "name": "Shocked",
+      "icon": "lightning_16",
+      "duration": 1.5,
+      "all_damage_taken": 10,
+      "stacks": false,
+      "visual": "electric_arcs"
+    },
+    "poisoned": {
+      "name": "Poisoned",
+      "icon": "skull_16",
+      "duration": 4,
+      "damage_per_tick": "poison_damage * 0.25",
+      "tick_rate": 0.5,
+      "stacks": true,
+      "max_stacks": 10,
+      "visual": "green_pustules"
+    },
+    "bleeding": {
+      "name": "Bleeding",
+      "icon": "droplet_16",
+      "duration": 3,
+      "damage_per_tick": "physical_damage * 0.2",
+      "tick_rate": 0.5,
+      "stacks": false,
+      "visual": "blood_droplets"
+    },
+    "blown_away": {
+      "name": "Blown Away",
+      "icon": "wind_16",
+      "duration": 0.5,
+      "knockback_distance": 100,
+      "cannot_act": true,
+      "stacks": false,
+      "visual": "dust_cloud"
+    }
+  },
+  "damage_conversions": {
+    "sword": {
+      "base_damage_type": "physical",
+      "primary_stat": "strength",
+      "conversion_options": {
+        "fire": { "per_10_str": 2, "unlock_level": 10 },
+        "cold": { "per_10_str": 1, "unlock_level": 15 },
+        "lightning": { "per_10_str": 1, "unlock_level": 20 }
+      },
+      "attack_speed": 1.2,
+      "crit_bonus": 0
+    },
+    "axe": {
+      "base_damage_type": "physical",
+      "primary_stat": "strength",
+      "conversion_options": {
+        "fire": { "per_10_str": 3, "unlock_level": 10 },
+        "bleed": { "per_10_str": 2, "unlock_level": 5 }
+      },
+      "attack_speed": 1.0,
+      "crit_bonus": 5
+    },
+    "mace": {
+      "base_damage_type": "physical",
+      "primary_stat": "strength",
+      "conversion_options": {
+        "holy": { "per_10_str": 2, "unlock_level": 15 },
+        "stun": { "per_10_str": 1, "unlock_level": 5 }
+      },
+      "attack_speed": 0.9,
+      "crit_bonus": 10
+    },
+    "dagger": {
+      "base_damage_type": "physical",
+      "primary_stat": "dexterity",
+      "conversion_options": {
+        "poison": { "per_10_dex": 3, "unlock_level": 8 },
+        "chaos": { "per_10_dex": 2, "unlock_level": 25 }
+      },
+      "attack_speed": 1.6,
+      "crit_bonus": 15
+    },
+    "staff": {
+      "base_damage_type": "spell",
+      "primary_stat": "intelligence",
+      "conversion_options": {
+        "fire": { "per_10_int": 5, "unlock_level": 1 },
+        "cold": { "per_10_int": 5, "unlock_level": 1 },
+        "lightning": { "per_10_int": 5, "unlock_level": 1 },
+        "chaos": { "per_10_int": 3, "unlock_level": 30 }
+      },
+      "attack_speed": 0.8,
+      "spell_damage_bonus": 50
+    },
+    "wand": {
+      "base_damage_type": "spell",
+      "primary_stat": "intelligence",
+      "conversion_options": {
+        "fire": { "per_10_int": 4, "unlock_level": 1 },
+        "cold": { "per_10_int": 4, "unlock_level": 1 },
+        "lightning": { "per_10_int": 4, "unlock_level": 1 }
+      },
+      "attack_speed": 1.4,
+      "spell_damage_bonus": 30
+    },
+    "scepter": {
+      "base_damage_type": "physical",
+      "primary_stat": "strength",
+      "secondary_stat": "intelligence",
+      "conversion_options": {
+        "holy": { "per_10_str": 3, "unlock_level": 10 },
+        "fire": { "per_10_int": 2, "unlock_level": 15 }
+      },
+      "attack_speed": 1.1,
+      "spell_damage_bonus": 20
+    },
+    "shortbow": {
+      "base_damage_type": "physical",
+      "primary_stat": "dexterity",
+      "conversion_options": {
+        "poison": { "per_10_dex": 2, "unlock_level": 10 },
+        "bleed": { "per_10_dex": 2, "unlock_level": 8 }
+      },
+      "attack_speed": 1.5,
+      "range": 30
+    },
+    "longbow": {
+      "base_damage_type": "physical",
+      "primary_stat": "dexterity",
+      "conversion_options": {
+        "piercing": { "per_10_dex": 5, "unlock_level": 20 },
+        "cold": { "per_10_dex": 2, "unlock_level": 25 }
+      },
+      "attack_speed": 0.8,
+      "range": 50,
+      "crit_bonus": 10
+    },
+    "crossbow": {
+      "base_damage_type": "physical",
+      "primary_stat": "dexterity",
+      "conversion_options": {
+        "piercing": { "per_10_dex": 3, "unlock_level": 15 },
+        "fire": { "per_10_dex": 2, "unlock_level": 25 }
+      },
+      "attack_speed": 0.7,
+      "range": 40,
+      "crit_bonus": 20
+    }
+  },
+  "minion_damage_conversion": {
+    "skeleton": {
+      "base_damage_type": "physical",
+      "inherited_conversions": ["bleed"],
+      "conversion_efficiency": 0.7,
+      "bonus_from_player_int": 0.5
+    },
+    "zombie": {
+      "base_damage_type": "physical",
+      "inherited_conversions": ["poison"],
+      "conversion_efficiency": 0.8,
+      "bonus_from_player_int": 0.4
+    },
+    "ghost": {
+      "base_damage_type": "chaos",
+      "inherited_conversions": ["cold"],
+      "conversion_efficiency": 0.9,
+      "bonus_from_player_int": 0.6
+    },
+    "golem": {
+      "base_damage_type": "physical",
+      "inherited_conversions": ["fire", "cold", "lightning"],
+      "conversion_efficiency": 1.0,
+      "bonus_from_player_int": 0.8
+    },
+    "demon": {
+      "base_damage_type": "fire",
+      "inherited_conversions": ["chaos"],
+      "conversion_efficiency": 0.85,
+      "bonus_from_player_int": 0.7
+    },
+    "spirit": {
+      "base_damage_type": "chaos",
+      "inherited_conversions": ["lightning"],
+      "conversion_efficiency": 0.75,
+      "bonus_from_player_int": 0.65
+    }
+  },
+  "attribute_effects": {
+    "strength": {
+      "health_bonus": 10,
+      "melee_damage_bonus": 2,
+      "physical_damage_bonus": 1,
+      "armor_bonus": 2,
+      "block_bonus": 1
+    },
+    "dexterity": {
+      "evasion_bonus": 2,
+      "dodge_bonus": 1,
+      "ranged_damage_bonus": 2,
+      "attack_speed_bonus": 1,
+      "crit_chance_bonus": 0.5
+    },
+    "intelligence": {
+      "mana_bonus": 15,
+      "spell_damage_bonus": 2,
+      "energy_shield_bonus": 5,
+      "mana_regen_bonus": 0.5
+    },
+    "vitality": {
+      "health_bonus": 15,
+      "health_regen_bonus": 0.5,
+      "lifesteal_bonus": 1,
+      "endurance_bonus": 2
+    },
+    "wisdom": {
+      "mana_bonus": 10,
+      "mana_regen_bonus": 1,
+      "skill_point_bonus": 0.1,
+      "cooldown_reduction": 1
+    }
+  }
+}

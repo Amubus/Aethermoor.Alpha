@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Arcane Zone Monster Definitions",
+  "zone_id": "arcane_sanctum",
+  "zone_name": "Arcane Sanctum",
+  "spawn_groups": [
+    {"group_id": "arcane_outer", "monsters": [{"monster_id": "arcane_familiar", "weight": 40, "min_count": 2, "max_count": 4}, {"monster_id": "arcane_golem", "weight": 20, "min_count": 1, "max_count": 1}], "spawn_rate": 30, "max_groups": 8},
+    {"group_id": "arcane_inner", "monsters": [{"monster_id": "arcane_wraith", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "arcane_construct", "weight": 20, "min_count": 1, "max_count": 1}, {"monster_id": "arcane_familiar", "weight": 25, "min_count": 2, "max_count": 3}], "spawn_rate": 40, "max_groups": 6},
+    {"group_id": "arcane_boss", "monsters": [{"monster_id": "arcane_archmage", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "mana_storm", "damage": 12, "interval": 3, "zones": ["core_chamber"]}, {"type": "arcane_anomaly", "effect": "random_teleport", "zones": ["all"]}],
+  "special_behaviors": {"arcane_familiar": "blink_on_damage", "arcane_golem": "absorb_mana_spells", "arcane_archmage": "elemental_rotation"}
+}

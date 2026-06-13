@@ -1,0 +1,941 @@
+{
+  "metadata": {
+    "version": "4.0",
+    "game": "Aethermoor",
+    "description": "Complete jewel system with types, sockets, combinations, and unique jewels",
+    "jewel_types": [
+      "core", "primal", "martial", "spell", "minion", "abyss", "timeless", "cluster"
+    ],
+    "socket_types": {
+      "core": "Accepts any Core Jewel",
+      "martial": "Accepts Martial, Primal, and Core Jewels",
+      "spell": "Accepts Spell, Primal, and Core Jewels",
+      "minion": "Accepts Minion, Primal, and Core Jewels",
+      "primal": "Accepts Primal and Core Jewels",
+      "abyss": "Accepts Abyss and Core Jewels",
+      "timeless": "Accepts Timeless Jewels only",
+      "cluster": "Accepts Cluster Jewels only"
+    }
+  },
+  "jewels": [
+    {
+      "id": "jewel_core_red_001",
+      "name": "Ruby Core",
+      "type": "core",
+      "radius": "small",
+      "stats": ["+10 str", "+15 life"],
+      "implicit_mods": ["Nearby nodes in radius gain +2 str"],
+      "socket_requirements": "core",
+      "jewel_socket_type": "core",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_core_green_001",
+      "name": "Emerald Core",
+      "type": "core",
+      "radius": "small",
+      "stats": ["+10 dex", "+10% evasion"],
+      "implicit_mods": ["Nearby nodes in radius gain +2 dex"],
+      "socket_requirements": "core",
+      "jewel_socket_type": "core",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_core_blue_001",
+      "name": "Sapphire Core",
+      "type": "core",
+      "radius": "small",
+      "stats": ["+10 int", "+10 mana"],
+      "implicit_mods": ["Nearby nodes in radius gain +2 int"],
+      "socket_requirements": "core",
+      "jewel_socket_type": "core",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_core_tri_001",
+      "name": "Prismatic Core",
+      "type": "core",
+      "radius": "medium",
+      "stats": ["+5 str", "+5 dex", "+5 int", "+10 life", "+5 mana"],
+      "implicit_mods": ["Nearby nodes in radius gain +1 to all attributes"],
+      "socket_requirements": "core",
+      "jewel_socket_type": "core",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_core_large_001",
+      "name": "Grand Core",
+      "type": "core",
+      "radius": "large",
+      "stats": ["+15 str", "+15 dex", "+15 int", "+25 life", "+15 mana"],
+      "implicit_mods": ["Nearby nodes in radius gain +3 to all attributes"],
+      "socket_requirements": "core",
+      "jewel_socket_type": "core",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_primal_life_001",
+      "name": "Vitality Jewel",
+      "type": "primal",
+      "radius": "medium",
+      "stats": ["+40 life", "+5% life%", "+3 life_regen"],
+      "implicit_mods": ["Nearby life nodes in radius are increased by 15%"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_primal_mana_001",
+      "name": "Mind Jewel",
+      "type": "primal",
+      "radius": "medium",
+      "stats": ["+30 mana", "+8% mana%", "+5 mana_regen"],
+      "implicit_mods": ["Nearby mana nodes in radius are increased by 15%"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_primal_es_001",
+      "name": "Aegis Jewel",
+      "type": "primal",
+      "radius": "medium",
+      "stats": ["+35 energy_shield", "+5% energy_shield"],
+      "implicit_mods": ["Nearby energy shield nodes in radius are increased by 15%"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_primal_life_002",
+      "name": "Bloodstone",
+      "type": "primal",
+      "radius": "large",
+      "stats": ["+60 life", "+8% life%", "+5 life_regen", "+10 armor"],
+      "implicit_mods": ["Nearby life and armor nodes in radius are increased by 20%"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_primal_mana_002",
+      "name": "Arcane Heart",
+      "type": "primal",
+      "radius": "large",
+      "stats": ["+50 mana", "+12% mana%", "+8 mana_regen"],
+      "implicit_mods": ["Nearby mana and spell nodes in radius are increased by 20%"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_martial_atk_dmg_001",
+      "name": "Martial Edge",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+10% attack_damage", "+5% accuracy"],
+      "implicit_mods": ["Nearby attack damage nodes in radius are increased by 15%"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_martial_as_001",
+      "name": "Swift Blade",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+6% attack_speed", "+5% attack_damage"],
+      "implicit_mods": ["Nearby attack speed nodes in radius are increased by 15%"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_martial_accuracy_001",
+      "name": "True Sight",
+      "type": "martial",
+      "radius": "medium",
+      "stats": ["+15% accuracy", "+8% attack_damage", "+5 dex"],
+      "implicit_mods": ["Nearby accuracy nodes in radius are increased by 20%"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_martial_crit_001",
+      "name": "Critical Edge",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+8% crit_chance", "+15% crit_multiplier"],
+      "implicit_mods": ["Nearby crit nodes in radius are increased by 15%"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_martial_leech_001",
+      "name": "Blood Thirst",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+5% life_leech", "+3% attack_speed"],
+      "implicit_mods": ["Nearby leech nodes in radius are increased by 15%"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_spell_dmg_001",
+      "name": "Spell Focus",
+      "type": "spell",
+      "radius": "small",
+      "stats": ["+12% spell_damage"],
+      "implicit_mods": ["Nearby spell damage nodes in radius are increased by 15%"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_spell_cast_001",
+      "name": "Quickened Mind",
+      "type": "spell",
+      "radius": "small",
+      "stats": ["+6% cast_speed", "+5% spell_damage"],
+      "implicit_mods": ["Nearby cast speed nodes in radius are increased by 15%"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_spell_mana_001",
+      "name": "Arcane Reservoir",
+      "type": "spell",
+      "radius": "medium",
+      "stats": ["+15% spell_damage", "+20 mana", "+5 mana_regen"],
+      "implicit_mods": ["Nearby spell and mana nodes in radius are increased by 15%"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_spell_crit_001",
+      "name": "Spell Criticism",
+      "type": "spell",
+      "radius": "small",
+      "stats": ["+8% crit_chance for spells", "+20% crit_multiplier for spells"],
+      "implicit_mods": ["Nearby spell crit nodes in radius are increased by 15%"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_spell_elemental_001",
+      "name": "Elemental Surge",
+      "type": "spell",
+      "radius": "medium",
+      "stats": ["+10% fire_damage", "+10% cold_damage", "+10% lightning_damage"],
+      "implicit_mods": ["Nearby elemental nodes in radius are increased by 15%"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_minion_dmg_001",
+      "name": "Dark Command",
+      "type": "minion",
+      "radius": "small",
+      "stats": ["+12% minion_damage"],
+      "implicit_mods": ["Nearby minion damage nodes in radius are increased by 15%"],
+      "socket_requirements": "minion",
+      "jewel_socket_type": "minion",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_minion_life_001",
+      "name": "Undead Fortitude",
+      "type": "minion",
+      "radius": "small",
+      "stats": ["+15% minion_life", "+5% minion_damage"],
+      "implicit_mods": ["Nearby minion life nodes in radius are increased by 15%"],
+      "socket_requirements": "minion",
+      "jewel_socket_type": "minion",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_minion_speed_001",
+      "name": "Haste of the Dead",
+      "type": "minion",
+      "radius": "small",
+      "stats": ["+8% minion_speed", "+5% minion_damage"],
+      "implicit_mods": ["Nearby minion speed nodes in radius are increased by 15%"],
+      "socket_requirements": "minion",
+      "jewel_socket_type": "minion",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_minion_resist_001",
+      "name": "Death Ward",
+      "type": "minion",
+      "radius": "medium",
+      "stats": ["+10% minion_life", "+10% minion_damage", "Minions gain +5% all resistances"],
+      "implicit_mods": ["Nearby minion and resistance nodes in radius are increased by 15%"],
+      "socket_requirements": "minion",
+      "jewel_socket_type": "minion",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_abyss_fire_001",
+      "name": "Abyssal Flame",
+      "type": "abyss",
+      "radius": "small",
+      "stats": ["+12% fire_damage", "+5% attack_speed"],
+      "implicit_mods": ["On kill: 20% chance to create a flame burst dealing 50 fire damage"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_abyss_cold_001",
+      "name": "Abyssal Frost",
+      "type": "abyss",
+      "radius": "small",
+      "stats": ["+12% cold_damage", "+10 armor"],
+      "implicit_mods": ["On kill: 20% chance to freeze enemies for 1s"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_abyss_lightning_001",
+      "name": "Abyssal Storm",
+      "type": "abyss",
+      "radius": "small",
+      "stats": ["+12% lightning_damage", "+5% crit_chance"],
+      "implicit_mods": ["On kill: 20% chance to call lightning dealing 80 lightning damage"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_abyss_chaos_001",
+      "name": "Abyssal Void",
+      "type": "abyss",
+      "radius": "small",
+      "stats": ["+10% chaos_damage", "+5% life_leech"],
+      "implicit_mods": ["On kill: 20% chance to create a chaos vortex pulling enemies in"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_abyss_physical_001",
+      "name": "Abyssal Force",
+      "type": "abyss",
+      "radius": "small",
+      "stats": ["+12% attack_damage", "+5% attack_speed"],
+      "implicit_mods": ["On kill: 20% chance to deal 30% additional physical damage"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_timeless_001",
+      "name": "Timeless Emblem of the Conqueror",
+      "type": "timeless",
+      "radius": "large",
+      "stats": ["Varies based on nearby nodes"],
+      "implicit_mods": ["Passives in radius are modified by the historical figure's legacy", "5 random passives in radius are changed"],
+      "socket_requirements": "timeless",
+      "jewel_socket_type": "timeless",
+      "is_unique": true,
+      "unique_name": "Emblem of the Conqueror",
+      "unique_fixed_mods": ["Historical figure: Karui Conqueror", "Modifies 5 random passives in large radius", "Can add keystone properties to normal nodes"]
+    },
+    {
+      "id": "jewel_timeless_002",
+      "name": "Timeless Emblem of the Mage",
+      "type": "timeless",
+      "radius": "large",
+      "stats": ["Varies based on nearby nodes"],
+      "implicit_mods": ["Passives in radius are modified by the historical figure's legacy", "5 random passives in radius are changed"],
+      "socket_requirements": "timeless",
+      "jewel_socket_type": "timeless",
+      "is_unique": true,
+      "unique_name": "Emblem of the Archmage",
+      "unique_fixed_mods": ["Historical figure: Aethermoor Archmage", "Modifies 5 random passives in large radius", "Spell nodes gain additional spell damage"]
+    },
+    {
+      "id": "jewel_timeless_003",
+      "name": "Timeless Emblem of the Saint",
+      "type": "timeless",
+      "radius": "large",
+      "stats": ["Varies based on nearby nodes"],
+      "implicit_mods": ["Passives in radius are modified by the historical figure's legacy", "5 random passives in radius are changed"],
+      "socket_requirements": "timeless",
+      "jewel_socket_type": "timeless",
+      "is_unique": true,
+      "unique_name": "Emblem of the Saint",
+      "unique_fixed_mods": ["Historical figure: First Healer Saint", "Modifies 5 random passives in large radius", "Life nodes gain additional regeneration"]
+    },
+    {
+      "id": "jewel_cluster_small_001",
+      "name": "Small Cluster Jewel of Fire",
+      "type": "cluster",
+      "radius": "cluster_small",
+      "stats": ["Adds 4 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 4 passives: 2 fire damage, 1 fire resistance, 1 notable fire damage"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_cluster_small_002",
+      "name": "Small Cluster Jewel of Cold",
+      "type": "cluster",
+      "radius": "cluster_small",
+      "stats": ["Adds 4 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 4 passives: 2 cold damage, 1 cold resistance, 1 notable cold damage"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_cluster_small_003",
+      "name": "Small Cluster Jewel of Lightning",
+      "type": "cluster",
+      "radius": "cluster_small",
+      "stats": ["Adds 4 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 4 passives: 2 lightning damage, 1 lightning resistance, 1 notable lightning damage"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_cluster_medium_001",
+      "name": "Medium Cluster Jewel of War",
+      "type": "cluster",
+      "radius": "cluster_medium",
+      "stats": ["Adds 6 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 6 passives: 3 attack damage, 1 attack speed, 1 notable attack, 1 jewel socket"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_cluster_medium_002",
+      "name": "Medium Cluster Jewel of Magic",
+      "type": "cluster",
+      "radius": "cluster_medium",
+      "stats": ["Adds 6 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 6 passives: 3 spell damage, 1 cast speed, 1 notable spell, 1 jewel socket"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_cluster_large_001",
+      "name": "Large Cluster Jewel of Destruction",
+      "type": "cluster",
+      "radius": "cluster_large",
+      "stats": ["Adds 10 new passive nodes to the tree"],
+      "implicit_mods": ["Adds 10 passives: 5 damage, 2 speed, 2 notables, 1 keystone candidate"],
+      "socket_requirements": "cluster",
+      "jewel_socket_type": "cluster",
+      "is_unique": false,
+      "unique_name": null,
+      "unique_fixed_mods": []
+    },
+    {
+      "id": "jewel_unique_martial_001",
+      "name": "The Gladiator's Pride",
+      "type": "martial",
+      "radius": "medium",
+      "stats": ["+20% attack_damage", "+10% attack_speed", "+10 str"],
+      "implicit_mods": ["Gain 5% attack speed for 3s on kill (stacks 5x)", "Nearby enemies take 10% increased physical damage"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": true,
+      "unique_name": "The Gladiator's Pride",
+      "unique_fixed_mods": ["Kill frenzy stacks", "Physical damage aura"]
+    },
+    {
+      "id": "jewel_unique_spell_001",
+      "name": "The Archmage's Legacy",
+      "type": "spell",
+      "radius": "medium",
+      "stats": ["+25% spell_damage", "+15% mana%", "+10 int"],
+      "implicit_mods": ["Spells have 10% chance to deal double damage", "Nearby spell nodes gain +5% spell damage"],
+      "socket_requirements": "spell",
+      "jewel_socket_type": "spell",
+      "is_unique": true,
+      "unique_name": "The Archmage's Legacy",
+      "unique_fixed_mods": ["Double damage chance", "Spell node amplification"]
+    },
+    {
+      "id": "jewel_unique_minion_001",
+      "name": "The Necrolord's Crown",
+      "type": "minion",
+      "radius": "medium",
+      "stats": ["+25% minion_damage", "+20% minion_life", "+10 int"],
+      "implicit_mods": ["Minions have 10% chance to deal double damage", "Minions gain 5% of your maximum life as extra maximum life"],
+      "socket_requirements": "minion",
+      "jewel_socket_type": "minion",
+      "is_unique": true,
+      "unique_name": "The Necrolord's Crown",
+      "unique_fixed_mods": ["Minion double damage", "Life sharing with minions"]
+    },
+    {
+      "id": "jewel_unique_defense_001",
+      "name": "The Immortal's Bulwark",
+      "type": "primal",
+      "radius": "large",
+      "stats": ["+80 life", "+50 energy_shield", "+15% all_res"],
+      "implicit_mods": ["Take 10% reduced damage from hits", "Nearby defensive nodes are doubled"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": true,
+      "unique_name": "The Immortal's Bulwark",
+      "unique_fixed_mods": ["Damage reduction", "Defensive node doubling"]
+    },
+    {
+      "id": "jewel_unique_crit_001",
+      "name": "The Assassin's Eye",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+15% crit_chance", "+40% crit_multiplier", "+10 dex"],
+      "implicit_mods": ["Critical strikes ignore enemy elemental resistances", "Nearby crit nodes gain +5% crit chance"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": true,
+      "unique_name": "The Assassin's Eye",
+      "unique_fixed_mods": ["Crit ignores resists", "Crit node amplification"]
+    },
+    {
+      "id": "jewel_unique_chaos_001",
+      "name": "The Void Walker",
+      "type": "abyss",
+      "radius": "medium",
+      "stats": ["+20% chaos_damage", "+10% spell_damage", "+5% life_leech"],
+      "implicit_mods": ["Chaos damage can shock and chill", "On kill: gain 20% chaos damage for 5s"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": true,
+      "unique_name": "The Void Walker",
+      "unique_fixed_mods": ["Chaos can shock/chill", "Kill chaos buff"]
+    },
+    {
+      "id": "jewel_unique_speed_001",
+      "name": "The Windrunner",
+      "type": "martial",
+      "radius": "small",
+      "stats": ["+10% attack_speed", "+10% cast_speed", "+10% movement_speed"],
+      "implicit_mods": ["Gain 5% movement speed per nearby enemy (max 25%)", "Skills have 5% reduced cooldown"],
+      "socket_requirements": "martial",
+      "jewel_socket_type": "martial",
+      "is_unique": true,
+      "unique_name": "The Windrunner",
+      "unique_fixed_mods": ["Movement speed per enemy", "Cooldown reduction"]
+    },
+    {
+      "id": "jewel_unique_leech_001",
+      "name": "The Soul Eater",
+      "type": "abyss",
+      "radius": "medium",
+      "stats": ["+8% life_leech", "+8% mana_leech", "+10% chaos_damage"],
+      "implicit_mods": ["Leech effects are not removed when on full life/mana", "Leech rate is increased by 30%"],
+      "socket_requirements": "abyss",
+      "jewel_socket_type": "abyss",
+      "is_unique": true,
+      "unique_name": "The Soul Eater",
+      "unique_fixed_mods": ["Persistent leech", "Increased leech rate"]
+    },
+    {
+      "id": "jewel_unique_resist_001",
+      "name": "The Elemental Ward",
+      "type": "primal",
+      "radius": "medium",
+      "stats": ["+15% all_res", "+30 life", "+20 mana"],
+      "implicit_mods": ["Nearby enemies have -10% to all elemental resistances", "Gain 1% resistance per 1% missing resistance cap"],
+      "socket_requirements": "primal",
+      "jewel_socket_type": "primal",
+      "is_unique": true,
+      "unique_name": "The Elemental Ward",
+      "unique_fixed_mods": ["Enemy resistance reduction", "Resistance cap scaling"]
+    }
+  ],
+  "jewel_combinations": [
+    {
+      "id": "combo_blazing_rush",
+      "name": "Blazing Rush",
+      "description": "Fire + Damage + Speed = Blazing Rush ability",
+      "required_jewels": [
+        {"type": "fire", "source": "jewel_stat or jewel_implicit"},
+        {"type": "damage", "source": "jewel_stat or jewel_implicit"},
+        {"type": "speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_fire_001", "jewel_martial_atk_dmg_001", "jewel_martial_as_001"],
+      "ability_granted": {
+        "name": "Blazing Rush",
+        "type": "active_ability",
+        "cooldown": 8,
+        "description": "Dash forward in a line of fire, dealing fire damage to all enemies in your path and gaining 30% attack and cast speed for 4s",
+        "damage": "150% of weapon damage as fire",
+        "buff": "+30% attack_speed, +30% cast_speed for 4s",
+        "duration": 4
+      }
+    },
+    {
+      "id": "combo_frozen_fortress",
+      "name": "Frozen Fortress",
+      "description": "Cold + Defense + Life = Frozen Fortress ability",
+      "required_jewels": [
+        {"type": "cold", "source": "jewel_stat or jewel_implicit"},
+        {"type": "defense", "source": "jewel_stat or jewel_implicit"},
+        {"type": "life", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_cold_001", "jewel_primal_es_001", "jewel_primal_life_001"],
+      "ability_granted": {
+        "name": "Frozen Fortress",
+        "type": "active_ability",
+        "cooldown": 15,
+        "description": "Encase yourself in ice, gaining a shield equal to 30% of your maximum life for 6s. Enemies near you are chilled.",
+        "shield": "30% of max life",
+        "duration": 6,
+        "aura": "Nearby enemies are chilled"
+      }
+    },
+    {
+      "id": "combo_storm_fury",
+      "name": "Storm Fury",
+      "description": "Lightning + Crit + Attack Speed = Storm Fury ability",
+      "required_jewels": [
+        {"type": "lightning", "source": "jewel_stat or jewel_implicit"},
+        {"type": "crit", "source": "jewel_stat or jewel_implicit"},
+        {"type": "attack_speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_lightning_001", "jewel_martial_crit_001", "jewel_martial_as_001"],
+      "ability_granted": {
+        "name": "Storm Fury",
+        "type": "active_ability",
+        "cooldown": 10,
+        "description": "Unleash a storm of lightning around you, dealing lightning damage to all nearby enemies. Each critical strike extends the duration by 0.5s.",
+        "damage": "200% of spell damage as lightning",
+        "duration": "3s base, +0.5s per crit",
+        "area": "8m radius"
+      }
+    },
+    {
+      "id": "combo_divine_shield",
+      "name": "Divine Shield",
+      "description": "Holy + Life + Defense = Divine Shield ability",
+      "required_jewels": [
+        {"type": "holy", "source": "jewel_stat or jewel_implicit"},
+        {"type": "life", "source": "jewel_stat or jewel_implicit"},
+        {"type": "defense", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_primal_life_001", "jewel_primal_es_001", "jewel_unique_defense_001"],
+      "ability_granted": {
+        "name": "Divine Shield",
+        "type": "active_ability",
+        "cooldown": 20,
+        "description": "Create a divine barrier that absorbs all damage for 3s. When the shield expires or breaks, heal nearby allies for 20% of their maximum life.",
+        "duration": 3,
+        "heal": "20% of max life to nearby allies",
+        "area": "10m radius"
+      }
+    },
+    {
+      "id": "combo_void_collapse",
+      "name": "Void Collapse",
+      "description": "Dark + Chaos + Spell = Void Collapse ability",
+      "required_jewels": [
+        {"type": "dark", "source": "jewel_stat or jewel_implicit"},
+        {"type": "chaos", "source": "jewel_stat or jewel_implicit"},
+        {"type": "spell", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_chaos_001", "jewel_unique_chaos_001", "jewel_spell_dmg_001"],
+      "ability_granted": {
+        "name": "Void Collapse",
+        "type": "active_ability",
+        "cooldown": 25,
+        "description": "Collapse a target area into the void, dealing massive chaos damage over 4s and pulling all enemies to the center.",
+        "damage": "400% of spell damage as chaos over 4s",
+        "duration": 4,
+        "area": "6m radius",
+        "effect": "Pull enemies to center"
+      }
+    },
+    {
+      "id": "combo_arrow_storm",
+      "name": "Arrow Storm",
+      "description": "Physical + Pierce + Attack Speed = Arrow Storm ability",
+      "required_jewels": [
+        {"type": "physical", "source": "jewel_stat or jewel_implicit"},
+        {"type": "pierce", "source": "jewel_stat or jewel_implicit"},
+        {"type": "attack_speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_physical_001", "jewel_martial_accuracy_001", "jewel_martial_as_001"],
+      "ability_granted": {
+        "name": "Arrow Storm",
+        "type": "active_ability",
+        "cooldown": 12,
+        "description": "Rain arrows upon a target area for 3s. Each arrow pierces through all enemies and deals physical damage.",
+        "damage": "80% of attack damage per arrow",
+        "duration": 3,
+        "arrows_per_second": 8,
+        "area": "8m radius"
+      }
+    },
+    {
+      "id": "combo_infernal_army",
+      "name": "Infernal Army",
+      "description": "Minion + Fire + Damage = Infernal Army ability",
+      "required_jewels": [
+        {"type": "minion", "source": "jewel_stat or jewel_implicit"},
+        {"type": "fire", "source": "jewel_stat or jewel_implicit"},
+        {"type": "damage", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_minion_dmg_001", "jewel_abyss_fire_001", "jewel_unique_minion_001"],
+      "ability_granted": {
+        "name": "Infernal Army",
+        "type": "active_ability",
+        "cooldown": 30,
+        "description": "Summon 3 Fire Elementals that attack enemies with fire spells. They explode on death, dealing fire damage in an area.",
+        "summons": 3,
+        "summon_type": "Fire Elemental",
+        "duration": 20,
+        "death_effect": "Explode for 100% of max life as fire damage"
+      }
+    },
+    {
+      "id": "combo_glacial_guard",
+      "name": "Glacial Guard",
+      "description": "Minion + Cold + Defense = Glacial Guard ability",
+      "required_jewels": [
+        {"type": "minion", "source": "jewel_stat or jewel_implicit"},
+        {"type": "cold", "source": "jewel_stat or jewel_implicit"},
+        {"type": "defense", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_minion_life_001", "jewel_abyss_cold_001", "jewel_minion_resist_001"],
+      "ability_granted": {
+        "name": "Glacial Guard",
+        "type": "active_ability",
+        "cooldown": 30,
+        "description": "Summon 2 Ice Golems that taunt nearby enemies and freeze them on hit. Golems have high armor and energy shield.",
+        "summons": 2,
+        "summon_type": "Ice Golem",
+        "duration": 25,
+        "abilities": ["Taunt nearby enemies", "Freeze on hit", "High armor and ES"]
+      }
+    },
+    {
+      "id": "combo_storm_callers",
+      "name": "Storm Callers",
+      "description": "Minion + Lightning + Speed = Storm Callers ability",
+      "required_jewels": [
+        {"type": "minion", "source": "jewel_stat or jewel_implicit"},
+        {"type": "lightning", "source": "jewel_stat or jewel_implicit"},
+        {"type": "speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_minion_speed_001", "jewel_abyss_lightning_001", "jewel_minion_dmg_001"],
+      "ability_granted": {
+        "name": "Storm Callers",
+        "type": "active_ability",
+        "cooldown": 30,
+        "description": "Summon 4 Lightning Wraiths that chain lightning between enemies. They move quickly and have high attack speed.",
+        "summons": 4,
+        "summon_type": "Lightning Wraith",
+        "duration": 15,
+        "abilities": ["Chain lightning between enemies", "High movement speed", "High attack speed"]
+      }
+    },
+    {
+      "id": "combo_elemental_convergence",
+      "name": "Elemental Convergence",
+      "description": "Fire + Cold + Lightning = Elemental Convergence ability",
+      "required_jewels": [
+        {"type": "fire", "source": "jewel_stat or jewel_implicit"},
+        {"type": "cold", "source": "jewel_stat or jewel_implicit"},
+        {"type": "lightning", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_abyss_fire_001", "jewel_abyss_cold_001", "jewel_abyss_lightning_001"],
+      "ability_granted": {
+        "name": "Elemental Convergence",
+        "type": "active_ability",
+        "cooldown": 20,
+        "description": "Unleash all three elements simultaneously in a large area. Fire burns, cold freezes, lightning shocks. Enemies suffer all three ailments.",
+        "damage": "150% fire + 150% cold + 150% lightning",
+        "duration": 5,
+        "area": "12m radius",
+        "ailments": ["Ignite", "Freeze", "Shock"]
+      }
+    },
+    {
+      "id": "combo_death_aura",
+      "name": "Death Aura",
+      "description": "Minion + Chaos + Life Leech = Death Aura ability",
+      "required_jewels": [
+        {"type": "minion", "source": "jewel_stat or jewel_implicit"},
+        {"type": "chaos", "source": "jewel_stat or jewel_implicit"},
+        {"type": "life_leech", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_minion_dmg_001", "jewel_abyss_chaos_001", "jewel_unique_leech_001"],
+      "ability_granted": {
+        "name": "Death Aura",
+        "type": "active_ability",
+        "cooldown": 30,
+        "description": "Emit a death aura that deals chaos damage per second to all nearby enemies. You and your minions leech life from affected enemies.",
+        "damage": "50% chaos damage per second",
+        "duration": 8,
+        "area": "10m radius",
+        "leech": "5% life leech for you and minions"
+      }
+    },
+    {
+      "id": "combo_time_warp",
+      "name": "Time Warp",
+      "description": "Timeless + Spell + Speed = Time Warp ability",
+      "required_jewels": [
+        {"type": "timeless", "source": "jewel_type"},
+        {"type": "spell", "source": "jewel_stat or jewel_implicit"},
+        {"type": "speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_timeless_002", "jewel_spell_cast_001", "jewel_unique_speed_001"],
+      "ability_granted": {
+        "name": "Time Warp",
+        "type": "active_ability",
+        "cooldown": 45,
+        "description": "Rewind time by 3 seconds, restoring your position, life, and mana to what they were 3 seconds ago. Cooldown is reduced by 10s.",
+        "rewind_seconds": 3,
+        "restores": ["Position", "Life", "Mana", "Cooldowns"]
+      }
+    },
+    {
+      "id": "combo_phantom_strike",
+      "name": "Phantom Strike",
+      "description": "Evasion + Crit + Movement Speed = Phantom Strike ability",
+      "required_jewels": [
+        {"type": "evasion", "source": "jewel_stat or jewel_implicit"},
+        {"type": "crit", "source": "jewel_stat or jewel_implicit"},
+        {"type": "movement_speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_core_green_001", "jewel_martial_crit_001", "jewel_unique_speed_001"],
+      "ability_granted": {
+        "name": "Phantom Strike",
+        "type": "active_ability",
+        "cooldown": 6,
+        "description": "Teleport to a target enemy and strike with a critical hit. Gain 50% evasion for 3s after use.",
+        "damage": "200% of weapon damage",
+        "crit": "Always critical",
+        "buff": "+50% evasion for 3s"
+      }
+    },
+    {
+      "id": "combo_berserker_rage",
+      "name": "Berserker Rage",
+      "description": "Life + Attack Damage + Attack Speed = Berserker Rage ability",
+      "required_jewels": [
+        {"type": "life", "source": "jewel_stat or jewel_implicit"},
+        {"type": "attack_damage", "source": "jewel_stat or jewel_implicit"},
+        {"type": "attack_speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_primal_life_001", "jewel_martial_atk_dmg_001", "jewel_martial_as_001"],
+      "ability_granted": {
+        "name": "Berserker Rage",
+        "type": "active_ability",
+        "cooldown": 20,
+        "description": "Enter a berserker rage for 6s. Gain 40% attack speed and 30% attack damage, but take 15% increased damage.",
+        "duration": 6,
+        "buffs": ["+40% attack_speed", "+30% attack_damage"],
+        "debuffs": ["+15% damage taken"]
+      }
+    },
+    {
+      "id": "combo_arcane_burst",
+      "name": "Arcane Burst",
+      "description": "Mana + Spell Damage + Cast Speed = Arcane Burst ability",
+      "required_jewels": [
+        {"type": "mana", "source": "jewel_stat or jewel_implicit"},
+        {"type": "spell_damage", "source": "jewel_stat or jewel_implicit"},
+        {"type": "cast_speed", "source": "jewel_stat or jewel_implicit"}
+      ],
+      "example_jewels": ["jewel_primal_mana_001", "jewel_spell_dmg_001", "jewel_spell_cast_001"],
+      "ability_granted": {
+        "name": "Arcane Burst",
+        "type": "active_ability",
+        "cooldown": 15,
+        "description": "Release all stored mana as a burst of arcane energy. Deals spell damage equal to 5% of your current mana per enemy hit.",
+        "damage": "5% of current mana as spell damage per enemy",
+        "area": "10m radius",
+        "mana_cost": "All current mana"
+      }
+    }
+  ]
+}

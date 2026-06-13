@@ -1,0 +1,228 @@
+{
+  "_comment": "Aethermoor - NPC Dialogue for all NPCs",
+  "dialogue": {
+    "eldric": {
+      "greeting": {
+        "default": "Welcome, adventurer. The village needs brave souls like you.",
+        "reputation_high": "Ah, our greatest champion! The village owes you everything.",
+        "reputation_low": "You there. The village has little use for those who don't contribute."
+      },
+      "farewell": {
+        "default": "Stay safe out there. We're counting on you.",
+        "reputation_high": "Go with our blessings, hero. Return victorious!",
+        "reputation_low": "Try to be more useful next time."
+      },
+      "quest": {
+        "quest_main_001": "Before you venture forth, meet our villagers. Lily the Healer, Tomas the Blacksmith, and Mara the Merchant. They'll help you prepare.",
+        "quest_main_002": "Wolves have been attacking our livestock. Please, thin their numbers. Kill 8 of them.",
+        "quest_main_007": "The source of the corruption is an ancient treant. You must defeat it to save the forest.",
+        "quest_main_008": "With the forest saved, it's time you traveled to the Crossroads. Gareth the Guildmaster awaits."
+      }
+    },
+    "mara": {
+      "greeting": {
+        "default": "Welcome to my shop! I have everything a new adventurer needs.",
+        "reputation_high": "Ah, my best customer! Let me show you my special stock.",
+        "reputation_low": "Hmm. Not much of a spender, are you? Still, browse if you like."
+      },
+      "farewell": {
+        "default": "Come back anytime! I'll have new stock soon.",
+        "reputation_high": "Always a pleasure doing business with you!",
+        "reputation_low": "Maybe next time you'll have more gold to spend."
+      },
+      "quest": {}
+    },
+    "tomas": {
+      "greeting": {
+        "default": "Welcome to the forge! Need something sharp? I'm your man.",
+        "reputation_high": "Ah, a fellow admirer of fine metalwork! What can I forge for you?",
+        "reputation_low": "The forge is open, but I don't have time for idle chatter."
+      },
+      "farewell": {
+        "default": "May your blade stay sharp and your armor strong.",
+        "reputation_high": "I'll keep the forge hot for your return, friend!",
+        "reputation_low": "Come back when you have something worth trading."
+      },
+      "quest": {
+        "quest_side_001": "I need iron ore for the forge. Bring me 10 pieces and I'll make it worth your while."
+      }
+    },
+    "lily": {
+      "greeting": {
+        "default": "Hello, dear. Are you hurt? Let me help.",
+        "reputation_high": "Oh, it's you! My favorite patient. How can I help today?",
+        "reputation_low": "Oh. You again. I suppose I should check your wounds."
+      },
+      "farewell": {
+        "default": "Take care of yourself out there. Come back if you're hurt.",
+        "reputation_high": "Be careful, dear. The village needs you safe and sound.",
+        "reputation_low": "Try not to get hurt again so soon, please."
+      },
+      "quest": {}
+    },
+    "finn": {
+      "greeting": {
+        "default": "Fine day for fishing! Unless you're here about the monsters in the water.",
+        "reputation_high": "Ah, a fellow sea lover! The waters have been good to me lately.",
+        "reputation_low": "The fish are biting. What do you want?"
+      },
+      "farewell": {
+        "default": "Tight lines and calm seas, friend.",
+        "reputation_high": "I'll save the best catch for you!",
+        "reputation_low": "Don't scare the fish on your way out."
+      },
+      "quest": {
+        "quest_side_002": "Could you help me catch some fish? I need 5 for the village market."
+      }
+    },
+    "sylas": {
+      "greeting": {
+        "default": "The forest is under threat. If you're here to help, I won't turn you away.",
+        "reputation_high": "Ranger! Good to see you. The forest grows safer with every patrol.",
+        "reputation_low": "The forest doesn't need tourists. Prove your worth or leave."
+      },
+      "farewell": {
+        "default": "Watch your step in the deep woods. The corruption spreads.",
+        "reputation_high": "The forest thanks you, ranger. May the wild guide your path.",
+        "reputation_low": "Don't wander too deep. You're not ready."
+      },
+      "quest": {
+        "quest_main_004": "The corruption is spreading. Clear out the spiders and bears affected by it.",
+        "quest_main_005": "Oakheart, the ancient treant, holds knowledge about the corruption. Seek him in the heart of the forest.",
+        "quest_main_008": "The forest is saved, but the greater threat remains. Go to the Crossroads and find Gareth."
+      }
+    },
+    "bramble": {
+      "greeting": {
+        "default": "Oh, hello dearie. Looking for herbs? I have the finest collection in the woods.",
+        "reputation_high": "Ah, a fellow herb enthusiast! Let me show you my rarest specimens.",
+        "reputation_low": "The herbs are for sale. Don't touch anything you're not buying."
+      },
+      "farewell": {
+        "default": "Mind the poison ivy on your way out, dearie.",
+        "reputation_high": "I'll set aside some rare herbs for your next visit!",
+        "reputation_low": "Don't trample my garden on the way out."
+      },
+      "quest": {
+        "quest_side_006": "I need rare herbs for a special potion. Wind leaves and ironroot, if you can find them."
+      }
+    },
+    "thorn": {
+      "greeting": {
+        "default": "I'm mapping the forest. Stay out of my way unless you're here to help.",
+        "reputation_high": "Scout reporting in. The deeper areas are dangerous but I've mapped most of them.",
+        "reputation_low": "This is a working area. Keep moving."
+      },
+      "farewell": {
+        "default": "Stay on the marked paths. The unmapped areas are dangerous.",
+        "reputation_high": "I'll share my maps with you. You've earned the trust.",
+        "reputation_low": "Don't get lost. I'm not coming to find you."
+      },
+      "quest": {
+        "quest_side_007": "I need the unexplored areas of the forest mapped. Clearing, ruins, and the spider nest."
+      }
+    },
+    "oakheart": {
+      "greeting": {
+        "default": "*The ancient treant speaks in a deep, rumbling voice* Young one... the forest calls to you...",
+        "reputation_high": "*The treant's branches sway gently* Child of the forest... you have proven your worth...",
+        "reputation_low": "*The treant regards you coldly* The forest does not trust outsiders..."
+      },
+      "farewell": {
+        "default": "*The ancient roots shift* Go now... the forest watches over you...",
+        "reputation_high": "*Branches bow in respect* The forest remembers its friends... return anytime...",
+        "reputation_low": "*Roots block the path* Prove yourself before seeking my counsel again..."
+      },
+      "quest": {
+        "quest_main_006": "The dryads have been corrupted by a dark seed. Purge them and collect the seeds. Only then can we find the source."
+      }
+    },
+    "gareth": {
+      "greeting": {
+        "default": "Welcome to the Crossroads, adventurer. The Merchant's Guild has need of capable individuals.",
+        "reputation_high": "Ah, our most valued guild member! What can the Guild do for you today?",
+        "reputation_low": "The Guild doesn't work with amateurs. Prove yourself first."
+      },
+      "farewell": {
+        "default": "The roads are dangerous. Travel with purpose.",
+        "reputation_high": "The Guild stands behind you, champion. Go forth with confidence.",
+        "reputation_low": "The Guild has no time for those who don't contribute."
+      },
+      "quest": {
+        "quest_main_009": "Reports from the swamps are troubling. A growing threat. Investigate Murkmire Fen.",
+        "quest_main_012": "The trail of corruption leads to the desert. The Sunscorched Wastes hold answers.",
+        "quest_main_015": "The dead are rising in the Crypts of Sorrow. This is beyond anything we've faced."
+      }
+    },
+    "elena": {
+      "greeting": {
+        "default": "Welcome to the Crossroads Bank. Your gold is safe with us.",
+        "reputation_high": "Welcome back! Your vault is well-stocked. How can I assist?",
+        "reputation_low": "The bank is open. Keep your transactions brief."
+      },
+      "farewell": {
+        "default": "Your wealth is secure. Return anytime.",
+        "reputation_high": "Thank you for your continued trust in the Crossroads Bank!",
+        "reputation_low": "Mind the withdrawal limits."
+      },
+      "quest": {}
+    },
+    "zara": {
+      "greeting": {
+        "default": "Welcome to my enchanting shop. I deal in magical currency and rare materials.",
+        "reputation_high": "Ah, a fellow student of the arcane! My finest materials are available to you.",
+        "reputation_low": "The arcane arts are not for everyone. Browse if you must."
+      },
+      "farewell": {
+        "default": "May your enchantments be powerful and your rolls be favorable.",
+        "reputation_high": "The arcane energies favor you. Return when you need more materials.",
+        "reputation_low": "Perhaps when you understand the arcane better, we can do more business."
+      },
+      "quest": {
+        "quest_side_011": "I need mana crystal shards and arcane crystals for my research. The pay is generous."
+      }
+    },
+    "darius": {
+      "greeting": {
+        "default": "I post bounties on the most dangerous creatures. Interested in earning some gold?",
+        "reputation_high": "The best bounty hunter in the business! Ready for the big targets?",
+        "reputation_low": "Bounties are posted on the board. Take what you can handle."
+      },
+      "farewell": {
+        "default": "Stay sharp out there. The bounties don't collect themselves.",
+        "reputation_high": "Another bounty claimed! You're building quite a reputation.",
+        "reputation_low": "Come back when you've proven you can handle the tough ones."
+      },
+      "quest": {
+        "quest_side_012": "There's a unique scorpion called Sandsting terrorizing the desert. Good bounty on its head.",
+        "quest_side_013": "A ghost called The Mourning Bride haunts the crypts. Put it to rest and claim the reward."
+      }
+    },
+    "mira": {
+      "greeting": {
+        "default": "Welcome to the training grounds! I can help you improve your gathering and crafting skills.",
+        "reputation_high": "Ready for advanced training? You've shown great dedication.",
+        "reputation_low": "Everyone starts somewhere. Let's begin with the basics."
+      },
+      "farewell": {
+        "default": "Practice makes perfect. Keep gathering and crafting!",
+        "reputation_high": "You're becoming quite the proficient adventurer!",
+        "reputation_low": "Keep practicing. You'll get there eventually."
+      },
+      "quest": {}
+    },
+    "kael": {
+      "greeting": {
+        "default": "Welcome to the portal network. Where would you like to go?",
+        "reputation_high": "Ah, a frequent traveler! The portals are always ready for you.",
+        "reputation_low": "Portal fees are non-negotiable. Where to?"
+      },
+      "farewell": {
+        "default": "Safe travels. The portal network connects all of Aethermoor.",
+        "reputation_high": "May your journeys be swift and your returns safe!",
+        "reputation_low": "Next time, try walking. It's free."
+      },
+      "quest": {}
+    }
+  }
+}

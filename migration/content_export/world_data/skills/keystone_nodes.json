@@ -1,0 +1,1247 @@
+{
+  "version": "1.0.0",
+  "keystones": [
+    {
+      "id": "ks_001",
+      "name": "Elemental Overload",
+      "category": "damage",
+      "stat": "Spells crit = 0, +40% more elemental damage",
+      "icon": "fireball",
+      "excludes": [
+        "ks_002",
+        "ks_010"
+      ]
+    },
+    {
+      "id": "ks_002",
+      "name": "Paradox",
+      "category": "damage",
+      "stat": "Attacks crit = 0, +60% more spell damage",
+      "icon": "wand",
+      "excludes": [
+        "ks_001",
+        "ks_010"
+      ]
+    },
+    {
+      "id": "ks_003",
+      "name": "Supreme Grandstanding",
+      "category": "damage",
+      "stat": "+100% weapon damage while moving",
+      "icon": "sprint",
+      "excludes": [
+        "ks_004"
+      ]
+    },
+    {
+      "id": "ks_004",
+      "name": "One Foot in the Grave",
+      "category": "damage",
+      "stat": "+50% damage at close range, -30% at long",
+      "icon": "close",
+      "excludes": [
+        "ks_003"
+      ]
+    },
+    {
+      "id": "ks_005",
+      "name": "Chain Reaction",
+      "category": "damage",
+      "stat": "Hits have 20% chance to deal 400% damage",
+      "icon": "chain",
+      "excludes": [
+        "ks_006"
+      ]
+    },
+    {
+      "id": "ks_006",
+      "name": "Elemental Equilibrium",
+      "category": "damage",
+      "stat": "+50% elemental damage, -25% to other elements",
+      "icon": "balance",
+      "excludes": [
+        "ks_005"
+      ]
+    },
+    {
+      "id": "ks_007",
+      "name": "Blood Magic",
+      "category": "damage",
+      "stat": "Skills cost life instead of mana",
+      "icon": "blood",
+      "excludes": [
+        "ks_008",
+        "ks_101"
+      ]
+    },
+    {
+      "id": "ks_008",
+      "name": "Mind over Matter",
+      "category": "damage",
+      "stat": "30% of mana spent as damage taken",
+      "icon": "mind",
+      "excludes": [
+        "ks_007",
+        "ks_102"
+      ]
+    },
+    {
+      "id": "ks_009",
+      "name": "Eldritch Battery",
+      "category": "damage",
+      "stat": "50% energy shield reserved, mana regen to ES",
+      "icon": "battery",
+      "excludes": [
+        "ks_010"
+      ]
+    },
+    {
+      "id": "ks_010",
+      "name": "Ancestral Grandeur",
+      "category": "damage",
+      "stat": "+30% damage per linked ancestor",
+      "icon": "ancestor",
+      "excludes": [
+        "ks_001",
+        "ks_002",
+        "ks_009"
+      ]
+    },
+    {
+      "id": "ks_011",
+      "name": "Hollow",
+      "category": "damage",
+      "stat": "Skills cost +50% mana, +60% spell damage",
+      "icon": "hollow",
+      "excludes": [
+        "ks_012"
+      ]
+    },
+    {
+      "id": "ks_012",
+      "name": "Moonlit",
+      "category": "damage",
+      "stat": "Skills cost +50% mana, +60% attack damage",
+      "icon": "moon",
+      "excludes": [
+        "ks_011"
+      ]
+    },
+    {
+      "id": "ks_013",
+      "name": "Penetration",
+      "category": "damage",
+      "stat": "Attacks pierce +3 enemies, +15% armor",
+      "icon": "pierce",
+      "excludes": [
+        "ks_014"
+      ]
+    },
+    {
+      "id": "ks_014",
+      "name": "Slaughter",
+      "category": "damage",
+      "stat": "+40% melee damage, -15% movement",
+      "icon": "melee",
+      "excludes": [
+        "ks_013"
+      ]
+    },
+    {
+      "id": "ks_015",
+      "name": "Vampiric",
+      "category": "damage",
+      "stat": "+25% life leech, +15% mana leech",
+      "icon": "leech",
+      "excludes": [
+        "ks_016"
+      ]
+    },
+    {
+      "id": "ks_016",
+      "name": "Significance",
+      "category": "damage",
+      "stat": "+30% skill effect, -20% life",
+      "icon": "sig",
+      "excludes": [
+        "ks_015"
+      ]
+    },
+    {
+      "id": "ks_017",
+      "name": "Combat Stamina",
+      "category": "damage",
+      "stat": "+50% weapon damage, cant heal",
+      "icon": "stamina",
+      "excludes": [
+        "ks_018"
+      ]
+    },
+    {
+      "id": "ks_018",
+      "name": "Flow",
+      "category": "damage",
+      "stat": "+100% attack speed, -50% damage",
+      "icon": "flow",
+      "excludes": [
+        "ks_017"
+      ]
+    },
+    {
+      "id": "ks_019",
+      "name": "Nihilist",
+      "category": "damage",
+      "stat": "+100% chaos damage, skills cost chaos",
+      "icon": "chaos",
+      "excludes": [
+        "ks_020"
+      ]
+    },
+    {
+      "id": "ks_020",
+      "name": "Corruption",
+      "category": "damage",
+      "stat": "+50% all damage, all res = 0",
+      "icon": "void",
+      "excludes": [
+        "ks_019"
+      ]
+    },
+    {
+      "id": "ks_101",
+      "name": "Transcendence",
+      "category": "defense",
+      "stat": "Armor = 0, +3% reduced damage per 100 armor",
+      "icon": "armor",
+      "excludes": [
+        "ks_007",
+        "ks_102"
+      ]
+    },
+    {
+      "id": "ks_102",
+      "name": "Iron Reflexes",
+      "category": "defense",
+      "stat": "Evasion = 0, +200% armor",
+      "icon": "armor",
+      "excludes": [
+        "ks_008",
+        "ks_101"
+      ]
+    },
+    {
+      "id": "ks_103",
+      "name": "Mind over Matter",
+      "category": "defense",
+      "stat": "30% of mana spent as damage taken",
+      "icon": "mind",
+      "excludes": [
+        "ks_007",
+        "ks_101"
+      ]
+    },
+    {
+      "id": "ks_104",
+      "name": "Immutable",
+      "category": "defense",
+      "stat": "cant be stunned, +100% armor",
+      "icon": "stun",
+      "excludes": [
+        "ks_105"
+      ]
+    },
+    {
+      "id": "ks_105",
+      "name": "Unwavering",
+      "category": "defense",
+      "stat": "cant be knocked back, +30% HP",
+      "icon": "kb",
+      "excludes": [
+        "ks_104"
+      ]
+    },
+    {
+      "id": "ks_106",
+      "name": "Fortress",
+      "category": "defense",
+      "stat": "+300% armor, -30% movement",
+      "icon": "fort",
+      "excludes": [
+        "ks_107"
+      ]
+    },
+    {
+      "id": "ks_107",
+      "name": "Fortitude",
+      "category": "defense",
+      "stat": "+100% HP, -50% mana",
+      "icon": "hp",
+      "excludes": [
+        "ks_106"
+      ]
+    },
+    {
+      "id": "ks_108",
+      "name": "Second Wind",
+      "category": "defense",
+      "stat": "30%cdr to skills when hit",
+      "icon": "cd",
+      "excludes": [
+        "ks_109"
+      ]
+    },
+    {
+      "id": "ks_109",
+      "name": "Second Skin",
+      "category": "defense",
+      "stat": "+50% armor, 10% chance to dodge",
+      "icon": "skin",
+      "excludes": [
+        "ks_108"
+      ]
+    },
+    {
+      "id": "ks_110",
+      "name": "Kaptation",
+      "category": "defense",
+      "stat": "10% damage leeched as mana",
+      "icon": "kap",
+      "excludes": [
+        "ks_111"
+      ]
+    },
+    {
+      "id": "ks_111",
+      "name": "Encasement",
+      "category": "defense",
+      "stat": "+5% armor per hit (max 100)",
+      "icon": "encase",
+      "excludes": [
+        "ks_110"
+      ]
+    },
+    {
+      "id": "ks_112",
+      "name": "Magnetism",
+      "category": "defense",
+      "stat": "Pull projectiles to you, +100% block",
+      "icon": "magnet",
+      "excludes": [
+        "ks_113"
+      ]
+    },
+    {
+      "id": "ks_113",
+      "name": "Retribution",
+      "category": "defense",
+      "stat": "Enemies take 10% more damage near you",
+      "icon": "retrib",
+      "excludes": [
+        "ks_112"
+      ]
+    },
+    {
+      "id": "ks_114",
+      "name": "Shrine",
+      "category": "defense",
+      "stat": "Shrine effects doubled, radius x2",
+      "icon": "shrine",
+      "excludes": [
+        "ks_115"
+      ]
+    },
+    {
+      "id": "ks_115",
+      "name": "Sanctuary",
+      "category": "defense",
+      "stat": "Enemies in area -20% damage",
+      "icon": "sanct",
+      "excludes": [
+        "ks_114"
+      ]
+    },
+    {
+      "id": "ks_116",
+      "name": "Bodyguard",
+      "category": "defense",
+      "stat": "Minions take 50% of your damage",
+      "icon": "guard",
+      "excludes": [
+        "ks_117"
+      ]
+    },
+    {
+      "id": "ks_117",
+      "name": "Indomitable",
+      "category": "defense",
+      "stat": "Cannot die while minions alive",
+      "icon": "nodie",
+      "excludes": [
+        "ks_116"
+      ]
+    },
+    {
+      "id": "ks_118",
+      "name": "Prism",
+      "category": "defense",
+      "stat": "Auras cost 50% more, 100% aura effect",
+      "icon": "prism",
+      "excludes": [
+        "ks_119"
+      ]
+    },
+    {
+      "id": "ks_119",
+      "name": "Guard",
+      "category": "defense",
+      "stat": "Skills have 20% chance to fortify",
+      "icon": "guard",
+      "excludes": [
+        "ks_118"
+      ]
+    },
+    {
+      "id": "ks_120",
+      "name": "Tribal",
+      "category": "defense",
+      "stat": "+50% armor, +50% minion armor",
+      "icon": "tribal",
+      "excludes": [
+        "ks_107"
+      ]
+    },
+    {
+      "id": "ks_201",
+      "name": "Soul Siphon",
+      "category": "utility",
+      "stat": "+100% mana regen, 5% mana on kill",
+      "icon": "mana",
+      "excludes": [
+        "ks_202"
+      ]
+    },
+    {
+      "id": "ks_202",
+      "name": "Efficiency",
+      "category": "utility",
+      "stat": "Skills cost -50% mana, -30% effect",
+      "icon": "eff",
+      "excludes": [
+        "ks_201"
+      ]
+    },
+    {
+      "id": "ks_203",
+      "name": "Projection",
+      "category": "utility",
+      "stat": "Auras affect allies in map",
+      "icon": "proj",
+      "excludes": [
+        "ks_204"
+      ]
+    },
+    {
+      "id": "ks_204",
+      "name": "Far Reach",
+      "category": "utility",
+      "stat": "+100% aura radius, -30% aura effect",
+      "icon": "reach",
+      "excludes": [
+        "ks_203"
+      ]
+    },
+    {
+      "id": "ks_205",
+      "name": "Century",
+      "category": "utility",
+      "stat": "Skills have 20% longer duration",
+      "icon": "long",
+      "excludes": [
+        "ks_206"
+      ]
+    },
+    {
+      "id": "ks_206",
+      "name": "Frenzy",
+      "category": "utility",
+      "stat": "Skills have 20% shorter cooldown",
+      "icon": "frenzy",
+      "excludes": [
+        "ks_205"
+      ]
+    },
+    {
+      "id": "ks_207",
+      "name": "Ethereal",
+      "category": "utility",
+      "stat": "+50% movement, cant attack",
+      "icon": "eth",
+      "excludes": [
+        "ks_208"
+      ]
+    },
+    {
+      "id": "ks_208",
+      "name": "Mired",
+      "category": "utility",
+      "stat": "+50% cast speed, -50% move",
+      "icon": "slow",
+      "excludes": [
+        "ks_207"
+      ]
+    },
+    {
+      "id": "ks_209",
+      "name": "Flash",
+      "category": "utility",
+      "stat": "+100% cast speed, cant move while casting",
+      "icon": "flash",
+      "excludes": [
+        "ks_209x"
+      ]
+    },
+    {
+      "id": "ks_210",
+      "name": "Multitask",
+      "category": "utility",
+      "stat": "+50% cooldown recovery, +100% mana cost",
+      "icon": "multi",
+      "excludes": [
+        "ks_211"
+      ]
+    },
+    {
+      "id": "ks_211",
+      "name": "Adrenaline",
+      "category": "utility",
+      "stat": "Skills cost 0 mana when low HP",
+      "icon": "adren",
+      "excludes": [
+        "ks_210"
+      ]
+    },
+    {
+      "id": "ks_212",
+      "name": "Pace",
+      "category": "utility",
+      "stat": "+25% skill effect per 25% missing HP",
+      "icon": "pace",
+      "excludes": [
+        "ks_213"
+      ]
+    },
+    {
+      "id": "ks_213",
+      "name": "Surge",
+      "category": "utility",
+      "stat": "Skills that damage grant 10% move speed",
+      "icon": "surge",
+      "excludes": [
+        "ks_212"
+      ]
+    },
+    {
+      "id": "ks_214",
+      "name": "Awakening",
+      "category": "utility",
+      "stat": "Skills gain +5% per enemy killed",
+      "icon": "awak",
+      "excludes": [
+        "ks_215"
+      ]
+    },
+    {
+      "id": "ks_215",
+      "name": "Resounding",
+      "category": "utility",
+      "stat": "Skills gain +5% per ally nearby",
+      "icon": "resound",
+      "excludes": [
+        "ks_214"
+      ]
+    },
+    {
+      "id": "ks_216",
+      "name": "Intuition",
+      "category": "utility",
+      "stat": "+50% item\u53d1\u73b0\u7684, -30% stats",
+      "icon": "intuit",
+      "excludes": [
+        "ks_217"
+      ]
+    },
+    {
+      "id": "ks_217",
+      "name": "Discerning",
+      "category": "utility",
+      "stat": "+100% vend\u4ea4\u6613, -50% drop",
+      "icon": "disc",
+      "excludes": [
+        "ks_216"
+      ]
+    },
+    {
+      "id": "ks_218",
+      "name": "Thread of Hope",
+      "category": "utility",
+      "stat": "Skills affect nodes in radius",
+      "icon": "thread",
+      "excludes": [
+        "ks_219"
+      ]
+    },
+    {
+      "id": "ks_219",
+      "name": "Efficiency",
+      "category": "utility",
+      "stat": "+25% aura effect, aura radius -50%",
+      "icon": "eff2",
+      "excludes": [
+        "ks_218"
+      ]
+    },
+    {
+      "id": "ks_220",
+      "name": "Panopticon",
+      "category": "utility",
+      "stat": "+200% buff duration, -50% debuff",
+      "icon": "pano",
+      "excludes": [
+        "ks_207"
+      ]
+    },
+    {
+      "id": "ks_301",
+      "name": "Veteran",
+      "category": "critical",
+      "stat": "+100% crit multi, -50% crit chance",
+      "icon": "vet",
+      "excludes": [
+        "ks_302"
+      ]
+    },
+    {
+      "id": "ks_302",
+      "name": "Executioner",
+      "category": "critical",
+      "stat": "+80% damage vs bosses, -30% vs trash",
+      "icon": "exec",
+      "excludes": [
+        "ks_301"
+      ]
+    },
+    {
+      "id": "ks_303",
+      "name": "Lethality",
+      "category": "critical",
+      "stat": "+50% crit chance, +25% crit multi",
+      "icon": "lethal",
+      "excludes": [
+        "ks_304"
+      ]
+    },
+    {
+      "id": "ks_304",
+      "name": "Nerve",
+      "category": "critical",
+      "stat": "+50% crit multi vs low HP",
+      "icon": "nerve",
+      "excludes": [
+        "ks_303"
+      ]
+    },
+    {
+      "id": "ks_305",
+      "name": "Power",
+      "category": "critical",
+      "stat": "+30% crit chance, +10% crit multi",
+      "icon": "power",
+      "excludes": [
+        "ks_306"
+      ]
+    },
+    {
+      "id": "ks_306",
+      "name": "Finesse",
+      "category": "critical",
+      "stat": "+30% crit multi, +10% crit chance",
+      "icon": "fine",
+      "excludes": [
+        "ks_305"
+      ]
+    },
+    {
+      "id": "ks_307",
+      "name": "Surprise",
+      "category": "critical",
+      "stat": "+200% crit from behind",
+      "icon": "surp",
+      "excludes": [
+        "ks_308"
+      ]
+    },
+    {
+      "id": "ks_308",
+      "name": "Opportunity",
+      "category": "critical",
+      "stat": "+100% crit vs stunned",
+      "icon": "opp",
+      "excludes": [
+        "ks_307"
+      ]
+    },
+    {
+      "id": "ks_309",
+      "name": "Deadly",
+      "category": "critical",
+      "stat": "20% chance to cull enemies",
+      "icon": "dead",
+      "excludes": [
+        "ks_310"
+      ]
+    },
+    {
+      "id": "ks_310",
+      "name": "Lethal",
+      "category": "critical",
+      "stat": "20% chance for +500% crit",
+      "icon": "lethal2",
+      "excludes": [
+        "ks_309"
+      ]
+    },
+    {
+      "id": "ks_311",
+      "name": "Amplify",
+      "category": "critical",
+      "stat": "Crit multiplies damage over time",
+      "icon": "amp",
+      "excludes": [
+        "ks_312"
+      ]
+    },
+    {
+      "id": "ks_312",
+      "name": "Magnify",
+      "category": "critical",
+      "stat": "+200% crit multi, +100% all damage",
+      "icon": "mag",
+      "excludes": [
+        "ks_311"
+      ]
+    },
+    {
+      "id": "ks_313",
+      "name": "Overkill",
+      "category": "critical",
+      "stat": "Kills grant +50% damage for 3s",
+      "icon": "over",
+      "excludes": [
+        "ks_314"
+      ]
+    },
+    {
+      "id": "ks_314",
+      "name": "Headhunter",
+      "category": "critical",
+      "stat": "Killing grants random powerful buff",
+      "icon": "head",
+      "excludes": [
+        "ks_313"
+      ]
+    },
+    {
+      "id": "ks_315",
+      "name": "Balance",
+      "category": "critical",
+      "stat": "Crit chance = crit multi / 10",
+      "icon": "bal",
+      "excludes": [
+        "ks_301"
+      ]
+    },
+    {
+      "id": "ks_401",
+      "name": "Overwhelm",
+      "category": "elemental",
+      "stat": "+40% fire/cold/lightning damage",
+      "icon": "elem",
+      "excludes": [
+        "ks_402"
+      ]
+    },
+    {
+      "id": "ks_402",
+      "name": "Balance",
+      "category": "elemental",
+      "stat": "+20% all elements, -10% each",
+      "icon": "bal",
+      "excludes": [
+        "ks_401"
+      ]
+    },
+    {
+      "id": "ks_403",
+      "name": "Exposure",
+      "category": "elemental",
+      "stat": "Hits reduce enemy res by 15%",
+      "icon": "exp",
+      "excludes": [
+        "ks_404"
+      ]
+    },
+    {
+      "id": "ks_404",
+      "name": "Flamewood",
+      "category": "elemental",
+      "stat": "+50% fire damage, -20% cold",
+      "icon": "fire",
+      "excludes": [
+        "ks_403"
+      ]
+    },
+    {
+      "id": "ks_405",
+      "name": "Icewood",
+      "category": "elemental",
+      "stat": "+50% cold damage, -20% lightning",
+      "icon": "cold",
+      "excludes": [
+        "ks_406"
+      ]
+    },
+    {
+      "id": "ks_406",
+      "name": "Stormwood",
+      "category": "elemental",
+      "stat": "+50% lightning damage, -20% fire",
+      "icon": "light",
+      "excludes": [
+        "ks_405"
+      ]
+    },
+    {
+      "id": "ks_407",
+      "name": "Innervation",
+      "category": "elemental",
+      "stat": "+50% DoT, -30% direct damage",
+      "icon": "dot",
+      "excludes": [
+        "ks_408"
+      ]
+    },
+    {
+      "id": "ks_408",
+      "name": "Combustion",
+      "category": "elemental",
+      "stat": "+50% ignite damage, -50% ignite duration",
+      "icon": "comb",
+      "excludes": [
+        "ks_407"
+      ]
+    },
+    {
+      "id": "ks_409",
+      "name": "Stagnation",
+      "category": "elemental",
+      "stat": "+50% chill/shock, -50% freeze",
+      "icon": "stag",
+      "excludes": [
+        "ks_410"
+      ]
+    },
+    {
+      "id": "ks_410",
+      "name": "Snap",
+      "category": "elemental",
+      "stat": "Ailments apply 100% more, last 50% less",
+      "icon": "snap",
+      "excludes": [
+        "ks_409"
+      ]
+    },
+    {
+      "id": "ks_411",
+      "name": "Tempest",
+      "category": "elemental",
+      "stat": "+50% lightning, 20% chain",
+      "icon": "temp",
+      "excludes": [
+        "ks_412"
+      ]
+    },
+    {
+      "id": "ks_412",
+      "name": "Thunder",
+      "category": "elemental",
+      "stat": "+100% shock effect, -50% shock",
+      "icon": "thunder",
+      "excludes": [
+        "ks_411"
+      ]
+    },
+    {
+      "id": "ks_413",
+      "name": "Deluge",
+      "category": "elemental",
+      "stat": "+100% freeze effect, -50% freeze duration",
+      "icon": "deluge",
+      "excludes": [
+        "ks_414"
+      ]
+    },
+    {
+      "id": "ks_414",
+      "name": "Blizzard",
+      "category": "elemental",
+      "stat": "+100% cold damage vs frozen",
+      "icon": "bliz",
+      "excludes": [
+        "ks_413"
+      ]
+    },
+    {
+      "id": "ks_415",
+      "name": "Volatility",
+      "category": "elemental",
+      "stat": "+100% ail damage, skills are random",
+      "icon": "vol",
+      "excludes": [
+        "ks_408"
+      ]
+    },
+    {
+      "id": "ks_501",
+      "name": "Command",
+      "category": "minion",
+      "stat": "+100% minion damage, -50% minion HP",
+      "icon": "cmd",
+      "excludes": [
+        "ks_502"
+      ]
+    },
+    {
+      "id": "ks_502",
+      "name": "Fortress",
+      "category": "minion",
+      "stat": "+100% minion HP, -50% minion damage",
+      "icon": "fort",
+      "excludes": [
+        "ks_501"
+      ]
+    },
+    {
+      "id": "ks_503",
+      "name": "General",
+      "category": "minion",
+      "stat": "+4 max minions",
+      "icon": "gen",
+      "excludes": [
+        "ks_504"
+      ]
+    },
+    {
+      "id": "ks_504",
+      "name": "Marshal",
+      "category": "minion",
+      "stat": "+100% minion speed",
+      "icon": "marshal",
+      "excludes": [
+        "ks_503"
+      ]
+    },
+    {
+      "id": "ks_505",
+      "name": "Necromastery",
+      "category": "minion",
+      "stat": "+1% minion damage per corpse",
+      "icon": "necro",
+      "excludes": [
+        "ks_506"
+      ]
+    },
+    {
+      "id": "ks_506",
+      "name": "Undead",
+      "category": "minion",
+      "stat": "+50% minion HP, minions are undead",
+      "icon": "undead",
+      "excludes": [
+        "ks_505"
+      ]
+    },
+    {
+      "id": "ks_507",
+      "name": "Spirit",
+      "category": "minion",
+      "stat": "+100% minion cast speed",
+      "icon": "spirit",
+      "excludes": [
+        "ks_508"
+      ]
+    },
+    {
+      "id": "ks_508",
+      "name": "Flesh",
+      "category": "minion",
+      "stat": "Minions explode on death",
+      "icon": "flesh",
+      "excludes": [
+        "ks_507"
+      ]
+    },
+    {
+      "id": "ks_509",
+      "name": "Eyeball",
+      "category": "minion",
+      "stat": "Minions have 50% more area",
+      "icon": "eyeball",
+      "excludes": [
+        "ks_510"
+      ]
+    },
+    {
+      "id": "ks_510",
+      "name": "Commander",
+      "category": "minion",
+      "stat": "Auras affect minions 100%",
+      "icon": "comm",
+      "excludes": [
+        "ks_509"
+      ]
+    },
+    {
+      "id": "ks_511",
+      "name": "Fanatic",
+      "category": "minion",
+      "stat": "Minions grant you charges",
+      "icon": "fan",
+      "excludes": [
+        "ks_512"
+      ]
+    },
+    {
+      "id": "ks_512",
+      "name": "Zealot",
+      "category": "minion",
+      "stat": "Minions deal holy damage",
+      "icon": "zeal",
+      "excludes": [
+        "ks_511"
+      ]
+    },
+    {
+      "id": "ks_513",
+      "name": "Entomber",
+      "category": "minion",
+      "stat": "Minions drop corpses on kill",
+      "icon": "tomb",
+      "excludes": [
+        "ks_514"
+      ]
+    },
+    {
+      "id": "ks_514",
+      "name": "Conservative",
+      "category": "minion",
+      "stat": "+100% minion duration",
+      "icon": "cons",
+      "excludes": [
+        "ks_513"
+      ]
+    },
+    {
+      "id": "ks_515",
+      "name": "Invincible",
+      "category": "minion",
+      "stat": "Minions cannot die for 5s",
+      "icon": "inv",
+      "excludes": [
+        "ks_502"
+      ]
+    },
+    {
+      "id": "ks_601",
+      "name": "Flanker",
+      "category": "movement",
+      "stat": "+50% damage from behind",
+      "icon": "behind",
+      "excludes": [
+        "ks_602"
+      ]
+    },
+    {
+      "id": "ks_602",
+      "name": "Fugitive",
+      "category": "movement",
+      "stat": "+100% movement, -30% armor",
+      "icon": "fug",
+      "excludes": [
+        "ks_601"
+      ]
+    },
+    {
+      "id": "ks_603",
+      "name": "Pathfinder",
+      "category": "movement",
+      "stat": "Flask charges on kill",
+      "icon": "flask",
+      "excludes": [
+        "ks_604"
+      ]
+    },
+    {
+      "id": "ks_604",
+      "name": "Dervish",
+      "category": "movement",
+      "stat": "+100% movement speed, cant stop",
+      "icon": "derv",
+      "excludes": [
+        "ks_603"
+      ]
+    },
+    {
+      "id": "ks_605",
+      "name": "Blitz",
+      "category": "movement",
+      "stat": "+200% attack speed, -60% damage",
+      "icon": "blitz",
+      "excludes": [
+        "ks_606"
+      ]
+    },
+    {
+      "id": "ks_606",
+      "name": "Rush",
+      "category": "movement",
+      "stat": "+100% movement speed at low HP",
+      "icon": "rush",
+      "excludes": [
+        "ks_605"
+      ]
+    },
+    {
+      "id": "ks_607",
+      "name": "Titan",
+      "category": "movement",
+      "stat": "+100% armor, -50% move",
+      "icon": "titan",
+      "excludes": [
+        "ks_608"
+      ]
+    },
+    {
+      "id": "ks_608",
+      "name": "Ghost",
+      "category": "movement",
+      "stat": "+100% evasion, -50% armor",
+      "icon": "ghost",
+      "excludes": [
+        "ks_607"
+      ]
+    },
+    {
+      "id": "ks_609",
+      "name": "Springboard",
+      "category": "movement",
+      "stat": "+100% jump height, -50% HP",
+      "icon": "spring",
+      "excludes": [
+        "ks_610"
+      ]
+    },
+    {
+      "id": "ks_610",
+      "name": "Skirmisher",
+      "category": "movement",
+      "stat": "+100% attack speed after moving",
+      "icon": "skirm",
+      "excludes": [
+        "ks_609"
+      ]
+    },
+    {
+      "id": "ks_611",
+      "name": "Ambusher",
+      "category": "movement",
+      "stat": "+100% damage after blinking",
+      "icon": "ambush",
+      "excludes": [
+        "ks_612"
+      ]
+    },
+    {
+      "id": "ks_612",
+      "name": "Shadowstep",
+      "category": "movement",
+      "stat": "blink grants 50% damage for 3s",
+      "icon": "shadow",
+      "excludes": [
+        "ks_611"
+      ]
+    },
+    {
+      "id": "ks_613",
+      "name": "Vampire",
+      "category": "movement",
+      "stat": "+50% life leech, move through enemies",
+      "icon": "vamp",
+      "excludes": [
+        "ks_614"
+      ]
+    },
+    {
+      "id": "ks_614",
+      "name": "Raptor",
+      "category": "movement",
+      "stat": "+100% projectile speed",
+      "icon": "raptor",
+      "excludes": [
+        "ks_613"
+      ]
+    },
+    {
+      "id": "ks_615",
+      "name": "Peregrine",
+      "category": "movement",
+      "stat": "+200% travel speed, cannot attack",
+      "icon": "pere",
+      "excludes": [
+        "ks_601"
+      ]
+    }
+  ],
+  "exclusion_groups": [
+    {
+      "name": "Spell/Attack",
+      "keystones": [
+        "ks_001",
+        "ks_002",
+        "ks_010"
+      ]
+    },
+    {
+      "name": "Life/Mana",
+      "keystones": [
+        "ks_007",
+        "ks_008"
+      ]
+    },
+    {
+      "name": "Armor/Evasion",
+      "keystones": [
+        "ks_101",
+        "ks_102",
+        "ks_103"
+      ]
+    },
+    {
+      "name": "Fire/Cold/Lightning",
+      "keystones": [
+        "ks_401",
+        "ks_402",
+        "ks_403"
+      ]
+    }
+  ]
+}

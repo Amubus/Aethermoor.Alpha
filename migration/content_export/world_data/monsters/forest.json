@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Forest Zone Monster Definitions",
+  "zone_id": "whispering_woods",
+  "zone_name": "Whispering Woods",
+  "spawn_groups": [
+    {"group_id": "forest_path", "monsters": [{"monster_id": "forest_wolf", "weight": 40, "min_count": 2, "max_count": 4}, {"monster_id": "forest_spider", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "forest_bear", "weight": 10, "min_count": 1, "max_count": 1}], "spawn_rate": 30, "max_groups": 8},
+    {"group_id": "forest_deep", "monsters": [{"monster_id": "forest_treant", "weight": 20, "min_count": 1, "max_count": 2}, {"monster_id": "forest_dryad", "weight": 15, "min_count": 1, "max_count": 1}, {"monster_id": "forest_wolf", "weight": 30, "min_count": 3, "max_count": 5}], "spawn_rate": 45, "max_groups": 5},
+    {"group_id": "forest_boss", "monsters": [{"monster_id": "forest_treant", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "poison_spores", "damage": 5, "interval": 2, "zones": ["deep_woods"]}],
+  "special_behaviors": {"forest_wolf": "pack_hunt", "forest_spider": "web_trap", "forest_treant": "summon_saplings_on_low_hp"}
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Aethermoor - Respawn Rates Per Zone",
+  "zone_configs": [
+    {"zone_id": "coastal_village", "zone_name": "Coastal Village", "monster_respawn_rate": 0, "plant_respawn_rate": 0, "mineral_respawn_rate": 0, "event_respawn_rate": 0, "is_safe_zone": true, "notes": "Starting village - no hostile spawns"},
+    {"zone_id": "whispering_woods", "zone_name": "Whispering Woods", "monster_respawn_rate": 30, "plant_respawn_rate": 120, "mineral_respawn_rate": 180, "event_respawn_rate": 3600, "is_safe_zone": false, "notes": "Forest zone - moderate respawn rates"},
+    {"zone_id": "murkmire_fen", "zone_name": "Murkmire Fen", "monster_respawn_rate": 25, "plant_respawn_rate": 150, "mineral_respawn_rate": 200, "event_respawn_rate": 3600, "is_safe_zone": false, "notes": "Swamp zone - faster monster respawn"},
+    {"zone_id": "sunscorched_wastes", "zone_name": "Sunscorched Wastes", "monster_respawn_rate": 30, "plant_respawn_rate": 180, "mineral_respawn_rate": 240, "event_respawn_rate": 5400, "is_safe_zone": false, "notes": "Desert zone - slower gathering respawn"},
+    {"zone_id": "ironpeak_mountains", "zone_name": "Ironpeak Mountains", "monster_respawn_rate": 30, "plant_respawn_rate": 150, "mineral_respawn_rate": 180, "event_respawn_rate": 3600, "is_safe_zone": false, "notes": "Mountain zone - rich mineral deposits"},
+    {"zone_id": "crypts_of_sorrow", "zone_name": "Crypts of Sorrow", "monster_respawn_rate": 20, "plant_respawn_rate": 0, "mineral_respawn_rate": 180, "event_respawn_rate": 7200, "is_safe_zone": false, "notes": "Undead zone - very fast monster respawn"},
+    {"zone_id": "abyssal_gates", "zone_name": "Abyssal Gates", "monster_respawn_rate": 25, "plant_respawn_rate": 0, "mineral_respawn_rate": 240, "event_respawn_rate": 7200, "is_safe_zone": false, "notes": "Demonic zone - fast monster respawn"},
+    {"zone_id": "drowned_coast", "zone_name": "Drowned Coast", "monster_respawn_rate": 30, "plant_respawn_rate": 180, "mineral_respawn_rate": 420, "event_respawn_rate": 5400, "is_safe_zone": false, "notes": "Ocean zone - slow mineral respawn"},
+    {"zone_id": "arcane_sanctum", "zone_name": "Arcane Sanctum", "monster_respawn_rate": 30, "plant_respawn_rate": 0, "mineral_respawn_rate": 300, "event_respawn_rate": 5400, "is_safe_zone": false, "notes": "Arcane zone - moderate rates"},
+    {"zone_id": "the_void", "zone_name": "The Void", "monster_respawn_rate": 35, "plant_respawn_rate": 0, "mineral_respawn_rate": 1800, "event_respawn_rate": 10800, "is_safe_zone": false, "notes": "Void zone - fastest monster, rarest minerals"},
+    {"zone_id": "eternal_labyrinth", "zone_name": "Eternal Labyrinth", "monster_respawn_rate": 0, "plant_respawn_rate": 0, "mineral_respawn_rate": 0, "event_respawn_rate": 0, "is_safe_zone": false, "notes": "Labyrinth - no respawn, one-time clears"},
+    {"zone_id": "crossroads", "zone_name": "The Crossroads", "monster_respawn_rate": 0, "plant_respawn_rate": 0, "mineral_respawn_rate": 0, "event_respawn_rate": 1800, "is_safe_zone": true, "notes": "Town hub - safe zone with events"}
+  ]
+}

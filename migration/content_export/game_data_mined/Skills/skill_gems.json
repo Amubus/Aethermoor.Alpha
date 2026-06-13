@@ -1,0 +1,386 @@
+{
+  "skill_gems": [
+    {
+      "id": "gem_fireball",
+      "name": "Fireball",
+      "type": "Active",
+      "damage_type": "Fire",
+      "level_requirement": 1,
+      "gem_color": "red",
+      "base_damage": 15,
+      "cast_time": 0.5,
+      "mana_cost": 8,
+      "cooldown": 0.5,
+      "radius": 8,
+      "description": "Hurl a ball of fire that explodes on impact.",
+      "quality_bonuses": {
+        "magic": { "fire_damage": 5, "radius": 1 },
+        "rare": { "fire_damage": 10, "radius": 2, "burn_duration": 20 },
+        "unique": { "fire_damage": 20, "radius": 3, "burn_damage": 10, "chance_to_ignite": 25 }
+      },
+      "support_gem_options": ["lesser_fire_pierce", "faster_casting", "elemental_focus"]
+    },
+    {
+      "id": "gem_frost_nova",
+      "name": "Frost Nova",
+      "type": "Active",
+      "damage_type": "Cold",
+      "level_requirement": 4,
+      "gem_color": "blue",
+      "base_damage": 12,
+      "cast_time": 0.3,
+      "mana_cost": 15,
+      "cooldown": 4,
+      "radius": 20,
+      "freeze_chance": 30,
+      "description": "Release a wave of freezing cold that freezes nearby enemies.",
+      "quality_bonuses": {
+        "magic": { "cold_damage": 8, "freeze_chance": 5 },
+        "rare": { "cold_damage": 15, "freeze_chance": 10, "radius": 5 },
+        "unique": { "cold_damage": 25, "freeze_chance": 20, "radius": 10, "shatter_chance": 30 }
+      },
+      "support_gem_options": ["lesser_cold_pierce", "faster_casting", "ice_aspect"]
+    },
+    {
+      "id": "gem_lightning_strike",
+      "name": "Lightning Strike",
+      "type": "Active",
+      "damage_type": "Lightning",
+      "level_requirement": 6,
+      "gem_color": "blue",
+      "base_damage": 18,
+      "cast_time": 0.4,
+      "mana_cost": 12,
+      "cooldown": 0.8,
+      "shock_chance": 25,
+      "description": "Fire a bolt of lightning that shocks enemies.",
+      "quality_bonuses": {
+        "magic": { "lightning_damage": 8, "shock_chance": 5 },
+        "rare": { "lightning_damage": 15, "shock_chance": 10, "chain_count": 1 },
+        "unique": { "lightning_damage": 30, "shock_chance": 20, "chain_count": 2, "storm_radius": 15 }
+      },
+      "support_gem_options": ["lesser_lightning_pierce", "faster_casting", "chain_lightning"]
+    },
+    {
+      "id": "gem_poison_arrow",
+      "name": "Poison Arrow",
+      "type": "Active",
+      "damage_type": "Poison",
+      "level_requirement": 8,
+      "gem_color": "green",
+      "base_damage": 8,
+      "cast_time": 0.6,
+      "mana_cost": 10,
+      "cooldown": 0.6,
+      "poison_damage": 12,
+      "duration": 4,
+      "description": "Fire an arrow coated in deadly poison.",
+      "quality_bonuses": {
+        "magic": { "poison_damage": 8, "duration": 1 },
+        "rare": { "poison_damage": 15, "duration": 2, "spread_chance": 20 },
+        "unique": { "poison_damage": 30, "duration": 3, "max_stacks": 5, "corrosive_arrow": true }
+      },
+      "support_gem_options": ["lesser_poison_pierce", "faster_attacks", "deadly_poison"]
+    },
+    {
+      "id": "gem_bleed_edge",
+      "name": "Bleed Edge",
+      "type": "Active",
+      "damage_type": "Bleed",
+      "level_requirement": 3,
+      "gem_color": "red",
+      "base_damage": 10,
+      "cast_time": 0,
+      "mana_cost": 5,
+      "cooldown": 0,
+      "bleed_damage": 8,
+      "duration": 3,
+      "description": "Strike enemies to cause bleeding.",
+      "quality_bonuses": {
+        "magic": { "bleed_damage": 5, "duration": 1 },
+        "rare": { "bleed_damage": 10, "duration": 2, "bleed_chance": 15 },
+        "unique": { "bleed_damage": 20, "duration": 3, "deep_wounds": true, "mortal_strike": true }
+      },
+      "support_gem_options": ["melee_phys", "faster_attacks", "added_bleed"]
+    },
+    {
+      "id": "gem_holy_smite",
+      "name": "Holy Smite",
+      "type": "Active",
+      "damage_type": "Holy",
+      "level_requirement": 5,
+      "gem_color": "white",
+      "base_damage": 20,
+      "cast_time": 0.5,
+      "mana_cost": 15,
+      "cooldown": 1.5,
+      "undead_bonus": 50,
+      "description": "Smite enemies with holy power, dealing extra damage to undead.",
+      "quality_bonuses": {
+        "magic": { "holy_damage": 10, "undead_bonus": 15 },
+        "rare": { "holy_damage": 20, "undead_bonus": 30, "aoe_radius": 8 },
+        "unique": { "holy_damage": 35, "undead_bonus": 50, "banishment": true, "aoe_radius": 12 }
+      },
+      "support_gem_options": ["holy_focus", "divine_zeal", "smiting_light"]
+    },
+    {
+      "id": "gem_chaos_bolt",
+      "name": "Chaos Bolt",
+      "type": "Active",
+      "damage_type": "Chaos",
+      "level_requirement": 20,
+      "gem_color": "purple",
+      "base_damage": 25,
+      "cast_time": 0.6,
+      "mana_cost": 20,
+      "cooldown": 1.2,
+      "chaos_damage": 30,
+      "ignores_resistance": true,
+      "description": "Fire a bolt of pure chaos that ignores most resistances.",
+      "quality_bonuses": {
+        "magic": { "chaos_damage": 15 },
+        "rare": { "chaos_damage": 25, "life_cost": 10 },
+        "unique": { "chaos_damage": 40, "soul_drain": true, "entropy": true }
+      },
+      "support_gem_options": ["chaos_ascendant", "void_pierce", "greater_chaos"]
+    },
+    {
+      "id": "gem_wind_slash",
+      "name": "Wind Slash",
+      "type": "Active",
+      "damage_type": "Wind",
+      "level_requirement": 7,
+      "gem_color": "green",
+      "base_damage": 14,
+      "cast_time": 0.3,
+      "mana_cost": 9,
+      "cooldown": 0.7,
+      "knockback": true,
+      "piercing": true,
+      "description": "A slash of wind that pierces and knocks back enemies.",
+      "quality_bonuses": {
+        "magic": { "wind_damage": 8, "knockback_distance": 10 },
+        "rare": { "wind_damage": 15, "knockback_distance": 20, "pierce_count": 2 },
+        "unique": { "wind_damage": 28, "cyclone_form": true, "pierce_count": 4, "gale_force": true }
+      },
+      "support_gem_options": ["wind_aspect", "piercing_shots", "tempest"]
+    },
+    {
+      "id": "gem_vampiric_touch",
+      "name": "Vampiric Touch",
+      "type": "Active",
+      "damage_type": "Chaos",
+      "level_requirement": 12,
+      "gem_color": "purple",
+      "base_damage": 16,
+      "cast_time": 0.8,
+      "mana_cost": 18,
+      "cooldown": 3,
+      "lifesteal": 30,
+      "drain_duration": 2,
+      "description": "Touch enemies to drain their life force.",
+      "quality_bonuses": {
+        "magic": { "lifesteal": 10, "drain_duration": 1 },
+        "rare": { "lifesteal": 20, "drain_duration": 2, "spread_to_nearby": true },
+        "unique": { "lifesteal": 40, "drain_duration": 3, "blood_pact": true, "vampiric_aura": true }
+      },
+      "support_gem_options": ["blood_magic", "corruption", "sanguine"]
+    },
+    {
+      "id": "gem_summon_skeleton",
+      "name": "Summon Skeleton",
+      "type": "Active",
+      "summon_type": "Skeleton",
+      "level_requirement": 4,
+      "gem_color": "green",
+      "summon_count": 3,
+      "cast_time": 1.0,
+      "mana_cost": 25,
+      "cooldown": 10,
+      "summon_health": 40,
+      "summon_damage": 8,
+      "description": "Summon skeletal warriors to fight for you.",
+      "quality_bonuses": {
+        "magic": { "summon_count": 1, "summon_health": 15 },
+        "rare": { "summon_count": 2, "summon_health": 30, "skeleton_mage": true },
+        "unique": { "summon_count": 4, "skeleton_champion": true, "bone_armor": true, "undead_army": true }
+      },
+      "support_gem_options": ["summon_resistance", "minion_damage", "minion_speed"]
+    },
+    {
+      "id": "gem_summon_golem",
+      "name": "Summon Golem",
+      "type": "Active",
+      "summon_type": "Golem",
+      "level_requirement": 18,
+      "gem_color": "red",
+      "summon_count": 1,
+      "cast_time": 2.0,
+      "mana_cost": 60,
+      "cooldown": 30,
+      "summon_health": 200,
+      "summon_damage": 35,
+      "elemental_type": "Fire",
+      "description": "Summon a powerful elemental golem.",
+      "quality_bonuses": {
+        "magic": { "summon_health": 50, "elemental_damage": 15 },
+        "rare": { "summon_health": 100, "golem_type": "iron", "spell_casting": true },
+        "unique": { "summon_health": 200, "golem_type": "elder", "lava_skin": true, "earthquake": true }
+      },
+      "support_gem_options": ["golem_proficiency", "elemental_bolster", "earth_mastery"]
+    },
+    {
+      "id": "gem_curse_of_agony",
+      "name": "Curse of Agony",
+      "type": "Active",
+      "damage_type": "Chaos",
+      "level_requirement": 14,
+      "gem_color": "purple",
+      "cast_time": 0.5,
+      "mana_cost": 30,
+      "cooldown": 8,
+      "curse_damage": 20,
+      "duration": 10,
+      "description": "Curse enemies with agony, dealing damage over time.",
+      "quality_bonuses": {
+        "magic": { "curse_damage": 10, "duration": 3 },
+        "rare": { "curse_damage": 20, "duration": 5, "spread_on_death": true },
+        "unique": { "curse_damage": 40, "duration": 8, "agony_wave": true, "soul_link": true }
+      },
+      "support_gem_options": ["curse_amplification", "lingering_pain", "wicked"]
+    },
+    {
+      "id": "gem_arcane_surge",
+      "name": "Arcane Surge",
+      "type": "Active",
+      "damage_type": "Spell",
+      "level_requirement": 10,
+      "gem_color": "blue",
+      "cast_time": 0.3,
+      "mana_cost": 35,
+      "cooldown": 15,
+      "mana_return": 50,
+      "spell_damage_bonus": 30,
+      "duration": 5,
+      "description": "Channel arcane energy to boost spell damage and restore mana.",
+      "quality_bonuses": {
+        "magic": { "mana_return": 20, "spell_damage_bonus": 10 },
+        "rare": { "mana_return": 40, "spell_damage_bonus": 20, "arcane_echo": true },
+        "unique": { "mana_return": 80, "spell_damage_bonus": 40, "arcanist_ascendant": true, "infinite_mana": true }
+      },
+      "support_gem_options": ["arcane_mastery", "channeling", "power_charge"]
+    },
+    {
+      "id": "gem_shield_wall",
+      "name": "Shield Wall",
+      "type": "Active",
+      "damage_type": "Physical",
+      "level_requirement": 8,
+      "gem_color": "white",
+      "cast_time": 0.5,
+      "mana_cost": 20,
+      "cooldown": 12,
+      "block_bonus": 40,
+      "armor_bonus": 60,
+      "duration": 6,
+      "description": "Raise a magical shield that increases block chance and armor.",
+      "quality_bonuses": {
+        "magic": { "block_bonus": 15, "armor_bonus": 20 },
+        "rare": { "block_bonus": 25, "armor_bonus": 40, "counter_strike": true },
+        "unique": { "block_bonus": 50, "armor_bonus": 80, "iron_skin": true, "unbreakable": true }
+      },
+      "support_gem_options": ["defensive_mastery", "shield_charge", "fortification"]
+    },
+    {
+      "id": "gem_explosive_arrow",
+      "name": "Explosive Arrow",
+      "type": "Active",
+      "damage_type": "Fire",
+      "level_requirement": 15,
+      "gem_color": "red",
+      "cast_time": 0.4,
+      "mana_cost": 14,
+      "cooldown": 0.8,
+      "explosion_damage": 40,
+      "radius": 12,
+      "description": "Fire an arrow that explodes on impact.",
+      "quality_bonuses": {
+        "magic": { "explosion_damage": 20, "radius": 3 },
+        "rare": { "explosion_damage": 35, "radius": 5, "chain_explosion": true },
+        "unique": { "explosion_damage": 60, "radius": 8, "shrapnel": true, "pillar_of_fire": true }
+      },
+      "support_gem_options": ["fire_pierce", "area_amplification", "rapid_fire"]
+    }
+  ],
+  "support_gems": [
+    {
+      "id": "support_faster_casting",
+      "name": "Faster Casting",
+      "description": "Increases casting speed",
+      "cast_speed_bonus": 20,
+      "level_requirement": 8,
+      "gem_color": "blue",
+      "linked_active_gems": ["fireball", "frost_nova", "lightning_strike", "holy_smite", "chaos_bolt"]
+    },
+    {
+      "id": "support_faster_attacks",
+      "name": "Faster Attacks",
+      "description": "Increases attack speed",
+      "attack_speed_bonus": 15,
+      "level_requirement": 5,
+      "gem_color": "green",
+      "linked_active_gems": ["poison_arrow", "bleed_edge", "explosive_arrow"]
+    },
+    {
+      "id": "support_melee_phys",
+      "name": "Melee Physical Damage",
+      "description": "Adds physical damage to melee attacks",
+      "physical_damage_bonus": 30,
+      "level_requirement": 8,
+      "gem_color": "red",
+      "linked_active_gems": ["bleed_edge"]
+    },
+    {
+      "id": "support_elemental_focus",
+      "name": "Elemental Focus",
+      "description": "Increases elemental damage but reduces utility",
+      "elemental_damage_bonus": 25,
+      "chance_to_freeze_shock: -50%",
+      "level_requirement": 12,
+      "gem_color": "red",
+      "linked_active_gems": ["fireball", "frost_nova", "lightning_strike"]
+    },
+    {
+      "id": "support_minion_damage",
+      "name": "Minion Damage",
+      "description": "Increases minion damage",
+      "minion_damage_bonus": 40,
+      "level_requirement": 10,
+      "gem_color": "green",
+      "linked_active_gems": ["summon_skeleton", "summon_golem"]
+    },
+    {
+      "id": "support_blood_magic",
+      "name": "Blood Magic",
+      "description": "Converts mana cost to life cost",
+      "life_cost_multiplier": 1.5,
+      "level_requirement": 15,
+      "gem_color": "red",
+      "linked_active_gems": ["vampiric_touch", "chaos_bolt", "arcane_surge"]
+    }
+  ],
+  "socket_bonuses": {
+    "red_socket": { "primary_stat": "strength", "bonus": { "physical_damage": 5, "health": 10 } },
+    "blue_socket": { "primary_stat": "intelligence", "bonus": { "spell_damage": 5, "mana": 15 } },
+    "green_socket": { "primary_stat": "dexterity", "bonus": { "attack_speed": 3, "evasion": 5 } },
+    "white_socket": { "primary_stat": "all", "bonus": { "all_attributes": 3 } }
+  },
+  "gem_leveling": {
+    "experience_curve": "normal",
+    "quality_upgrade_cost": {
+      "magic": 500,
+      "rare": 2000,
+      "unique": 10000
+    }
+  }
+}

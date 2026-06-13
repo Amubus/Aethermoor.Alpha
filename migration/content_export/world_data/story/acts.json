@@ -1,0 +1,61 @@
+{
+  "_comment": "Aethermoor - Story Structure for All 4 Acts",
+  "acts": [
+    {
+      "id": "act_1",
+      "name": "The Forest Awakens",
+      "description": "A corruption spreads through the Whispering Woods, threatening the coastal village. Discover its source and purge it before it spreads further.",
+      "level_range": {"min": 1, "max": 12},
+      "zones": ["coastal_village", "whispering_woods"],
+      "zone_progression": ["coastal_village", "whispering_woods"],
+      "main_boss": {"monster_id": "forest_treant", "name": "The Corrupted Treant", "zone": "whispering_woods"},
+      "rewards": {"experience": 3100, "gold": 610, "unique_items": [], "faction_unlocks": ["rangers"]},
+      "cutscene_references": ["cutscene_act1_intro", "cutscene_corruption_reveal", "cutscene_act1_outro"],
+      "themes": ["corruption", "nature", "beginning"],
+      "key_npcs": ["npc_eldric", "npc_sylas", "npc_oakheart"],
+      "unlock_requirements": null
+    },
+    {
+      "id": "act_2",
+      "name": "The Expanding Threat",
+      "description": "The corruption spreads to the swamps and desert. Face increasingly dangerous foes and uncover the conspiracy behind the spreading darkness.",
+      "level_range": {"min": 12, "max": 24},
+      "zones": ["murkmire_fen", "sunscorched_wastes", "crossroads"],
+      "zone_progression": ["crossroads", "murkmire_fen", "sunscorched_wastes"],
+      "main_boss": {"monster_id": "desert_wyrm", "name": "The Sand Wyrm", "zone": "sunscorched_wastes"},
+      "rewards": {"experience": 9100, "gold": 1850, "unique_items": ["sword_steel"], "faction_unlocks": ["merchants_guild", "iron_council"]},
+      "cutscene_references": ["cutscene_act2_intro", "cutscene_swamp_discovery", "cutscene_desert_revelation", "cutscene_act2_outro"],
+      "themes": ["expansion", "conspiracy", "ancient_evil"],
+      "key_npcs": ["npc_gareth", "npc_zara", "npc_darius"],
+      "unlock_requirements": {"completed_act": "act_1"}
+    },
+    {
+      "id": "act_3",
+      "name": "Rising Darkness",
+      "description": "The undead rise in the Crypts of Sorrow, demons invade through the Abyssal Gates, and the Void threatens everything. The true enemy reveals itself.",
+      "level_range": {"min": 24, "max": 40},
+      "zones": ["crypts_of_sorrow", "abyssal_gates", "the_void"],
+      "zone_progression": ["crypts_of_sorrow", "abyssal_gates", "the_void"],
+      "main_boss": {"monster_id": "demonic_balrog", "name": "The Balrog Lord", "zone": "abyssal_gates"},
+      "rewards": {"experience": 18800, "gold": 3450, "unique_items": ["axe_stormcleave"], "faction_unlocks": ["death_cult", "void_walkers"]},
+      "cutscene_references": ["cutscene_act3_intro", "cutscene_undead_rising", "cutscene_demonic_invasion", "cutscene_void_reveal", "cutscene_act3_outro"],
+      "themes": ["undead", "demons", "void", "revelation"],
+      "key_npcs": ["npc_gareth", "npc_zara"],
+      "unlock_requirements": {"completed_act": "act_2"}
+    },
+    {
+      "id": "act_4",
+      "name": "The Final Confrontation",
+      "description": "Navigate the treacherous Eternal Labyrinth and face the Void King in the ultimate battle for the survival of Aethermoor.",
+      "level_range": {"min": 40, "max": 50},
+      "zones": ["eternal_labyrinth", "the_void"],
+      "zone_progression": ["eternal_labyrinth", "the_void"],
+      "main_boss": {"monster_id": "void_nihil", "name": "Nihil the Unmaker - The Void King", "zone": "the_void"},
+      "rewards": {"experience": 36500, "gold": 6700, "unique_items": ["voidstone_of_annihilation", "crown_of_the_fallen_king", "armor_voidguard"], "faction_unlocks": []},
+      "cutscene_references": ["cutscene_act4_intro", "cutscene_labyrinth_entry", "cutscene_izaro_defeat", "cutscene_shaper_defeat", "cutscene_void_king", "cutscene_ending"],
+      "themes": ["final_battle", "sacrifice", "victory", "new_beginning"],
+      "key_npcs": ["npc_gareth", "npc_eldric", "npc_sylas"],
+      "unlock_requirements": {"completed_act": "act_3"}
+    }
+  ]
+}

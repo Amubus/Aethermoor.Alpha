@@ -1,0 +1,869 @@
+{
+  "version": "1.0",
+  "description": "Aethermoor Character Classes - Expanded with Aura/Blessing Hybrid",
+
+  "classes": {
+    "warrior": {
+      "name": "Warrior",
+      "description": "Master of melee combat, excels in physical damage and crowd control",
+      "primary_attribute": "strength",
+      "secondary_attribute": "vitality",
+      "base_hp": 150,
+      "base_mp": 50,
+      "base_attack": 25,
+      "base_defense": 20,
+      "base_speed": 12,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["sword", "axe", "mace", "dual_sword", "two_hand_sword", "two_hand_axe", "two_hand_mace"],
+      "recommended_armor": ["heavy", "medium"],
+      "allowed_weapons": ["sword", "axe", "mace", "dual_sword", "dual_axe", "dual_mace", "two_hand_sword", "two_hand_axe", "two_hand_mace", "fist_weapon", "shield"],
+      "allowed_armor": ["heavy", "medium", "light"],
+      "class_skills": ["strike", "cleave", "charge", "shield_wall", "battle_cry"],
+      "stat_growth": {
+        "strength": 3.5,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 1.0,
+        "wisdom": 1.0,
+        "charisma": 1.0
+      },
+      "passive_tree_start": "warrior",
+      "ascendancy_classes": ["berserker", "champion", "gladiator"]
+    },
+
+    "mage": {
+      "name": "Mage",
+      "description": "Wielder of elemental magic, devastating spell damage",
+      "primary_attribute": "intelligence",
+      "secondary_attribute": "wisdom",
+      "base_hp": 80,
+      "base_mp": 150,
+      "base_attack": 10,
+      "base_defense": 8,
+      "base_speed": 10,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["staff", "wand", "scepter", "dual_wand"],
+      "recommended_armor": ["light"],
+      "allowed_weapons": ["staff", "wand", "scepter", "dual_wand", "dagger"],
+      "allowed_armor": ["light"],
+      "class_skills": ["fireball", "ice_nova", "lightning_bolt", "arcane_barrier", "mana_surge"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 1.5,
+        "vitality": 1.5,
+        "intelligence": 4.0,
+        "wisdom": 2.5,
+        "charisma": 1.0
+      },
+      "passive_tree_start": "mage",
+      "ascendancy_classes": ["firemage", "icemage", "stormmage", "arcanist"]
+    },
+
+    "ranger": {
+      "name": "Ranger",
+      "description": "Deadly marksman with nature affinity and pet companions",
+      "primary_attribute": "dexterity",
+      "secondary_attribute": "strength",
+      "base_hp": 110,
+      "base_mp": 70,
+      "base_attack": 22,
+      "base_defense": 12,
+      "base_speed": 15,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["bow", "crossbow", "thrown", "dual_dagger"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["bow", "crossbow", "thrown", "dual_dagger", "sword", "dagger"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": ["aimed_shot", "multi_shot", "trap_mastery", "nature_bond", "evasion_shot"],
+      "stat_growth": {
+        "strength": 2.0,
+        "dexterity": 3.5,
+        "vitality": 2.0,
+        "intelligence": 1.5,
+        "wisdom": 1.5,
+        "charisma": 1.0
+      },
+      "passive_tree_start": "ranger",
+      "ascendancy_classes": ["deadeye", " Pathfinder", "berserker_ranger"],
+      "can_have_pet": true,
+      "pet_slots": 1
+    },
+
+    "rogue": {
+      "name": "Rogue",
+      "description": "Shadow assassin with devastating critical strikes",
+      "primary_attribute": "dexterity",
+      "secondary_attribute": "charisma",
+      "base_hp": 100,
+      "base_mp": 60,
+      "base_attack": 20,
+      "base_defense": 10,
+      "base_speed": 18,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["claw", "dagger", "dual_dagger", "sword"],
+      "recommended_armor": ["light"],
+      "allowed_weapons": ["claw", "dagger", "dual_dagger", "sword", "bow", "crossbow"],
+      "allowed_armor": ["light"],
+      "class_skills": ["backstab", "poison_blade", "vanish", "stealth", "blade_dance"],
+      "stat_growth": {
+        "strength": 1.5,
+        "dexterity": 4.0,
+        "vitality": 1.5,
+        "intelligence": 1.0,
+        "wisdom": 1.0,
+        "charisma": 2.5
+      },
+      "passive_tree_start": "rogue",
+      "ascendancy_classes": ["assassin", "trickster", "saboteur"]
+    },
+
+    "paladin": {
+      "name": "Paladin",
+      "description": "Holy knight combining melee prowess with divine magic",
+      "primary_attribute": "strength",
+      "secondary_attribute": "wisdom",
+      "base_hp": 140,
+      "base_mp": 80,
+      "base_attack": 20,
+      "base_defense": 22,
+      "base_speed": 10,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["sword", "mace", "two_hand_sword", "two_hand_mace", "shield"],
+      "recommended_armor": ["heavy", "medium"],
+      "allowed_weapons": ["sword", "mace", "two_hand_sword", "two_hand_mace", "scepter", "shield"],
+      "allowed_armor": ["heavy", "medium"],
+      "class_skills": ["holy_strike", "divine_shield", "smite", "judgment", "holy_word"],
+      "stat_growth": {
+        "strength": 3.0,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 1.5,
+        "wisdom": 2.5,
+        "charisma": 1.5
+      },
+      "passive_tree_start": "paladin",
+      "ascendancy_classes": ["crusader", "templar", "inquisitor"]
+    },
+
+    "necromancer": {
+      "name": "Necromancer",
+      "description": "Master of death and dark magic, commands undead minions",
+      "primary_attribute": "intelligence",
+      "secondary_attribute": "charisma",
+      "base_hp": 90,
+      "base_mp": 140,
+      "base_attack": 8,
+      "base_defense": 10,
+      "base_speed": 10,
+      "starting_zone": "whispering_woods",
+      "recommended_weapons": ["staff", "wand", "scepter", "dagger"],
+      "recommended_armor": ["light"],
+      "allowed_weapons": ["staff", "wand", "scepter", "dagger", "claw"],
+      "allowed_armor": ["light"],
+      "class_skills": ["summon_skeleton", "summon_zombie", "bone_armor", "death_coil", "corpse_explosion"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 1.0,
+        "vitality": 1.5,
+        "intelligence": 3.5,
+        "wisdom": 2.0,
+        "charisma": 3.0
+      },
+      "passive_tree_start": "necromancer",
+      "ascendancy_classes": ["sorcerer_necromancer", "reaper", "lich"],
+      "can_have_minions": true,
+      "minion_slots": 5,
+      "minion_types": ["skeleton", "zombie", "ghost", "wraith"]
+    },
+
+    "druid": {
+      "name": "Druid",
+      "description": "Shapeshifter with nature magic and beast forms",
+      "primary_attribute": "wisdom",
+      "secondary_attribute": "vitality",
+      "base_hp": 100,
+      "base_mp": 120,
+      "base_attack": 15,
+      "base_defense": 15,
+      "base_speed": 12,
+      "starting_zone": "whispering_woods",
+      "recommended_weapons": ["staff", "scepter", "claw", "two_hand_staff"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["staff", "scepter", "claw", "dagger", "two_hand_staff", "shield"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": ["wild_shape", "nature_wrath", "healing_aura", "beast_form", "entangle"],
+      "stat_growth": {
+        "strength": 1.5,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 2.0,
+        "wisdom": 3.5,
+        "charisma": 1.5
+      },
+      "passive_tree_start": "druid",
+      "ascendancy_classes": [" shapeshifter", "warden", "prophecy"]
+    },
+
+    "monk": {
+      "name": "Monk",
+      "description": "Martial arts master with ki energy and combat synergy",
+      "primary_attribute": "dexterity",
+      "secondary_attribute": "strength",
+      "base_hp": 120,
+      "base_mp": 70,
+      "base_attack": 22,
+      "base_defense": 15,
+      "base_speed": 16,
+      "starting_zone": "crossroads",
+      "recommended_weapons": ["fist_weapon", "dual_dagger", "staff", "claw"],
+      "recommended_armor": ["light", "medium"],
+      "allowed_weapons": ["fist_weapon", "dual_dagger", "staff", "claw", "sword", "dual_fist"],
+      "allowed_armor": ["light", "medium"],
+      "class_skills": ["fist_of fury", "seven_sided_strike", "ki_blast", "zen_state", "flurry"],
+      "stat_growth": {
+        "strength": 2.5,
+        "dexterity": 3.5,
+        "vitality": 2.0,
+        "intelligence": 1.5,
+        "wisdom": 2.0,
+        "charisma": 1.0
+      },
+      "passive_tree_start": "monk",
+      "ascendancy_classes": ["shadow_monk", "dragon_monk", "wind_monk"]
+    },
+
+    "priest": {
+      "name": "Priest",
+      "description": "Divine healer and buffer with holy magic",
+      "primary_attribute": "wisdom",
+      "secondary_attribute": "charisma",
+      "base_hp": 85,
+      "base_mp": 130,
+      "base_attack": 10,
+      "base_defense": 10,
+      "base_speed": 10,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["scepter", "staff", "wand", "mace"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["scepter", "staff", "wand", "mace", "shield"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": ["heal", "divine_blessing", "holy_nova", "mass_heal", "smite"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 1.0,
+        "vitality": 2.0,
+        "intelligence": 2.5,
+        "wisdom": 3.5,
+        "charisma": 2.5
+      },
+      "passive_tree_start": "priest",
+      "ascendancy_classes": ["cleric", "high_priest", "oracle"]
+    },
+
+    "aura_knight": {
+      "name": "Aura Knight",
+      "description": "Hybrid warrior-priest who radiates powerful buffs and protective auras",
+      "primary_attribute": "strength",
+      "secondary_attribute": "wisdom",
+      "base_hp": 130,
+      "base_mp": 90,
+      "base_attack": 18,
+      "base_defense": 18,
+      "base_speed": 11,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["sword", "mace", "scepter", "two_hand_sword", "two_hand_mace"],
+      "recommended_armor": ["heavy", "medium"],
+      "allowed_weapons": ["sword", "mace", "scepter", "two_hand_sword", "two_hand_mace", "dual_sword", "dual_mace"],
+      "allowed_armor": ["heavy", "medium"],
+      "class_skills": [
+        "battle_aura", "defensive_banner", "offensive_aura", 
+        "warrior_s_blessing", "shielding_light", "judgment_aura",
+        "crusader_strike", "holy_shield", "aegis_of_protection"
+      ],
+      "aura_effects": {
+        "battle_aura": {
+          "type": "damage_buff",
+          "radius": 15,
+          "stats_affected": ["all_allies_damage"],
+          "magnitude": 0.15,
+          "stacking": "unique"
+        },
+        "defensive_banner": {
+          "type": "defense_buff",
+          "radius": 15,
+          "stats_affected": ["all_allies_armor", "all_allies_resistance"],
+          "magnitude": 0.20,
+          "stacking": "unique"
+        },
+        "offensive_aura": {
+          "type": "attack_speed_buff",
+          "radius": 15,
+          "stats_affected": ["all_allies_attack_speed"],
+          "magnitude": 0.10,
+          "stacking": "unique"
+        },
+        "warrior_s_blessing": {
+          "type": "hybrid_buff",
+          "radius": 20,
+          "stats_affected": ["all_allies_damage", "all_allies_attack_speed", "all_allies_armor"],
+          "magnitude": 0.12,
+          "stacking": "unique"
+        }
+      },
+      "stat_growth": {
+        "strength": 2.8,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 1.5,
+        "wisdom": 2.8,
+        "charisma": 1.5
+      },
+      "passive_tree_start": "aura_knight",
+      "ascendancy_classes": ["crusader_aura", "paladin_aura", "banner_bearer"],
+      "hybrid_class": true,
+      "class_synergy": ["warrior", "priest"]
+    },
+
+    "spellblade": {
+      "name": "Spellblade",
+      "description": "Fighter who channels magic through weapons",
+      "primary_attribute": "intelligence",
+      "secondary_attribute": "strength",
+      "base_hp": 115,
+      "base_mp": 100,
+      "base_attack": 20,
+      "base_defense": 15,
+      "base_speed": 13,
+      "starting_zone": "crossroads",
+      "recommended_weapons": ["sword", "claw", "dual_sword"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["sword", "claw", "dual_sword", "dagger", "fist_weapon"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": ["spell_strike", "arcane_blade", "elemental_weapon", "spell_shield"],
+      "stat_growth": {
+        "strength": 2.5,
+        "dexterity": 2.0,
+        "vitality": 2.0,
+        "intelligence": 3.0,
+        "wisdom": 1.5,
+        "charisma": 1.5
+      },
+      "passive_tree_start": "spellblade",
+      "ascendancy_classes": ["ele_blade", "arcane_knight", "spellmaster"]
+    },
+
+    "bard": {
+      "name": "Bard",
+      "description": "Charismatic performer who buffs allies and debuffs enemies",
+      "primary_attribute": "charisma",
+      "secondary_attribute": "dexterity",
+      "base_hp": 90,
+      "base_mp": 110,
+      "base_attack": 15,
+      "base_defense": 10,
+      "base_speed": 14,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["scepter", "wand", "dagger"],
+      "recommended_armor": ["light"],
+      "allowed_weapons": ["scepter", "wand", "dagger", "dual_wand", "staff"],
+      "allowed_armor": ["light"],
+      "class_skills": ["inspiring_song", "frightening_aria", "healing_melody", "battle_hymn"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 2.0,
+        "vitality": 1.5,
+        "intelligence": 2.0,
+        "wisdom": 2.0,
+        "charisma": 4.0
+      },
+      "passive_tree_start": "bard",
+      "ascendancy_classes": ["songmaster", "war_dancer", "enchantress"]
+    },
+
+    "shaman": {
+      "name": "Shaman",
+      "description": "Primitive elemental magic user with totemic powers",
+      "primary_attribute": "wisdom",
+      "secondary_attribute": "vitality",
+      "base_hp": 105,
+      "base_mp": 115,
+      "base_attack": 12,
+      "base_defense": 12,
+      "base_speed": 11,
+      "starting_zone": "whispering_woods",
+      "recommended_weapons": ["staff", "mace", "claw"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["staff", "mace", "claw", "scepter", "two_hand_mace"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": ["fire_totem", "water_totem", "earth_totem", "air_totem", "spirit_wolf"],
+      "stat_growth": {
+        "strength": 1.5,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 2.5,
+        "wisdom": 3.5,
+        "charisma": 1.0
+      },
+      "passive_tree_start": "shaman",
+      "ascendancy_classes": ["elementalist_shaman", "totem_master", "spirit_walker"]
+    },
+
+    "assassin": {
+      "name": "Assassin",
+      "description": "Pure DPS glass cannon with highest crit potential",
+      "primary_attribute": "dexterity",
+      "secondary_attribute": "charisma",
+      "base_hp": 85,
+      "base_mp": 65,
+      "base_attack": 28,
+      "base_defense": 6,
+      "base_speed": 20,
+      "starting_zone": "crossroads",
+      "recommended_weapons": ["claw", "dagger", "dual_dagger", "bow"],
+      "recommended_armor": ["light"],
+      "allowed_weapons": ["claw", "dagger", "dual_dagger", "bow", "thrown"],
+      "allowed_armor": ["light"],
+      "class_skills": ["death_mark", "execute_weak", "shadow_strike", "blade_flurry", "assassinate"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 4.5,
+        "vitality": 1.0,
+        "intelligence": 1.0,
+        "wisdom": 1.0,
+        "charisma": 3.0
+      },
+      "passive_tree_start": "assassin",
+      "ascendancy_classes": ["blade_master", "poison_assassin", "shadow_dancer"]
+    },
+
+    "berserker": {
+      "name": "Berserker",
+      "description": "Rage-fueled warrior with massive damage but low defense",
+      "primary_attribute": "strength",
+      "secondary_attribute": "vitality",
+      "base_hp": 160,
+      "base_mp": 40,
+      "base_attack": 30,
+      "base_defense": 8,
+      "base_speed": 13,
+      "starting_zone": "mountain_peak",
+      "recommended_weapons": ["two_hand_sword", "two_hand_axe", "two_hand_mace", "dual_axe", "dual_sword"],
+      "recommended_armor": ["heavy", "medium"],
+      "allowed_weapons": ["two_hand_sword", "two_hand_axe", "two_hand_mace", "dual_axe", "dual_sword", "axe", "sword"],
+      "allowed_armor": ["heavy", "medium"],
+      "class_skills": ["berserker_rage", "bloodlust", "mortal_strike", "ignore_pain", "carnage"],
+      "stat_growth": {
+        "strength": 4.5,
+        "dexterity": 1.5,
+        "vitality": 3.0,
+        "intelligence": 0.5,
+        "wisdom": 0.5,
+        "charisma": 1.5
+      },
+      "passive_tree_start": "berserker",
+      "ascendancy_classes": ["ravager", "crimson_berserker", "juggernaut"]
+    },
+
+    "aura_master": {
+      "name": "Aura Master",
+      "description": "Pure buffer who enhances entire party through auras and blessings",
+      "primary_attribute": "wisdom",
+      "secondary_attribute": "charisma",
+      "base_hp": 75,
+      "base_mp": 160,
+      "base_attack": 5,
+      "base_defense": 12,
+      "base_speed": 9,
+      "starting_zone": "coastal_village",
+      "recommended_weapons": ["scepter", "staff"],
+      "recommended_armor": ["medium", "light"],
+      "allowed_weapons": ["scepter", "staff", "wand", "mace"],
+      "allowed_armor": ["medium", "light"],
+      "class_skills": [
+        "master_aura", "aura_of_solarius", "aura_of_lunara", "aura_of_terros", 
+        "blessing_of_power", "blessing_of_protection", "mass_buff", "aura_circle",
+        "divine_intervention", "holy_grounds", "war_chant"
+      ],
+      "aura_effects": {
+        "master_aura": {
+          "type": "buff_all",
+          "radius": 25,
+          "stats_affected": ["damage", "attack_speed", "cast_speed", "armor", "resistance"],
+          "magnitude": 0.10,
+          "stacking": "unique"
+        },
+        "aura_of_solarius": {
+          "type": "damage_resistance_buff",
+          "radius": 20,
+          "stats_affected": ["holy_damage", "fire_damage", "physical_damage"],
+          "magnitude": 0.15,
+          "elemental_buff": "fire"
+        },
+        "aura_of_lunara": {
+          "type": "speed_casting_buff",
+          "radius": 20,
+          "stats_affected": ["attack_speed", "cast_speed", "evasion"],
+          "magnitude": 0.15,
+          "elemental_buff": "cold"
+        },
+        "aura_of_terros": {
+          "type": "defensive_buff",
+          "radius": 20,
+          "stats_affected": ["armor", "physical_resistance", "block_chance"],
+          "magnitude": 0.20,
+          "elemental_buff": "earth"
+        },
+        "blessing_of_power": {
+          "type": "damage_buff_single",
+          "radius": 30,
+          "stats_affected": ["base_damage", "crit_multiplier"],
+          "magnitude": 0.25,
+          "target": "single_strongest"
+        },
+        "blessing_of_protection": {
+          "type": "defensive_buff_single",
+          "radius": 30,
+          "stats_affected": ["armor", "resistance", "max_hp"],
+          "magnitude": 0.25,
+          "target": "single_lowest_hp"
+        },
+        "mass_buff": {
+          "type": "all_stats_buff",
+          "radius": 25,
+          "stats_affected": ["all_stats"],
+          "magnitude": 0.15,
+          "duration": 30,
+          "cooldown": 120
+        },
+        "aura_circle": {
+          "type": "aura_enhancement",
+          "radius": 30,
+          "effect": "increases_all_aura_radius_by_50_percent",
+          "duration": 20,
+          "cooldown": 90
+        },
+        "divine_intervention": {
+          "type": "emergency_shield",
+          "radius": 50,
+          "effect": "full_party_shield",
+          "duration": 5,
+          "cooldown": 300
+        },
+        "war_chant": {
+          "type": "melee_party_buff",
+          "radius": 20,
+          "stats_affected": ["melee_damage", "melee_attack_speed", "physical_resistance"],
+          "magnitude": 0.20
+        }
+      },
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 1.0,
+        "vitality": 1.5,
+        "intelligence": 3.0,
+        "wisdom": 4.0,
+        "charisma": 3.0
+      },
+      "passive_tree_start": "aura_master",
+      "ascendancy_classes": ["aura_archon", "divine_voice", "celestial_champion"],
+      "party_role": "buffer",
+      "aura_slots": 3,
+      "can_buff_party": true
+    }
+  },
+
+  "hybrid_classes": {
+    "aura_knight": {
+      "name": "Aura Knight",
+      "parent_classes": ["warrior", "aura_master"],
+      "stat_growth": {
+        "strength": 2.8,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 1.5,
+        "wisdom": 2.8,
+        "charisma": 1.5
+      },
+      "hybrid_skills": [
+        "battle_aura", "crusader_strike", "holy_shield", "aegis_of_protection",
+        "defensive_banner", "warrior_s_blessing", "judgment_aura"
+      ],
+      "allowed_weapons": ["sword", "mace", "scepter", "two_hand_sword", "two_hand_mace", "dual_sword", "dual_mace", "shield"],
+      "allowed_armor": ["heavy", "medium"],
+      "aura_slots": 1
+    },
+    "spellblade": {
+      "name": "Spellblade",
+      "parent_classes": ["mage", "warrior"],
+      "stat_growth": {
+        "strength": 2.5,
+        "dexterity": 2.0,
+        "vitality": 2.0,
+        "intelligence": 3.0,
+        "wisdom": 1.5,
+        "charisma": 1.5
+      },
+      "hybrid_skills": [
+        "spell_strike", "arcane_blade", "elemental_weapon", "spell_shield",
+        "strike", "cleave", "shield_wall"
+      ],
+      "allowed_weapons": ["sword", "claw", "dual_sword", "dagger", "fist_weapon"],
+      "allowed_armor": ["medium", "light"]
+    },
+    "bard": {
+      "name": "Bard",
+      "parent_classes": ["priest", "rogue"],
+      "stat_growth": {
+        "strength": 1.0,
+        "dexterity": 2.0,
+        "vitality": 1.5,
+        "intelligence": 2.0,
+        "wisdom": 2.0,
+        "charisma": 4.0
+      },
+      "hybrid_skills": [
+        "inspiring_song", "frightening_aria", "healing_melody", "battle_hymn",
+        "backstab", "poison_blade", "stealth"
+      ],
+      "allowed_weapons": ["scepter", "wand", "dagger", "dual_wand", "staff"],
+      "allowed_armor": ["light"]
+    },
+    "shaman": {
+      "name": "Shaman",
+      "parent_classes": ["druid", "mage"],
+      "stat_growth": {
+        "strength": 1.5,
+        "dexterity": 1.5,
+        "vitality": 2.5,
+        "intelligence": 2.5,
+        "wisdom": 3.5,
+        "charisma": 1.0
+      },
+      "hybrid_skills": [
+        "fire_totem", "water_totem", "earth_totem", "air_totem", "spirit_wolf",
+        "wild_shape", "nature_wrath", "healing_aura"
+      ],
+      "allowed_weapons": ["staff", "mace", "claw", "scepter", "two_hand_mace"],
+      "allowed_armor": ["medium", "light"]
+    }
+  },
+
+  "armor_types": {
+    "heavy": {
+      "name": "Heavy Armor",
+      "description": "Maximum protection, reduces damage taken significantly",
+      "defense_bonus": 1.5,
+      "damage_bonus": 0.8,
+      "speed_penalty": 0.85,
+      "evasion_penalty": 0.5,
+      "allowed_classes": ["warrior", "paladin", "berserker", "knight", "aura_knight"],
+      "stat_requirements": {
+        "strength": 30,
+        "vitality": 20
+      },
+      "set_bonus_tiers": {
+        "2": {"physical_resistance": 0.10, "max_hp": 0.10},
+        "3": {"armor": 0.15, "block_chance": 0.10, "damage_reduction": 0.05},
+        "4": {"all_resistance": 0.10, "fortify_duration": 0.50, "damage_reduction": 0.10}
+      }
+    },
+    "medium": {
+      "name": "Medium Armor",
+      "description": "Balanced protection and mobility",
+      "defense_bonus": 1.0,
+      "damage_bonus": 1.0,
+      "speed_penalty": 1.0,
+      "evasion_penalty": 0.8,
+      "allowed_classes": ["warrior", "ranger", "paladin", "druid", "monk", "priest", "aura_knight", "spellblade", "shaman"],
+      "stat_requirements": {
+        "dexterity": 20,
+        "strength": 15
+      },
+      "set_bonus_tiers": {
+        "2": {"evasion": 0.10, "attack_speed": 0.05},
+        "3": {"armor": 0.10, "dodge": 0.08, "movement_speed": 0.05},
+        "4": {"all_resistance": 0.08, "crit_avoidance": 0.10, "damage_bonus": 0.08}
+      }
+    },
+    "light": {
+      "name": "Light Armor",
+      "description": "Maximum mobility and damage potential",
+      "defense_bonus": 0.6,
+      "damage_bonus": 1.2,
+      "speed_penalty": 1.0,
+      "evasion_penalty": 1.2,
+      "allowed_classes": ["mage", "ranger", "rogue", "druid", "monk", "priest", "necromancer", "assassin", "bard", "shaman", "aura_master"],
+      "stat_requirements": {
+        "dexterity": 25,
+        "intelligence": 15
+      },
+      "set_bonus_tiers": {
+        "2": {"cast_speed": 0.10, "mana_regen": 0.15},
+        "3": {"evasion": 0.15, "movement_speed": 0.10, "attack_speed": 0.08},
+        "4": {"all_resistance": 0.10, "cooldown_reduction": 0.10, "damage_bonus": 0.12}
+      }
+    }
+  },
+
+  "weapon_types": {
+    "one_hand": {
+      "sword": {
+        "damage_multiplier": 1.0,
+        "attack_speed": 1.2,
+        "primary_stat": "strength",
+        "secondary_stat": "dexterity",
+        "effects": ["slash", "parry"]
+      },
+      "axe": {
+        "damage_multiplier": 1.2,
+        "attack_speed": 1.0,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["cleave", "bleed"]
+      },
+      "mace": {
+        "damage_multiplier": 1.1,
+        "attack_speed": 1.0,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["stun", "crush"]
+      },
+      "claw": {
+        "damage_multiplier": 0.9,
+        "attack_speed": 1.4,
+        "primary_stat": "dexterity",
+        "secondary_stat": "strength",
+        "effects": ["poison", "bleed"]
+      },
+      "dagger": {
+        "damage_multiplier": 0.7,
+        "attack_speed": 1.6,
+        "primary_stat": "dexterity",
+        "secondary_stat": "charisma",
+        "effects": ["backstab", "bleed"]
+      },
+      "wand": {
+        "damage_multiplier": 0.8,
+        "attack_speed": 1.3,
+        "primary_stat": "intelligence",
+        "secondary_stat": "wisdom",
+        "effects": ["magic_damage", "mana_on_hit"]
+      },
+      "scepter": {
+        "damage_multiplier": 0.9,
+        "attack_speed": 1.2,
+        "primary_stat": "wisdom",
+        "secondary_stat": "charisma",
+        "effects": ["holy_damage", "buff_self"]
+      }
+    },
+    "two_hand": {
+      "two_hand_sword": {
+        "damage_multiplier": 1.6,
+        "attack_speed": 0.8,
+        "primary_stat": "strength",
+        "secondary_stat": "dexterity",
+        "effects": ["slam", "cleave"],
+        "exclusive": true
+      },
+      "two_hand_axe": {
+        "damage_multiplier": 1.8,
+        "attack_speed": 0.7,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["cleave", "bleed"],
+        "exclusive": true
+      },
+      "two_hand_mace": {
+        "damage_multiplier": 1.7,
+        "attack_speed": 0.75,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["stun", "crush"],
+        "exclusive": true
+      },
+      "staff": {
+        "damage_multiplier": 1.2,
+        "attack_speed": 0.9,
+        "primary_stat": "intelligence",
+        "secondary_stat": "wisdom",
+        "effects": ["spell_damage", "mana_pool"],
+        "exclusive": true
+      },
+      "bow": {
+        "damage_multiplier": 1.3,
+        "attack_speed": 1.0,
+        "primary_stat": "dexterity",
+        "secondary_stat": "strength",
+        "effects": ["ranged", "piercing"],
+        "exclusive": true
+      },
+      "crossbow": {
+        "damage_multiplier": 1.6,
+        "attack_speed": 0.6,
+        "primary_stat": "dexterity",
+        "secondary_stat": "intelligence",
+        "effects": ["ranged", "high_crit"],
+        "exclusive": true
+      },
+      "fist_weapon": {
+        "damage_multiplier": 1.0,
+        "attack_speed": 1.5,
+        "primary_stat": "dexterity",
+        "secondary_stat": "strength",
+        "effects": ["combo", "ki_gain"],
+        "exclusive": true
+      }
+    },
+    "dual_wield": {
+      "dual_sword": {
+        "damage_multiplier": 1.4,
+        "attack_speed": 1.4,
+        "primary_stat": "strength",
+        "secondary_stat": "dexterity",
+        "effects": ["slash", "dual_strike"]
+      },
+      "dual_axe": {
+        "damage_multiplier": 1.5,
+        "attack_speed": 1.2,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["cleave", "bleed"]
+      },
+      "dual_mace": {
+        "damage_multiplier": 1.4,
+        "attack_speed": 1.2,
+        "primary_stat": "strength",
+        "secondary_stat": "vitality",
+        "effects": ["stun", "crush"]
+      },
+      "dual_dagger": {
+        "damage_multiplier": 1.0,
+        "attack_speed": 1.8,
+        "primary_stat": "dexterity",
+        "secondary_stat": "charisma",
+        "effects": ["backstab", "poison"]
+      },
+      "dual_wand": {
+        "damage_multiplier": 1.1,
+        "attack_speed": 1.5,
+        "primary_stat": "intelligence",
+        "secondary_stat": "wisdom",
+        "effects": ["magic_damage", "dual_cast"]
+      },
+      "dual_fist": {
+        "damage_multiplier": 1.3,
+        "attack_speed": 1.6,
+        "primary_stat": "dexterity",
+        "secondary_stat": "strength",
+        "effects": ["combo", "ki_gain"]
+      }
+    },
+    "shield": {
+      "block_chance": 0.25,
+      "armor_bonus": 0.30,
+      "stats": ["defense", "vitality"],
+      "effects": ["shield_bash", "fortify"]
+    }
+  }
+}

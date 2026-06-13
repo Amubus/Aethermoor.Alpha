@@ -1,0 +1,446 @@
+{
+  "item_modification": {
+    "item_level_table": {
+      "levels": [
+        { "ilvl": 1, "required_level": 1, "max_affixes": 1, "tier_availability": ["t1", "t2"] },
+        { "ilvl": 5, "required_level": 3, "max_affixes": 1, "tier_availability": ["t1", "t2", "t3"] },
+        { "ilvl": 10, "required_level": 5, "max_affixes": 2, "tier_availability": ["t1", "t2", "t3", "t4"] },
+        { "ilvl": 15, "required_level": 8, "max_affixes": 2, "tier_availability": ["t1", "t2", "t3", "t4", "t5"] },
+        { "ilvl": 20, "required_level": 10, "max_affixes": 3, "tier_availability": ["t2", "t3", "t4", "t5", "t6"] },
+        { "ilvl": 25, "required_level": 13, "max_affixes": 3, "tier_availability": ["t2", "t3", "t4", "t5", "t6", "t7"] },
+        { "ilvl": 30, "required_level": 15, "max_affixes": 4, "tier_availability": ["t3", "t4", "t5", "tvl", "t7", "t8"] },
+        { "ilvl": 35, "required_level": 18, "max_affixes": 4, "tier_availability": ["t3", "t4", "t5", "t6", "t7", "t8", "t9"] },
+        { "ilvl": 40, "required_level": 20, "max_affixes": 5, "tier_availability": ["t4", "t5", "t6", "t7", "t8", "t9", "t10"] },
+        { "ilvl": 45, "required_level": 23, "max_affixes": 5, "tier_availability": ["t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11"] },
+        { "ilvl": 50, "required_level": 25, "max_affixes": 6, "tier_availability": ["t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12"] },
+        { "ilvl": 55, "required_level": 28, "max_affixes": 6, "tier_availability": ["t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13"] },
+        { "ilvl": 60, "required_level": 30, "max_affixes": 6, "tier_availability": ["t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14"] },
+        { "ilvl": 65, "required_level": 33, "max_affixes": 7, "tier_availability": ["t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15"] },
+        { "ilvl": 70, "required_level": 35, "max_affixes": 7, "tier_availability": ["t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16"] },
+        { "ilvl": 75, "required_level": 38, "max_affixes": 8, "tier_availability": ["t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17"] },
+        { "ilvl": 80, "required_level": 40, "max_affixes": 8, "tier_availability": ["t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18"] },
+        { "ilvl": 85, "required_level": 43, "max_affixes": 8, "tier_availability": ["t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19"] },
+        { "ilvl": 90, "required_level": 45, "max_affixes": 9, "tier_availability": ["t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20"] },
+        { "ilvl": 95, "required_level": 48, "max_affixes": 9, "tier_availability": ["t9", "t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20", "t21"] },
+        { "ilvl": 100, "required_level": 50, "max_affixes": 9, "tier_availability": ["t10", "t11", "t12", "t13", "t14", "t15", "t16", "t17", "t18", "t19", "t20", "t21", "t22"] }
+      ]
+    },
+    "quality_spawn_rates": {
+      "normal": { "prefix_chance": 0, "suffix_chance": 0, "fractured_chance": 0 },
+      "magic": { "prefix_chance": 100, "suffix_chance": 0, "fractured_chance": 5 },
+      "rare": { "prefix_chance": 100, "suffix_chance": 100, "fractured_chance": 15 },
+      "unique": { "prefix_chance": 100, "suffix_chance": 100, "fractured_chance": 0, "always_max_tier": true }
+    }
+  },
+  "prefixes": [
+    {
+      "id": "prefix_shaper",
+      "name": "Shaper's",
+      "tier": "t1",
+      "ilvl_required": 1,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "strength": 0, "dexterity": 0, "intelligence": 0 },
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "physical_damage", "min": 3, "max": 5, "type": "add" },
+        { "stat": "attack_speed", "min": 3, "max": 5, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_savage",
+      "name": "Savage",
+      "tier": "t2",
+      "ilvl_required": 5,
+      "item_types": ["weapon"],
+      "stat_requirements": { "strength": 15 },
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "physical_damage", "min": 8, "max": 12, "type": "add" },
+        { "stat": "critical_chance", "min": 3, "max": 5, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_fiery",
+      "name": "Fiery",
+      "tier": "t3",
+      "ilvl_required": 8,
+      "item_types": ["weapon", "amulet", "ring"],
+      "stat_requirements": { "intelligence": 10 },
+      "spawn_weight": 120,
+      "mods": [
+        { "stat": "fire_damage", "min": 10, "max": 15, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_freezing",
+      "name": "Freezing",
+      "tier": "t3",
+      "ilvl_required": 10,
+      "item_types": ["weapon", "amulet", "ring"],
+      "stat_requirements": { "intelligence": 12 },
+      "spawn_weight": 120,
+      "mods": [
+        { "stat": "cold_damage", "min": 10, "max": 15, "type": "add" },
+        { "stat": "freeze_chance", "min": 5, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_storm",
+      "name": "Storm",
+      "tier": "t4",
+      "ilvl_required": 15,
+      "item_types": ["weapon", "amulet", "ring"],
+      "stat_requirements": { "intelligence": 15 },
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "lightning_damage", "min": 15, "max": 22, "type": "add" },
+        { "stat": "shock_chance", "min": 8, "max": 12, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_poison",
+      "name": "Venomous",
+      "tier": "t4",
+      "ilvl_required": 12,
+      "item_types": ["weapon", "amulet", "ring"],
+      "stat_requirements": { "dexterity": 14 },
+      "spawn_weight": 110,
+      "mods": [
+        { "stat": "poison_damage", "min": 12, "max": 18, "type": "add" },
+        { "stat": "poison_duration", "min": 10, "max": 15, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_bloody",
+      "name": "Bloody",
+      "tier": "t5",
+      "ilvl_required": 18,
+      "item_types": ["weapon"],
+      "stat_requirements": { "strength": 25 },
+      "spawn_weight": 130,
+      "mods": [
+        { "stat": "bleed_damage", "min": 15, "max": 25, "type": "add" },
+        { "stat": "bleed_duration", "min": 15, "max": 20, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_ethereal",
+      "name": "Ethereal",
+      "tier": "t5",
+      "ilvl_required": 20,
+      "item_types": ["armor"],
+      "stat_requirements": { "intelligence": 20 },
+      "spawn_weight": 80,
+      "mods": [
+        { "stat": "energy_shield", "min": 25, "max": 40, "type": "add" },
+        { "stat": "mana_regen", "min": 8, "max": 12, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_holy",
+      "name": "Sacred",
+      "tier": "t6",
+      "ilvl_required": 25,
+      "item_types": ["weapon", "shield", "amulet"],
+      "stat_requirements": { "wisdom": 18 },
+      "spawn_weight": 90,
+      "mods": [
+        { "stat": "holy_damage", "min": 20, "max": 30, "type": "add" },
+        { "stat": "undead_damage", "min": 25, "max": 35, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_chaos",
+      "name": "Void",
+      "tier": "t7",
+      "ilvl_required": 30,
+      "item_types": ["weapon", "amulet", "ring"],
+      "stat_requirements": { "intelligence": 30 },
+      "spawn_weight": 60,
+      "mods": [
+        { "stat": "chaos_damage", "min": 25, "max": 40, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_dragon",
+      "name": "Dragon",
+      "tier": "t8",
+      "ilvl_required": 40,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "strength": 40, "intelligence": 20 },
+      "spawn_weight": 50,
+      "mods": [
+        { "stat": "fire_damage", "min": 35, "max": 50, "type": "add" },
+        { "stat": "physical_damage", "min": 20, "max": 30, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_titan",
+      "name": "Titan",
+      "tier": "t9",
+      "ilvl_required": 50,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "strength": 55 },
+      "spawn_weight": 40,
+      "mods": [
+        { "stat": "physical_damage", "min": 45, "max": 65, "type": "add" },
+        { "stat": "armor", "min": 50, "max": 75, "type": "add" },
+        { "stat": "health", "min": 80, "max": 120, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_primordial",
+      "name": "Primordial",
+      "tier": "t10",
+      "ilvl_required": 65,
+      "item_types": ["weapon", "armor", "accessory"],
+      "stat_requirements": { "all_attributes": 30 },
+      "spawn_weight": 25,
+      "mods": [
+        { "stat": "all_elements", "min": 30, "max": 45, "type": "add" },
+        { "stat": "all_attributes", "min": 15, "max": 25, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_elder",
+      "name": "Elder",
+      "tier": "t11",
+      "ilvl_required": 80,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "intelligence": 70 },
+      "spawn_weight": 15,
+      "mods": [
+        { "stat": "spell_damage", "min": 50, "max": 70, "type": "percent" },
+        { "stat": "critical_chance", "min": 10, "max": 15, "type": "add" },
+        { "stat": "mana", "min": 100, "max": 150, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_cosmic",
+      "name": "Cosmic",
+      "tier": "t12",
+      "ilvl_required": 90,
+      "item_types": ["weapon", "armor", "accessory"],
+      "stat_requirements": { "all_attributes": 60 },
+      "spawn_weight": 10,
+      "mods": [
+        { "stat": "chaos_damage", "min": 50, "max": 75, "type": "add" },
+        { "stat": "void_damage", "min": 40, "max": 60, "type": "add" },
+        { "stat": "minion_damage", "min": 30, "max": 45, "type": "percent" }
+      ]
+    }
+  ],
+  "suffixes": [
+    {
+      "id": "suffix_of_iron",
+      "name": "of Iron",
+      "tier": "t1",
+      "ilvl_required": 1,
+      "item_types": ["armor", "shield"],
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "armor", "min": 5, "max": 10, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_steel",
+      "name": "of Steel",
+      "tier": "t2",
+      "ilvl_required": 5,
+      "item_types": ["armor"],
+      "stat_requirements": { "strength": 12 },
+      "spawn_weight": 140,
+      "mods": [
+        { "stat": "armor", "min": 12, "max": 20, "type": "add" },
+        { "stat": "block", "min": 5, "max": 10, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_wisdom",
+      "name": "of Wisdom",
+      "tier": "t2",
+      "ilvl_required": 5,
+      "item_types": ["ring", "amulet"],
+      "stat_requirements": { "wisdom": 10 },
+      "spawn_weight": 130,
+      "mods": [
+        { "stat": "mana", "min": 20, "max": 35, "type": "add" },
+        { "stat": "mana_regen", "min": 5, "max": 8, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_sorcery",
+      "name": "of Sorcery",
+      "tier": "t3",
+      "ilvl_required": 10,
+      "item_types": ["weapon", "staff", "wand"],
+      "stat_requirements": { "intelligence": 15 },
+      "spawn_weight": 120,
+      "mods": [
+        { "stat": "spell_damage", "min": 10, "max": 18, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_agility",
+      "name": "of Agility",
+      "tier": "t3",
+      "ilvl_required": 8,
+      "item_types": ["armor", "boots", "gloves"],
+      "stat_requirements": { "dexterity": 12 },
+      "spawn_weight": 130,
+      "mods": [
+        { "stat": "evasion", "min": 15, "max": 25, "type": "add" },
+        { "stat": "attack_speed", "min": 5, "max": 8, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_vitality",
+      "name": "of Vitality",
+      "tier": "t4",
+      "ilvl_required": 15,
+      "item_types": ["armor", "ring", "amulet"],
+      "stat_requirements": { "vitality": 15 },
+      "spawn_weight": 110,
+      "mods": [
+        { "stat": "health", "min": 40, "max": 60, "type": "add" },
+        { "stat": "health_regen", "min": 5, "max": 8, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_efficiency",
+      "name": "of Efficiency",
+      "tier": "t4",
+      "ilvl_required": 12,
+      "item_types": ["weapon", "accessory"],
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "mana_cost_reduction", "min": 8, "max": 12, "type": "percent" },
+        { "stat": "cooldown_reduction", "min": 5, "max": 8, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_balance",
+      "name": "of Balance",
+      "tier": "t5",
+      "ilvl_required": 20,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "dexterity": 20, "intelligence": 20 },
+      "spawn_weight": 80,
+      "mods": [
+        { "stat": "critical_chance", "min": 8, "max": 12, "type": "add" },
+        { "stat": "spell_damage", "min": 8, "max": 12, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_tenacity",
+      "name": "of Tenacity",
+      "tier": "t5",
+      "ilvl_required": 18,
+      "item_types": ["armor", "shield"],
+      "stat_requirements": { "vitality": 22 },
+      "spawn_weight": 90,
+      "mods": [
+        { "stat": "health", "min": 70, "max": 100, "type": "add" },
+        { "stat": "block", "min": 10, "max": 15, "type": "add" },
+        { "stat": "armor", "min": 25, "max": 40, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_power",
+      "name": "of Power",
+      "tier": "t6",
+      "ilvl_required": 25,
+      "item_types": ["weapon", "accessory"],
+      "stat_requirements": { "strength": 25 },
+      "spawn_weight": 85,
+      "mods": [
+        { "stat": "physical_damage", "min": 18, "max": 28, "type": "add" },
+        { "stat": "critical_damage", "min": 15, "max": 20, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_arcana",
+      "name": "of Arcana",
+      "tier": "t7",
+      "ilvl_required": 35,
+      "item_types": ["weapon", "armor", "accessory"],
+      "stat_requirements": { "intelligence": 35 },
+      "spawn_weight": 70,
+      "mods": [
+        { "stat": "spell_damage", "min": 20, "max": 30, "type": "percent" },
+        { "stat": "mana", "min": 80, "max": 120, "type": "add" },
+        { "stat": "cast_speed", "min": 10, "max": 15, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_ascension",
+      "name": "of Ascension",
+      "tier": "t8",
+      "ilvl_required": 50,
+      "item_types": ["accessory", "armor"],
+      "stat_requirements": { "all_attributes": 25 },
+      "spawn_weight": 50,
+      "mods": [
+        { "stat": "all_attributes", "min": 20, "max": 30, "type": "add" },
+        { "stat": "all_resistances", "min": 10, "max": 15, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_immortality",
+      "name": "of Immortality",
+      "tier": "t9",
+      "ilvl_required": 65,
+      "item_types": ["armor", "accessory"],
+      "stat_requirements": { "vitality": 50 },
+      "spawn_weight": 35,
+      "mods": [
+        { "stat": "health", "min": 150, "max": 220, "type": "add" },
+        { "stat": "lifesteal", "min": 8, "max": 12, "type": "percent" },
+        { "stat": "health_regen", "min": 10, "max": 15, "type": "percent" }
+      ]
+    },
+    {
+      "id": "suffix_of_divinity",
+      "name": "of Divinity",
+      "tier": "t10",
+      "ilvl_required": 80,
+      "item_types": ["weapon", "armor"],
+      "stat_requirements": { "wisdom": 60 },
+      "spawn_weight": 25,
+      "mods": [
+        { "stat": "holy_damage", "min": 40, "max": 60, "type": "add" },
+        { "stat": "healing_done", "min": 20, "max": 30, "type": "percent" },
+        { "stat": "undead_damage", "min": 50, "max": 70, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_eternity",
+      "name": "of Eternity",
+      "tier": "t11",
+      "ilvl_required": 95,
+      "item_types": ["weapon", "armor", "accessory"],
+      "stat_requirements": { "all_attributes": 50 },
+      "spawn_weight": 15,
+      "mods": [
+        { "stat": "all_attributes", "min": 35, "max": 50, "type": "add" },
+        { "stat": "all_elements", "min": 40, "max": 55, "type": "add" },
+        { "stat": "all_resistances", "min": 18, "max": 25, "type": "add" }
+      ]
+    }
+  ],
+  "implicit_mods": {
+    "weapons": [
+      { "item_types": ["sword", "axe", "mace", "dagger", "scepter"], "mod": { "stat": "attack_speed", "value": 0, "per_dex": 0.5 } },
+      { "item_types": ["staff", "wand"], "mod": { "stat": "spell_damage", "value": 0, "per_int": 1.5 } },
+      { "item_types": ["bow", "crossbow"], "mod": { "stat": "ranged_damage", "value": 0, "per_dex": 1.2 } }
+    ],
+    "armor": [
+      { "item_types": ["helmet", "chest", "gloves", "boots", "shield"], "mod": { "stat": "armor", "value": 0, "per_str": 2 } },
+      { "item_types": ["chest", "helmet"], "mod": { "stat": "health", "value": 0, "per_vit": 5 } }
+    ],
+    "accessories": [
+      { "item_types": ["amulet"], "mod": { "stat": "all_attributes", "value": 3 } },
+      { "item_types": ["ring"], "mod": { "stat": "health", "value": 10 } }
+    ]
+  }
+}

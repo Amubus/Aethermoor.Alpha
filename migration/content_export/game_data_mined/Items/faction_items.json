@@ -1,0 +1,928 @@
+{
+  "faction_items": [
+    {
+      "faction_id": "circle_of_magi",
+      "faction_name": "Circle of Magi",
+      "items": [
+        {
+          "id": "magi_wand_arcane",
+          "name": "Wand of the Arcane Scholar",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Wand",
+          "damage": { "min": 12, "max": 18, "type": "Spell" },
+          "spell_damage": 25,
+          "level": 5,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "mana_regen_10%",
+          "description": "A wand inscribed with arcane runes. Increases mana regeneration.",
+          "cost": 350,
+          "bonus_classes": ["Wizard", "Warlock", "Necromancer"],
+          "modifiers": [
+            { "type": "spell_damage", "value": 15 },
+            { "type": "mana_regen", "value": 10 }
+          ]
+        },
+        {
+          "id": "magi_staff_sorcery",
+          "name": "Staff of Sorcerous Might",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 8, "max": 14, "type": "Spell" },
+          "spell_damage": 50,
+          "level": 15,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "spell_damage_15%",
+          "description": "A powerful staff channeling pure magical energy.",
+          "cost": 1200,
+          "bonus_classes": ["Wizard", "Warlock"],
+          "modifiers": [
+            { "type": "spell_damage", "value": 35 },
+            { "type": "critical_chance", "value": 5 },
+            { "type": "mana", "value": 50 }
+          ]
+        },
+        {
+          "id": "magi_robe_mystic",
+          "name": "Mystic's Enchanted Robe",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 15,
+          "energy_shield": 30,
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "energy_shield_20%",
+          "description": "A robe woven with protective enchantments.",
+          "cost": 500,
+          "bonus_classes": ["Wizard", "Warlock", "Necromancer"],
+          "modifiers": [
+            { "type": "defense", "value": 10 },
+            { "type": "energy_shield", "value": 25 }
+          ]
+        },
+        {
+          "id": "magi_amulet_sages",
+          "name": "Amulet of the Sage",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 8,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "all_spell_damage_10%",
+          "description": "An amulet containing ancient wisdom.",
+          "cost": 400,
+          "bonus_classes": ["Wizard", "Warlock", "Necromancer", "Druid", "Shaman"],
+          "modifiers": [
+            { "type": "intelligence", "value": 8 },
+            { "type": "spell_damage", "value": 10 }
+          ]
+        },
+        {
+          "id": "magi_ring_ethereal",
+          "name": "Ring of Ethereal Power",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 12,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "mana_regen_15%",
+          "description": "A ring pulsing with arcane energy.",
+          "cost": 800,
+          "bonus_classes": ["Wizard", "Warlock"],
+          "modifiers": [
+            { "type": "mana", "value": 40 },
+            { "type": "mana_regen", "value": 15 },
+            { "type": "spell_damage", "value": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "order_of_the_solar",
+      "faction_name": "Order of the Solar",
+      "items": [
+        {
+          "id": "solar_scepter_holy",
+          "name": "Scepter of Solar Glory",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Scepter",
+          "damage": { "min": 18, "max": 26, "type": "Physical" },
+          "holy_damage": 15,
+          "level": 12,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "holy_damage_20%",
+          "description": "A scepter blessed by the Order's high priests.",
+          "cost": 600,
+          "bonus_classes": ["Paladin", "Templar"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 10 },
+            { "type": "holy_damage", "value": 15 },
+            { "type": "undead_damage", "value": 15 }
+          ]
+        },
+        {
+          "id": "solar_shield_aegis",
+          "name": "Aegis of the Dawn",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 25,
+          "block": 30,
+          "level": 10,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "block_chance_10%",
+          "description": "A shield that glows with the light of dawn.",
+          "cost": 900,
+          "bonus_classes": ["Paladin", "Templar", "Guardian"],
+          "modifiers": [
+            { "type": "defense", "value": 20 },
+            { "type": "block", "value": 25 },
+            { "type": "armor", "value": 15 },
+            { "type": "holy_damage", "value": 10 }
+          ]
+        },
+        {
+          "id": "solar_armor_blessed",
+          "name": "Blessed Plate Armor",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 45,
+          "level": 18,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "healing_received_15%",
+          "description": "Holy armor blessed to resist corruption.",
+          "cost": 1500,
+          "bonus_classes": ["Paladin", "Templar", "Guardian"],
+          "modifiers": [
+            { "type": "defense", "value": 40 },
+            { "type": "armor", "value": 30 },
+            { "type": "vitality", "value": 15 }
+          ]
+        },
+        {
+          "id": "solar_amulet_radiance",
+          "name": "Amulet of Radiance",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 15,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "undead_damage_25%",
+          "description": "An amulet glowing with divine light.",
+          "cost": 1100,
+          "bonus_classes": ["Paladin", "Templar"],
+          "modifiers": [
+            { "type": "holy_damage", "value": 20 },
+            { "type": "undead_damage", "value": 25 },
+            { "type": "wisdom", "value": 12 }
+          ]
+        },
+        {
+          "id": "solar_boots_veneration",
+          "name": "Boots of Veneration",
+          "type": "Armor",
+          "slot": "Boots",
+          "defense": 12,
+          "level": 8,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "movement_speed_5%",
+          "description": "Boots worn by holy warriors on pilgrimage.",
+          "cost": 350,
+          "bonus_classes": ["Paladin", "Templar", "Guardian"],
+          "modifiers": [
+            { "type": "defense", "value": 8 },
+            { "type": "move_speed", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "druids_of_the_grove",
+      "faction_name": "Druids of the Grove",
+      "items": [
+        {
+          "id": "grove_staff_nature",
+          "name": "Staff of the Living Grove",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 10, "max": 16, "type": "Nature" },
+          "spell_damage": 30,
+          "level": 8,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "nature_damage_15%",
+          "description": "A staff carved from ancient oak, pulsing with life.",
+          "cost": 450,
+          "bonus_classes": ["Druid", "Shaman"],
+          "modifiers": [
+            { "type": "spell_damage", "value": 20 },
+            { "type": "nature_damage", "value": 15 }
+          ]
+        },
+        {
+          "id": "grove_claws_predator",
+          "name": "Predator's Claw Gauntlets",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Claw",
+          "damage": { "min": 14, "max": 20, "type": "Physical" },
+          "level": 15,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "beast_damage_20%",
+          "description": "Gauntlets infused with the spirit of the hunt.",
+          "cost": 1000,
+          "bonus_classes": ["Druid", "Ranger"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 15 },
+            { "type": "beast_damage", "value": 20 },
+            { "type": "attack_speed", "value": 10 }
+          ]
+        },
+        {
+          "id": "grove_armor_barkskin",
+          "name": "Armor of Barkskin",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 25,
+          "level": 12,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "health_regen_10%",
+          "description": "Armor that absorbs the resilience of bark.",
+          "cost": 600,
+          "bonus_classes": ["Druid", "Shaman"],
+          "modifiers": [
+            { "type": "defense", "value": 20 },
+            { "type": "health_regen", "value": 10 },
+            { "type": "vitality", "value": 10 }
+          ]
+        },
+        {
+          "id": "grove_amulet_wild",
+          "name": "Amulet of the Wild",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "pet_health_25%",
+          "description": "An amulet connecting the wearer to nature spirits.",
+          "cost": 500,
+          "bonus_classes": ["Druid", "Ranger", "Shaman"],
+          "modifiers": [
+            { "type": "pet_health", "value": 25 },
+            { "type": "nature_damage", "value": 10 }
+          ]
+        },
+        {
+          "id": "grove_ring_beast",
+          "name": "Ring of the Beast Caller",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 14,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "beast_damage_15%",
+          "description": "A ring adorned with fang and claw.",
+          "cost": 850,
+          "bonus_classes": ["Druid", "Ranger"],
+          "modifiers": [
+            { "type": "pet_damage", "value": 15 },
+            { "type": "beast_damage", "value": 15 },
+            { "type": "dexterity", "value": 12 }
+          ]
+        },
+        {
+          "id": "grove_belt_vines",
+          "name": "Belt of Entangling Vines",
+          "type": "Armor",
+          "slot": "Belt",
+          "defense": 8,
+          "level": 6,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "root_duration_20%",
+          "description": "A belt of living vines that can entangle enemies.",
+          "cost": 300,
+          "bonus_classes": ["Druid", "Shaman"],
+          "modifiers": [
+            { "type": "defense", "value": 5 },
+            { "type": "root_duration", "value": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "brotherhood_of_blood",
+      "faction_name": "Brotherhood of Blood",
+      "items": [
+        {
+          "id": "blood_axe_carnage",
+          "name": "Axe of Carnage",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandAxe",
+          "damage": { "min": 22, "max": 32, "type": "Physical" },
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "bleed_damage_20%",
+          "description": "A brutal axe that tears flesh and bone.",
+          "cost": 550,
+          "bonus_classes": ["Barbarian", "Berserker"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 12 },
+            { "type": "bleed_damage", "value": 20 },
+            { "type": "critical_chance", "value": 3 }
+          ]
+        },
+        {
+          "id": "blood_axe_twohand_ravage",
+          "name": "Ravage, the Blood Drinker",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "TwoHandAxe",
+          "damage": { "min": 45, "max": 70, "type": "Physical" },
+          "level": 25,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "lifesteal_15%",
+          "description": "A massive two-handed axe that thirsts for blood.",
+          "cost": 2500,
+          "bonus_classes": ["Barbarian", "Berserker"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 35 },
+            { "type": "lifesteal", "value": 15 },
+            { "type": "bleed_damage", "value": 25 },
+            { "type": "rage_bonus", "value": 20 }
+          ]
+        },
+        {
+          "id": "blood_mace_sunder",
+          "name": "Mace of Sundered Bone",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandMace",
+          "damage": { "min": 20, "max": 28, "type": "Physical" },
+          "level": 8,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "stun_duration_25%",
+          "description": "A heavy mace that shatters bone and armor.",
+          "cost": 450,
+          "bonus_classes": ["Barbarian", "Berserker", "Paladin"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 15 },
+            { "type": "stun_duration", "value": 25 },
+            { "type": "armor_pen", "value": 10 }
+          ]
+        },
+        {
+          "id": "blood_armor_skull",
+          "name": "Skull-Forged Plate",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 40,
+          "level": 14,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "damage_reflect_10%",
+          "description": "Armor adorned with the skulls of vanquished foes.",
+          "cost": 1200,
+          "bonus_classes": ["Barbarian", "Berserker"],
+          "modifiers": [
+            { "type": "defense", "value": 35 },
+            { "type": "armor", "value": 25 },
+            { "type": "strength", "value": 15 }
+          ]
+        },
+        {
+          "id": "blood_amulet_battle",
+          "name": "Amulet of Endless Battle",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 18,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "rage_gain_25%",
+          "description": "An amulet that fuels the warrior's fury.",
+          "cost": 1400,
+          "bonus_classes": ["Barbarian", "Berserker"],
+          "modifiers": [
+            { "type": "strength", "value": 18 },
+            { "type": "rage_gain", "value": 25 },
+            { "type": "lifesteal", "value": 10 }
+          ]
+        },
+        {
+          "id": "blood_ring_carnage",
+          "name": "Ring of Carnage",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 12,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "bleed_damage_15%",
+          "description": "A ring that drips with the blood of enemies.",
+          "cost": 600,
+          "bonus_classes": ["Barbarian", "Berserker"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 12 },
+            { "type": "bleed_damage", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "covenant_of_shadows",
+      "faction_name": "Covenant of Shadows",
+      "items": [
+        {
+          "id": "shadow_dagger_venom",
+          "name": "Venom-Coated Stiletto",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Dagger",
+          "damage": { "min": 12, "max": 18, "type": "Physical" },
+          "poison_damage": 10,
+          "level": 6,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "poison_damage_25%",
+          "description": "A blade coated in paralytic venom.",
+          "cost": 400,
+          "bonus_classes": ["Rogue", "Assassin"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 8 },
+            { "type": "poison_damage", "value": 25 },
+            { "type": "critical_chance", "value": 5 }
+          ]
+        },
+        {
+          "id": "shadow_dagger_ assassin",
+          "name": "Assassin's Silent Death",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Dagger",
+          "damage": { "min": 18, "max": 26, "type": "Physical" },
+          "level": 18,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "critical_damage_30%",
+          "description": "A dagger forged for the perfect killing strike.",
+          "cost": 1500,
+          "bonus_classes": ["Rogue", "Assassin", "Trickster"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 15 },
+            { "type": "critical_chance", "value": 8 },
+            { "type": "critical_damage", "value": 30 },
+            { "type": "evasion", "value": 15 }
+          ]
+        },
+        {
+          "id": "shadow_bow_twilight",
+          "name": "Bow of Twilight's End",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Shortbow",
+          "damage": { "min": 20, "max": 30, "type": "Physical" },
+          "level": 14,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "stealth_damage_20%",
+          "description": "A bow that fires arrows from the shadows.",
+          "cost": 700,
+          "bonus_classes": ["Rogue", "Ranger"],
+          "modifiers": [
+            { "type": "ranged_damage", "value": 15 },
+            { "type": "critical_chance", "value": 5 },
+            { "type": "stealth_damage", "value": 20 }
+          ]
+        },
+        {
+          "id": "shadow_cloak_phantom",
+          "name": "Phantom's Shroud",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 12,
+          "evasion": 20,
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "evasion_15%",
+          "description": "A cloak that renders the wearer nearly invisible.",
+          "cost": 550,
+          "bonus_classes": ["Rogue", "Assassin", "Trickster"],
+          "modifiers": [
+            { "type": "evasion", "value": 20 },
+            { "type": "dodge", "value": 10 },
+            { "type": "stealth_duration", "value": 15 }
+          ]
+        },
+        {
+          "id": "shadow_boots_silent",
+          "name": "Boots of Silent Step",
+          "type": "Armor",
+          "slot": "Boots",
+          "defense": 8,
+          "level": 5,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "dodge_10%",
+          "description": "Boots that make no sound when moving.",
+          "cost": 300,
+          "bonus_classes": ["Rogue", "Assassin", "Trickster"],
+          "modifiers": [
+            { "type": "move_speed", "value": 8 },
+            { "type": "dodge", "value": 10 },
+            { "type": "evasion", "value": 8 }
+          ]
+        },
+        {
+          "id": "shadow_amulet_whisper",
+          "name": "Amulet of Whispered Death",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 16,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "stealth_bonus_25%",
+          "description": "An amulet that enhances stealth abilities.",
+          "cost": 1100,
+          "bonus_classes": ["Rogue", "Assassin"],
+          "modifiers": [
+            { "type": "dexterity", "value": 15 },
+            { "type": "critical_chance", "value": 6 },
+            { "type": "stealth_bonus", "value": 25 }
+          ]
+        },
+        {
+          "id": "shadow_ring_shadow",
+          "name": "Ring of the Shadow Walker",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 12,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "critical_chance_5%",
+          "description": "A ring that helps the wearer remain unseen.",
+          "cost": 550,
+          "bonus_classes": ["Rogue", "Assassin", "Trickster"],
+          "modifiers": [
+            { "type": "dexterity", "value": 10 },
+            { "type": "evasion", "value": 12 },
+            { "type": "critical_chance", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "elders_of_the_void",
+      "faction_name": "Elders of the Void",
+      "items": [
+        {
+          "id": "void_staff_oblivion",
+          "name": "Staff of Oblivion",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 12, "max": 18, "type": "Void" },
+          "spell_damage": 45,
+          "level": 20,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "void_damage_25%",
+          "description": "A staff that channels the void's destructive power.",
+          "cost": 1800,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "spell_damage", "value": 40 },
+            { "type": "void_damage", "value": 25 },
+            { "type": "minion_damage", "value": 15 }
+          ]
+        },
+        {
+          "id": "void_staff_soul",
+          "name": "Staff of Soul Harvesting",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 10, "max": 16, "type": "Chaos" },
+          "spell_damage": 35,
+          "level": 15,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "soul_absorption_15%",
+          "description": "A staff that draws power from harvested souls.",
+          "cost": 900,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "spell_damage", "value": 25 },
+            { "type": "chaos_damage", "value": 20 },
+            { "type": "soul_absorption", "value": 15 }
+          ]
+        },
+        {
+          "id": "void_robe_night",
+          "name": "Robe of the Void Walker",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 18,
+          "energy_shield": 40,
+          "level": 18,
+          "quality": "Rare",
+          "sockets": 2,
+          "faction_property": "minion_health_30%",
+          "description": "Robes woven from shadow and void energy.",
+          "cost": 1300,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "defense", "value": 15 },
+            { "type": "energy_shield", "value": 35 },
+            { "type": "minion_health", "value": 30 }
+          ]
+        },
+        {
+          "id": "void_amulet_ethereal",
+          "name": "Amulet of the Ethereal Plane",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 22,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "minion_damage_25%",
+          "description": "An amulet connecting the wearer to the void.",
+          "cost": 1600,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "intelligence", "value": 20 },
+            { "type": "minion_damage", "value": 25 },
+            { "type": "chaos_damage", "value": 15 }
+          ]
+        },
+        {
+          "id": "void_ring_essence",
+          "name": "Ring of Essence Theft",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 14,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "lifesteal_10%",
+          "description": "A ring that steals life force from enemies.",
+          "cost": 700,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "intelligence", "value": 12 },
+            { "type": "spell_damage", "value": 15 },
+            { "type": "lifesteal", "value": 10 }
+          ]
+        },
+        {
+          "id": "void_gloves_wraith",
+          "name": "Gloves of the Wraith Touch",
+          "type": "Armor",
+          "slot": "Gloves",
+          "defense": 10,
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "curse_duration_20%",
+          "description": "Gloves that cause decay on touch.",
+          "cost": 450,
+          "bonus_classes": ["Necromancer", "Warlock"],
+          "modifiers": [
+            { "type": "defense", "value": 8 },
+            { "type": "curse_duration", "value": 20 },
+            { "type": "intelligence", "value": 8 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "crafters_guild",
+      "faction_name": "Crafters Guild",
+      "items": [
+        {
+          "id": "guild_hammer_forge",
+          "name": "Forge Master's Hammer",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandMace",
+          "damage": { "min": 16, "max": 24, "type": "Physical" },
+          "level": 8,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "craft_discount_15%",
+          "description": "A hammer used by the guild's master crafters.",
+          "cost": 400,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "physical_damage", "value": 12 },
+            { "type": "craft_discount", "value": 15 }
+          ]
+        },
+        {
+          "id": "guild_gloves_artisan",
+          "name": "Artisan's Work Gloves",
+          "type": "Armor",
+          "slot": "Gloves",
+          "defense": 8,
+          "level": 5,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "craft_success_10%",
+          "description": "Gloves that improve crafting efficiency.",
+          "cost": 250,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "defense", "value": 5 },
+            { "type": "craft_success", "value": 10 }
+          ]
+        },
+        {
+          "id": "guild_belt_tools",
+          "name": "Belt of the Tools",
+          "type": "Armor",
+          "slot": "Belt",
+          "defense": 6,
+          "level": 4,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "material_discount_10%",
+          "description": "A belt equipped with various tools.",
+          "cost": 200,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "defense", "value": 4 },
+            { "type": "material_discount", "value": 10 }
+          ]
+        },
+        {
+          "id": "guild_amulet_maker",
+          "name": "Amulet of the Maker",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 15,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "salvage_boost_30%",
+          "description": "An amulet that increases salvage yields.",
+          "cost": 1000,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "all_attributes", "value": 8 },
+            { "type": "craft_success", "value": 15 },
+            { "type": "salvage_boost", "value": 30 }
+          ]
+        },
+        {
+          "id": "guild_ring_salvage",
+          "name": "Ring of the Scavenger",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 10,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "salvage_boost_20%",
+          "description": "A ring that improves material recovery.",
+          "cost": 450,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "dexterity", "value": 8 },
+            { "type": "salvage_boost", "value": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "faction_id": "merchants_union",
+      "faction_name": "Merchants Union",
+      "items": [
+        {
+          "id": "trade_scales",
+          "name": "Scales of Fair Exchange",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 1,
+          "quality": "Magic",
+          "sockets": 0,
+          "faction_property": "vendor_prices_10%",
+          "description": "A ring that ensures fair trades.",
+          "cost": 150,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "vendor_prices", "value": 10 }
+          ]
+        },
+        {
+          "id": "trade_compass",
+          "name": "Merchant's Lucky Compass",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 5,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "trade_tax_discount_15%",
+          "description": "A compass that leads to profitable ventures.",
+          "cost": 350,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "move_speed", "value": 5 },
+            { "type": "trade_tax_discount", "value": 15 }
+          ]
+        },
+        {
+          "id": "trade_pouch",
+          "name": "Pouch of Endless Gold",
+          "type": "Armor",
+          "slot": "Belt",
+          "defense": 4,
+          "level": 3,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "auction_discount_10%",
+          "description": "A magical pouch that holds more gold.",
+          "cost": 200,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "defense", "value": 3 },
+            { "type": "auction_discount", "value": 10 }
+          ]
+        },
+        {
+          "id": "trade_boots",
+          "name": "Boots of the Caravan",
+          "type": "Armor",
+          "slot": "Boots",
+          "defense": 6,
+          "level": 6,
+          "quality": "Magic",
+          "sockets": 1,
+          "faction_property": "move_speed_10%",
+          "description": "Boots worn by traveling merchants.",
+          "cost": 300,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "defense", "value": 4 },
+            { "type": "move_speed", "value": 10 }
+          ]
+        },
+        {
+          "id": "trade_cape",
+          "name": "Cape of the Trade Prince",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 10,
+          "level": 12,
+          "quality": "Rare",
+          "sockets": 1,
+          "faction_property": "trade_tax_discount_10%, vendor_prices_10%",
+          "description": "A luxurious cape worn by trade princes.",
+          "cost": 850,
+          "bonus_classes": ["All"],
+          "modifiers": [
+            { "type": "defense", "value": 8 },
+            { "type": "trade_tax_discount", "value": 10 },
+            { "type": "vendor_prices", "value": 10 }
+          ]
+        }
+      ]
+    }
+  ],
+  "global_item_bonuses": {
+    "per_class": {
+      "barbarian": { "physical_damage": 10, "health": 20 },
+      "paladin": { "holy_damage": 10, "armor": 15 },
+      "necromancer": { "minion_damage": 15, "minion_health": 20 },
+      "wizard": { "spell_damage": 15, "mana": 30 },
+      "rogue": { "critical_chance": 5, "evasion": 10 },
+      "ranger": { "ranged_damage": 15, "pet_damage": 10 },
+      "monk": { "attack_speed": 10, "chi": 20 },
+      "bard": { "buff_duration": 15, "mana_regen": 10 },
+      "druid": { "nature_damage": 15, "pet_health": 15 },
+      "shaman": { "totem_duration": 20, "elemental_damage": 10 },
+      "berserker": { "rage_gain": 20, "lifesteal": 10 },
+      "templar": { "block_chance": 10, "healing_done": 15 },
+      "warlock": { "curse_damage": 20, "lifesteal": 15 },
+      "guardian": { "armor": 25, "health": 30 }
+    },
+    "per_primary_stat": {
+      "strength": { "melee_damage": 2, "health": 10 },
+      "dexterity": { "attack_speed": 1, "evasion": 2 },
+      "intelligence": { "spell_damage": 2, "mana": 15 },
+      "vitality": { "health": 15, "health_regen": 0.5 },
+      "wisdom": { "mana_regen": 1, "skill_point_bonus": 0.1 }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "_comment": "Aethermoor - Combat Dialogue Lines per Class and Situation",
+  "dialogue": {
+    "warrior": {
+      "super_effective": ["That's how it's done!", "Feel my strength!", "Too slow!", "My blade hungers!"],
+      "critical_hit": ["CRITICAL STRIKE!", "Right in the weak spot!", "That'll leave a mark!", "Precision and power!"],
+      "killing_blow": ["Another one falls!", "Stay down!", "The warrior prevails!", "Victory through strength!"],
+      "low_hp": ["I can still fight!", "Just a scratch!", "I won't fall here!", "The battle isn't over!"],
+      "level_up": ["Stronger than ever!", "My power grows!", "I am becoming unstoppable!", "The path of the warrior continues!"],
+      "boss_encounter": ["A worthy opponent!", "Let's see what you're made of!", "I've faced worse!", "For glory!"],
+      "death": ["I... will return...", "Not... like this...", "The warrior falls...", "Tell my tale..."],
+      "dodge": ["Too slow!", "You'll have to do better!", "Missed me!", "Ha!"]
+    },
+    "ranger": {
+      "super_effective": ["Right between the eyes!", "Never miss!", "Nature's judgment!", "The forest provides!"],
+      "critical_hit": ["Bullseye!", "Dead center!", "A perfect shot!", "No escape from my aim!"],
+      "killing_blow": ["The hunt is over.", "Fall like the rest.", "Nature reclaims all.", "Another trophy."],
+      "low_hp": ["I've survived worse in the wild.", "Just need to reposition.", "The hunt continues.", "Not done yet."],
+      "level_up": ["My aim grows truer.", "The wild strengthens me.", "I am one with nature.", "The hunt sharpens my skills."],
+      "boss_encounter": ["A rare trophy indeed.", "The ultimate hunt.", "Let's see how you handle arrows.", "The forest watches."],
+      "death": ["The forest... claims me...", "My arrows... fall silent...", "Nature... endures...", "Tell the rangers..."],
+      "dodge": ["Can't hit what you can't catch.", "I move like the wind.", "Too predictable.", "The forest hides me."]
+    },
+    "mage": {
+      "super_effective": ["The arcane bends to my will!", "Feel the power of magic!", "Elemental supremacy!", "Knowledge is power!"],
+      "critical_hit": ["Arcane devastation!", "The elements obey!", "Pure magical force!", "Spellcraft perfected!"],
+      "killing_blow": ["The arcane prevails.", "Magic conquers all.", "Another lesson in power.", "The weave of magic strengthens."],
+      "low_hp": ["My shields will hold!", "I need mana!", "A tactical retreat...", "The spell isn't finished!"],
+      "level_up": ["My magical power grows.", "The arcane reveals new secrets.", "I understand more of the weave.", "The elements sing to me."],
+      "boss_encounter": ["A fascinating magical specimen.", "Let's test my spells.", "The arcane shall prevail.", "I've studied creatures like you."],
+      "death": ["The weave... unravels...", "My spells... fade...", "The arcane... endures...", "The knowledge... remains..."],
+      "dodge": ["My wards protect me.", "A simple misdirection.", "The arcane shields me.", "Predictable."]
+    },
+    "necromancer": {
+      "super_effective": ["Death serves me!", "The dead obey!", "Your end is my beginning!", "Rise and fight!"],
+      "critical_hit": ["Death's touch!", "The grave claims you!", "Entropy accelerates!", "Soul reaped!"],
+      "killing_blow": ["Join my army.", "Death is not the end.", "Another soldier for the dead.", "The grave welcomes you."],
+      "low_hp": ["My minions will protect me!", "Death cannot claim me yet!", "I have more to give!", "The dead shield me!"],
+      "level_up": ["My power over death grows.", "The dead whisper new secrets.", "I command more of the grave.", "Death's veil thins before me."],
+      "boss_encounter": ["A powerful soul to harvest.", "Your death will serve me well.", "The dead fear nothing.", "Let us dance with death."],
+      "death": ["Death... claims its master...", "The grave... is my home...", "I will... rise again...", "The dead... remember..."],
+      "dodge": ["Death evades you.", "You cannot kill what is already dead.", "The grave protects me.", "Futile."]
+    },
+    "rogue": {
+      "super_effective": ["From the shadows!", "You never saw it coming!", "Silent but deadly!", "The dark is my ally!"],
+      "critical_hit": ["Right in the vital!", "Surgical precision!", "The shadow strikes true!", "Deadly and silent!"],
+      "killing_blow": ["Shadows consume you.", "Silence falls.", "Another secret buried.", "The dark takes all."],
+      "low_hp": ["Time to vanish.", "I fight better from the shadows.", "A tactical withdrawal.", "You haven't seen the last of me."],
+      "level_up": ["The shadows grow deeper.", "My stealth improves.", "The dark reveals new paths.", "I am becoming the shadow."],
+      "boss_encounter": ["A big target.", "The bigger they are...", "Let's see if you can spot me.", "Shadows hide many secrets."],
+      "death": ["The shadows... take me...", "I fade... into darkness...", "The night... ends...", "Tell no one..."],
+      "dodge": ["You can't catch a shadow.", "Too slow, too loud.", "I'm already behind you.", "Where did I go?"]
+    },
+    "paladin": {
+      "super_effective": ["Divine justice!", "The light prevails!", "Righteous fury!", "By the Eternal Council!"],
+      "critical_hit": ["Holy smite!", "The light burns!", "Divine judgment!", "Purified by light!"],
+      "killing_blow": ["The light cleanses.", "Justice is served.", "Evil vanquished.", "The Eternal Council's will."],
+      "low_hp": ["The light sustains me!", "Faith is my shield!", "I will not falter!", "The light protects!"],
+      "level_up": ["The light strengthens within me.", "My faith grows.", "Divine power increases.", "The Eternal Council blesses me."],
+      "boss_encounter": ["The light will purify you.", "Evil cannot stand before the light.", "I am the light's instrument.", "Your darkness ends here."],
+      "death": ["The light... will guide others...", "My faith... endures...", "The Eternal Council... remembers...", "The light... never fades..."],
+      "dodge": ["The light shields me.", "Divine protection.", "Faith is my armor.", "The light guides my steps."]
+    },
+    "druid": {
+      "super_effective": ["Nature's fury!", "The wild strikes back!", "Feel the earth's wrath!", "The storm answers!"],
+      "critical_hit": ["Nature's precision!", "The elements converge!", "Wild devastation!", "The earth shakes!"],
+      "killing_blow": ["Nature reclaims all.", "The wild endures.", "Return to the earth.", "The cycle continues."],
+      "low_hp": ["The earth sustains me.", "Nature heals.", "I am one with the wild.", "The forest protects."],
+      "level_up": ["The wild grows stronger within me.", "Nature reveals new forms.", "The elements sing louder.", "I become more than human."],
+      "boss_encounter": ["A challenge from nature itself.", "The wild tests me.", "Let the elements decide.", "Nature's judgment approaches."],
+      "death": ["The earth... receives me...", "I return... to nature...", "The wild... endures...", "The cycle... continues..."],
+      "dodge": ["The wind carries me.", "Nature hides me.", "I flow like water.", "The earth shifts."]
+    },
+    "engineer": {
+      "super_effective": ["My inventions prevail!", "Technology conquers!", "Calculated destruction!", "Engineering perfection!"],
+      "critical_hit": ["Direct hit!", "Systems optimal!", "Maximum efficiency!", "Target neutralized!"],
+      "killing_blow": ["Target eliminated.", "Systems nominal.", "Another victory for engineering.", "The machine prevails."],
+      "low_hp": ["Deploying emergency protocols!", "Shields failing!", "Need to repair!", "Tactical retreat necessary!"],
+      "level_up": ["Systems upgraded.", "New technology unlocked.", "Engineering capabilities expanded.", "The future is built."],
+      "boss_encounter": ["A significant engineering challenge.", "Let's analyze weaknesses.", "My inventions are ready.", "Time to test my latest designs."],
+      "death": ["Systems... offline...", "Critical... failure...", "The machines... will continue...", "Rebuild... me..."],
+      "dodge": ["Evasive maneuvers!", "Calculated avoidance.", "Predicted and avoided.", "My sensors saw that coming."]
+    },
+    "generic": {
+      "item_found": ["A useful find!", "This will come in handy.", "Lucky day!", "Just what I needed."],
+      "trap_triggered": ["A trap!", "Careless!", "I should have seen that.", "That hurt!"],
+      "potion_used": ["That's better.", "Feeling refreshed.", "Back in the fight.", "Much needed."],
+      "portal_used": ["Time to go.", "Heading back.", "The portal calls.", "Safe travels."],
+      "vendor_greeting": ["What do you have for sale?", "I'm looking to trade.", "Show me your wares.", "Let's do business."]
+    }
+  }
+}

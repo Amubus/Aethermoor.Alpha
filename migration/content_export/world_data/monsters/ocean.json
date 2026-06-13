@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Ocean Zone Monster Definitions",
+  "zone_id": "drowned_coast",
+  "zone_name": "Drowned Coast",
+  "spawn_groups": [
+    {"group_id": "ocean_shore", "monsters": [{"monster_id": "ocean_crab", "weight": 40, "min_count": 1, "max_count": 3}, {"monster_id": "ocean_shark", "weight": 25, "min_count": 1, "max_count": 2}], "spawn_rate": 30, "max_groups": 8},
+    {"group_id": "ocean_deep", "monsters": [{"monster_id": "ocean_siren", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "ocean_kraken", "weight": 15, "min_count": 1, "max_count": 1}, {"monster_id": "ocean_shark", "weight": 25, "min_count": 2, "max_count": 3}], "spawn_rate": 45, "max_groups": 6},
+    {"group_id": "ocean_boss", "monsters": [{"monster_id": "ocean_leviathan", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "riptide", "effect": "movement_speed", "value": -30, "zones": ["deep_water"]}, {"type": "drowning", "damage": 10, "interval": 5, "zones": ["submerged"]}],
+  "special_behaviors": {"ocean_crab": "defensive_shell", "ocean_siren": "song_lure", "ocean_leviathan": "tsunami_at_25_percent"}
+}

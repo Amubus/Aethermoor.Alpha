@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Desert Zone Monster Definitions",
+  "zone_id": "sunscorched_wastes",
+  "zone_name": "Sunscorched Wastes",
+  "spawn_groups": [
+    {"group_id": "desert_outskirts", "monsters": [{"monster_id": "desert_scorpion", "weight": 40, "min_count": 1, "max_count": 3}, {"monster_id": "desert_bandit", "weight": 30, "min_count": 2, "max_count": 4}], "spawn_rate": 30, "max_groups": 8},
+    {"group_id": "desert_deep", "monsters": [{"monster_id": "desert_elemental", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "desert_mummy", "weight": 20, "min_count": 1, "max_count": 2}, {"monster_id": "desert_bandit", "weight": 25, "min_count": 2, "max_count": 3}], "spawn_rate": 45, "max_groups": 6},
+    {"group_id": "desert_boss", "monsters": [{"monster_id": "desert_wyrm", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "sandstorm", "damage": 3, "interval": 2, "zones": ["open_wastes"]}, {"type": "heat_exhaustion", "effect": "mana_regen", "value": -50, "zones": ["all"]}],
+  "special_behaviors": {"desert_scorpion": "burrow_on_aggro", "desert_elemental": "sandstorm_aura", "desert_wyrm": "burrow_strike_pattern"}
+}

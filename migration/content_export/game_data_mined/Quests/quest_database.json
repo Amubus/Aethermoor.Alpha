@@ -1,0 +1,90 @@
+[
+  {
+    "id": "tutorial_kill_rats",
+    "title": "Rat Problem",
+    "description": "The village is infested with rats. Clear them out.",
+    "objective": "Kill Cave Rats",
+    "targetId": "cave_rat",
+    "requiredCount": 10,
+    "experienceReward": 100,
+    "goldReward": 50,
+    "level": 1
+  },
+  {
+    "id": "collect_herbs",
+    "title": "Gathering Herbs",
+    "description": "The alchemist needs herbs for his potions.",
+    "objective": "Collect Moonleaf",
+    "targetId": "moonleaf",
+    "requiredCount": 5,
+    "experienceReward": 150,
+    "goldReward": 75,
+    "level": 1
+  },
+  {
+    "id": "boss_slime_king",
+    "title": "The Slime King",
+    "description": "A giant slime has appeared in the cellar. Defeat it!",
+    "objective": "Defeat the Slime King",
+    "targetId": "slime_king",
+    "requiredCount": 1,
+    "experienceReward": 500,
+    "goldReward": 200,
+    "level": 3
+  },
+  {
+    "id": "clear_goblins",
+    "title": "Goblin Threat",
+    "description": "Goblins have been raiding caravans. Stop them.",
+    "objective": "Kill Goblins",
+    "targetId": "goblin",
+    "requiredCount": 15,
+    "experienceReward": 250,
+    "goldReward": 100,
+    "level": 5
+  },
+  {
+    "id": "collect_ores",
+    "title": "Ore Delivery",
+    "description": "The blacksmith needs iron ore for weapons.",
+    "objective": "Collect Iron Ore",
+    "targetId": "iron_ore",
+    "requiredCount": 10,
+    "experienceReward": 200,
+    "goldReward": 80,
+    "level": 2
+  },
+  {
+    "id": "defeat_troll",
+    "title": "Troll Trouble",
+    "description": "A troll is terrorizing the trade route.",
+    "objective": "Defeat the Mountain Troll",
+    "targetId": "mountain_troll",
+    "requiredCount": 1,
+    "experienceReward": 750,
+    "goldReward": 300,
+    "level": 8
+  },
+  {
+    "id": "collect_shadow_dust",
+    "title": "Shadow Materials",
+    "description": "The dark wizard needs shadow dust for his ritual.",
+    "objective": "Collect Shadow Dust",
+    "targetId": "shadow_dust",
+    "requiredCount": 8,
+    "experienceReward": 400,
+    "goldReward": 150,
+    "level": 10
+  },
+  {
+    "id": "boss_dragon",
+    "title": "The Dragon Awakens",
+    "description": "An ancient dragon has awakened. Only the bravest can face it.",
+    "objective": "Defeat the Ancient Dragon",
+    "targetId": "ancient_dragon",
+    "requiredCount": 1,
+    "experienceReward": 5000,
+    "goldReward": 2000,
+    "level": 25
+  }
+]

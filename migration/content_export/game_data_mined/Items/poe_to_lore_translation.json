@@ -1,0 +1,507 @@
+{
+  "lore_translation": {
+    "poe_to_fallen_empire_mappings": {
+      "currency_items": [
+        {
+          "poe_name": "Orb of Scouring",
+          "fallen_empire_name": "Dust of Cleansing",
+          "faction_origin": "Crafters Guild",
+          "lore_description": "A pouch of sacred dust used to cleanse items of all magical enchantments. The dust is gathered from the ruins of ancient temples in the Fallen Empire zone.",
+          "visual": "Gray dust particle effect"
+        },
+        {
+          "poe_name": "Orb of Transmutation",
+          "fallen_empire_name": "Essence of Ambition",
+          "faction_origin": "Circle of Magi",
+          "lore_description": "A vial of concentrated magical essence that can awaken latent power within items. Created by the Circle's apprentices.",
+          "visual": "Blue glowing liquid"
+        },
+        {
+          "poe_name": "Orb of Augmentation",
+          "fallen_empire_name": "Rune of Enhancement",
+          "faction_origin": "Elders of the Void",
+          "lore_description": "A runestone inscribed with Void scripts that can enhance magical properties of items. The Elders trade these for soul essences.",
+          "visual": "Purple glowing rune"
+        },
+        {
+          "poe_name": "Orb of Enchantment",
+          "fallen_empire_name": "Arcane Imprint",
+          "faction_origin": "Circle of Magi",
+          "lore_description": "A crystalline orb that contains captured magical patterns. Used to imprint random enchantments onto items.",
+          "visual": "Swirling multi-colored crystal"
+        },
+        {
+          "poe_name": "Orb of Registration",
+          "fallen_empire_name": "Seal of Nobility",
+          "faction_origin": "Order of the Solar",
+          "lore_description": "A royal seal blessed by the Order's high priests. Can elevate a magical item to rare status with guaranteed properties.",
+          "visual": "Golden seal with sun emblem"
+        },
+        {
+          "poe_name": "Chaos Orb",
+          "fallen_empire_name": "Orb of Entropy",
+          "faction_origin": "Elders of the Void",
+          "lore_description": "A sphere of pure chaotic energy from the Void Nexus. Rerolls all modifiers on a rare item. Highly prized and dangerous.",
+          "visual": "Swirling dark energy with purple lightning"
+        },
+        {
+          "poe_name": "Exalted Orb",
+          "fallen_empire_name": "Divine Spark",
+          "faction_origin": "Celestial Realm (Seraphiel)",
+          "lore_description": "A spark of divine power from the Celestial Realm. Adds a new modifier to a rare item. Said to be fragments of Seraphiel's light.",
+          "visual": "Radiant golden-white orb"
+        },
+        {
+          "poe_name": "Regal Orb",
+          "fallen_empire_name": "Crown Jewel's Echo",
+          "faction_origin": "Order of the Solar",
+          "lore_description": "An echo of the Crown Jewels from the old empire. Upgrades a magic item to rare with guaranteed modifiers.",
+          "visual": "Crown silhouette with royal glow"
+        },
+        {
+          "poe_name": "Orb of Annulment",
+          "fallen_empire_name": "Blade of Truth",
+          "faction_origin": "Covenant of Shadows",
+          "lore_description": "A shadow-forged blade that can cut away magical properties from items. Used carefully by the Covenant's assassins.",
+          "visual": "Dark blade with ethereal edge"
+        },
+        {
+          "poe_name": "Orb of Fusing",
+          "fallen_empire_name": "Chain of Unity",
+          "faction_origin": "Crafters Guild",
+          "lore_description": "A magical chain that can link sockets together. Invented by the Guild's master jewelers.",
+          "visual": "Golden chain links"
+        },
+        {
+          "poe_name": "Chrome Extract",
+          "fallen_empire_name": "Jeweler's Tears",
+          "faction_origin": "Crafters Guild",
+          "lore_description": "Crystallized tears of the Guild's most skilled jewelers. Can add a socket to any item.",
+          "visual": "Colorless crystal shards"
+        },
+        {
+          "poe_name": "Jeweller's Orb",
+          "fallen_empire_name": "Gembinder's Will",
+          "faction_origin": "Crafters Guild",
+          "lore_description": "Concentrated wish of the Gembinder. Rerolls the number of sockets on an item.",
+          "visual": "Multi-faceted gem"
+        },
+        {
+          "poe_name": "Gemcutter's Crystal",
+          "fallen_empire_name": "Crystal of Refinement",
+          "faction_origin": "Circle of Magi",
+          "lore_description": "A specially cut crystal used to improve the quality of skill gems. Perfects the gem's inner magic.",
+          "visual": "Perfectly cut diamond"
+        },
+        {
+          "poe_name": "Vaal Orb",
+          "fallen_empire_name": "Blood of Moloch",
+          "faction_origin": "Infernal Abyss (Moloch)",
+          "lore_description": "Blood drawn from Moloch's throne in the Infernal Abyss. Corrupts items with unpredictable results. Highly dangerous.",
+          "visual": "Burning red liquid with fire particles"
+        },
+        {
+          "poe_name": "Blessed Orb",
+          "fallen_empire_name": "Light of Solarius",
+          "faction_origin": "Sacred Light (Solarius)",
+          "lore_description": "Light captured from the Sacred Light zone. Rerolls the implicit modifier on an item. Direct gift from Solarius.",
+          "visual": "Blinding white light"
+        },
+        {
+          "poe_name": "Crystalline Prism",
+          "fallen_empire_name": "Refractor of Quality",
+          "faction_origin": "Crafters Guild",
+          "lore_description": "A prism that refracts quality into items. Improves the quality bonus of weapons and armor.",
+          "visual": "Rainbow-spectrum prism"
+        },
+        {
+          "poe_name": "Elder Orb",
+          "fallen_empire_name": "Essence of Azathul",
+          "faction_origin": "Deep Undercity (Azathul)",
+          "lore_description": "Essence drawn from Azathul, the Architect of Ages. Transforms a normal item into an Elder item with cosmic properties.",
+          "visual": "Ancient geometric patterns"
+        },
+        {
+          "poe_name": "Shaper Orb",
+          "fallen_empire_name": "Will of the Ancients",
+          "faction_origin": "Deep Undercity (Elder Sphinx)",
+          "lore_description": "Will extracted from the Elder Sphinx. Creates Shaper items with reality-bending properties.",
+          "visual": "Glowing ancient symbols"
+        },
+        {
+          "poe_name": "Awakened Sextant",
+          "fallen_empire_name": "Cartographer's Compass",
+          "faction_origin": "Merchants Union",
+          "lore_description": "A compass that reveals hidden map modifiers. Used by cartographers to enhance zone maps.",
+          "visual": "Compass with multiple rings"
+        },
+        {
+          "poe_name": "Tempering Catalyst",
+          "fallen_empire_name": "Druid's Oil",
+          "faction_origin": "Druids of the Grove",
+          "lore_description": "Oil blessed by the Druids of the Grove. Improves the quality of accessories with nature's blessing.",
+          "visual": "Green glowing oil"
+        },
+        {
+          "poe_name": "Oil of Clarity",
+          "fallen_empire_name": "Seer's Essence",
+          "faction_origin": "Shaman",
+          "lore_description": "Essence consumed by seers to gain visions. Adds enchantments to items based on the seer's visions.",
+          "visual": "Mystical swirling mist"
+        }
+      ],
+      "item_modifiers": {
+        "prefixes": [
+          {
+            "poe_example": "Savage",
+            "fallen_empire_name": "Barbarian's",
+            "faction_origin": "Brotherhood of Blood",
+            "lore": "Named after the ancient barbarian warlords who once ruled the iron forges",
+            "stat_theme": "Physical damage, critical chance"
+          },
+          {
+            "poe_example": "Fiery",
+            "fallen_empire_name": "Moloch's",
+            "faction_origin": "Infernal Abyss",
+            "lore": "Blessed by the flames of Moloch, Lord of Flames",
+            "stat_theme": "Fire damage"
+          },
+          {
+            "poe_example": "Freezing",
+            "fallen_empire_name": "Ymir's",
+            "faction_origin": "Frozen Necropolis",
+            "lore": "Touched by the frost of Ymir Frostborn",
+            "stat_theme": "Cold damage, freeze chance"
+          },
+          {
+            "poe_example": "Storm",
+            "fallen_empire_name": "Thor/Thunder",
+            "faction_origin": "Frozen Necropolis",
+            "lore": "Channeling the lightning of Nordic gods",
+            "stat_theme": "Lightning damage, shock chance"
+          },
+          {
+            "poe_example": "Venomous",
+            "fallen_empire_name": "Verda's",
+            "faction_origin": "Blighted Wilds",
+            "lore": "Corrupted by the Rot Mother Verda",
+            "stat_theme": "Poison damage"
+          },
+          {
+            "poe_example": "Ethereal",
+            "fallen_empire_name": "Azathul's",
+            "faction_origin": "Deep Undercity",
+            "lore": "Woven from the void energy of the Architect of Ages",
+            "stat_theme": "Energy shield, mana regen"
+          },
+          {
+            "poe_example": "Sacred",
+            "fallen_empire_name": "Solar",
+            "faction_origin": "Order of the Solar",
+            "lore": "Blessed by the Order's holy priests",
+            "stat_theme": "Holy damage, undead damage"
+          },
+          {
+            "poe_example": "Void",
+            "fallen_empire_name": "Nyarlathotep's",
+            "faction_origin": "Void Nexus",
+            "lore": "Corrupted by the Crawling Chaos from beyond",
+            "stat_theme": "Chaos damage"
+          },
+          {
+            "poe_example": "Dragon",
+            "fallen_empire_name": "Ferrum's",
+            "faction_origin": "Iron Fortress",
+            "lore": "Forged in the mechanical forges of the Iron Fortress",
+            "stat_theme": "Fire + physical"
+          },
+          {
+            "poe_example": "Titan",
+            "fallen_empire_name": "Colossus",
+            "faction_origin": "Ancient Fallen Empire",
+            "lore": "Named after the ancient titans who built the empire",
+            "stat_theme": "Physical, armor, health"
+          },
+          {
+            "poe_example": "Primordial",
+            "fallen_empire_name": "Elder",
+            "faction_origin": "Elders of the Void",
+            "lore": "Drawing power from the first ages of creation",
+            "stat_theme": "All elements, all attributes"
+          },
+          {
+            "poe_example": "Elder",
+            "fallen_empire_name": "Cosmic",
+            "faction_origin": "Void Nexus",
+            "lore": "Channeling the power of the outer gods",
+            "stat_theme": "Spell damage, critical, mana"
+          }
+        ],
+        "suffixes": [
+          {
+            "poe_example": "of Iron",
+            "fallen_empire_name": "of the Legion",
+            "faction_origin": "Fallen Empire",
+            "lore": "Standard issue of the old Roman legions",
+            "stat_theme": "Armor"
+          },
+          {
+            "poe_example": "of Wisdom",
+            "fallen_empire_name": "of the Archmage",
+            "faction_origin": "Circle of Magi",
+            "lore": "Worn by the Circle's archmages",
+            "stat_theme": "Mana, mana regen"
+          },
+          {
+            "poe_example": "of Agility",
+            "fallen_empire_name": "of the Shadow",
+            "faction_origin": "Covenant of Shadows",
+            "lore": "Used by the Covenant's elite agents",
+            "stat_theme": "Evasion, attack speed"
+          },
+          {
+            "poe_example": "of Vitality",
+            "fallen_empire_name": "of the Guardian",
+            "faction_origin": "Guardian Order",
+            "lore": "Blessed by the realm's protectors",
+            "stat_theme": "Health, health regen"
+          },
+          {
+            "poe_example": "of Power",
+            "fallen_empire_name": "of the Warlord",
+            "faction_origin": "Brotherhood of Blood",
+            "lore": "Worn by the Brotherhood's war leaders",
+            "stat_theme": "Physical damage, critical damage"
+          },
+          {
+            "poe_example": "of Arcana",
+            "fallen_empire_name": "of the Sorcerer",
+            "faction_origin": "Circle of Magi",
+            "lore": "Mastery of arcane arts",
+            "stat_theme": "Spell damage, mana, cast speed"
+          },
+          {
+            "poe_example": "of Ascension",
+            "fallen_empire_name": "of the Exalted",
+            "faction_origin": "Celestial Realm",
+            "lore": "Those who have attained Exalted status",
+            "stat_theme": "All attributes, all resistances"
+          },
+          {
+            "poe_example": "of Immortality",
+            "fallen_empire_name": "of the Eternal",
+            "faction_origin": "Eternal Shadow",
+            "lore": "Touched by the endless night",
+            "stat_theme": "Health, lifesteal, regen"
+          },
+          {
+            "poe_example": "of Divinity",
+            "fallen_empire_name": "of the Holy Light",
+            "faction_origin": "Sacred Light",
+            "lore": "Direct blessing from Solarius",
+            "stat_theme": "Holy damage, healing, undead damage"
+          },
+          {
+            "poe_example": "of Eternity",
+            "fallen_empire_name": "of Umbraxis",
+            "faction_origin": "Eternal Shadow",
+            "lore": "Touched by the Endless Night",
+            "stat_theme": "All attributes, all elements"
+          }
+        ]
+      },
+      "crafting_skills": [
+        {
+          "poe_name": "Blacksmithing",
+          "fallen_empire_name": "Iron Forge Mastery",
+          "faction_origin": "Iron Fortress / Crafters Guild",
+          "lore": "The art of shaping metal was perfected in the Iron Fortress forges",
+          "associated_gods": "Ferrum, The Iron Will"
+        },
+        {
+          "poe_name": "Enchanting",
+          "fallen_empire_name": "Arcane Inscription",
+          "faction_origin": "Circle of Magi",
+          "lore": "The Circle preserved ancient enchanting knowledge through the ages",
+          "associated_gods": "Minor deities of magic"
+        },
+        {
+          "poe_name": "Jewelcrafting",
+          "fallen_empire_name": "Gem Cutting",
+          "faction_origin": "Crafters Guild",
+          "lore": "The Guild's jewelers can socket gems into any item",
+          "associated_gods": "Crystal Sentinel"
+        },
+        {
+          "poe_name": "Alchemy",
+          "fallen_empire_name": "Druidic Brews",
+          "faction_origin": "Druids of the Grove / Shaman",
+          "lore": "The Druids and Shamans create potions and elixirs from nature",
+          "associated_gods": "Verda, The Rot Mother"
+        },
+        {
+          "poe_name": "Runecrafting",
+          "fallen_empire_name": "Rune Inscription",
+          "faction_origin": "Elders of the Void / Nordic",
+          "lore": "Ancient rune magic preserved from the old empire",
+          "associated_gods": "Odin the One-Eyed, Rune Giant"
+        }
+      ],
+      "fossils": [
+        {
+          "poe_name": "Serrated Fossil",
+          "fallen_empire_name": "Razorback Claw",
+          "zone_origin": "Blighted Wilds",
+          "lore": "Claw from the Thornback beast, can only roll attack mods"
+        },
+        {
+          "poe_name": "Jagged Fossil",
+          "fallen_empire_name": "Bone Shard",
+          "zone_origin": "Frozen Necropolis",
+          "lore": "Ancient bone from Viking tombs, cannot roll caster mods"
+        },
+        {
+          "poe_name": "Pristine Fossil",
+          "fallen_empire_name": "Crystal Formation",
+          "zone_origin": "Deep Undercity",
+          "lore": "Perfect crystal from the undercity, cannot roll defensive mods"
+        },
+        {
+          "poe_name": "Primordial Fossil",
+          "fallen_empire_name": "Cosmic Shard",
+          "zone_origin": "Void Nexus",
+          "lore": "Shard of void energy, adds minion-only mods"
+        }
+      ],
+      "essences": [
+        {
+          "poe_name": "Essence of Fire",
+          "fallen_empire_name": "Moloch's Ember",
+          "zone_origin": "Infernal Abyss",
+          "description": "Concentrated fire essence from the burning pits"
+        },
+        {
+          "poe_name": "Essence of Ice",
+          "fallen_empire_name": "Ymir's Chill",
+          "zone_origin": "Frozen Necropolis",
+          "description": "Frozen essence from the first giant"
+        },
+        {
+          "poe_name": "Essence of Lightning",
+          "fallen_empire_name": "Thor's Fury",
+          "zone_origin": "Frozen Necropolis",
+          "description": "Lightning captured from Thor's hammer"
+        }
+      ]
+    }
+  },
+  "faction_crafting_specialties": {
+    "circle_of_magi": {
+      "specialty": "Spell crafting, gem enhancement",
+      "currency_trade": "Essence of Ambition, Arcane Imprint, Crystal of Refinement",
+      "unique_materials": "Arcane crystals, spell scrolls, mana stones"
+    },
+    "order_of_the_solar": {
+      "specialty": "Holy items, undead-slaying equipment",
+      "currency_trade": "Seal of Nobility, Crown Jewel's Echo",
+      "unique_materials": "Holy relics, sunlight crystals, blessed water"
+    },
+    "brotherhood_of_blood": {
+      "specialty": "Physical weapons, bleeding effects",
+      "currency_trade": "Blood of Moloch (traded)",
+      "unique_materials": "Bloodstone, rage stones, war trophies"
+    },
+    "covenant_of_shadows": {
+      "specialty": "Critical strikes, evasion gear",
+      "currency_trade": "Blade of Truth",
+      "unique_materials": "Shadow essence, venom glands, stealth cloaks"
+    },
+    "elders_of_the_void": {
+      "specialty": "Void/chaos items, minion gear",
+      "currency_trade": "Orb of Entropy, Rune of Enhancement, Essence of Azathul",
+      "unique_materials": "Soul gems, void crystals, ancient tomes"
+    },
+    "druids_of_the_grove": {
+      "specialty": "Nature items, beast/minion gear",
+      "currency_trade": "Druid's Oil",
+      "unique_materials": "Living bark, beast fangs, herbal extracts"
+    },
+    "crafters_guild": {
+      "specialty": "Socket crafting, quality improvement",
+      "currency_trade": "Chain of Unity, Jeweler's Tears, Gembinder's Will, Dust of Cleansing",
+      "unique_materials": "Masterwork tools, rare ores, guild tokens"
+    },
+    "merchants_union": {
+      "specialty": "Map enhancement, trade goods",
+      "currency_trade": "Cartographer's Compass",
+      "unique_materials": "Trade goods, exotic imports, rare maps"
+    }
+  },
+  "zone_item_themes": {
+    "fallen_empire": {
+      "theme": "Roman Legion",
+      "materials": "Iron, steel, bronze, roman inscriptions",
+      "affix_theme": "Military, legion, imperial"
+    },
+    "frozen_necropolis": {
+      "theme": "Viking/Ice",
+      "materials": "Ice, frost-bitten steel, rune stones, wolf pelts",
+      "affix_theme": "Frost, thunder, Nordic"
+    },
+    "sunken_cathedral": {
+      "theme": "Gothic Horror",
+      "materials": "Stone, iron, holy relics, bone",
+      "affix_theme": "Holy, divine, penitent"
+    },
+    "deep_undercity": {
+      "theme": "Ancient Alien",
+      "materials": "Crystal, void stone, geometric metal, ancient runes",
+      "affix_theme": "Cosmic, void, architect"
+    },
+    "blighted_wilds": {
+      "theme": "Corrupted Nature",
+      "materials": "Rotting wood, fungal growth, thorn, bile",
+      "affix_theme": "Poison, nature, corruption"
+    },
+    "iron_fortress": {
+      "theme": "Steampunk/Industrial",
+      "materials": "Brass, steel gears, steam pipes, cogs",
+      "affix_theme": "Mechanical, forge, industrial"
+    },
+    "infernal_abyss": {
+      "theme": "Demonic",
+      "materials": "Hellfire steel, demon bone, sulfur, lava glass",
+      "affix_theme": "Fire, demon, blood"
+    },
+    "celestial_realm": {
+      "theme": "Angelic/Divine",
+      "materials": "Aether, starlight, divine metal, cloud silk",
+      "affix_theme": "Holy, radiant, celestial"
+    },
+    "void_nexus": {
+      "theme": "Cosmic Horror",
+      "materials": "Void essence, tentacle matter, impossible geometry",
+      "affix_theme": "Chaos, void, madness"
+    },
+    "sacred_light": {
+      "theme": "Pure Divine",
+      "materials": "Pure light, golden energy, solarium",
+      "affix_theme": "Light, divine, ascension"
+    },
+    "shattered_lust": {
+      "theme": "Temptation/Seduction",
+      "materials": "Pink crystal, heart gems, seductive metals",
+      "affix_theme": "Charm, desire, corruption"
+    },
+    "blighted_mire": {
+      "theme": "Plague/Disease",
+      "materials": "Pus, disease-ridden cloth, rot flesh",
+      "affix_theme": "Poison, disease, plague"
+    },
+    "eternal_shadow": {
+      "theme": "Void Darkness",
+      "materials": "Pure darkness, shadow essence, nothing",
+      "affix_theme": "Shadow, void, eternity"
+    }
+  }
+}

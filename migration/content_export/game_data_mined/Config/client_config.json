@@ -1,0 +1,54 @@
+{
+  "gameTitle": "The Fallen Empire",
+  "version": "1.0.0",
+  "server": {
+    "address": "localhost",
+    "gamePort": 7000,
+    "authPort": 7001,
+    "forumPort": 7002,
+    "shopPort": 7003
+  },
+  "graphics": {
+    "targetFPS": 60,
+    "resolutionWidth": 1920,
+    "resolutionHeight": 1080,
+    "fullscreen": false,
+    "vsync": true,
+    "postProcessing": {
+      "bloom": true,
+      "blur": false,
+      "colorGrading": true
+    }
+  },
+  "audio": {
+    "masterVolume": 1.0,
+    "musicVolume": 0.8,
+    "sfxVolume": 1.0
+  },
+  "isometric": {
+    "tileWidth": 64,
+    "tileHeight": 32,
+    "depthScale": 0.5,
+    "renderDistance": 20
+  },
+  "debug": {
+    "showFPS": true,
+    "showCoordinates": true,
+    "showDebugInfo": false,
+    "godMode": false
+  },
+  "controls": {
+    "moveSpeed": 200,
+    "cameraSpeed": 5
+  },
+  "ui": {
+    "language": "en-US",
+    "showTooltips": true,
+    "tooltipDelay": 200
+  },
+  "network": {
+    "reconnectAttempts": 5,
+    "reconnectDelay": 3000,
+    "timeout": 30000
+  }
+}

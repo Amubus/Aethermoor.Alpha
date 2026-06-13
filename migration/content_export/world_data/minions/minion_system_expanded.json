@@ -1,0 +1,590 @@
+{
+  "_comment": "Aethermoor Expanded Minion System - Armor classes, weapons, set bonuses, and group configurations",
+  "_version": "1.0",
+  "minion_armor_classes": {
+    "unclothed": {
+      "name": "Unclothed",
+      "armor_bonus": 0,
+      "evasion_bonus": 0,
+      "speed_modifier": 1.1,
+      "available_to": ["skeleton", "spectre", "spirit"],
+      "description": "No armor, maximizing mobility"
+    },
+    "light": {
+      "name": "Light",
+      "armor_bonus": 10,
+      "evasion_bonus": 20,
+      "speed_modifier": 1.05,
+      "available_to": ["skeleton", "zombie", "spectre", "spirit", "beast"],
+      "description": "Light armor providing balance of protection and mobility"
+    },
+    "medium": {
+      "name": "Medium",
+      "armor_bonus": 25,
+      "evasion_bonus": 10,
+      "speed_modifier": 1.0,
+      "available_to": ["zombie", "demon", "construct", "beast"],
+      "description": "Medium armor for balanced defense"
+    },
+    "heavy": {
+      "name": "Heavy",
+      "armor_bonus": 50,
+      "evasion_bonus": 0,
+      "speed_modifier": 0.85,
+      "available_to": ["skeleton", "zombie", "golem", "construct"],
+      "description": "Heavy armor for maximum protection at the cost of mobility"
+    },
+    "shell": {
+      "name": "Shell",
+      "armor_bonus": 40,
+      "evasion_bonus": 30,
+      "speed_modifier": 0.7,
+      "available_to": ["golem"],
+      "description": "Elemental shell providing both armor and evasion"
+    },
+    "ethereal": {
+      "name": "Ethereal",
+      "armor_bonus": 0,
+      "evasion_bonus": 60,
+      "speed_modifier": 1.2,
+      "available_to": ["spectre", "spirit"],
+      "description": "Ghostly form that phases through attacks"
+    },
+    "barbed": {
+      "name": "Barbed",
+      "armor_bonus": 15,
+      "evasion_bonus": 5,
+      "speed_modifier": 0.95,
+      "available_to": ["demon", "beast"],
+      "description": "Spiked armor that damages attackers"
+    }
+  },
+  "minion_weapon_types": {
+    "unarmed": {
+      "name": "Unarmed",
+      "damage_multiplier": 1.0,
+      "speed_bonus": 0,
+      "available_to": ["skeleton", "zombie", "spectre", "golem", "spirit", "beast"],
+      "description": "Natural attacks"
+    },
+    "sword": {
+      "name": "Sword",
+      "damage_multiplier": 1.2,
+      "speed_bonus": 5,
+      "available_to": ["skeleton", "construct"],
+      "description": "Balanced sword combat"
+    },
+    "axe": {
+      "name": "Axe",
+      "damage_multiplier": 1.4,
+      "speed_bonus": -5,
+      "available_to": ["skeleton", "demon"],
+      "description": "Heavy chopping damage"
+    },
+    "mace": {
+      "name": "Mace",
+      "damage_multiplier": 1.3,
+      "speed_bonus": -10,
+      "available_to": ["skeleton", "zombie", "construct"],
+      "description": "Crushing blows with stun chance"
+    },
+    "dagger": {
+      "name": "Dagger",
+      "damage_multiplier": 0.9,
+      "speed_bonus": 20,
+      "available_to": ["spectre", "spirit"],
+      "description": "Fast precise strikes"
+    },
+    "claw": {
+      "name": "Claw",
+      "damage_multiplier": 1.1,
+      "speed_bonus": 15,
+      "available_to": ["demon", "beast"],
+      "description": "Rending claw attacks"
+    },
+    "staff": {
+      "name": "Staff",
+      "damage_multiplier": 1.0,
+      "speed_bonus": 0,
+      "spell_power_bonus": 50,
+      "available_to": ["spectre", "spirit", "golem"],
+      "description": "Channel magical energies"
+    },
+    "spear": {
+      "name": "Spear",
+      "damage_multiplier": 1.15,
+      "speed_bonus": 5,
+      "available_to": ["skeleton", "zombie"],
+      "description": "Reach advantage in combat"
+    },
+    "bow": {
+      "name": "Bow",
+      "damage_multiplier": 1.1,
+      "speed_bonus": 10,
+      "range_bonus": 100,
+      "available_to": ["spectre", "spirit"],
+      "description": "Ranged attacks from safety"
+    },
+    "shield": {
+      "name": "Shield",
+      "damage_multiplier": 0.8,
+      "block_bonus": 25,
+      "armor_bonus": 20,
+      "available_to": ["skeleton", "zombie", "construct"],
+      "description": "Defensive combat style"
+    }
+  },
+  "minion_set_bonuses": {
+    "sets": [
+      {
+        "id": "skeleton_legion",
+        "name": "Skeleton Legion",
+        "pieces_required": 3,
+        "minion_types": ["skeleton"],
+        "bonuses": {
+          "2": [{"stat": "minion_armor", "value": 30}, {"stat": "minion_damage", "value": 15}],
+          "3": [{"stat": "minion_armor", "value": 60}, {"stat": "minion_damage", "value": 30}, {"stat": "skeleton_war_cry_effect", "value": 50}],
+          "5": [{"stat": "minion_armor", "value": 100}, {"stat": "minion_damage", "value": 50}, {"stat": "skeleton_reanimate_chance", "value": 25}, {"stat": "minion_attack_speed", "value": 20}]
+        },
+        "flavor": "The dead rise stronger when united under the skeletal banner."
+      },
+      {
+        "id": "zombiehorde",
+        "name": "Zombie Horde",
+        "pieces_required": 3,
+        "minion_types": ["zombie"],
+        "bonuses": {
+          "2": [{"stat": "minion_max_hp", "value": 25}, {"stat": "zombie_regen", "value": 5}],
+          "3": [{"stat": "minion_max_hp", "value": 50}, {"stat": "zombie_regen", "value": 10}, {"stat": "zombie_explosion_chance", "value": 15}],
+          "5": [{"stat": "minion_max_hp", "value": 100}, {"stat": "zombie_regen", "value": 20}, {"stat": "zombie_explosion_chance", "value": 35}, {"stat": "zombie_taunt_radius", "value": 50}]
+        },
+        "flavor": "An endless tide of rotting flesh shambles toward the living."
+      },
+      {
+        "id": "specter_covenant",
+        "name": "Specter Covenant",
+        "pieces_required": 3,
+        "minion_types": ["spectre"],
+        "bonuses": {
+          "2": [{"stat": "minion_evasion", "value": 40}, {"stat": "spectre_phase_chance", "value": 20}],
+          "3": [{"stat": "minion_evasion", "value": 80}, {"stat": "spectre_phase_chance", "value": 40}, {"stat": "spectre_inherit_ability_chance", "value": 30}],
+          "5": [{"stat": "minion_evasion", "value": 150}, {"stat": "spectre_phase_chance", "value": 60}, {"stat": "spectre_inherit_ability_chance", "value": 60}, {"stat": "spectre_spell_power", "value": 50}]
+        },
+        "flavor": "The veil between worlds grows thin for those bound by spectral pacts."
+      },
+      {
+        "id": "golem_forge",
+        "name": "Golem Forge",
+        "pieces_required": 3,
+        "minion_types": ["golem"],
+        "bonuses": {
+          "2": [{"stat": "golem_elemental_damage", "value": 20}, {"stat": "golem_ability_cooldown", "value": -15}],
+          "3": [{"stat": "golem_elemental_damage", "value": 40}, {"stat": "golem_ability_cooldown", "value": -30}, {"stat": "golem_elemental_burst_radius", "value": 25}],
+          "5": [{"stat": "golem_elemental_damage", "value": 75}, {"stat": "golem_ability_cooldown", "value": -50}, {"stat": "golem_elemental_burst_radius", "value": 50}, {"stat": "player_elemental_resistance", "value": 30}]
+        },
+        "flavor": "From the forge of ancient smiths, golems are enhanced beyond their original purpose."
+      },
+      {
+        "id": "demon_pact",
+        "name": "Demon Pact",
+        "pieces_required": 3,
+        "minion_types": ["demon"],
+        "bonuses": {
+          "2": [{"stat": "demon_fire_damage", "value": 25}, {"stat": "demon_enrage_threshold", "value": -10}],
+          "3": [{"stat": "demon_fire_damage", "value": 50}, {"stat": "demon_enrage_threshold", "value": -25}, {"stat": "demon_fire_breath_damage", "value": 40}],
+          "5": [{"stat": "demon_fire_damage", "value": 100}, {"stat": "demon_enrage_threshold", "value": -40}, {"stat": "demon_fire_breath_damage", "value": 80}, {"stat": "demon_aura_damage", "value": 50}]
+        },
+        "flavor": "Pacts with demonic entities grant immense power at a terrible cost."
+      },
+      {
+        "id": "construct_mastery",
+        "name": "Construct Mastery",
+        "pieces_required": 3,
+        "minion_types": ["construct"],
+        "bonuses": {
+          "2": [{"stat": "construct_repair_amount", "value": 30}, {"stat": "construct_shield_wall_duration", "value": 20}],
+          "3": [{"stat": "construct_repair_amount", "value": 60}, {"stat": "construct_shield_wall_duration", "value": 40}, {"stat": "construct_self_replicate_chance", "value": 15}],
+          "5": [{"stat": "construct_repair_amount", "value": 100}, {"stat": "construct_shield_wall_duration", "value": 75}, {"stat": "construct_self_replicate_chance", "value": 35}, {"stat": "construct_overcharge_damage", "value": 50}]
+        },
+        "flavor": "Master craftspeople enhance their mechanical servants with perfected techniques."
+      },
+      {
+        "id": "spirit_circle",
+        "name": "Spirit Circle",
+        "pieces_required": 3,
+        "minion_types": ["spirit"],
+        "bonuses": {
+          "2": [{"stat": "spirit_buff_strength", "value": 20}, {"stat": "spirit_heal_effectiveness", "value": 25}],
+          "3": [{"stat": "spirit_buff_strength", "value": 40}, {"stat": "spirit_heal_effectiveness", "value": 50}, {"stat": "spirit_shield_ally_duration", "value": 30}],
+          "5": [{"stat": "spirit_buff_strength", "value": 75}, {"stat": "spirit_heal_effectiveness", "value": 100}, {"stat": "spirit_shield_ally_duration", "value": 60}, {"stat": "spirit_guardian_angel_cooldown", "value": -40}]
+        },
+        "flavor": "Ancient spirit binders discovered that spirits amplify each other's power when grouped."
+      },
+      {
+        "id": "beast_pack",
+        "name": "Beast Pack",
+        "pieces_required": 3,
+        "minion_types": ["beast"],
+        "bonuses": {
+          "2": [{"stat": "beast_pounce_damage", "value": 25}, {"stat": "beast_howl_effect", "value": 20}],
+          "3": [{"stat": "beast_pounce_damage", "value": 50}, {"stat": "beast_howl_effect", "value": 40}, {"stat": "beast_maul_crit_chance", "value": 15}],
+          "5": [{"stat": "beast_pounce_damage", "value": 100}, {"stat": "beast_howl_effect", "value": 75}, {"stat": "beast_maul_crit_chance", "value": 35}, {"stat": "beast_pack_leadership_radius", "value": 100}]
+        },
+        "flavor": "Wild beasts fight harder when part of a unified pack with a clear leader."
+      },
+      {
+        "id": "undead_unity",
+        "name": "Undead Unity",
+        "pieces_required": 5,
+        "minion_types": ["skeleton", "zombie", "spectre"],
+        "bonuses": {
+          "2": [{"stat": "undead_minion_life", "value": 15}, {"stat": "undead_minion_damage", "value": 10}],
+          "3": [{"stat": "undead_minion_life", "value": 30}, {"stat": "undead_minion_damage", "value": 20}, {"stat": "undead_resurrection_chance", "value": 10}],
+          "5": [{"stat": "undead_minion_life", "value": 60}, {"stat": "undead_minion_damage", "value": 40}, {"stat": "undead_resurrection_chance", "value": 25}, {"stat": "undead_aura_radius", "value": 50}]
+        },
+        "flavor": "All undead benefit from the presence of their undead kin, drawing strength from the gathered dead."
+      },
+      {
+        "id": "elemental_convergence",
+        "name": "Elemental Convergence",
+        "pieces_required": 4,
+        "minion_types": ["golem", "spectre", "spirit"],
+        "bonuses": {
+          "2": [{"stat": "elemental_resistance", "value": 20}, {"stat": "elemental_damage", "value": 15}],
+          "3": [{"stat": "elemental_resistance", "value": 40}, {"stat": "elemental_damage", "value": 30}, {"stat": "elemental_reaction_chance", "value": 20}],
+          "4": [{"stat": "elemental_resistance", "value": 75}, {"stat": "elemental_damage", "value": 60}, {"stat": "elemental_reaction_chance", "value": 45}, {"stat": "player_elemental_affinity", "value": 40}]
+        },
+        "flavor": "When elemental minions fight together, the very elements respond to their unity."
+      },
+      {
+        "id": "infernal_dominion",
+        "name": "Infernal Dominion",
+        "pieces_required": 5,
+        "minion_types": ["demon", "construct", "golem"],
+        "bonuses": {
+          "2": [{"stat": "infernal_armor", "value": 35}, {"stat": "infernal_damage", "value": 20}],
+          "3": [{"stat": "infernal_armor", "value": 70}, {"stat": "infernal_damage", "value": 40}, {"stat": "infernal_fire_damage_taken", "value": -15}],
+          "5": [{"stat": "infernal_armor", "value": 150}, {"stat": "infernal_damage", "value": 80}, {"stat": "infernal_fire_damage_taken", "value": -35}, {"stat": "infernal_overdrive_duration", "value": 50}]
+        },
+        "flavor": "Those who command infernal forces learn to channel hellfire itself as a weapon."
+      },
+      {
+        "id": "natural_order",
+        "name": "Natural Order",
+        "pieces_required": 4,
+        "minion_types": ["beast", "spirit", "golem"],
+        "bonuses": {
+          "2": [{"stat": "natural_life_regen", "value": 20}, {"stat": "natural_armor", "value": 15}],
+          "3": [{"stat": "natural_life_regen", "value": 40}, {"stat": "natural_armor", "value": 30}, {"stat": "natural_heal_from_kills", "value": 10}],
+          "4": [{"stat": "natural_life_regen", "value": 80}, {"stat": "natural_armor", "value": 60}, {"stat": "natural_heal_from_kills", "value": 25}, {"stat": "player_natural_affinity", "value": 50}]
+        },
+        "flavor": "Nature's servants grow stronger when their diverse forms work in harmony."
+      }
+    ]
+  },
+  "minion_groups": {
+    "skeleton_warrior": {
+      "name": "Skeleton Warrior",
+      "minion_ids": [],
+      "formation": "line",
+      "lead_minion": "skeleton_sword",
+      "support_minions": ["skeleton_archer", "skeleton_shield"],
+      "tactics": "aggressive",
+      "description": "A disciplined formation of skeletal warriors"
+    },
+    "zombie_tank": {
+      "name": "Zombie Tank",
+      "minion_ids": [],
+      "formation": "circle",
+      "lead_minion": "zombie_heavy",
+      "support_minions": ["zombie_regular", "zombie_regular"],
+      "tactics": "defensive",
+      "description": "An impenetrable wall of undead flesh"
+    },
+    "specter_assault": {
+      "name": "Specter Assault",
+      "minion_ids": [],
+      "formation": "vee",
+      "lead_minion": "spectre_mage",
+      "support_minions": ["spectre_ranger", "spectre_ranger"],
+      "tactics": "hit_and_run",
+      "description": "Ghostly assassins that strike from the shadows"
+    },
+    "golem_fortress": {
+      "name": "Golem Fortress",
+      "minion_ids": [],
+      "formation": "square",
+      "lead_minion": "golem_stone",
+      "support_minions": ["golem_flame", "golem_ice", "construct_repair"],
+      "tactics": "defensive",
+      "description": "An immobile defensive formation of elemental constructs"
+    },
+    "demon_swarm": {
+      "name": "Demon Swarm",
+      "minion_ids": [],
+      "formation": "flank",
+      "lead_minion": "demon_elite",
+      "support_minions": ["demon_regular", "demon_regular", "demon_regular"],
+      "tactics": "overwhelming",
+      "description": "A coordinated demonic assault force"
+    },
+    "spirit_healing": {
+      "name": "Spirit Healing Circle",
+      "minion_ids": [],
+      "formation": "circle",
+      "lead_minion": "spirit_healer",
+      "support_minions": ["spirit_buffer", "spirit_buffer"],
+      "tactics": "support",
+      "description": "A supportive formation focused on healing and buffs"
+    },
+    "beast_hunt": {
+      "name": "Beast Hunt Pack",
+      "minion_ids": [],
+      "formation": "loose",
+      "lead_minion": "beast_alpha",
+      "support_minions": ["beast_hunter", "beast_hunter"],
+      "tactics": "coordinated",
+      "description": "A hunting pack that coordinates attacks on weak targets"
+    },
+    "mixed_legion": {
+      "name": "Mixed Legion",
+      "minion_ids": [],
+      "formation": "adaptive",
+      "lead_minion": "golem_stone",
+      "support_minions": ["skeleton_warrior", "zombie_tank", "spirit_healer"],
+      "tactics": "adaptive",
+      "description": "A versatile formation mixing multiple minion types"
+    }
+  },
+  "minion_equipment_slots": {
+    "weapon": {
+      "slot_name": "Weapon",
+      "allowed_types": ["unarmed", "sword", "axe", "mace", "dagger", "claw", "staff", "spear", "bow", "shield"],
+      "default": "unarmed"
+    },
+    "armor": {
+      "slot_name": "Armor",
+      "allowed_types": ["unclothed", "light", "medium", "heavy", "shell", "ethereal", "barbed"],
+      "default": "light"
+    },
+    "accessory1": {
+      "slot_name": "Accessory",
+      "allowed_types": ["ring", "amulet", "belt"],
+      "default": null
+    },
+    "accessory2": {
+      "slot_name": "Accessory",
+      "allowed_types": ["ring", "amulet", "belt"],
+      "default": null
+    }
+  },
+  "minion_preset_templates": {
+    "skeleton_warrior_tank": {
+      "name": "Skeleton Warrior (Tank)",
+      "minion_type": "skeleton",
+      "armor_class": "heavy",
+      "weapon_type": "shield",
+      "skills": ["basic_attack", "shield_bash", "war_cry"],
+      "stat_focus": {"hp": 2, "armor": 2, "damage": 1},
+      "description": "A heavily armored skeleton warrior that protects allies"
+    },
+    "skeleton_warrior_dps": {
+      "name": "Skeleton Warrior (DPS)",
+      "minion_type": "skeleton",
+      "armor_class": "light",
+      "weapon_type": "sword",
+      "skills": ["basic_attack", "war_cry", "shield_bash"],
+      "stat_focus": {"damage": 3, "attack_speed": 2, "hp": 1},
+      "description": "A fast attacking skeleton that deals high damage"
+    },
+    "zombie_tank_slow": {
+      "name": "Zombie Tank (Slow)",
+      "minion_type": "zombie",
+      "armor_class": "heavy",
+      "weapon_type": "mace",
+      "skills": ["basic_attack", "slam", "taunt"],
+      "stat_focus": {"hp": 3, "armor": 2, "regen": 1},
+      "description": "An extremely tanky zombie that slows enemies"
+    },
+    "zombie_berserker": {
+      "name": "Zombie Berserker",
+      "minion_type": "zombie",
+      "armor_class": "medium",
+      "weapon_type": "axe",
+      "skills": ["basic_attack", "slam", "enrage"],
+      "stat_focus": {"damage": 2, "hp": 2, "attack_speed": 1},
+      "description": "A fast regenerating zombie with high damage output"
+    },
+    "spectre_assassin": {
+      "name": "Spectre Assassin",
+      "minion_type": "spectre",
+      "armor_class": "ethereal",
+      "weapon_type": "dagger",
+      "skills": ["basic_attack", "spell_cast", "phase_shift"],
+      "stat_focus": {"damage": 2, "evasion": 2, "attack_speed": 2},
+      "description": "A phasing spectre that evades attacks while dealing damage"
+    },
+    "spectre_mage": {
+      "name": "Spectre Mage",
+      "minion_type": "spectre",
+      "armor_class": "light",
+      "weapon_type": "staff",
+      "skills": ["spell_cast", "phase_shift", "buff_damage"],
+      "stat_focus": {"spell_power": 3, "evasion": 1, "hp": 2},
+      "description": "A magical spectre that casts spells and supports allies"
+    },
+    "golem_stonewall": {
+      "name": "Stone Golem (Wall)",
+      "minion_type": "golem",
+      "armor_class": "shell",
+      "weapon_type": "unarmed",
+      "skills": ["basic_attack", "elemental_burst", "taunt"],
+      "stat_focus": {"hp": 3, "armor": 3, "elemental_damage": 1},
+      "description": "An elemental golem that forms a defensive wall"
+    },
+    "golem_battlemage": {
+      "name": "Golem Battlemage",
+      "minion_type": "golem",
+      "armor_class": "medium",
+      "weapon_type": "staff",
+      "skills": ["elemental_burst", "immolate", "shield_wall"],
+      "stat_focus": {"elemental_damage": 3, "hp": 2, "cooldown": 1},
+      "description": "A golem that combines elemental attacks with defensive abilities"
+    },
+    "demon_inferno": {
+      "name": "Demon Inferno",
+      "minion_type": "demon",
+      "armor_class": "barbed",
+      "weapon_type": "claw",
+      "skills": ["basic_attack", "fire_breath", "enrage"],
+      "stat_focus": {"fire_damage": 3, "damage": 2, "attack_speed": 1},
+      "description": "A demon wreathed in flames that burns enemies"
+    },
+    "demon_leaper": {
+      "name": "Demon Leaper",
+      "minion_type": "demon",
+      "armor_class": "light",
+      "weapon_type": "axe",
+      "skills": ["basic_attack", "leap", "fire_breath"],
+      "stat_focus": {"damage": 2, "attack_speed": 2, "hp": 2},
+      "description": "A mobile demon that leaps into battle"
+    },
+    "construct_repair": {
+      "name": "Construct (Repair)",
+      "minion_type": "construct",
+      "armor_class": "heavy",
+      "weapon_type": "mace",
+      "skills": ["basic_attack", "repair", "shield_wall"],
+      "stat_focus": {"hp": 2, "repair_power": 3, "armor": 1},
+      "description": "A construct focused on repairing and protecting allies"
+    },
+    "construct_overdrive": {
+      "name": "Construct (Overdrive)",
+      "minion_type": "construct",
+      "armor_class": "medium",
+      "weapon_type": "spear",
+      "skills": ["basic_attack", "overcharge", "repair"],
+      "stat_focus": {"damage": 2, "attack_speed": 2, "cooldown": 2},
+      "description": "A construct that overcharges allies for burst damage"
+    },
+    "spirit_healer": {
+      "name": "Spirit Healer",
+      "minion_type": "spirit",
+      "armor_class": "ethereal",
+      "weapon_type": "staff",
+      "skills": ["heal", "shield_ally", "buff_speed"],
+      "stat_focus": {"heal_power": 3, "buff_strength": 2, "evasion": 1},
+      "description": "A spirit dedicated to healing and protecting allies"
+    },
+    "spirit_buffer": {
+      "name": "Spirit Buffer",
+      "minion_type": "spirit",
+      "armor_class": "light",
+      "weapon_type": "staff",
+      "skills": ["buff_damage", "buff_speed", "heal"],
+      "stat_focus": {"buff_strength": 3, "cooldown": 2, "heal_power": 1},
+      "description": "A spirit that buffs allies with increased damage and speed"
+    },
+    "beast_alpha": {
+      "name": "Beast Alpha",
+      "minion_type": "beast",
+      "armor_class": "barbed",
+      "weapon_type": "claw",
+      "skills": ["basic_attack", "howl", "maul"],
+      "stat_focus": {"damage": 2, "hp": 2, "attack_speed": 2},
+      "description": "The leader of a beast pack that howls to inspire allies"
+    },
+    "beast_hunter": {
+      "name": "Beast Hunter",
+      "minion_type": "beast",
+      "armor_class": "light",
+      "weapon_type": "claw",
+      "skills": ["basic_attack", "pounce", "howl"],
+      "stat_focus": {"damage": 3, "attack_speed": 2, "hp": 1},
+      "description": "A hunting beast that targets weak enemies"
+    }
+  },
+  "minion_stat_scaling": {
+    "base_hp_by_type": {
+      "skeleton": 50,
+      "zombie": 100,
+      "spectre": 40,
+      "golem": 200,
+      "demon": 80,
+      "construct": 150,
+      "spirit": 30,
+      "beast": 70
+    },
+    "base_damage_by_type": {
+      "skeleton": 10,
+      "zombie": 8,
+      "spectre": 15,
+      "golem": 20,
+      "demon": 25,
+      "construct": 15,
+      "spirit": 12,
+      "beast": 18
+    },
+    "level_scaling_rate": 0.12,
+    "quadratic_scaling_factor": 0.015,
+    "accuracy_scaling_per_level": 0.03,
+    "attack_speed_scaling_per_level": 0.005
+  },
+  "minion_ai_behaviors": {
+    "aggressive": {
+      "name": "Aggressive",
+      "engage_range": 10,
+      "prefer_target": "lowest_hp",
+      "use_abilities": true,
+      "retreat_threshold": 0.0
+    },
+    "defensive": {
+      "name": "Defensive",
+      "engage_range": 5,
+      "prefer_target": "nearest",
+      "use_abilities": true,
+      "retreat_threshold": 0.3
+    },
+    "protective": {
+      "name": "Protective",
+      "engage_range": 8,
+      "prefer_target": "owner_target",
+      "use_abilities": true,
+      "retreat_threshold": 0.5
+    },
+    "support": {
+      "name": "Support",
+      "engage_range": 12,
+      "prefer_target": "none",
+      "use_abilities": true,
+      "retreat_threshold": 0.2
+    },
+    "skittish": {
+      "name": "Skittish",
+      "engage_range": 6,
+      "prefer_target": "nearest",
+      "use_abilities": false,
+      "retreat_threshold": 0.6
+    }
+  }
+}

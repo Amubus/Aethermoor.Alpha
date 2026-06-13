@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Void Zone Monster Definitions",
+  "zone_id": "the_void",
+  "zone_name": "The Void",
+  "spawn_groups": [
+    {"group_id": "void_edge", "monsters": [{"monster_id": "void_walker", "weight": 35, "min_count": 1, "max_count": 2}, {"monster_id": "void_echo", "weight": 30, "min_count": 1, "max_count": 2}], "spawn_rate": 35, "max_groups": 7},
+    {"group_id": "void_deep", "monsters": [{"monster_id": "void_horror", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "void_colossus", "weight": 15, "min_count": 1, "max_count": 1}, {"monster_id": "void_walker", "weight": 25, "min_count": 1, "max_count": 2}], "spawn_rate": 50, "max_groups": 5},
+    {"group_id": "void_boss", "monsters": [{"monster_id": "void_nihil", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "void_rift", "damage": 25, "interval": 2, "zones": ["rift_zones"]}, {"type": "reality_decay", "effect": "all_resistances", "value": -10, "zones": ["all"]}],
+  "special_behaviors": {"void_walker": "phase_shift_on_hit", "void_echo": "mimic_last_player_skill", "void_nihil": "erase_mechanic"}
+}

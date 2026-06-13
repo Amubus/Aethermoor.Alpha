@@ -1,0 +1,731 @@
+{
+  "crafting_recipes": [
+    {
+      "id": "recipe_iron_weapon",
+      "name": "Iron Weapon Forging",
+      "type": "Basic",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 1,
+      "input_items": [
+        { "item_id": "ore_iron", "quantity": 3 },
+        { "item_id": "wood_plank", "quantity": 2 }
+      ],
+      "output": { "item_id": "sword_1h_iron", "quantity": 1, "quality": "normal" },
+      "success_rate": 100,
+      "crafting_station": "anvil",
+      "lore": "Basic weapon forging technique taught by the Crafters Guild"
+    },
+    {
+      "id": "recipe_transmute_item",
+      "name": "Essence of Ambition",
+      "type": "Transmutation",
+      "faction_origin": "Circle of Magi",
+      "level_requirement": 1,
+      "input_items": [
+        { "item_id": "item_normal", "quantity": 1 },
+        { "item_id": "essence_of_ambition", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_magic", "quantity": 1, "quality": "magic" },
+      "success_rate": 100,
+      "crafting_station": "transmutation_circle",
+      "lore": "The Circle's basic transmutation creates magic items from common materials"
+    },
+    {
+      "id": "recipe_augment_item",
+      "name": "Rune of Enhancement",
+      "type": "Enchantment",
+      "faction_origin": "Elders of the Void",
+      "level_requirement": 10,
+      "input_items": [
+        { "item_id": "item_magic", "quantity": 1 },
+        { "item_id": "rune_of_enhancement", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_magic", "quantity": 1, "add_modifier": true },
+      "success_rate": 60,
+      "crafting_station": "void_altar",
+      "lore": "Void scripts from the Elders can enhance magical properties"
+    },
+    {
+      "id": "recipe_regal_upgrade",
+      "name": "Seal of Nobility",
+      "type": "Noble Upgrade",
+      "faction_origin": "Order of the Solar",
+      "level_requirement": 20,
+      "input_items": [
+        { "item_id": "item_magic", "quantity": 1 },
+        { "item_id": "seal_of_nobility", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rare", "quantity": 1, "quality": "rare" },
+      "success_rate": 100,
+      "crafting_station": "holy_altar",
+      "lore": "The Order's blessed seal elevates items to rare nobility"
+    },
+    {
+      "id": "recipe_chaos_reroll",
+      "name": "Orb of Entropy",
+      "type": "Entropy",
+      "faction_origin": "Elders of the Void",
+      "level_requirement": 30,
+      "input_items": [
+        { "item_id": "item_rare", "quantity": 1 },
+        { "item_id": "orb_of_entropy", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rare", "quantity": 1, "reroll_all_mods": true },
+      "success_rate": 100,
+      "crafting_station": "void_gateway",
+      "lore": "Chaos from the Void Nexus rerolls all properties - dangerous but powerful"
+    },
+    {
+      "id": "recipe_add_socket",
+      "name": "Jeweler's Tears",
+      "type": "Socket",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 15,
+      "input_items": [
+        { "item_id": "item_equippable", "quantity": 1 },
+        { "item_id": "jewelers_tears", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_equippable", "quantity": 1, "add_socket": true },
+      "success_rate": 50,
+      "crafting_station": "jeweler_bench",
+      "lore": "Master jewelers' tears open new socket possibilities"
+    },
+    {
+      "id": "recipe_link_sockets",
+      "name": "Chain of Unity",
+      "type": "Socket Linking",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 20,
+      "input_items": [
+        { "item_id": "item_multi_socket", "quantity": 1 },
+        { "item_id": "chain_of_unity", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_multi_socket", "quantity": 1, "link_sockets": true },
+      "success_rate": 45,
+      "crafting_station": "jeweler_bench",
+      "lore": "The Guild's chain links sockets for combo gem effects"
+    },
+    {
+      "id": "recipe_reroll_sockets",
+      "name": "Gembinder's Will",
+      "type": "Socket Modification",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 18,
+      "input_items": [
+        { "item_id": "item_socketed", "quantity": 1 },
+        { "item_id": "gembinders_will", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_socketed", "quantity": 1, "reroll_sockets": true },
+      "success_rate": 100,
+      "crafting_station": "jeweler_bench",
+      "lore": "The legendary Gembinder's will controls socket destiny"
+    },
+    {
+      "id": "recipe_scour",
+      "name": "Dust of Cleansing",
+      "type": "Cleansing",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 5,
+      "input_items": [
+        { "item_id": "item_magic_rare", "quantity": 1 },
+        { "item_id": "dust_of_cleansing", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_normal", "quantity": 1, "remove_all_mods": true },
+      "success_rate": 100,
+      "crafting_station": "cleaning_station",
+      "lore": "Sacred dust from Roman ruins cleanses all magical properties"
+    },
+    {
+      "id": "recipe_annul",
+      "name": "Blade of Truth",
+      "type": "Affix Removal",
+      "faction_origin": "Covenant of Shadows",
+      "level_requirement": 25,
+      "input_items": [
+        { "item_id": "item_magic_rare", "quantity": 1 },
+        { "item_id": "blade_of_truth", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_modified", "quantity": 1, "remove_random_affix": true },
+      "success_rate": 75,
+      "crafting_station": "shadow_forge",
+      "lore": "The Covenant's shadow blade cuts away single properties"
+    },
+    {
+      "id": "recipe_gem_quality",
+      "name": "Crystal of Refinement",
+      "type": "Gem Enhancement",
+      "faction_origin": "Circle of Magi",
+      "level_requirement": 5,
+      "input_items": [
+        { "item_id": "skill_gem", "quantity": 1 },
+        { "item_id": "crystal_of_refinement", "quantity": 1 }
+      ],
+      "output": { "item_id": "skill_gem", "quantity": 1, "improve_quality": true },
+      "success_rate": 80,
+      "crafting_station": "gem_cutting_station",
+      "lore": "The Circle's crystal perfects gem inner magic"
+    },
+    {
+      "id": "recipe_corrupt",
+      "name": "Blood of Moloch",
+      "type": "Corruption",
+      "faction_origin": "Infernal Abyss",
+      "level_requirement": 40,
+      "input_items": [
+        { "item_id": "item_rare", "quantity": 1 },
+        { "item_id": "blood_of_moloch", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_corrupted", "quantity": 1 },
+      "success_rate": 20,
+      "crafting_station": "corruption_altar",
+      "possible_outcomes": [
+        { "outcome": "corrupted_power", "chance": 10, "description": "Item gains powerful corruption bonuses" },
+        { "outcome": "corrupted_normal", "chance": 60, "description": "Item becomes corrupted but unchanged" },
+        { "outcome": "corrupted_destroyed", "chance": 30, "description": "Item is destroyed by Moloch's power" }
+      ],
+      "lore": "Blood from Moloch's throne corrupts items with unpredictable results"
+    },
+    {
+      "id": "recipe_reroll_implicit",
+      "name": "Light of Solarius",
+      "type": "Implicit Reroll",
+      "faction_origin": "Sacred Light",
+      "level_requirement": 45,
+      "input_items": [
+        { "item_id": "item_rare", "quantity": 1 },
+        { "item_id": "light_of_solarius", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rerolled", "quantity": 1, "reroll_implicit": true },
+      "success_rate": 100,
+      "crafting_station": "divine_shrine",
+      "lore": "Solarius's pure light rerolls inherent item properties"
+    },
+    {
+      "id": "recipe_quality_craft",
+      "name": "Refractor of Quality",
+      "type": "Quality Enhancement",
+      "faction_origin": "Crafters Guild",
+      "level_requirement": 15,
+      "input_items": [
+        { "item_id": "weapon_or_armor", "quantity": 1 },
+        { "item_id": "refractor_of_quality", "quantity": 1 }
+      ],
+      "output": { "item_id": "weapon_or_armor", "quantity": 1, "improve_quality": true },
+      "success_rate": 70,
+      "crafting_station": "crafting_bench",
+      "lore": "The Guild's prism refracts quality into weapons and armor"
+    },
+    {
+      "id": "recipe_divine_roll",
+      "name": "Divine Orb",
+      "type": "Divine Reroll",
+      "faction_origin": "Sacred Light",
+      "level_requirement": 50,
+      "input_items": [
+        { "item_id": "item_rare", "quantity": 1 },
+        { "item_id": "divine_orb", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rare", "quantity": 1, "reroll_mod_values": true },
+      "success_rate": 100,
+      "crafting_station": "divine_shrine",
+      "lore": "Solarius's light rerolls modifier values with heavenly precision"
+    },
+    {
+      "id": "recipe_elder_craft",
+      "name": "Essence of Azathul",
+      "type": "Elder Creation",
+      "faction_origin": "Deep Undercity",
+      "level_requirement": 60,
+      "input_items": [
+        { "item_id": "base_item_elite", "quantity": 1 },
+        { "item_id": "essence_of_azathul", "quantity": 1 },
+        { "item_id": "fossil_primordial", "quantity": 2 }
+      ],
+      "output": { "item_id": "item_elder", "quantity": 1, "quality": "unique" },
+      "success_rate": 15,
+      "crafting_station": "ancient_altar",
+      "requirements": { "skill_level": 50 },
+      "lore": "Essence from the Architect of Ages creates Elder items with cosmic power"
+    },
+    {
+      "id": "recipe_shaper_craft",
+      "name": "Will of the Ancients",
+      "type": "Shaper Creation",
+      "faction_origin": "Deep Undercity",
+      "level_requirement": 60,
+      "input_items": [
+        { "item_id": "base_item_elite", "quantity": 1 },
+        { "item_id": "will_of_the_ancients", "quantity": 1 },
+        { "item_id": "crystal_quartz", "quantity": 3 }
+      ],
+      "output": { "item_id": "item_shaper", "quantity": 1, "quality": "unique" },
+      "success_rate": 15,
+      "crafting_station": "sphinx_altar",
+      "requirements": { "skill_level": 50 },
+      "lore": "The Elder Sphinx's will creates Shaper items with reality-bending properties"
+    },
+    {
+      "id": "recipe_alchemy_transmute",
+      "name": "Orb of Alchemy",
+      "type": "Alchemical Transmutation",
+      "faction_origin": "Druids of the Grove",
+      "level_requirement": 25,
+      "input_items": [
+        { "item_id": "item_normal", "quantity": 1 },
+        { "item_id": "orb_of_alchemy", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rare", "quantity": 1, "quality": "rare" },
+      "success_rate": 100,
+      "crafting_station": "alchemy_table",
+      "lore": "Druidic alchemy transmutes item essence into rare forms"
+    },
+    {
+      "id": "recipe_map_modifier",
+      "name": "Cartographer's Compass",
+      "type": "Map Enhancement",
+      "faction_origin": "Merchants Union",
+      "level_requirement": 35,
+      "input_items": [
+        { "item_id": "zone_map", "quantity": 1 },
+        { "item_id": "cartographers_compass", "quantity": 1 }
+      ],
+      "output": { "item_id": "zone_map_enhanced", "quantity": 1, "add_modifier": true },
+      "success_rate": 100,
+      "crafting_station": "cartography_table",
+      "lore": "The Union's compass reveals hidden map properties"
+    },
+    {
+      "id": "recipe_accessory_quality",
+      "name": "Druid's Oil",
+      "type": "Accessory Enhancement",
+      "faction_origin": "Druids of the Grove",
+      "level_requirement": 30,
+      "input_items": [
+        { "item_id": "accessory", "quantity": 1 },
+        { "item_id": "druids_oil", "quantity": 1 }
+      ],
+      "output": { "item_id": "accessory", "quantity": 1, "improve_quality": true },
+      "success_rate": 70,
+      "crafting_station": "nature_shrine",
+      "lore": "Nature's blessing from the Druids improves accessories"
+    },
+    {
+      "id": "recipe_enchant_item",
+      "name": "Seer's Essence",
+      "type": "Enchantment",
+      "faction_origin": "Shaman",
+      "level_requirement": 35,
+      "input_items": [
+        { "item_id": "equipment_item", "quantity": 1 },
+        { "item_id": "seers_essence", "quantity": 1 }
+      ],
+      "output": { "item_id": "equipment_item", "quantity": 1, "add_enchantment": true },
+      "success_rate": 35,
+      "crafting_station": "seer_tent",
+      "lore": "Shamanic visions from the spirit world add prophetic enchantments"
+    },
+    {
+      "id": "recipe_exalted_add",
+      "name": "Divine Spark",
+      "type": "Rare Enhancement",
+      "faction_origin": "Celestial Realm",
+      "level_requirement": 55,
+      "input_items": [
+        { "item_id": "item_rare", "quantity": 1 },
+        { "item_id": "divine_spark", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_rare", "quantity": 1, "add_modifier": true },
+      "success_rate": 100,
+      "crafting_station": "celestial_portal",
+      "lore": "Fragments of Seraphiel's light add new properties to rare items"
+    },
+    {
+      "id": "recipe_fossil_craft",
+      "name": "Fossil Socket Crafting",
+      "type": "Fossil Modification",
+      "faction_origin": "Deep Undercity",
+      "level_requirement": 35,
+      "input_items": [
+        { "item_id": "base_item", "quantity": 1 },
+        { "item_id": "fossil_type", "quantity": 1 },
+        { "item_id": "resonator_socketed", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_fossil_crafted", "quantity": 1 },
+      "success_rate": 70,
+      "crafting_station": "fossil_press",
+      "mod_restrictions": ["fossil_dependent"],
+      "lore": "Ancient fossils from the undercity modify item properties"
+    },
+    {
+      "id": "recipe_essence_craft",
+      "name": "Elemental Essence Crafting",
+      "type": "Essence Infusion",
+      "faction_origin": "Infernal Abyss / Frozen Necropolis",
+      "level_requirement": 30,
+      "input_items": [
+        { "item_id": "base_item", "quantity": 1 },
+        { "item_id": "elemental_essence", "quantity": 1 }
+      ],
+      "output": { "item_id": "item_essence_crafted", "quantity": 1, "guaranteed_elemental_prefix": true },
+      "success_rate": 100,
+      "crafting_station": "essence_stand",
+      "lore": "Concentrated elemental essences guarantee specific properties"
+    }
+  ],
+  "crafting_stations": [
+    {
+      "id": "anvil",
+      "name": "Iron Anvil",
+      "faction_origin": "Crafters Guild / Iron Fortress",
+      "level": 1,
+      "available_recipes": ["recipe_iron_weapon"],
+      "lore": "A heavy iron anvil from the Iron Fortress forges"
+    },
+    {
+      "id": "transmutation_circle",
+      "name": "Transmutation Circle",
+      "faction_origin": "Circle of Magi",
+      "level": 1,
+      "available_recipes": ["recipe_transmute_item"],
+      "lore": "A magical circle inscribed with transmutation runes"
+    },
+    {
+      "id": "void_altar",
+      "name": "Void Altar",
+      "faction_origin": "Elders of the Void",
+      "level": 10,
+      "available_recipes": ["recipe_augment_item"],
+      "lore": "An altar channeling Void energy for item enhancement"
+    },
+    {
+      "id": "holy_altar",
+      "name": "Holy Altar",
+      "faction_origin": "Order of the Solar",
+      "level": 20,
+      "available_recipes": ["recipe_regal_upgrade"],
+      "lore": "A blessed altar radiating holy light"
+    },
+    {
+      "id": "void_gateway",
+      "name": "Void Gateway",
+      "faction_origin": "Elders of the Void",
+      "level": 30,
+      "available_recipes": ["recipe_chaos_reroll"],
+      "lore": "A portal to the Void Nexus for entropy crafting"
+    },
+    {
+      "id": "jeweler_bench",
+      "name": "Jeweler's Bench",
+      "faction_origin": "Crafters Guild",
+      "level": 15,
+      "available_recipes": ["recipe_add_socket", "recipe_link_sockets", "recipe_reroll_sockets"],
+      "lore": "A specialized bench for socket manipulation"
+    },
+    {
+      "id": "cleaning_station",
+      "name": "Cleansing Station",
+      "faction_origin": "Crafters Guild",
+      "level": 5,
+      "available_recipes": ["recipe_scour"],
+      "lore": "A station for removing all item modifications"
+    },
+    {
+      "id": "shadow_forge",
+      "name": "Shadow Forge",
+      "faction_origin": "Covenant of Shadows",
+      "level": 25,
+      "available_recipes": ["recipe_annul"],
+      "lore": "A forge in darkness for precise modifications"
+    },
+    {
+      "id": "gem_cutting_station",
+      "name": "Gem Cutting Station",
+      "faction_origin": "Circle of Magi",
+      "level": 5,
+      "available_recipes": ["recipe_gem_quality"],
+      "lore": "A precision station for gem enhancement"
+    },
+    {
+      "id": "corruption_altar",
+      "name": "Corruption Altar",
+      "faction_origin": "Infernal Abyss",
+      "level": 40,
+      "available_recipes": ["recipe_corrupt"],
+      "lore": "An altar to Moloch for dangerous corruption"
+    },
+    {
+      "id": "divine_shrine",
+      "name": "Divine Shrine",
+      "faction_origin": "Sacred Light",
+      "level": 45,
+      "available_recipes": ["recipe_reroll_implicit", "recipe_divine_roll"],
+      "lore": "A shrine to Solarius for divine modifications"
+    },
+    {
+      "id": "crafting_bench",
+      "name": "Crafting Bench",
+      "faction_origin": "Crafters Guild",
+      "level": 15,
+      "available_recipes": ["recipe_quality_craft"],
+      "lore": "A general crafting station for quality improvements"
+    },
+    {
+      "id": "ancient_altar",
+      "name": "Ancient Altar",
+      "faction_origin": "Deep Undercity",
+      "level": 60,
+      "available_recipes": ["recipe_elder_craft"],
+      "lore": "An altar to Azathul for cosmic item creation"
+    },
+    {
+      "id": "sphinx_altar",
+      "name": "Sphinx Altar",
+      "faction_origin": "Deep Undercity",
+      "level": 60,
+      "available_recipes": ["recipe_shaper_craft"],
+      "lore": "An altar to the Elder Sphinx for reality-bending items"
+    },
+    {
+      "id": "alchemy_table",
+      "name": "Alchemy Table",
+      "faction_origin": "Druids of the Grove",
+      "level": 25,
+      "available_recipes": ["recipe_alchemy_transmute"],
+      "lore": "A table for druidic alchemical transmutations"
+    },
+    {
+      "id": "cartography_table",
+      "name": "Cartography Table",
+      "faction_origin": "Merchants Union",
+      "level": 35,
+      "available_recipes": ["recipe_map_modifier"],
+      "lore": "A table for map enhancement by cartographers"
+    },
+    {
+      "id": "nature_shrine",
+      "name": "Nature Shrine",
+      "faction_origin": "Druids of the Grove",
+      "level": 30,
+      "available_recipes": ["recipe_accessory_quality"],
+      "lore": "A shrine blessed by nature for accessory enhancement"
+    },
+    {
+      "id": "seer_tent",
+      "name": "Seer's Tent",
+      "faction_origin": "Shaman",
+      "level": 35,
+      "available_recipes": ["recipe_enchant_item"],
+      "lore": "A tent where shamans receive prophetic visions"
+    },
+    {
+      "id": "celestial_portal",
+      "name": "Celestial Portal",
+      "faction_origin": "Celestial Realm",
+      "level": 55,
+      "available_recipes": ["recipe_exalted_add"],
+      "lore": "A portal channeling Seraphiel's divine light"
+    },
+    {
+      "id": "fossil_press",
+      "name": "Fossil Press",
+      "faction_origin": "Deep Undercity",
+      "level": 35,
+      "available_recipes": ["recipe_fossil_craft"],
+      "lore": "A press for embedding fossil properties into items"
+    },
+    {
+      "id": "essence_stand",
+      "name": "Essence Stand",
+      "faction_origin": "Infernal Abyss / Frozen Necropolis",
+      "level": 30,
+      "available_recipes": ["recipe_essence_craft"],
+      "lore": "A stand for infusing elemental essences"
+    }
+  ],
+  "crafting_materials": [
+    { "id": "ore_iron", "name": "Iron Ore", "tier": 1, "source": "mining", "faction_origin": "Crafters Guild", "zone": "Fallen Empire" },
+    { "id": "ore_copper", "name": "Copper Ore", "tier": 1, "source": "mining", "faction_origin": "Crafters Guild", "zone": "Fallen Empire" },
+    { "id": "ore_silver", "name": "Silver Ore", "tier": 2, "source": "mining", "faction_origin": "Crafters Guild", "zone": "Frozen Necropolis" },
+    { "id": "ore_gold", "name": "Gold Ore", "tier": 3, "source": "mining", "faction_origin": "Merchants Union", "zone": "Sunken Cathedral" },
+    { "id": "ore_mithril", "name": "Mithril Ore", "tier": 4, "source": "mining", "faction_origin": "Crafters Guild", "zone": "Deep Undercity" },
+    { "id": "ore_adamantite", "name": "Adamantite Ore", "tier": 5, "source": "mining", "faction_origin": "Iron Fortress", "zone": "Iron Fortress" },
+    { "id": "ore_void", "name": "Void Ore", "tier": 6, "source": "mining", "faction_origin": "Elders of the Void", "zone": "Void Nexus" },
+    { "id": "wood_plank", "name": "Wooden Plank", "tier": 1, "source": "woodcutting", "faction_origin": "Crafters Guild", "zone": "Fallen Empire" },
+    { "id": "wood_oak", "name": "Oak Wood", "tier": 2, "source": "woodcutting", "faction_origin": "Druids of the Grove", "zone": "Blighted Wilds" },
+    { "id": "wood_ebony", "name": "Ebony Wood", "tier": 3, "source": "woodcutting", "faction_origin": "Elders of the Void", "zone": "Deep Undercity" },
+    { "id": "leather_common", "name": "Common Leather", "tier": 1, "source": "skinning", "faction_origin": "Crafters Guild", "zone": "Fallen Empire" },
+    { "id": "leather_rugged", "name": "Rugged Leather", "tier": 2, "source": "skinning", "faction_origin": "Druids of the Grove", "zone": "Frozen Necropolis" },
+    { "id": "leather_dragon", "name": "Dragon Leather", "tier": 5, "source": "skinning", "faction_origin": "Druids of the Grove", "zone": "Infernal Abyss" },
+    { "id": "cloth_linen", "name": "Linen Cloth", "tier": 1, "source": "tailoring", "faction_origin": "Crafters Guild", "zone": "Fallen Empire" },
+    { "id": "cloth_silk", "name": "Silk Cloth", "tier": 3, "source": "tailoring", "faction_origin": "Merchants Union", "zone": "Sunken Cathedral" },
+    { "id": "cloth_celestial", "name": "Celestial Silk", "tier": 5, "source": "tailoring", "faction_origin": "Celestial Realm", "zone": "Celestial Realm" },
+    { "id": "herb_common", "name": "Common Herb", "tier": 1, "source": "herbalism", "faction_origin": "Druids of the Grove", "zone": "Fallen Empire" },
+    { "id": "herb_rare", "name": "Rare Herb", "tier": 3, "source": "herbalism", "faction_origin": "Druids of the Grove", "zone": "Blighted Wilds" },
+    { "id": "herb_blight", "name": "Blight Herb", "tier": 4, "source": "herbalism", "faction_origin": "Druids of the Grove", "zone": "Blighted Wilds" },
+    { "id": "crystal_quartz", "name": "Quartz Crystal", "tier": 2, "source": "mining", "faction_origin": "Crafters Guild", "zone": "Deep Undercity" },
+    { "id": "crystal_ruby", "name": "Ruby Crystal", "tier": 4, "source": "mining", "faction_origin": "Infernal Abyss", "zone": "Infernal Abyss" },
+    { "id": "crystal_diamond", "name": "Diamond Crystal", "tier": 5, "source": "mining", "faction_origin": "Celestial Realm", "zone": "Celestial Realm" },
+    { "id": "crystal_void", "name": "Void Crystal", "tier": 6, "source": "mining", "faction_origin": "Elders of the Void", "zone": "Void Nexus" },
+    { "id": "bone_common", "name": "Common Bone", "tier": 1, "source": "monster_drop", "faction_origin": "Elders of the Void", "zone": "Fallen Empire" },
+    { "id": "bone_elite", "name": "Elite Bone", "tier": 3, "source": "monster_drop", "faction_origin": "Frozen Necropolis", "zone": "Frozen Necropolis" },
+    { "id": "bone_dragon", "name": "Dragon Bone", "tier": 5, "source": "monster_drop", "faction_origin": "Infernal Abyss", "zone": "Infernal Abyss" },
+    { "id": "scale_dragon", "name": "Dragon Scale", "tier": 5, "source": "boss_drop", "faction_origin": "Infernal Abyss", "zone": "Infernal Abyss" },
+    { "id": "scale_void", "name": "Void Scale", "tier": 6, "source": "boss_drop", "faction_origin": "Void Nexus", "zone": "Void Nexus" },
+    { "id": "essence_fire", "name": "Moloch's Ember", "tier": 4, "source": "essences", "faction_origin": "Infernal Abyss", "zone": "Infernal Abyss", "element": "fire" },
+    { "id": "essence_cold", "name": "Ymir's Chill", "tier": 4, "source": "essences", "faction_origin": "Frozen Necropolis", "zone": "Frozen Necropolis", "element": "cold" },
+    { "id": "essence_lightning", "name": "Thor's Fury", "tier": 4, "source": "essences", "faction_origin": "Frozen Necropolis", "zone": "Frozen Necropolis", "element": "lightning" },
+    { "id": "essence_chaos", "name": "Nyarlathotep's Whisper", "tier": 5, "source": "essences", "faction_origin": "Void Nexus", "zone": "Void Nexus", "element": "chaos" },
+    { "id": "fossil_primordial", "name": "Cosmic Shard", "tier": 4, "source": "delve", "faction_origin": "Deep Undercity", "zone": "Deep Undercity", "effect": "minion_mods" },
+    { "id": "fossil_serrated", "name": "Razorback Claw", "tier": 4, "source": "delve", "faction_origin": "Blighted Wilds", "zone": "Blighted Wilds", "effect": "attack_mods" },
+    { "id": "fossil_jagged", "name": "Bone Shard", "tier": 4, "source": "delve", "faction_origin": "Frozen Necropolis", "zone": "Frozen Necropolis", "effect": "no_caster_mods" },
+    { "id": "fossil_pristine", "name": "Crystal Formation", "tier": 4, "source": "delve", "faction_origin": "Deep Undercity", "zone": "Deep Undercity", "effect": "no_defensive_mods" },
+    { "id": "resonator_socketed", "name": "Socketed Resonator", "tier": 3, "source": "crafting", "faction_origin": "Crafters Guild", "zone": "Deep Undercity" },
+    { "id": "soul_gem", "name": "Soul Gem", "tier": 4, "source": "monster_drop", "faction_origin": "Elders of the Void", "zone": "Sunken Cathedral" },
+    { "id": "holy_relic", "name": "Holy Relic", "tier": 4, "source": "boss_drop", "faction_origin": "Order of the Solar", "zone": "Sunken Cathedral" },
+    { "id": "demon_heart", "name": "Demon Heart", "tier": 5, "source": "boss_drop", "faction_origin": "Infernal Abyss", "zone": "Infernal Abyss" },
+    { "id": "angel_feather", "name": "Angel Feather", "tier": 5, "source": "boss_drop", "faction_origin": "Celestial Realm", "zone": "Celestial Realm" }
+  ],
+  "currency_items_reference": [
+    { "id": "dust_of_cleansing", "faction_origin": "Crafters Guild", "function": "remove_all_mods" },
+    { "id": "essence_of_ambition", "faction_origin": "Circle of Magi", "function": "upgrade_to_magic" },
+    { "id": "rune_of_enhancement", "faction_origin": "Elders of the Void", "function": "add_mod_magic" },
+    { "id": "arcane_imprint", "faction_origin": "Circle of Magi", "function": "add_random_mod" },
+    { "id": "seal_of_nobility", "faction_origin": "Order of the Solar", "function": "upgrade_to_rare" },
+    { "id": "orb_of_entropy", "faction_origin": "Elders of the Void", "function": "reroll_rare" },
+    { "id": "divine_spark", "faction_origin": "Celestial Realm", "function": "add_mod_rare" },
+    { "id": "crown_jewels_echo", "faction_origin": "Order of the Solar", "function": "upgrade_to_rare_guaranteed" },
+    { "id": "blade_of_truth", "faction_origin": "Covenant of Shadows", "function": "remove_random_mod" },
+    { "id": "chain_of_unity", "faction_origin": "Crafters Guild", "function": "link_sockets" },
+    { "id": "jewelers_tears", "faction_origin": "Crafters Guild", "function": "add_socket" },
+    { "id": "gembinders_will", "faction_origin": "Crafters Guild", "function": "reroll_sockets" },
+    { "id": "crystal_of_refinement", "faction_origin": "Circle of Magi", "function": "upgrade_gem_quality" },
+    { "id": "blood_of_moloch", "faction_origin": "Infernal Abyss", "function": "corrupt" },
+    { "id": "light_of_solarius", "faction_origin": "Sacred Light", "function": "reroll_implicit" },
+    { "id": "refractor_of_quality", "faction_origin": "Crafters Guild", "function": "improve_quality" },
+    { "id": "essence_of_azathul", "faction_origin": "Deep Undercity", "function": "create_elder_item" },
+    { "id": "will_of_the_ancients", "faction_origin": "Deep Undercity", "function": "create_shaper_item" },
+    { "id": "cartographers_compass", "faction_origin": "Merchants Union", "function": "add_map_mod" },
+    { "id": "druids_oil", "faction_origin": "Druids of the Grove", "function": "improve_accessory_quality" },
+    { "id": "seers_essence", "faction_origin": "Shaman", "function": "add_enchantment" },
+    { "id": "orb_of_alchemy", "faction_origin": "Druids of the Grove", "function": "upgrade_to_rare_random" },
+    { "id": "mirror_of_kalandra", "faction_origin": "Celestial Realm", "function": "duplicate_item" },
+    { "id": "divine_orb", "faction_origin": "Sacred Light", "function": "reroll_mod_values" }
+  ],
+  "crafting_skills": [
+    {
+      "id": "iron_forge",
+      "name": "Iron Forge Mastery",
+      "description": "The art of shaping metal perfected in the Iron Fortress",
+      "faction_origin": "Crafters Guild / Iron Fortress",
+      "skill_tree": "strength",
+      "level_requirements": [
+        { "level": 1, "unlocks": ["recipe_iron_weapon"] },
+        { "level": 10, "unlocks": ["recipe_add_socket"] },
+        { "level": 20, "unlocks": ["recipe_quality_craft"] },
+        { "level": 35, "unlocks": ["recipe_corrupt"] },
+        { "level": 50, "unlocks": ["recipe_elder_craft", "recipe_shaper_craft"] }
+      ],
+      "skill_bonuses": {
+        "crafting_speed": { "per_level": 2 },
+        "success_rate": { "per_level": 1 },
+        "material_discount": { "per_level": 1 },
+        "weapon_damage": { "per_level": 2 }
+      },
+      "associated_gods": ["Ferrum, The Iron Will"]
+    },
+    {
+      "id": "arcane_inscription",
+      "name": "Arcane Inscription",
+      "description": "The Circle preserved ancient enchanting knowledge through the ages",
+      "faction_origin": "Circle of Magi",
+      "skill_tree": "intelligence",
+      "level_requirements": [
+        { "level": 1, "unlocks": ["recipe_transmute_item"] },
+        { "level": 10, "unlocks": ["recipe_augment_item"] },
+        { "level": 20, "unlocks": ["recipe_gem_quality"] },
+        { "level": 35, "unlocks": ["recipe_exalted_add"] },
+        { "level": 50, "unlocks": ["recipe_divine_roll"] }
+      ],
+      "skill_bonuses": {
+        "enchant_power": { "per_level": 3 },
+        "success_rate": { "per_level": 1.5 },
+        "mod_tier_bonus": { "per_level": 1 },
+        "spell_damage": { "per_level": 2 }
+      },
+      "associated_gods": ["Minor deities of magic", "Circle of Magi founders"]
+    },
+    {
+      "id": "gem_cutting",
+      "name": "Gem Cutting",
+      "description": "The Guild's jewelers can socket gems into any item",
+      "faction_origin": "Crafters Guild",
+      "skill_tree": "dexterity",
+      "level_requirements": [
+        { "level": 1, "unlocks": ["recipe_add_socket"] },
+        { "level": 10, "unlocks": ["recipe_link_sockets"] },
+        { "level": 20, "unlocks": ["recipe_reroll_sockets"] },
+        { "level": 35, "unlocks": ["recipe_fossil_craft"] }
+      ],
+      "skill_bonuses": {
+        "socket_efficiency": { "per_level": 2 },
+        "gem_quality_bonus": { "per_level": 2 },
+        "fossil_success": { "per_level": 1 },
+        "evasion": { "per_level": 1 }
+      },
+      "associated_gods": ["Crystal Sentinel"]
+    },
+    {
+      "id": "druidic_brews",
+      "name": "Druidic Brews",
+      "description": "The Druids and Shamans create potions and elixirs from nature",
+      "faction_origin": "Druids of the Grove / Shaman",
+      "skill_tree": "wisdom",
+      "level_requirements": [
+        { "level": 1, "unlocks": ["recipe_alchemy_transmute"] },
+        { "level": 15, "unlocks": ["recipe_essence_craft"] },
+        { "level": 30, "unlocks": ["recipe_corrupt"] },
+        { "level": 45, "unlocks": ["recipe_accessory_quality", "recipe_enchant_item"] }
+      ],
+      "skill_bonuses": {
+        "potion_effectiveness": { "per_level": 3 },
+        "transmutation_yield": { "per_level": 2 },
+        "rare_reagent_chance": { "per_level": 1 },
+        "nature_damage": { "per_level": 2 }
+      },
+      "associated_gods": ["Verda, The Rot Mother", "Shaman spirits"]
+    },
+    {
+      "id": "rune_inscription",
+      "name": "Rune Inscription",
+      "description": "Ancient rune magic preserved from the old empire and Nordic cultures",
+      "faction_origin": "Elders of the Void / Nordic",
+      "skill_tree": "intelligence",
+      "level_requirements": [
+        { "level": 1, "unlocks": ["recipe_augment_item"] },
+        { "level": 20, "unlocks": ["recipe_chaos_reroll"] },
+        { "level": 40, "unlocks": ["recipe_elder_craft"] },
+        { "level": 60, "unlocks": ["recipe_shaper_craft"] }
+      ],
+      "skill_bonuses": {
+        "rune_power": { "per_level": 4 },
+        "rune_duration": { "per_level": 2 },
+        "rune_efficiency": { "per_level": 1 },
+        "void_damage": { "per_level": 2 }
+      },
+      "associated_gods": ["Odin the One-Eyed", "Rune Giant", "Azathul"]
+    }
+  ],
+  "fossil_modifiers": {
+    "fossil_types": [
+      { "id": "fossil_serrated", "name": "Razorback Claw", "zone_origin": "Blighted Wilds", "effect": "can_only_roll_attack_mods", "negative": false, "lore": "Claw from the Thornback beast" },
+      { "id": "fossil_jagged", "name": "Bone Shard", "zone_origin": "Frozen Necropolis", "effect": "cannot_roll_caster_mods", "negative": false, "lore": "Ancient bone from Viking tombs" },
+      { "id": "fossil_pristine", "name": "Crystal Formation", "zone_origin": "Deep Undercity", "effect": "cannot_roll_defensive_mods", "negative": false, "lore": "Perfect crystal from the undercity" },
+      { "id": "fossil_fractured", "name": "Fractured Stone", "zone_origin": "Deep Undercity", "effect": "increased_physical_mods", "negative": false, "lore": "Stone fractured by ancient forces" },
+      { "id": "fossil_glyphed", "name": "Glyphed Tablet", "zone_origin": "Deep Undercity", "effect": "increased_caster_mods", "negative": false, "lore": "Tablet inscribed with void glyphs" },
+      { "id": "fossil_shifting", "name": "Shifting Sand", "zone_origin": "Void Nexus", "effect": "increased_evasion_mods", "negative": false, "lore": "Sand that moves of its own accord" },
+      { "id": "fossil_decrepit", "name": "Decrepit Remains", "zone_origin": "Eternal Shadow", "effect": "cannot_roll_life_mods", "negative": true, "lore": "Remains from the endless void" },
+      { "id": "fossil_faceted", "name": "Faceted Gem", "zone_origin": "Deep Undercity", "effect": "cannot_roll_speed_mods", "negative": true, "lore": "Gem with too many perfect facets" },
+      { "id": "fossil_primordial", "name": "Cosmic Shard", "zone_origin": "Void Nexus", "effect": "minion_mods_only", "negative": false, "lore": "Shard of pure void energy" }
+    ]
+  }
+}
