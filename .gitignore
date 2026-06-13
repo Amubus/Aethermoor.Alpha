@@ -5,6 +5,17 @@ backend/.env
 .env
 setup/secrets.php
 
+# New PHP backend secrets / generated config / install artifacts
+backend_php/config/config.php
+backend_php/config/install.lock
+backend_php/config/INSTALL_TOKEN
+
+# PHP backend runtime storage
+backend_php/storage/logs/*.log
+backend_php/storage/cache/*
+!backend_php/storage/logs/.gitkeep
+!backend_php/storage/cache/.gitkeep
+
 # ============================================================
 #  Python runtime / generated
 # ============================================================

@@ -1,0 +1,22 @@
+# Aethermoor API — route all requests to the front controller.
+# Apache/LiteSpeed with mod_rewrite (standard on Afrihost shared hosting).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Send the Authorization header through (some CGI/FastCGI setups strip it).
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Serve real files directly; everything else -> index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Never serve the app source, config, or storage even if mis-placed.
+<FilesMatch "\.(sql|log|md|example\.php)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes
