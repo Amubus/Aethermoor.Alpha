@@ -1,0 +1,185 @@
+{
+  "item_modification": {
+    "item_level_table": {
+      "levels": [
+        { "ilvl": 1, "required_level": 1, "max_affixes": 1, "tier_availability": ["T1"] },
+        { "ilvl": 10, "required_level": 5, "max_affixes": 2, "tier_availability": ["T1", "T2"] },
+        { "ilvl": 20, "required_level": 10, "max_affixes": 3, "tier_availability": ["T1", "T2", "T3"] },
+        { "ilvl": 30, "required_level": 15, "max_affixes": 4, "tier_availability": ["T1", "T2", "T3", "T4"] },
+        { "ilvl": 40, "required_level": 20, "max_affixes": 5, "tier_availability": ["T1", "T2", "T3", "T4", "T5"] },
+        { "ilvl": 50, "required_level": 25, "max_affixes": 6, "tier_availability": ["T1", "T2", "T3", "T4", "T5", "T6"] }
+      ]
+    },
+    "quality_spawn_rates": {
+      "Normal": { "prefix_chance": 40, "suffix_chance": 30, "fractured_chance": 0, "always_max_tier": false },
+      "Magic": { "prefix_chance": 60, "suffix_chance": 50, "fractured_chance": 5, "always_max_tier": false },
+      "Rare": { "prefix_chance": 80, "suffix_chance": 80, "fractured_chance": 15, "always_max_tier": false },
+      "Unique": { "prefix_chance": 100, "suffix_chance": 100, "fractured_chance": 30, "always_max_tier": true }
+    }
+  },
+  "prefixes": [
+    {
+      "id": "prefix_bloodthirsty",
+      "name": "Bloodthirsty",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon"],
+      "stat_requirements": { "Strength": 10 },
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "Damage", "min": 5, "max": 10, "type": "add" },
+        { "stat": "LifeLeech", "min": 1, "max": 3, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_arcane",
+      "name": "Arcane",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon", "Staff"],
+      "stat_requirements": { "Intelligence": 10 },
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "SpellDamage", "min": 8, "max": 15, "type": "add" },
+        { "stat": "ManaCost", "min": -5, "max": -10, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix swift",
+      "name": "Swift",
+      "tier": "T1",
+      "ilvl_required": 3,
+      "item_types": ["Weapon"],
+      "stat_requirements": { "Dexterity": 8 },
+      "spawn_weight": 120,
+      "mods": [
+        { "stat": "AttackSpeed", "min": 5, "max": 10, "type": "percent" }
+      ]
+    },
+    {
+      "id": "prefix_vigilant",
+      "name": "Vigilant",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Armor", "Shield"],
+      "stat_requirements": { "Vitality": 10 },
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "MaxHealth", "min": 15, "max": 30, "type": "add" },
+        { "stat": "Defense", "min": 5, "max": 10, "type": "add" }
+      ]
+    },
+    {
+      "id": "prefix_protective",
+      "name": "Protective",
+      "tier": "T2",
+      "ilvl_required": 10,
+      "item_types": ["Armor", "Ring", "Amulet"],
+      "stat_requirements": {},
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "Defense", "min": 10, "max": 20, "type": "add" }
+      ]
+    }
+  ],
+  "suffixes": [
+    {
+      "id": "suffix_of_strength",
+      "name": "of Strength",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon", "Armor", "Accessory"],
+      "stat_requirements": {},
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "Strength", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_dexterity",
+      "name": "of Dexterity",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon", "Armor", "Accessory"],
+      "stat_requirements": {},
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "Dexterity", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_intelligence",
+      "name": "of Intelligence",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon", "Armor", "Accessory"],
+      "stat_requirements": {},
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "Intelligence", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_vitality",
+      "name": "of Vitality",
+      "tier": "T1",
+      "ilvl_required": 5,
+      "item_types": ["Weapon", "Armor", "Accessory"],
+      "stat_requirements": {},
+      "spawn_weight": 150,
+      "mods": [
+        { "stat": "Vitality", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_fire",
+      "name": "of Fire",
+      "tier": "T2",
+      "ilvl_required": 8,
+      "item_types": ["Weapon"],
+      "stat_requirements": {},
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "FireDamage", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_ice",
+      "name": "of Ice",
+      "tier": "T2",
+      "ilvl_required": 8,
+      "item_types": ["Weapon"],
+      "stat_requirements": {},
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "ColdDamage", "min": 3, "max": 8, "type": "add" }
+      ]
+    },
+    {
+      "id": "suffix_of_lightning",
+      "name": "of Lightning",
+      "tier": "T2",
+      "ilvl_required": 8,
+      "item_types": ["Weapon"],
+      "stat_requirements": {},
+      "spawn_weight": 100,
+      "mods": [
+        { "stat": "LightningDamage", "min": 3, "max": 8, "type": "add" }
+      ]
+    }
+  ],
+  "implicit_mods": {
+    "sword": [
+      { "mod": { "stat": "AttackSpeed", "value": 0.05 } }
+    ],
+    "axe": [
+      { "mod": { "stat": "Damage", "value": 2 } }
+    ],
+    "dagger": [
+      { "mod": { "stat": "CriticalChance", "value": 3 } }
+    ],
+    "staff": [
+      { "mod": { "stat": "SpellDamage", "value": 10 } }
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "skills": [
+    {
+      "classId": 1,
+      "className": "Blade Dancer",
+      "activeSkills": [
+        {
+          "id": "whirlwind",
+          "name": "Whirlwind",
+          "description": "Spin attack hitting all enemies in radius",
+          "type": "Active",
+          "damage": { "base": 100, "type": "Physical", "scaling": 0.8 },
+          "radius": 5,
+          "cost": { "type": "Mana", "amount": 25 },
+          "cooldown": 3,
+          "range": 4,
+          "icon": "skills/whirlwind.png"
+        },
+        {
+          "id": "blade_flurry",
+          "name": "Blade Flurry",
+          "description": "Rapid strikes dealing physical + bleed",
+          "type": "Active",
+          "damage": { "base": 60, "type": "Physical", "scaling": 0.6 },
+          "hits": 5,
+          "cost": { "type": "Mana", "amount": 30 },
+          "cooldown": 4,
+          "range": 3,
+          "icon": "skills/blade_flurry.png"
+        },
+        {
+          "id": "dash_strike",
+          "name": "Dash Strike",
+          "description": "Quick lunge dealing bonus damage",
+          "type": "Active",
+          "damage": { "base": 150, "type": "Physical", "scaling": 1.0 },
+          "cost": { "type": "Mana", "amount": 20 },
+          "cooldown": 2,
+          "range": 8,
+          "icon": "skills/dash_strike.png"
+        },
+        {
+          "id": "riposte",
+          "name": "Riposte",
+          "description": "Counter-attack after being hit",
+          "type": "Active",
+          "damage": { "base": 120, "type": "Physical", "scaling": 0.9 },
+          "cost": { "type": "Mana", "amount": 15 },
+          "cooldown": 5,
+          "range": 2,
+          "icon": "skills/riposte.png"
+        },
+        {
+          "id": "fan_of_blades",
+          "name": "Fan of Blades",
+          "description": "Throw blades in arc",
+          "type": "Active",
+          "damage": { "base": 80, "type": "Physical", "scaling": 0.7 },
+          "targets": 6,
+          "cost": { "type": "Mana", "amount": 35 },
+          "cooldown": 6,
+          "range": 10,
+          "icon": "skills/fan_of_blades.png"
+        },
+        {
+          "id": "stealth_strike",
+          "name": "Stealth Strike",
+          "description": "Backstab from stealth",
+          "type": "Active",
+          "damage": { "base": 200, "type": "Physical", "scaling": 1.5 },
+          "bonusVsFullHP": 50,
+          "cost": { "type": "Mana", "amount": 40 },
+          "cooldown": 8,
+          "range": 5,
+          "icon": "skills/stealth_strike.png"
+        }
+      ],
+      "passiveSkills": [
+        { "id": "deadly_precision", "name": "Deadly Precision", "effect": { "critChance": 15 } },
+        { "id": "twin_blades", "name": "Twin Blades", "effect": { "attackSpeed": 10 } },
+        { "id": "evasion_training", "name": "Evasion Training", "effect": { "dodge": 8 } },
+        { "id": "bleed_mastery", "name": "Bleed Mastery", "effect": { "bleedDamage": 20 } },
+        { "id": "adrenaline", "name": "Adrenaline", "effect": { "damagePerEnemy": 5 } },
+        { "id": "critical_strike", "name": "Critical Strike", "effect": { "critMultiplier": 30 } },
+        { "id": "swift_death", "name": "Swift Death", "effect": { "moveSpeed": 20 } },
+        { "id": "precision", "name": "Precision", "effect": { "accuracy": 10 } },
+        { "id": "combat_reflexes", "name": "Combat Reflexes", "effect": { "blockChance": 15 } },
+        { "id": "exsanguinate", "name": "Exsanguinate", "effect": { "lifeLeech": 15 } },
+        { "id": "phantom_blade", "name": "Phantom Blade", "effect": { "doubleStrikeChance": 10 } }
+      ],
+      "ultimates": [
+        {
+          "id": "bladestorm",
+          "name": "Bladestorm",
+          "description": "Massive AoE spinning blades for 8 seconds",
+          "type": "Ultimate",
+          "damage": { "base": 50, "type": "Physical" },
+          "duration": 8,
+          "cooldown": 120,
+          "cost": { "type": "Mana", "amount": 100 }
+        },
+        {
+          "id": "death_mark",
+          "name": "Death Mark",
+          "description": "Mark enemy, 300% damage when execute",
+          "type": "Ultimate",
+          "damage": { "base": 300, "type": "Physical" },
+          "cooldown": 90,
+          "cost": { "type": "Mana", "amount": 80 }
+        }
+      ],
+      "stances": [
+        { "id": "duelist_stance", "name": "Duelist Stance", "effects": { "parry": 20, "counterDamage": 15 } },
+        { "id": "assassin_stance", "name": "Assassin Stance", "effects": { "critChance": 30, "defense": -20 } }
+      ]
+    },
+    {
+      "classId": 2,
+      "className": "Ranger",
+      "activeSkills": [
+        { "id": "piercing_shot", "name": "Piercing Shot", "damage": { "base": 90, "type": "Physical" }, "cooldown": 2, "range": 15 },
+        { "id": "explosive_arrow", "name": "Explosive Arrow", "damage": { "base": 120, "type": "Fire" }, "cooldown": 4, "range": 12 },
+        { "id": "phase_arrow", "name": "Phase Arrow", "damage": { "base": 80, "type": "Physical" }, "chains": 5, "cooldown": 3 },
+        { "id": "rain_of_arrows", "name": "Rain of Arrows", "damage": { "base": 60, "type": "Physical" }, "area": 8, "cooldown": 8 },
+        { "id": "poison_tip", "name": "Poison Tip", "damage": { "base": 20, "type": "Chaos" }, "dot": true, "cooldown": 5 },
+        { "id": "trap_launcher", "name": "Trap Launcher", "damage": { "base": 100, "type": "Physical" }, "cooldown": 6 }
+      ],
+      "passiveSkills": [
+        { "id": "eagle_eye", "name": "Eagle Eye", "effect": { "range": 25 } },
+        { "id": "rapid_fire", "name": "Rapid Fire", "effect": { "attackSpeed": 15 } },
+        { "id": "vital_strike", "name": "Vital Strike", "effect": { "damageVsFullHP": 20 } },
+        { "id": "chain_reaction", "name": "Chain Reaction", "effect": { "chainDistance": 10 } },
+        { "id": "hide_in_plain_sight", "name": "Hide in Plain Sight", "effect": { "stealthDuration": 15 } },
+        { "id": "predator", "name": "Predator", "effect": { "soloDamage": 10 } },
+        { "id": "elemental_arrows", "name": "Elemental Arrows", "effect": { "elementalDamage": 15 } },
+        { "id": "sure_footed", "name": "Sure Footed", "effect": { "trapAvoidance": 20 } },
+        { "id": "patient_hunter", "name": "Patient Hunter", "effect": { "damageAfterAim": 30 } },
+        { "id": "momentum", "name": "Momentum", "effect": { "damagePerKill": 5, "maxStacks": 10 } }
+      ],
+      "ultimates": [
+        { "id": "artillery_barrage", "name": "Artillery Barrage", "damage": { "base": 400 }, "cooldown": 180 },
+        { "id": "death_from_above", "name": "Death from Above", "damage": { "base": 350 }, "cooldown": 120 }
+      ],
+      "stances": [
+        { "id": "sniper_stance", "name": "Sniper Stance", "effects": { "range": 40, "attackSpeed": -20 } },
+        { "id": "trapper_stance", "name": "Trapper Stance", "effects": { "trapDamage": 30, "maxTraps": 2 } }
+      ]
+    },
+    {
+      "classId": 3,
+      "className": "Spellweaver",
+      "activeSkills": [
+        { "id": "fire_bolt", "name": "Fire Bolt", "damage": { "base": 50, "type": "Fire" }, "cooldown": 1, "range": 12 },
+        { "id": "ice_shard", "name": "Ice Shard", "damage": { "base": 45, "type": "Cold" }, "slow": 30, "cooldown": 1.5 },
+        { "id": "fireball", "name": "Fireball", "damage": { "base": 150, "type": "Fire" }, "radius": 5, "cooldown": 4 },
+        { "id": "frost_nova", "name": "Frost Nova", "damage": { "base": 80, "type": "Cold" }, "freeze": 2, "radius": 6, "cooldown": 8 },
+        { "id": "lightning_storm", "name": "Lightning Storm", "damage": { "base": 40, "type": "Lightning" }, "chains": 5, "cooldown": 5 },
+        { "id": "mana_shield", "name": "Mana Shield", "type": "Buff", "absorption": 50, "cooldown": 15 }
+      ],
+      "passiveSkills": [
+        { "id": "elemental_mastery", "name": "Elemental Mastery", "effect": { "elementalDamage": 20 } },
+        { "id": "elemental_penetration", "name": "Elemental Penetration", "effect": { "ignoreResist": 15 } },
+        { "id": "arcane_reservoir", "name": "Arcane Reservoir", "effect": { "maxMana": 25 } },
+        { "id": "elemental_equilibrium", "name": "Elemental Equilibrium", "effect": { "damagePerElement": 10 } },
+        { "id": "spell_echo", "name": "Spell Echo", "effect": { "echoChance": 15 } },
+        { "id": "power_charge", "name": "Power Charge", "effect": { "damagePerCharge": 3, "maxCharges": 3 } },
+        { "id": "elemental_focus", "name": "Elemental Focus", "effect": { "damagePerTargetElement": 10 } },
+        { "id": "concentrated_effect", "name": "Concentrated Effect", "effect": { "aoeRadius": 20 } },
+        { "id": "innervate", "name": "Innervate", "effect": { "manaRegen": 10 } }
+      ],
+      "ultimates": [
+        { "id": "elemental_overload", "name": "Elemental Overload", "damage": { "base": 500 }, "cooldown": 120 },
+        { "id": "time_warp", "name": "Time Warp", "type": "Utility", "slowOthers": 50, "speedSelf": 50, "duration": 5, "cooldown": 60 }
+      ],
+      "stances": [
+        { "id": "pyromancer_stance", "name": "Pyromancer Stance", "effects": { "fireDamage": 30, "coldLightning": -15 } },
+        { "id": "cryomancer_stance", "name": "Cryomancer Stance", "effects": { "coldDamage": 30, "fireLightning": -15 } }
+      ]
+    },
+    {
+      "classId": 4,
+      "className": "Stormcaller",
+      "activeSkills": [
+        { "id": "lightning_spark", "name": "Lightning Spark", "damage": { "base": 40, "type": "Lightning" }, "cooldown": 1 },
+        { "id": "thunder_strike", "name": "Thunder Strike", "damage": { "base": 180, "type": "Lightning" }, "cooldown": 5 },
+        { "id": "storm_cascade", "name": "Storm Cascade", "damage": { "base": 60, "type": "Lightning" }, "chains": 5, "cooldown": 4 },
+        { "id": "tempest", "name": "Tempest", "damage": { "base": 25, "type": "Lightning" }, "dot": true, "duration": 5, "cooldown": 6 },
+        { "id": "ball_lightning", "name": "Ball Lightning", "damage": { "base": 100, "type": "Lightning" }, "seeking": true, "cooldown": 5 },
+        { "id": "conductivity", "name": "Conductivity", "type": "Buff", "nextHits": 3, "bonusDamage": 50, "cooldown": 10 }
+      ],
+      "passiveSkills": [
+        { "id": "tempest_master", "name": "Tempest Master", "effect": { "lightningDamage": 25 } },
+        { "id": "electrocution", "name": "Electrocution", "effect": { "shockDuration": 20 } },
+        { "id": "storm_reach", "name": "Storm Reach", "effect": { "chainRange": 30 } },
+        { "id": "conducting", "name": "Conducting", "effect": { "damageVsShocked": 15 } },
+        { "id": "arcane_surge", "name": "Arcane Surge", "effect": { "castSpeed": 20 } },
+        { "id": "elemental_proliferation", "name": "Elemental Proliferation", "effect": { "chainBonus": 1 } },
+        { "id": "static_discharge", "name": "Static Discharge", "effect": { "shockOnHit": 10 } },
+        { "id": "power_spiral", "name": "Power Spiral", "effect": { "damagePerEnemy": 5 } },
+        { "id": "voltaic_prefix", "name": "Voltaic Prefix", "effect": { "damageVsFullMana": 15 } }
+      ],
+      "ultimates": [
+        { "id": "storm_lord", "name": "Storm Lord", "type": "Transform", "duration": 15, "cooldown": 180 },
+        { "id": "thunder_cage", "name": "Thunder Cage", "damage": { "base": 300 }, "duration": 8, "cooldown": 120 }
+      ],
+      "stances": [
+        { "id": "electromancer_stance", "name": "Electromancer Stance", "effects": { "shockChance": 40 } },
+        { "id": "stormbringer_stance", "name": "Stormbringer Stance", "effects": { "attackCastSpeed": 25 } }
+      ]
+    },
+    {
+      "classId": 5,
+      "className": "Necromancer",
+      "activeSkills": [
+        { "id": "summon_skeleton", "name": "Summon Skeleton", "type": "Summon", "minionType": "Warrior", "cooldown": 5 },
+        { "id": "corpse_explosion", "name": "Corpse Explosion", "damage": { "base": 150, "type": "Chaos" }, "radius": 6, "cooldown": 6 },
+        { "id": "bone_spear", "name": "Bone Spear", "damage": { "base": 100, "type": "Physical" }, "pierce": true, "cooldown": 2 },
+        { "id": "dark_pact", "name": "Dark Pact", "damage": { "base": 200, "type": "Chaos" }, "cost: { "hp": 30 }, "cooldown": 8 },
+        { "id": "curse_of_weakness", "name": "Curse of Weakness", "type": "Debuff", "damageReduction": 20, "duration": 10, "cooldown": 10 },
+        { "id": "death_coil", "name": "Death Coil", "damage": { "base": 80, "type": "Chaos" }, "leech: 50, "cooldown": 3 }
+      ],
+      "passiveSkills": [
+        { "id": "mindless_rage", "name": "Mindless Rage", "effect": { "minionDamage": 30 } },
+        { "id": "undead_resilience", "name": "Undead Resilience", "effect": { "minionHP": 40 } },
+        { "id": "blood_corona", "name": "Blood Corona", "effect": { "corpseRadius": 25 } },
+        { "id": "bone_mastery", "name": "Bone Mastery", "effect": { "boneDamage": 20 } },
+        { "id": "flesh_binder", "name": "Flesh Binder", "effect": { "maxMinions": 2 } },
+        { "id": "spirit_eater", "name": "Spirit Eater", "effect": { "minionLeech": 15 } },
+        { "id": "corpse_rot", "name": "Corpse Rot", "effect": { "rotDamage": 10 } },
+        { "id": "death_mark", "name": "Death Mark", "effect": { "markedDamage": 20 } },
+        { "id": "soul_harvest", "name": "Soul Harvest", "effect": { "xpGain": 10 } }
+      ],
+      "ultimates": [
+        { "id": "army_of_dead", "name": "Army of Dead", "type": "Summon", "count": 10, "cooldown": 180 },
+        { "id": "plague_of_shadows", "name": "Plague of Shadows", "type": "AoE", "damage": { "base": 400 }, "duration": 10, "cooldown": 120 }
+      ],
+      "stances": [
+        { "id": "summoner_stance", "name": "Summoner Stance", "effects": { "minionDamage": 40 } },
+        { "id": "bone_mage_stance", "name": "Bone Mage Stance", "effects": { "boneSpellDamage": 30 } }
+      ]
+    }
+  ]
+}

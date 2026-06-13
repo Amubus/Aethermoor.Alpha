@@ -1,0 +1,86 @@
+{
+  "_comment": "Aethermoor - Dungeon Templates including the 100-floor Rift and Labyrinth",
+  "dungeons": [
+    {
+      "id": "dungeon_rift",
+      "name": "The Endless Rift",
+      "type": "endless",
+      "total_floors": 100,
+      "level_scaling": true,
+      "base_level": 1,
+      "level_increment": 1,
+      "max_player_level": 50,
+      "themes": ["forest", "swamp", "desert", "mountain", "undead", "demonic", "ocean", "arcane", "void", "labyrinth"],
+      "theme_rotation": "every_10_floors",
+      "boss_every": 10,
+      "elite_every": 5,
+      "rewards": {"floor_completion": {"gold": "scaling", "experience": "scaling"}, "boss_defeat": {"currency": "scaling", "unique_chance": "increasing"}, "floor_100": {"guaranteed_unique": true, "title": "Rift Conqueror"}},
+      "modifiers": ["increased_monster_damage", "increased_monster_life", "additional_monster_packs", "environmental_hazards"],
+      "modifier_scaling": "per_10_floors",
+      "death_penalty": "lose_current_floor_progress",
+      "checkpoints_every": 10,
+      "description": "A 100-floor dungeon that tests every aspect of your character. Each floor increases in difficulty."
+    },
+    {
+      "id": "dungeon_labyrinth",
+      "name": "The Eternal Labyrinth",
+      "type": "story",
+      "total_floors": 1,
+      "level_scaling": false,
+      "base_level": 38,
+      "max_player_level": 50,
+      "themes": ["labyrinth"],
+      "sections": [
+        {"name": "Entrance Hall", "monsters": ["lab_gargoyle", "lab_minotaur"], "traps": ["blade_trap", "dart_trap"]},
+        {"name": "The Riddle Chamber", "monsters": ["lab_sphinx"], "traps": ["puzzle_trap"]},
+        {"name": "Izaro's Throne", "monsters": ["lab_izaro"], "traps": ["blade_trap", "dart_trap", "fire_trap"]},
+        {"name": "The Shaper's Domain", "monsters": ["lab_shaper"], "traps": ["reality_trap", "void_trap"]}
+      ],
+      "rewards": {"completion": {"gold": 5000, "experience": 20000, "items": ["currency_exalted", "currency_divine"], "title": "Labyrinth Conqueror"}},
+      "death_penalty": "restart_from_last_section",
+      "description": "The final dungeon of the main story. Navigate the Shaper's deadly maze."
+    },
+    {
+      "id": "dungeon_crypts",
+      "name": "Crypts of Sorrow",
+      "type": "story",
+      "total_floors": 5,
+      "level_scaling": false,
+      "base_level": 22,
+      "max_player_level": 32,
+      "themes": ["undead"],
+      "boss_floor": 5,
+      "rewards": {"completion": {"gold": 2000, "experience": 8000, "items": ["shield_spirit", "currency_blessed"]}},
+      "death_penalty": "restart_from_floor_1",
+      "description": "Explore the haunted crypts and defeat the Lich."
+    },
+    {
+      "id": "dungeon_abyssal",
+      "name": "Abyssal Gates",
+      "type": "story",
+      "total_floors": 3,
+      "level_scaling": false,
+      "base_level": 28,
+      "max_player_level": 40,
+      "themes": ["demonic"],
+      "boss_floor": 3,
+      "rewards": {"completion": {"gold": 3000, "experience": 12000, "items": ["axe_stormcleave", "currency_exalted"]}},
+      "death_penalty": "restart_from_floor_1",
+      "description": "Close the demonic portal by defeating the Balrog Lord."
+    },
+    {
+      "id": "dungeon_arcane",
+      "name": "Arcane Sanctum",
+      "type": "optional",
+      "total_floors": 4,
+      "level_scaling": false,
+      "base_level": 20,
+      "max_player_level": 35,
+      "themes": ["arcane"],
+      "boss_floor": 4,
+      "rewards": {"completion": {"gold": 1500, "experience": 6000, "items": ["staff_arcane", "currency_divine"]}},
+      "death_penalty": "restart_from_floor_1",
+      "description": "Explore the ancient magical research facility."
+    }
+  ]
+}

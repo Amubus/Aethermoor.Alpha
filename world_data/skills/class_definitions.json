@@ -1,0 +1,5803 @@
+{
+  "version": "1.0.0",
+  "classes": {
+    "Marauder": {
+      "color": "#FF6B35",
+      "icon": "melee_hammer",
+      "starting_stats": {
+        "str": 20,
+        "dex": 10,
+        "int": 5,
+        "max_hp": 156,
+        "max_mana": 68,
+        "armor": 30,
+        "base_damage": 12,
+        "base_accuracy": 120,
+        "attack_speed": 1.2,
+        "cast_speed": 0.8,
+        "crit_chance": 2.0,
+        "hp_regen": 0.8,
+        "mana_regen": 0.3
+      },
+      "hp_formula": "156 + (level-1)*18 + str*1.2",
+      "mana_formula": "68 + (level-1)*4 + int*0.8",
+      "starting_equipment": [
+        "Rusty Mace",
+        "Padded Vest",
+        "Old Shield"
+      ],
+      "skill_tree_theme": "Strength nodes, weapon damage, stun, armor",
+      "base_stats_growth": {
+        "str": 3.0,
+        "dex": 1.5,
+        "int": 0.8,
+        "max_hp": 18,
+        "max_mana": 4,
+        "armor": 3,
+        "base_damage": 1.5,
+        "attack_speed": 0.03,
+        "crit_chance": 0.1
+      },
+      "ascendancies": [
+        {
+          "id": "berserker",
+          "name": "Berserker",
+          "description": "Embrace rage and fury",
+          "icon": "rage",
+          "bonus": "+80% damage while on low life",
+          "max_tiers": 3
+        },
+        {
+          "id": "juggernaut",
+          "name": "Juggernaut",
+          "description": "Unstoppable force",
+          "icon": "shield",
+          "bonus": "15% reduced damage taken",
+          "max_tiers": 3
+        },
+        {
+          "id": "titan",
+          "name": "Titan",
+          "description": "Raw physical power",
+          "icon": "hammer",
+          "bonus": "+50% physical damage",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Witch": {
+      "color": "#A855F7",
+      "icon": "magic_staff",
+      "starting_stats": {
+        "str": 5,
+        "dex": 8,
+        "int": 22,
+        "max_hp": 96,
+        "max_mana": 148,
+        "armor": 8,
+        "base_damage": 6,
+        "base_accuracy": 80,
+        "attack_speed": 0.9,
+        "cast_speed": 1.4,
+        "crit_chance": 3.5,
+        "hp_regen": 0.4,
+        "mana_regen": 1.2
+      },
+      "hp_formula": "96 + (level-1)*11 + str*0.8",
+      "mana_formula": "148 + (level-1)*10 + int*1.5",
+      "starting_equipment": [
+        "Apprentice Staff",
+        "Cloth Robe",
+        "Magic Scroll"
+      ],
+      "skill_tree_theme": "Intelligence nodes, spell damage, DoT, elemental",
+      "base_stats_growth": {
+        "str": 0.8,
+        "dex": 1.2,
+        "int": 3.5,
+        "max_hp": 11,
+        "max_mana": 10,
+        "base_damage": 0.8,
+        "cast_speed": 0.05,
+        "crit_chance": 0.15,
+        "mana_regen": 0.15
+      },
+      "ascendancies": [
+        {
+          "id": "elementalist",
+          "name": "Elementalist",
+          "description": "Master of elements",
+          "icon": "fireball",
+          "bonus": "40% more elemental damage",
+          "max_tiers": 3
+        },
+        {
+          "id": "necromancer",
+          "name": "Necromancer",
+          "description": "Commander of the dead",
+          "icon": "skull",
+          "bonus": "+6 max spectres, +4 zombies",
+          "max_tiers": 3
+        },
+        {
+          "id": "spellweaver",
+          "name": "Spellweaver",
+          "description": "Pure magical power",
+          "icon": "wand",
+          "bonus": "60% more spell damage",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Occultist": {
+      "color": "#8B5CF6",
+      "icon": "dark_wand",
+      "starting_stats": {
+        "str": 6,
+        "dex": 8,
+        "int": 20,
+        "max_hp": 102,
+        "max_mana": 136,
+        "armor": 8,
+        "base_damage": 6,
+        "base_accuracy": 80,
+        "attack_speed": 0.9,
+        "cast_speed": 1.3,
+        "crit_chance": 3.5,
+        "hp_regen": 0.4,
+        "mana_regen": 1.0,
+        "energy_shield": 24
+      },
+      "hp_formula": "102 + (level-1)*12 + str*0.9",
+      "mana_formula": "136 + (level-1)*9 + int*1.4",
+      "starting_equipment": [
+        "Dark Wand",
+        "Cloth Robe",
+        "Soul Gem"
+      ],
+      "skill_tree_theme": "Dark magic, curses, energy shield, chaos",
+      "base_stats_growth": {
+        "str": 0.9,
+        "dex": 1.2,
+        "int": 3.2,
+        "max_hp": 12,
+        "max_mana": 9,
+        "energy_shield": 3,
+        "cast_speed": 0.04,
+        "crit_chance": 0.15
+      },
+      "ascendancies": [
+        {
+          "id": "unholy_trio",
+          "name": "Unholy Trio",
+          "description": "Triple curse mastery",
+          "icon": "skull",
+          "bonus": "+3 curses, 50% curse effect",
+          "max_tiers": 3
+        },
+        {
+          "id": "corruption",
+          "name": "Corruption",
+          "description": "Spread decay",
+          "icon": "dark_ritual",
+          "bonus": "Nearby enemies: -20% resistances",
+          "max_tiers": 3
+        },
+        {
+          "id": "shadow_weaver",
+          "name": "Shadow Weaver",
+          "description": "Darkness incarnate",
+          "icon": "shadow",
+          "bonus": "+40% chaos damage",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Healer": {
+      "color": "#22D3EE",
+      "icon": "holy_staff",
+      "starting_stats": {
+        "str": 8,
+        "dex": 6,
+        "int": 18,
+        "max_hp": 128,
+        "max_mana": 118,
+        "armor": 14,
+        "base_damage": 7,
+        "base_accuracy": 75,
+        "attack_speed": 1.0,
+        "cast_speed": 1.2,
+        "crit_chance": 2.0,
+        "hp_regen": 1.2,
+        "mana_regen": 1.4,
+        "healing_power": 20
+      },
+      "hp_formula": "128 + (level-1)*15 + str*1.0",
+      "mana_formula": "118 + (level-1)*7 + int*1.2",
+      "starting_equipment": [
+        "Mace",
+        "Leather Vest",
+        "Holy Symbol"
+      ],
+      "skill_tree_theme": "Life, healing, auras, mana regen",
+      "base_stats_growth": {
+        "str": 1.5,
+        "dex": 1.0,
+        "int": 2.8,
+        "max_hp": 15,
+        "max_mana": 7,
+        "healing_power": 5,
+        "hp_regen": 0.12,
+        "mana_regen": 0.12
+      },
+      "ascendancies": [
+        {
+          "id": "saint",
+          "name": "Saint",
+          "description": "Holy guardian",
+          "icon": "heal",
+          "bonus": "+100% healing power",
+          "max_tiers": 3
+        },
+        {
+          "id": "benediction",
+          "name": "Benediction",
+          "description": "Divine power",
+          "icon": "prayer",
+          "bonus": "40% more minion damage",
+          "max_tiers": 3
+        },
+        {
+          "id": "crusader",
+          "name": "Crusader",
+          "description": "Holy warrior",
+          "icon": "sword",
+          "bonus": "+50% holy damage",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Necromancer": {
+      "color": "#84CC16",
+      "icon": "skull_staff",
+      "starting_stats": {
+        "str": 6,
+        "dex": 8,
+        "int": 20,
+        "max_hp": 100,
+        "max_mana": 130,
+        "armor": 8,
+        "base_damage": 6,
+        "base_accuracy": 80,
+        "attack_speed": 0.9,
+        "cast_speed": 1.2,
+        "crit_chance": 3.0,
+        "hp_regen": 0.4,
+        "mana_regen": 1.0,
+        "minion_damage": 20,
+        "minion_life": 20
+      },
+      "hp_formula": "100 + (level-1)*11 + str*0.8",
+      "mana_formula": "130 + (level-1)*9 + int*1.3",
+      "starting_equipment": [
+        "Bone Wand",
+        "Cloth Robe",
+        "Corpse Modal"
+      ],
+      "skill_tree_theme": "Minions, raise dead, soul gems, undead",
+      "base_stats_growth": {
+        "str": 0.9,
+        "dex": 1.2,
+        "int": 3.2,
+        "max_hp": 11,
+        "max_mana": 9,
+        "minion_damage": 4,
+        "minion_life": 4,
+        "minion_speed": 1
+      },
+      "ascendancies": [
+        {
+          "id": "dominus_rise",
+          "name": "Dominus Rise",
+          "description": "Raise the mightiest",
+          "icon": "boss_raise",
+          "bonus": "Boss raiseable as minion (50% stats, 10min, 7d CD)",
+          "max_tiers": 1
+        },
+        {
+          "id": "army_of_dead",
+          "name": "Army of Dead",
+          "description": "Legions of the grave",
+          "icon": "horde",
+          "bonus": "+100% minion movement speed",
+          "max_tiers": 3
+        },
+        {
+          "id": "soul_gem_master",
+          "name": "Soul Gem Master",
+          "description": "Soul gem expertise",
+          "icon": "soul_gem",
+          "bonus": "+50% soul gem charges",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Fighter": {
+      "color": "#EF4444",
+      "icon": "dual_swords",
+      "starting_stats": {
+        "str": 14,
+        "dex": 14,
+        "int": 6,
+        "max_hp": 130,
+        "max_mana": 78,
+        "armor": 20,
+        "base_damage": 10,
+        "base_accuracy": 140,
+        "attack_speed": 1.4,
+        "cast_speed": 0.8,
+        "crit_chance": 2.5,
+        "hp_regen": 0.6,
+        "mana_regen": 0.4
+      },
+      "hp_formula": "130 + (level-1)*14 + str*1.1",
+      "mana_formula": "78 + (level-1)*5 + int*0.9",
+      "starting_equipment": [
+        "Iron Sword",
+        "Chain Vest",
+        "Leather Boots"
+      ],
+      "skill_tree_theme": "Dual wield, accuracy, attack speed, crit",
+      "base_stats_growth": {
+        "str": 2.2,
+        "dex": 2.2,
+        "int": 0.9,
+        "max_hp": 14,
+        "max_mana": 5,
+        "base_damage": 1.2,
+        "attack_speed": 0.04,
+        "crit_chance": 0.12
+      },
+      "ascendancies": [
+        {
+          "id": "duelist",
+          "name": "Duelist",
+          "description": "Master of blades",
+          "icon": "swords",
+          "bonus": "+50% dual wield damage",
+          "max_tiers": 3
+        },
+        {
+          "id": "gladiator",
+          "name": "Gladiator",
+          "description": "Arena champion",
+          "icon": "sword",
+          "bonus": "30% chance to bleed on hit",
+          "max_tiers": 3
+        },
+        {
+          "id": "slayer",
+          "name": "Slayer",
+          "description": "Deadly executioner",
+          "icon": "axe",
+          "bonus": "+40% damage vs full life",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Ranger": {
+      "color": "#22C55E",
+      "icon": "bow_arrow",
+      "starting_stats": {
+        "str": 8,
+        "dex": 20,
+        "int": 6,
+        "max_hp": 110,
+        "max_mana": 72,
+        "armor": 12,
+        "base_damage": 8,
+        "base_accuracy": 180,
+        "attack_speed": 1.6,
+        "cast_speed": 0.8,
+        "crit_chance": 2.5,
+        "hp_regen": 0.5,
+        "mana_regen": 0.4,
+        "projectile_damage": 15
+      },
+      "hp_formula": "110 + (level-1)*13 + str*1.0",
+      "mana_formula": "72 + (level-1)*5 + int*0.9",
+      "starting_equipment": [
+        "Hunting Bow",
+        "Leather Armor",
+        "Quiver"
+      ],
+      "skill_tree_theme": "Projectiles, evasion, movement, trap",
+      "base_stats_growth": {
+        "str": 1.2,
+        "dex": 3.2,
+        "int": 0.8,
+        "max_hp": 13,
+        "max_mana": 5,
+        "base_damage": 1.0,
+        "attack_speed": 0.04,
+        "projectile_damage": 2
+      },
+      "ascendancies": [
+        {
+          "id": "deadeye",
+          "name": "Deadeye",
+          "description": "Perfect shot",
+          "icon": "arrow",
+          "bonus": "Projectiles pierce 3 extra",
+          "max_tiers": 3
+        },
+        {
+          "id": "pathfinder",
+          "name": "Pathfinder",
+          "description": "Nature survivor",
+          "icon": "flask",
+          "bonus": "Flask charges on hit",
+          "max_tiers": 3
+        },
+        {
+          "id": "silvermoon",
+          "name": "Silvermoon",
+          "description": "Bestial archer",
+          "icon": "moon",
+          "bonus": "+30% attack speed",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    },
+    "Shadow": {
+      "color": "#6B7280",
+      "icon": "dagger",
+      "starting_stats": {
+        "str": 8,
+        "dex": 18,
+        "int": 10,
+        "max_hp": 104,
+        "max_mana": 90,
+        "armor": 10,
+        "base_damage": 7,
+        "base_accuracy": 160,
+        "attack_speed": 1.8,
+        "cast_speed": 1.0,
+        "crit_chance": 4.0,
+        "hp_regen": 0.4,
+        "mana_regen": 0.5,
+        "evasion": 20
+      },
+      "hp_formula": "104 + (level-1)*12 + str*0.9",
+      "mana_formula": "90 + (level-1)*6 + int*1.0",
+      "starting_equipment": [
+        "Dual Daggers",
+        "Leather Armor",
+        "Throwing Knives"
+      ],
+      "skill_tree_theme": "Crits, covert, critical damage, evasion",
+      "base_stats_growth": {
+        "str": 1.2,
+        "dex": 2.8,
+        "int": 1.6,
+        "max_hp": 12,
+        "max_mana": 6,
+        "crit_chance": 0.2,
+        "crit_multi": 1.5,
+        "evasion": 2
+      },
+      "ascendancies": [
+        {
+          "id": "assassin",
+          "name": "Assassin",
+          "description": "Silent death",
+          "icon": "dagger",
+          "bonus": "+100% crit damage",
+          "max_tiers": 3
+        },
+        {
+          "id": "saboteur",
+          "name": "Saboteur",
+          "description": "Trap mastery",
+          "icon": "trap",
+          "bonus": "Traps trigger twice",
+          "max_tiers": 3
+        },
+        {
+          "id": "trickster",
+          "name": "Trickster",
+          "description": "Shadow magic",
+          "icon": "shadow",
+          "bonus": "+40% evasion",
+          "max_tiers": 3
+        }
+      ],
+      "dual_class_allowed": [
+        "Marauder",
+        "Witch",
+        "Occultist",
+        "Healer",
+        "Necromancer",
+        "Fighter",
+        "Ranger",
+        "Shadow"
+      ]
+    }
+  },
+  "dual_class_matrix": {
+    "Marauder": {
+      "Marauder": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Witch": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Occultist": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Healer": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Necromancer": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Fighter": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Ranger": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      }
+    },
+    "Shadow": {
+      "Marauder": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Witch": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Occultist": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Healer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Necromancer": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Fighter": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Ranger": {
+        "allowed": true,
+        "synergy": "+10% combined damage",
+        "penalty": null
+      },
+      "Shadow": {
+        "allowed": false,
+        "synergy": null,
+        "penalty": null
+      }
+    }
+  },
+  "ascendancies": {
+    "Marauder": [
+      {
+        "id": "berserker",
+        "name": "Berserker",
+        "description": "Embrace rage and fury",
+        "icon": "rage",
+        "bonus": "+80% damage while on low life",
+        "max_tiers": 3
+      },
+      {
+        "id": "juggernaut",
+        "name": "Juggernaut",
+        "description": "Unstoppable force",
+        "icon": "shield",
+        "bonus": "15% reduced damage taken",
+        "max_tiers": 3
+      },
+      {
+        "id": "titan",
+        "name": "Titan",
+        "description": "Raw physical power",
+        "icon": "hammer",
+        "bonus": "+50% physical damage",
+        "max_tiers": 3
+      }
+    ],
+    "Witch": [
+      {
+        "id": "elementalist",
+        "name": "Elementalist",
+        "description": "Master of elements",
+        "icon": "fireball",
+        "bonus": "40% more elemental damage",
+        "max_tiers": 3
+      },
+      {
+        "id": "necromancer",
+        "name": "Necromancer",
+        "description": "Commander of the dead",
+        "icon": "skull",
+        "bonus": "+6 max spectres, +4 zombies",
+        "max_tiers": 3
+      },
+      {
+        "id": "spellweaver",
+        "name": "Spellweaver",
+        "description": "Pure magical power",
+        "icon": "wand",
+        "bonus": "60% more spell damage",
+        "max_tiers": 3
+      }
+    ],
+    "Occultist": [
+      {
+        "id": "unholy_trio",
+        "name": "Unholy Trio",
+        "description": "Triple curse mastery",
+        "icon": "skull",
+        "bonus": "+3 curses, 50% curse effect",
+        "max_tiers": 3
+      },
+      {
+        "id": "corruption",
+        "name": "Corruption",
+        "description": "Spread decay",
+        "icon": "dark_ritual",
+        "bonus": "Nearby enemies: -20% resistances",
+        "max_tiers": 3
+      },
+      {
+        "id": "shadow_weaver",
+        "name": "Shadow Weaver",
+        "description": "Darkness incarnate",
+        "icon": "shadow",
+        "bonus": "+40% chaos damage",
+        "max_tiers": 3
+      }
+    ],
+    "Healer": [
+      {
+        "id": "saint",
+        "name": "Saint",
+        "description": "Holy guardian",
+        "icon": "heal",
+        "bonus": "+100% healing power",
+        "max_tiers": 3
+      },
+      {
+        "id": "benediction",
+        "name": "Benediction",
+        "description": "Divine power",
+        "icon": "prayer",
+        "bonus": "40% more minion damage",
+        "max_tiers": 3
+      },
+      {
+        "id": "crusader",
+        "name": "Crusader",
+        "description": "Holy warrior",
+        "icon": "sword",
+        "bonus": "+50% holy damage",
+        "max_tiers": 3
+      }
+    ],
+    "Necromancer": [
+      {
+        "id": "dominus_rise",
+        "name": "Dominus Rise",
+        "description": "Raise the mightiest",
+        "icon": "boss_raise",
+        "bonus": "Boss raiseable as minion (50% stats, 10min, 7d CD)",
+        "max_tiers": 1
+      },
+      {
+        "id": "army_of_dead",
+        "name": "Army of Dead",
+        "description": "Legions of the grave",
+        "icon": "horde",
+        "bonus": "+100% minion movement speed",
+        "max_tiers": 3
+      },
+      {
+        "id": "soul_gem_master",
+        "name": "Soul Gem Master",
+        "description": "Soul gem expertise",
+        "icon": "soul_gem",
+        "bonus": "+50% soul gem charges",
+        "max_tiers": 3
+      }
+    ],
+    "Fighter": [
+      {
+        "id": "duelist",
+        "name": "Duelist",
+        "description": "Master of blades",
+        "icon": "swords",
+        "bonus": "+50% dual wield damage",
+        "max_tiers": 3
+      },
+      {
+        "id": "gladiator",
+        "name": "Gladiator",
+        "description": "Arena champion",
+        "icon": "sword",
+        "bonus": "30% chance to bleed on hit",
+        "max_tiers": 3
+      },
+      {
+        "id": "slayer",
+        "name": "Slayer",
+        "description": "Deadly executioner",
+        "icon": "axe",
+        "bonus": "+40% damage vs full life",
+        "max_tiers": 3
+      }
+    ],
+    "Ranger": [
+      {
+        "id": "deadeye",
+        "name": "Deadeye",
+        "description": "Perfect shot",
+        "icon": "arrow",
+        "bonus": "Projectiles pierce 3 extra",
+        "max_tiers": 3
+      },
+      {
+        "id": "pathfinder",
+        "name": "Pathfinder",
+        "description": "Nature survivor",
+        "icon": "flask",
+        "bonus": "Flask charges on hit",
+        "max_tiers": 3
+      },
+      {
+        "id": "silvermoon",
+        "name": "Silvermoon",
+        "description": "Bestial archer",
+        "icon": "moon",
+        "bonus": "+30% attack speed",
+        "max_tiers": 3
+      }
+    ],
+    "Shadow": [
+      {
+        "id": "assassin",
+        "name": "Assassin",
+        "description": "Silent death",
+        "icon": "dagger",
+        "bonus": "+100% crit damage",
+        "max_tiers": 3
+      },
+      {
+        "id": "saboteur",
+        "name": "Saboteur",
+        "description": "Trap mastery",
+        "icon": "trap",
+        "bonus": "Traps trigger twice",
+        "max_tiers": 3
+      },
+      {
+        "id": "trickster",
+        "name": "Trickster",
+        "description": "Shadow magic",
+        "icon": "shadow",
+        "bonus": "+40% evasion",
+        "max_tiers": 3
+      }
+    ]
+  },
+  "ascendancy_nodes": {
+    "berserker": [
+      {
+        "id": "berserker_node_0_tier_1",
+        "name": "Rage",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Rage",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "berserker_node_0_tier_2",
+        "name": "Rage",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Rage",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "berserker_node_0_tier_3",
+        "name": "Rage",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Rage",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "berserker_node_1_tier_1",
+        "name": "Furious Assault",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Furious Assault",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "berserker_node_1_tier_2",
+        "name": "Furious Assault",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Furious Assault",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "berserker_node_1_tier_3",
+        "name": "Furious Assault",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Furious Assault",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "berserker_node_2_tier_1",
+        "name": "Bloodless",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Bloodless",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "berserker_node_2_tier_2",
+        "name": "Bloodless",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Bloodless",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "berserker_node_2_tier_3",
+        "name": "Bloodless",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Bloodless",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "berserker_node_3_tier_1",
+        "name": "Primal Fury",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Primal Fury",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "berserker_node_3_tier_2",
+        "name": "Primal Fury",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Primal Fury",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "berserker_node_3_tier_3",
+        "name": "Primal Fury",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Primal Fury",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "berserker_node_4_tier_1",
+        "name": "Deadly Fury",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deadly Fury",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "berserker_node_4_tier_2",
+        "name": "Deadly Fury",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deadly Fury",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "berserker_node_4_tier_3",
+        "name": "Deadly Fury",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deadly Fury",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "berserker_node_5_tier_1",
+        "name": "Blood Hunger",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Blood Hunger",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "berserker_node_5_tier_2",
+        "name": "Blood Hunger",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Blood Hunger",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "berserker_node_5_tier_3",
+        "name": "Blood Hunger",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Blood Hunger",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "berserker_node_6_tier_1",
+        "name": "Unyielding",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Unyielding",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "berserker_node_6_tier_2",
+        "name": "Unyielding",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Unyielding",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "berserker_node_6_tier_3",
+        "name": "Unyielding",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Unyielding",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "berserker_node_7_tier_1",
+        "name": "World Ender",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for World Ender",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "berserker_node_7_tier_2",
+        "name": "World Ender",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for World Ender",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "berserker_node_7_tier_3",
+        "name": "World Ender",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for World Ender",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "juggernaut": [
+      {
+        "id": "juggernaut_node_0_tier_1",
+        "name": "Armor Master",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Armor Master",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "juggernaut_node_0_tier_2",
+        "name": "Armor Master",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Armor Master",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "juggernaut_node_0_tier_3",
+        "name": "Armor Master",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Armor Master",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "juggernaut_node_1_tier_1",
+        "name": "Damage Reduction",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Damage Reduction",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "juggernaut_node_1_tier_2",
+        "name": "Damage Reduction",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Damage Reduction",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "juggernaut_node_1_tier_3",
+        "name": "Damage Reduction",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Damage Reduction",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "juggernaut_node_2_tier_1",
+        "name": "Unstoppable",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Unstoppable",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "juggernaut_node_2_tier_2",
+        "name": "Unstoppable",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Unstoppable",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "juggernaut_node_2_tier_3",
+        "name": "Unstoppable",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Unstoppable",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "juggernaut_node_3_tier_1",
+        "name": "Iron Skin",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Iron Skin",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "juggernaut_node_3_tier_2",
+        "name": "Iron Skin",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Iron Skin",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "juggernaut_node_3_tier_3",
+        "name": "Iron Skin",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Iron Skin",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "juggernaut_node_4_tier_1",
+        "name": "Fortress",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Fortress",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "juggernaut_node_4_tier_2",
+        "name": "Fortress",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Fortress",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "juggernaut_node_4_tier_3",
+        "name": "Fortress",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Fortress",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "juggernaut_node_5_tier_1",
+        "name": "Immovable",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Immovable",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "juggernaut_node_5_tier_2",
+        "name": "Immovable",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Immovable",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "juggernaut_node_5_tier_3",
+        "name": "Immovable",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Immovable",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "juggernaut_node_6_tier_1",
+        "name": "Last Stand",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Last Stand",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "juggernaut_node_6_tier_2",
+        "name": "Last Stand",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Last Stand",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "juggernaut_node_6_tier_3",
+        "name": "Last Stand",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Last Stand",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "juggernaut_node_7_tier_1",
+        "name": "Colossus",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Colossus",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "juggernaut_node_7_tier_2",
+        "name": "Colossus",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Colossus",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "juggernaut_node_7_tier_3",
+        "name": "Colossus",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Colossus",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "titan": [
+      {
+        "id": "titan_node_0_tier_1",
+        "name": "Earthbreaker",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Earthbreaker",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "titan_node_0_tier_2",
+        "name": "Earthbreaker",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Earthbreaker",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "titan_node_0_tier_3",
+        "name": "Earthbreaker",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Earthbreaker",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "titan_node_1_tier_1",
+        "name": "Giant Swings",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Giant Swings",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "titan_node_1_tier_2",
+        "name": "Giant Swings",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Giant Swings",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "titan_node_1_tier_3",
+        "name": "Giant Swings",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Giant Swings",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "titan_node_2_tier_1",
+        "name": "Juggernaut",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Juggernaut",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "titan_node_2_tier_2",
+        "name": "Juggernaut",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Juggernaut",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "titan_node_2_tier_3",
+        "name": "Juggernaut",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Juggernaut",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "titan_node_3_tier_1",
+        "name": "Crushing Force",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Crushing Force",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "titan_node_3_tier_2",
+        "name": "Crushing Force",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Crushing Force",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "titan_node_3_tier_3",
+        "name": "Crushing Force",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Crushing Force",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "titan_node_4_tier_1",
+        "name": "Colossal Might",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Colossal Might",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "titan_node_4_tier_2",
+        "name": "Colossal Might",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Colossal Might",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "titan_node_4_tier_3",
+        "name": "Colossal Might",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Colossal Might",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "titan_node_5_tier_1",
+        "name": "Seismic Slam",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Seismic Slam",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "titan_node_5_tier_2",
+        "name": "Seismic Slam",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Seismic Slam",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "titan_node_5_tier_3",
+        "name": "Seismic Slam",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Seismic Slam",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "titan_node_6_tier_1",
+        "name": "Mountain Lord",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Mountain Lord",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "titan_node_6_tier_2",
+        "name": "Mountain Lord",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Mountain Lord",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "titan_node_6_tier_3",
+        "name": "Mountain Lord",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Mountain Lord",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "titan_node_7_tier_1",
+        "name": "Earthquake",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Earthquake",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "titan_node_7_tier_2",
+        "name": "Earthquake",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Earthquake",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "titan_node_7_tier_3",
+        "name": "Earthquake",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Earthquake",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "elementalist": [
+      {
+        "id": "elementalist_node_0_tier_1",
+        "name": "Elemental Adept",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Elemental Adept",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "elementalist_node_0_tier_2",
+        "name": "Elemental Adept",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Elemental Adept",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "elementalist_node_0_tier_3",
+        "name": "Elemental Adept",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Elemental Adept",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "elementalist_node_1_tier_1",
+        "name": "Elemental Overload",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Elemental Overload",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "elementalist_node_1_tier_2",
+        "name": "Elemental Overload",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Elemental Overload",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "elementalist_node_1_tier_3",
+        "name": "Elemental Overload",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Elemental Overload",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "elementalist_node_2_tier_1",
+        "name": "Elemental Equilibrium",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Elemental Equilibrium",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "elementalist_node_2_tier_2",
+        "name": "Elemental Equilibrium",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Elemental Equilibrium",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "elementalist_node_2_tier_3",
+        "name": "Elemental Equilibrium",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Elemental Equilibrium",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "elementalist_node_3_tier_1",
+        "name": "Blast",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Blast",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "elementalist_node_3_tier_2",
+        "name": "Blast",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Blast",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "elementalist_node_3_tier_3",
+        "name": "Blast",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Blast",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "elementalist_node_4_tier_1",
+        "name": "Master of Fire",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Master of Fire",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "elementalist_node_4_tier_2",
+        "name": "Master of Fire",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Master of Fire",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "elementalist_node_4_tier_3",
+        "name": "Master of Fire",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Master of Fire",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "elementalist_node_5_tier_1",
+        "name": "Master of Cold",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Master of Cold",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "elementalist_node_5_tier_2",
+        "name": "Master of Cold",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Master of Cold",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "elementalist_node_5_tier_3",
+        "name": "Master of Cold",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Master of Cold",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "elementalist_node_6_tier_1",
+        "name": "Master of Lightning",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Master of Lightning",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "elementalist_node_6_tier_2",
+        "name": "Master of Lightning",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Master of Lightning",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "elementalist_node_6_tier_3",
+        "name": "Master of Lightning",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Master of Lightning",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "elementalist_node_7_tier_1",
+        "name": "Devastation",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Devastation",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "elementalist_node_7_tier_2",
+        "name": "Devastation",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Devastation",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "elementalist_node_7_tier_3",
+        "name": "Devastation",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Devastation",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "necromancer": [
+      {
+        "id": "necromancer_node_0_tier_1",
+        "name": "Minion Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Minion Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "necromancer_node_0_tier_2",
+        "name": "Minion Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Minion Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "necromancer_node_0_tier_3",
+        "name": "Minion Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Minion Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "necromancer_node_1_tier_1",
+        "name": "Undead Army",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undead Army",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "necromancer_node_1_tier_2",
+        "name": "Undead Army",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undead Army",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "necromancer_node_1_tier_3",
+        "name": "Undead Army",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undead Army",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "necromancer_node_2_tier_1",
+        "name": "Grave Power",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Grave Power",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "necromancer_node_2_tier_2",
+        "name": "Grave Power",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Grave Power",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "necromancer_node_2_tier_3",
+        "name": "Grave Power",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Grave Power",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "necromancer_node_3_tier_1",
+        "name": "Corpse Pact",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Corpse Pact",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "necromancer_node_3_tier_2",
+        "name": "Corpse Pact",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Corpse Pact",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "necromancer_node_3_tier_3",
+        "name": "Corpse Pact",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Corpse Pact",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "necromancer_node_4_tier_1",
+        "name": "Death Attunement",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Death Attunement",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "necromancer_node_4_tier_2",
+        "name": "Death Attunement",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Death Attunement",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "necromancer_node_4_tier_3",
+        "name": "Death Attunement",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Death Attunement",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "necromancer_node_5_tier_1",
+        "name": "Vile Weapon",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Vile Weapon",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "necromancer_node_5_tier_2",
+        "name": "Vile Weapon",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Vile Weapon",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "necromancer_node_5_tier_3",
+        "name": "Vile Weapon",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Vile Weapon",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "necromancer_node_6_tier_1",
+        "name": "Commander",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Commander",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "necromancer_node_6_tier_2",
+        "name": "Commander",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Commander",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "necromancer_node_6_tier_3",
+        "name": "Commander",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Commander",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "necromancer_node_7_tier_1",
+        "name": "Army of Dead",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Army of Dead",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "necromancer_node_7_tier_2",
+        "name": "Army of Dead",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Army of Dead",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "necromancer_node_7_tier_3",
+        "name": "Army of Dead",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Army of Dead",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "spellweaver": [
+      {
+        "id": "spellweaver_node_0_tier_1",
+        "name": "Spell Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Spell Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "spellweaver_node_0_tier_2",
+        "name": "Spell Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Spell Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "spellweaver_node_0_tier_3",
+        "name": "Spell Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Spell Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "spellweaver_node_1_tier_1",
+        "name": "Spell Critical",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Spell Critical",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "spellweaver_node_1_tier_2",
+        "name": "Spell Critical",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Spell Critical",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "spellweaver_node_1_tier_3",
+        "name": "Spell Critical",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Spell Critical",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "spellweaver_node_2_tier_1",
+        "name": "Mana Flow",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Mana Flow",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "spellweaver_node_2_tier_2",
+        "name": "Mana Flow",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Mana Flow",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "spellweaver_node_2_tier_3",
+        "name": "Mana Flow",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Mana Flow",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "spellweaver_node_3_tier_1",
+        "name": "Arcane Brilliance",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Arcane Brilliance",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "spellweaver_node_3_tier_2",
+        "name": "Arcane Brilliance",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Arcane Brilliance",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "spellweaver_node_3_tier_3",
+        "name": "Arcane Brilliance",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Arcane Brilliance",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "spellweaver_node_4_tier_1",
+        "name": "Elemental Focus",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Elemental Focus",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "spellweaver_node_4_tier_2",
+        "name": "Elemental Focus",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Elemental Focus",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "spellweaver_node_4_tier_3",
+        "name": "Elemental Focus",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Elemental Focus",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "spellweaver_node_5_tier_1",
+        "name": "Spell Repetition",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Spell Repetition",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "spellweaver_node_5_tier_2",
+        "name": "Spell Repetition",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Spell Repetition",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "spellweaver_node_5_tier_3",
+        "name": "Spell Repetition",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Spell Repetition",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "spellweaver_node_6_tier_1",
+        "name": "Power Charge",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Power Charge",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "spellweaver_node_6_tier_2",
+        "name": "Power Charge",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Power Charge",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "spellweaver_node_6_tier_3",
+        "name": "Power Charge",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Power Charge",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "spellweaver_node_7_tier_1",
+        "name": "Archmage",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Archmage",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "spellweaver_node_7_tier_2",
+        "name": "Archmage",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Archmage",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "spellweaver_node_7_tier_3",
+        "name": "Archmage",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Archmage",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "unholy_trio": [
+      {
+        "id": "unholy_trio_node_0_tier_1",
+        "name": "Curse Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Curse Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "unholy_trio_node_0_tier_2",
+        "name": "Curse Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Curse Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "unholy_trio_node_0_tier_3",
+        "name": "Curse Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Curse Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "unholy_trio_node_1_tier_1",
+        "name": "Double Curse",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Double Curse",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "unholy_trio_node_1_tier_2",
+        "name": "Double Curse",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Double Curse",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "unholy_trio_node_1_tier_3",
+        "name": "Double Curse",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Double Curse",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "unholy_trio_node_2_tier_1",
+        "name": "Triple Curse",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Triple Curse",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "unholy_trio_node_2_tier_2",
+        "name": "Triple Curse",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Triple Curse",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "unholy_trio_node_2_tier_3",
+        "name": "Triple Curse",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Triple Curse",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "unholy_trio_node_3_tier_1",
+        "name": "Curse Power",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Curse Power",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "unholy_trio_node_3_tier_2",
+        "name": "Curse Power",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Curse Power",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "unholy_trio_node_3_tier_3",
+        "name": "Curse Power",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Curse Power",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "unholy_trio_node_4_tier_1",
+        "name": "Hex Effigy",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Hex Effigy",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "unholy_trio_node_4_tier_2",
+        "name": "Hex Effigy",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Hex Effigy",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "unholy_trio_node_4_tier_3",
+        "name": "Hex Effigy",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Hex Effigy",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "unholy_trio_node_5_tier_1",
+        "name": "Enfeeble",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Enfeeble",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "unholy_trio_node_5_tier_2",
+        "name": "Enfeeble",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Enfeeble",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "unholy_trio_node_5_tier_3",
+        "name": "Enfeeble",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Enfeeble",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "unholy_trio_node_6_tier_1",
+        "name": "Vulnerability",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Vulnerability",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "unholy_trio_node_6_tier_2",
+        "name": "Vulnerability",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Vulnerability",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "unholy_trio_node_6_tier_3",
+        "name": "Vulnerability",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Vulnerability",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "unholy_trio_node_7_tier_1",
+        "name": "Despair",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Despair",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "unholy_trio_node_7_tier_2",
+        "name": "Despair",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Despair",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "unholy_trio_node_7_tier_3",
+        "name": "Despair",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Despair",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "corruption": [
+      {
+        "id": "corruption_node_0_tier_1",
+        "name": "Corrupt",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Corrupt",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "corruption_node_0_tier_2",
+        "name": "Corrupt",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Corrupt",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "corruption_node_0_tier_3",
+        "name": "Corrupt",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Corrupt",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "corruption_node_1_tier_1",
+        "name": "Plague",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Plague",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "corruption_node_1_tier_2",
+        "name": "Plague",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Plague",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "corruption_node_1_tier_3",
+        "name": "Plague",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Plague",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "corruption_node_2_tier_1",
+        "name": "Wither",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Wither",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "corruption_node_2_tier_2",
+        "name": "Wither",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Wither",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "corruption_node_2_tier_3",
+        "name": "Wither",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Wither",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "corruption_node_3_tier_1",
+        "name": "Decay",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Decay",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "corruption_node_3_tier_2",
+        "name": "Decay",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Decay",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "corruption_node_3_tier_3",
+        "name": "Decay",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Decay",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "corruption_node_4_tier_1",
+        "name": "Cursed Ground",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Cursed Ground",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "corruption_node_4_tier_2",
+        "name": "Cursed Ground",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Cursed Ground",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "corruption_node_4_tier_3",
+        "name": "Cursed Ground",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Cursed Ground",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "corruption_node_5_tier_1",
+        "name": "Blight",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Blight",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "corruption_node_5_tier_2",
+        "name": "Blight",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Blight",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "corruption_node_5_tier_3",
+        "name": "Blight",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Blight",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "corruption_node_6_tier_1",
+        "name": "Toxicant",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Toxicant",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "corruption_node_6_tier_2",
+        "name": "Toxicant",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Toxicant",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "corruption_node_6_tier_3",
+        "name": "Toxicant",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Toxicant",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "corruption_node_7_tier_1",
+        "name": "Cataclysm",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Cataclysm",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "corruption_node_7_tier_2",
+        "name": "Cataclysm",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Cataclysm",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "corruption_node_7_tier_3",
+        "name": "Cataclysm",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Cataclysm",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "shadow_weaver": [
+      {
+        "id": "shadow_weaver_node_0_tier_1",
+        "name": "Shadow Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "shadow_weaver_node_0_tier_2",
+        "name": "Shadow Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "shadow_weaver_node_0_tier_3",
+        "name": "Shadow Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "shadow_weaver_node_1_tier_1",
+        "name": "Shadow Strike",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Strike",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "shadow_weaver_node_1_tier_2",
+        "name": "Shadow Strike",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Strike",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "shadow_weaver_node_1_tier_3",
+        "name": "Shadow Strike",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Strike",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "shadow_weaver_node_2_tier_1",
+        "name": "Shadow Step",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Step",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "shadow_weaver_node_2_tier_2",
+        "name": "Shadow Step",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Step",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "shadow_weaver_node_2_tier_3",
+        "name": "Shadow Step",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Step",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "shadow_weaver_node_3_tier_1",
+        "name": "Phase Shift",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Phase Shift",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "shadow_weaver_node_3_tier_2",
+        "name": "Phase Shift",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Phase Shift",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "shadow_weaver_node_3_tier_3",
+        "name": "Phase Shift",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Phase Shift",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "shadow_weaver_node_4_tier_1",
+        "name": "Shadow Form",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Form",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "shadow_weaver_node_4_tier_2",
+        "name": "Shadow Form",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Form",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "shadow_weaver_node_4_tier_3",
+        "name": "Shadow Form",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Form",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "shadow_weaver_node_5_tier_1",
+        "name": "Dark Mist",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Dark Mist",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "shadow_weaver_node_5_tier_2",
+        "name": "Dark Mist",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Dark Mist",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "shadow_weaver_node_5_tier_3",
+        "name": "Dark Mist",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Dark Mist",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "shadow_weaver_node_6_tier_1",
+        "name": "Ninja",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Ninja",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "shadow_weaver_node_6_tier_2",
+        "name": "Ninja",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Ninja",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "shadow_weaver_node_6_tier_3",
+        "name": "Ninja",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Ninja",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "shadow_weaver_node_7_tier_1",
+        "name": "Shadow Lord",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Lord",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "shadow_weaver_node_7_tier_2",
+        "name": "Shadow Lord",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Lord",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "shadow_weaver_node_7_tier_3",
+        "name": "Shadow Lord",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Lord",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "saint": [
+      {
+        "id": "saint_node_0_tier_1",
+        "name": "Holy Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Holy Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "saint_node_0_tier_2",
+        "name": "Holy Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Holy Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "saint_node_0_tier_3",
+        "name": "Holy Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Holy Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "saint_node_1_tier_1",
+        "name": "Divine Healing",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Divine Healing",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "saint_node_1_tier_2",
+        "name": "Divine Healing",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Divine Healing",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "saint_node_1_tier_3",
+        "name": "Divine Healing",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Divine Healing",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "saint_node_2_tier_1",
+        "name": "Sanctified",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Sanctified",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "saint_node_2_tier_2",
+        "name": "Sanctified",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Sanctified",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "saint_node_2_tier_3",
+        "name": "Sanctified",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Sanctified",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "saint_node_3_tier_1",
+        "name": "Aura Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Aura Mastery",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "saint_node_3_tier_2",
+        "name": "Aura Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Aura Mastery",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "saint_node_3_tier_3",
+        "name": "Aura Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Aura Mastery",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "saint_node_4_tier_1",
+        "name": "Retribution",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Retribution",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "saint_node_4_tier_2",
+        "name": "Retribution",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Retribution",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "saint_node_4_tier_3",
+        "name": "Retribution",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Retribution",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "saint_node_5_tier_1",
+        "name": "Guardian",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Guardian",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "saint_node_5_tier_2",
+        "name": "Guardian",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Guardian",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "saint_node_5_tier_3",
+        "name": "Guardian",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Guardian",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "saint_node_6_tier_1",
+        "name": "Redemption",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Redemption",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "saint_node_6_tier_2",
+        "name": "Redemption",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Redemption",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "saint_node_6_tier_3",
+        "name": "Redemption",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Redemption",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "saint_node_7_tier_1",
+        "name": "Salvation",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Salvation",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "saint_node_7_tier_2",
+        "name": "Salvation",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Salvation",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "saint_node_7_tier_3",
+        "name": "Salvation",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Salvation",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "benediction": [
+      {
+        "id": "benediction_node_0_tier_1",
+        "name": "Benediction",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Benediction",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "benediction_node_0_tier_2",
+        "name": "Benediction",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Benediction",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "benediction_node_0_tier_3",
+        "name": "Benediction",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Benediction",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "benediction_node_1_tier_1",
+        "name": "Divine Power",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Divine Power",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "benediction_node_1_tier_2",
+        "name": "Divine Power",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Divine Power",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "benediction_node_1_tier_3",
+        "name": "Divine Power",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Divine Power",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "benediction_node_2_tier_1",
+        "name": "Soul Siphon",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Siphon",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "benediction_node_2_tier_2",
+        "name": "Soul Siphon",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Siphon",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "benediction_node_2_tier_3",
+        "name": "Soul Siphon",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Siphon",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "benediction_node_3_tier_1",
+        "name": "Life Surge",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Life Surge",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "benediction_node_3_tier_2",
+        "name": "Life Surge",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Life Surge",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "benediction_node_3_tier_3",
+        "name": "Life Surge",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Life Surge",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "benediction_node_4_tier_1",
+        "name": "Healing Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Healing Mastery",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "benediction_node_4_tier_2",
+        "name": "Healing Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Healing Mastery",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "benediction_node_4_tier_3",
+        "name": "Healing Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Healing Mastery",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "benediction_node_5_tier_1",
+        "name": "Purify",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Purify",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "benediction_node_5_tier_2",
+        "name": "Purify",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Purify",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "benediction_node_5_tier_3",
+        "name": "Purify",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Purify",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "benediction_node_6_tier_1",
+        "name": "Divine Shield",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Divine Shield",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "benediction_node_6_tier_2",
+        "name": "Divine Shield",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Divine Shield",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "benediction_node_6_tier_3",
+        "name": "Divine Shield",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Divine Shield",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "benediction_node_7_tier_1",
+        "name": "Miracle",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Miracle",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "benediction_node_7_tier_2",
+        "name": "Miracle",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Miracle",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "benediction_node_7_tier_3",
+        "name": "Miracle",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Miracle",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "crusader": [
+      {
+        "id": "crusader_node_0_tier_1",
+        "name": "Holy Warrior",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Holy Warrior",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "crusader_node_0_tier_2",
+        "name": "Holy Warrior",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Holy Warrior",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "crusader_node_0_tier_3",
+        "name": "Holy Warrior",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Holy Warrior",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "crusader_node_1_tier_1",
+        "name": "Divine Strike",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Divine Strike",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "crusader_node_1_tier_2",
+        "name": "Divine Strike",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Divine Strike",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "crusader_node_1_tier_3",
+        "name": "Divine Strike",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Divine Strike",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "crusader_node_2_tier_1",
+        "name": "Smite",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Smite",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "crusader_node_2_tier_2",
+        "name": "Smite",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Smite",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "crusader_node_2_tier_3",
+        "name": "Smite",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Smite",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "crusader_node_3_tier_1",
+        "name": "Conviction",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Conviction",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "crusader_node_3_tier_2",
+        "name": "Conviction",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Conviction",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "crusader_node_3_tier_3",
+        "name": "Conviction",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Conviction",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "crusader_node_4_tier_1",
+        "name": "Retribution",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Retribution",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "crusader_node_4_tier_2",
+        "name": "Retribution",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Retribution",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "crusader_node_4_tier_3",
+        "name": "Retribution",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Retribution",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "crusader_node_5_tier_1",
+        "name": "Wrath",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Wrath",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "crusader_node_5_tier_2",
+        "name": "Wrath",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Wrath",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "crusader_node_5_tier_3",
+        "name": "Wrath",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Wrath",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "crusader_node_6_tier_1",
+        "name": "Sanctuary",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Sanctuary",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "crusader_node_6_tier_2",
+        "name": "Sanctuary",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Sanctuary",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "crusader_node_6_tier_3",
+        "name": "Sanctuary",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Sanctuary",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "crusader_node_7_tier_1",
+        "name": "Holy Order",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Holy Order",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "crusader_node_7_tier_2",
+        "name": "Holy Order",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Holy Order",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "crusader_node_7_tier_3",
+        "name": "Holy Order",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Holy Order",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "dominus_rise": [
+      {
+        "id": "dominus_rise_node_0_tier_1",
+        "name": "Boss Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Boss Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "dominus_rise_node_0_tier_2",
+        "name": "Boss Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Boss Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "dominus_rise_node_0_tier_3",
+        "name": "Boss Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Boss Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "dominus_rise_node_1_tier_1",
+        "name": "Dominus Power",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Dominus Power",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "dominus_rise_node_1_tier_2",
+        "name": "Dominus Power",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Dominus Power",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "dominus_rise_node_1_tier_3",
+        "name": "Dominus Power",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Dominus Power",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "dominus_rise_node_2_tier_1",
+        "name": "Undying",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undying",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "dominus_rise_node_2_tier_2",
+        "name": "Undying",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undying",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "dominus_rise_node_2_tier_3",
+        "name": "Undying",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undying",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "dominus_rise_node_3_tier_1",
+        "name": "Unholy Dominion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Unholy Dominion",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "dominus_rise_node_3_tier_2",
+        "name": "Unholy Dominion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Unholy Dominion",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "dominus_rise_node_3_tier_3",
+        "name": "Unholy Dominion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Unholy Dominion",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "dominus_rise_node_4_tier_1",
+        "name": "Reign of Terror",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Reign of Terror",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "dominus_rise_node_4_tier_2",
+        "name": "Reign of Terror",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Reign of Terror",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "dominus_rise_node_4_tier_3",
+        "name": "Reign of Terror",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Reign of Terror",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "dominus_rise_node_5_tier_1",
+        "name": "Lich",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Lich",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "dominus_rise_node_5_tier_2",
+        "name": "Lich",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Lich",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "dominus_rise_node_5_tier_3",
+        "name": "Lich",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Lich",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "dominus_rise_node_6_tier_1",
+        "name": "Deathless",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deathless",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "dominus_rise_node_6_tier_2",
+        "name": "Deathless",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deathless",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "dominus_rise_node_6_tier_3",
+        "name": "Deathless",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deathless",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "dominus_rise_node_7_tier_1",
+        "name": "God of Death",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for God of Death",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "dominus_rise_node_7_tier_2",
+        "name": "God of Death",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for God of Death",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "dominus_rise_node_7_tier_3",
+        "name": "God of Death",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for God of Death",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "army_of_dead": [
+      {
+        "id": "army_of_dead_node_0_tier_1",
+        "name": "Army Training",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Army Training",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "army_of_dead_node_0_tier_2",
+        "name": "Army Training",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Army Training",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "army_of_dead_node_0_tier_3",
+        "name": "Army Training",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Army Training",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "army_of_dead_node_1_tier_1",
+        "name": "March of the Dead",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for March of the Dead",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "army_of_dead_node_1_tier_2",
+        "name": "March of the Dead",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for March of the Dead",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "army_of_dead_node_1_tier_3",
+        "name": "March of the Dead",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for March of the Dead",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "army_of_dead_node_2_tier_1",
+        "name": "Undead Speed",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undead Speed",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "army_of_dead_node_2_tier_2",
+        "name": "Undead Speed",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undead Speed",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "army_of_dead_node_2_tier_3",
+        "name": "Undead Speed",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undead Speed",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "army_of_dead_node_3_tier_1",
+        "name": "Undead Strength",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undead Strength",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "army_of_dead_node_3_tier_2",
+        "name": "Undead Strength",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undead Strength",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "army_of_dead_node_3_tier_3",
+        "name": "Undead Strength",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undead Strength",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "army_of_dead_node_4_tier_1",
+        "name": "Undead Fortitude",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undead Fortitude",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "army_of_dead_node_4_tier_2",
+        "name": "Undead Fortitude",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undead Fortitude",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "army_of_dead_node_4_tier_3",
+        "name": "Undead Fortitude",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undead Fortitude",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "army_of_dead_node_5_tier_1",
+        "name": "Legion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Legion",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "army_of_dead_node_5_tier_2",
+        "name": "Legion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Legion",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "army_of_dead_node_5_tier_3",
+        "name": "Legion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Legion",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "army_of_dead_node_6_tier_1",
+        "name": "Undead Horde",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Undead Horde",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "army_of_dead_node_6_tier_2",
+        "name": "Undead Horde",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Undead Horde",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "army_of_dead_node_6_tier_3",
+        "name": "Undead Horde",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Undead Horde",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "army_of_dead_node_7_tier_1",
+        "name": "Death March",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Death March",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "army_of_dead_node_7_tier_2",
+        "name": "Death March",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Death March",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "army_of_dead_node_7_tier_3",
+        "name": "Death March",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Death March",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "soul_gem_master": [
+      {
+        "id": "soul_gem_master_node_0_tier_1",
+        "name": "Soul Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "soul_gem_master_node_0_tier_2",
+        "name": "Soul Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "soul_gem_master_node_0_tier_3",
+        "name": "Soul Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "soul_gem_master_node_1_tier_1",
+        "name": "Soul Siphon",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Siphon",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "soul_gem_master_node_1_tier_2",
+        "name": "Soul Siphon",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Siphon",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "soul_gem_master_node_1_tier_3",
+        "name": "Soul Siphon",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Siphon",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "soul_gem_master_node_2_tier_1",
+        "name": "Soul Power",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Power",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "soul_gem_master_node_2_tier_2",
+        "name": "Soul Power",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Power",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "soul_gem_master_node_2_tier_3",
+        "name": "Soul Power",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Power",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "soul_gem_master_node_3_tier_1",
+        "name": "Soul Aegis",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Aegis",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "soul_gem_master_node_3_tier_2",
+        "name": "Soul Aegis",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Aegis",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "soul_gem_master_node_3_tier_3",
+        "name": "Soul Aegis",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Aegis",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "soul_gem_master_node_4_tier_1",
+        "name": "Soul Surge",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Surge",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "soul_gem_master_node_4_tier_2",
+        "name": "Soul Surge",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Surge",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "soul_gem_master_node_4_tier_3",
+        "name": "Soul Surge",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Surge",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "soul_gem_master_node_5_tier_1",
+        "name": "Soul Harvest",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Harvest",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "soul_gem_master_node_5_tier_2",
+        "name": "Soul Harvest",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Harvest",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "soul_gem_master_node_5_tier_3",
+        "name": "Soul Harvest",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Harvest",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "soul_gem_master_node_6_tier_1",
+        "name": "Soul Dominion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul Dominion",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "soul_gem_master_node_6_tier_2",
+        "name": "Soul Dominion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul Dominion",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "soul_gem_master_node_6_tier_3",
+        "name": "Soul Dominion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul Dominion",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "soul_gem_master_node_7_tier_1",
+        "name": "Soul God",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Soul God",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "soul_gem_master_node_7_tier_2",
+        "name": "Soul God",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Soul God",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "soul_gem_master_node_7_tier_3",
+        "name": "Soul God",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Soul God",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "duelist": [
+      {
+        "id": "duelist_node_0_tier_1",
+        "name": "Duelist Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Duelist Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "duelist_node_0_tier_2",
+        "name": "Duelist Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Duelist Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "duelist_node_0_tier_3",
+        "name": "Duelist Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Duelist Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "duelist_node_1_tier_1",
+        "name": "Twin Blades",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Twin Blades",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "duelist_node_1_tier_2",
+        "name": "Twin Blades",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Twin Blades",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "duelist_node_1_tier_3",
+        "name": "Twin Blades",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Twin Blades",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "duelist_node_2_tier_1",
+        "name": "Precision",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Precision",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "duelist_node_2_tier_2",
+        "name": "Precision",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Precision",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "duelist_node_2_tier_3",
+        "name": "Precision",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Precision",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "duelist_node_3_tier_1",
+        "name": "Flurry",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Flurry",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "duelist_node_3_tier_2",
+        "name": "Flurry",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Flurry",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "duelist_node_3_tier_3",
+        "name": "Flurry",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Flurry",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "duelist_node_4_tier_1",
+        "name": "Blade Storm",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Blade Storm",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "duelist_node_4_tier_2",
+        "name": "Blade Storm",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Blade Storm",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "duelist_node_4_tier_3",
+        "name": "Blade Storm",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Blade Storm",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "duelist_node_5_tier_1",
+        "name": "Parry",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Parry",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "duelist_node_5_tier_2",
+        "name": "Parry",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Parry",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "duelist_node_5_tier_3",
+        "name": "Parry",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Parry",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "duelist_node_6_tier_1",
+        "name": "Riposte",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Riposte",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "duelist_node_6_tier_2",
+        "name": "Riposte",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Riposte",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "duelist_node_6_tier_3",
+        "name": "Riposte",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Riposte",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "duelist_node_7_tier_1",
+        "name": "Duelist Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Duelist Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "duelist_node_7_tier_2",
+        "name": "Duelist Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Duelist Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "duelist_node_7_tier_3",
+        "name": "Duelist Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Duelist Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "gladiator": [
+      {
+        "id": "gladiator_node_0_tier_1",
+        "name": "Gladiator Style",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Gladiator Style",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "gladiator_node_0_tier_2",
+        "name": "Gladiator Style",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Gladiator Style",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "gladiator_node_0_tier_3",
+        "name": "Gladiator Style",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Gladiator Style",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "gladiator_node_1_tier_1",
+        "name": "Bleeding",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Bleeding",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "gladiator_node_1_tier_2",
+        "name": "Bleeding",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Bleeding",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "gladiator_node_1_tier_3",
+        "name": "Bleeding",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Bleeding",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "gladiator_node_2_tier_1",
+        "name": "Wound",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Wound",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "gladiator_node_2_tier_2",
+        "name": "Wound",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Wound",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "gladiator_node_2_tier_3",
+        "name": "Wound",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Wound",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "gladiator_node_3_tier_1",
+        "name": "Bloodbath",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Bloodbath",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "gladiator_node_3_tier_2",
+        "name": "Bloodbath",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Bloodbath",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "gladiator_node_3_tier_3",
+        "name": "Bloodbath",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Bloodbath",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "gladiator_node_4_tier_1",
+        "name": "Arena Champion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Arena Champion",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "gladiator_node_4_tier_2",
+        "name": "Arena Champion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Arena Champion",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "gladiator_node_4_tier_3",
+        "name": "Arena Champion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Arena Champion",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "gladiator_node_5_tier_1",
+        "name": "Second Wind",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Second Wind",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "gladiator_node_5_tier_2",
+        "name": "Second Wind",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Second Wind",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "gladiator_node_5_tier_3",
+        "name": "Second Wind",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Second Wind",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "gladiator_node_6_tier_1",
+        "name": "Killer Instinct",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Killer Instinct",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "gladiator_node_6_tier_2",
+        "name": "Killer Instinct",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Killer Instinct",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "gladiator_node_6_tier_3",
+        "name": "Killer Instinct",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Killer Instinct",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "gladiator_node_7_tier_1",
+        "name": "Gladiator Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Gladiator Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "gladiator_node_7_tier_2",
+        "name": "Gladiator Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Gladiator Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "gladiator_node_7_tier_3",
+        "name": "Gladiator Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Gladiator Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "slayer": [
+      {
+        "id": "slayer_node_0_tier_1",
+        "name": "Slayer Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Slayer Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "slayer_node_0_tier_2",
+        "name": "Slayer Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Slayer Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "slayer_node_0_tier_3",
+        "name": "Slayer Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Slayer Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "slayer_node_1_tier_1",
+        "name": "Overkill",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Overkill",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "slayer_node_1_tier_2",
+        "name": "Overkill",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Overkill",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "slayer_node_1_tier_3",
+        "name": "Overkill",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Overkill",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "slayer_node_2_tier_1",
+        "name": "Bountiful Hunter",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Bountiful Hunter",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "slayer_node_2_tier_2",
+        "name": "Bountiful Hunter",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Bountiful Hunter",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "slayer_node_2_tier_3",
+        "name": "Bountiful Hunter",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Bountiful Hunter",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "slayer_node_3_tier_1",
+        "name": "Vengeance",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Vengeance",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "slayer_node_3_tier_2",
+        "name": "Vengeance",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Vengeance",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "slayer_node_3_tier_3",
+        "name": "Vengeance",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Vengeance",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "slayer_node_4_tier_1",
+        "name": "Headhunter",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Headhunter",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "slayer_node_4_tier_2",
+        "name": "Headhunter",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Headhunter",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "slayer_node_4_tier_3",
+        "name": "Headhunter",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Headhunter",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "slayer_node_5_tier_1",
+        "name": "Swift Assassination",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Swift Assassination",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "slayer_node_5_tier_2",
+        "name": "Swift Assassination",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Swift Assassination",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "slayer_node_5_tier_3",
+        "name": "Swift Assassination",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Swift Assassination",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "slayer_node_6_tier_1",
+        "name": "Slayers Mark",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Slayers Mark",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "slayer_node_6_tier_2",
+        "name": "Slayers Mark",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Slayers Mark",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "slayer_node_6_tier_3",
+        "name": "Slayers Mark",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Slayers Mark",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "slayer_node_7_tier_1",
+        "name": "Slayer Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Slayer Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "slayer_node_7_tier_2",
+        "name": "Slayer Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Slayer Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "slayer_node_7_tier_3",
+        "name": "Slayer Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Slayer Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "deadeye": [
+      {
+        "id": "deadeye_node_0_tier_1",
+        "name": "Deadeye Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deadeye Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "deadeye_node_0_tier_2",
+        "name": "Deadeye Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deadeye Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "deadeye_node_0_tier_3",
+        "name": "Deadeye Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deadeye Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "deadeye_node_1_tier_1",
+        "name": "Far Shot",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Far Shot",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "deadeye_node_1_tier_2",
+        "name": "Far Shot",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Far Shot",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "deadeye_node_1_tier_3",
+        "name": "Far Shot",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Far Shot",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "deadeye_node_2_tier_1",
+        "name": "Point Blank",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Point Blank",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "deadeye_node_2_tier_2",
+        "name": "Point Blank",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Point Blank",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "deadeye_node_2_tier_3",
+        "name": "Point Blank",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Point Blank",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "deadeye_node_3_tier_1",
+        "name": "Penetration",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Penetration",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "deadeye_node_3_tier_2",
+        "name": "Penetration",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Penetration",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "deadeye_node_3_tier_3",
+        "name": "Penetration",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Penetration",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "deadeye_node_4_tier_1",
+        "name": "Razor Shot",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Razor Shot",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "deadeye_node_4_tier_2",
+        "name": "Razor Shot",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Razor Shot",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "deadeye_node_4_tier_3",
+        "name": "Razor Shot",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Razor Shot",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "deadeye_node_5_tier_1",
+        "name": "Deadly Precision",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deadly Precision",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "deadeye_node_5_tier_2",
+        "name": "Deadly Precision",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deadly Precision",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "deadeye_node_5_tier_3",
+        "name": "Deadly Precision",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deadly Precision",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "deadeye_node_6_tier_1",
+        "name": "Perfect Shot",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Perfect Shot",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "deadeye_node_6_tier_2",
+        "name": "Perfect Shot",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Perfect Shot",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "deadeye_node_6_tier_3",
+        "name": "Perfect Shot",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Perfect Shot",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "deadeye_node_7_tier_1",
+        "name": "Deadeye Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deadeye Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "deadeye_node_7_tier_2",
+        "name": "Deadeye Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deadeye Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "deadeye_node_7_tier_3",
+        "name": "Deadeye Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deadeye Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "pathfinder": [
+      {
+        "id": "pathfinder_node_0_tier_1",
+        "name": "Pathfinder Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Pathfinder Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "pathfinder_node_0_tier_2",
+        "name": "Pathfinder Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Pathfinder Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "pathfinder_node_0_tier_3",
+        "name": "Pathfinder Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Pathfinder Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "pathfinder_node_1_tier_1",
+        "name": "Survivalist",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Survivalist",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "pathfinder_node_1_tier_2",
+        "name": "Survivalist",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Survivalist",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "pathfinder_node_1_tier_3",
+        "name": "Survivalist",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Survivalist",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "pathfinder_node_2_tier_1",
+        "name": "Herbalism",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Herbalism",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "pathfinder_node_2_tier_2",
+        "name": "Herbalism",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Herbalism",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "pathfinder_node_2_tier_3",
+        "name": "Herbalism",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Herbalism",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "pathfinder_node_3_tier_1",
+        "name": "Flask Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Flask Mastery",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "pathfinder_node_3_tier_2",
+        "name": "Flask Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Flask Mastery",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "pathfinder_node_3_tier_3",
+        "name": "Flask Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Flask Mastery",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "pathfinder_node_4_tier_1",
+        "name": "Natures Guidance",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Natures Guidance",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "pathfinder_node_4_tier_2",
+        "name": "Natures Guidance",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Natures Guidance",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "pathfinder_node_4_tier_3",
+        "name": "Natures Guidance",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Natures Guidance",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "pathfinder_node_5_tier_1",
+        "name": "Trail Blazer",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Trail Blazer",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "pathfinder_node_5_tier_2",
+        "name": "Trail Blazer",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Trail Blazer",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "pathfinder_node_5_tier_3",
+        "name": "Trail Blazer",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Trail Blazer",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "pathfinder_node_6_tier_1",
+        "name": "Poison Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Poison Mastery",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "pathfinder_node_6_tier_2",
+        "name": "Poison Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Poison Mastery",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "pathfinder_node_6_tier_3",
+        "name": "Poison Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Poison Mastery",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "pathfinder_node_7_tier_1",
+        "name": "Pathfinder Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Pathfinder Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "pathfinder_node_7_tier_2",
+        "name": "Pathfinder Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Pathfinder Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "pathfinder_node_7_tier_3",
+        "name": "Pathfinder Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Pathfinder Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "silvermoon": [
+      {
+        "id": "silvermoon_node_0_tier_1",
+        "name": "Silvermoon Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Silvermoon Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "silvermoon_node_0_tier_2",
+        "name": "Silvermoon Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Silvermoon Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "silvermoon_node_0_tier_3",
+        "name": "Silvermoon Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Silvermoon Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "silvermoon_node_1_tier_1",
+        "name": "Moonlit Shot",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Moonlit Shot",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "silvermoon_node_1_tier_2",
+        "name": "Moonlit Shot",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Moonlit Shot",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "silvermoon_node_1_tier_3",
+        "name": "Moonlit Shot",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Moonlit Shot",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "silvermoon_node_2_tier_1",
+        "name": "Beast Companion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Beast Companion",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "silvermoon_node_2_tier_2",
+        "name": "Beast Companion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Beast Companion",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "silvermoon_node_2_tier_3",
+        "name": "Beast Companion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Beast Companion",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "silvermoon_node_3_tier_1",
+        "name": "Swift",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Swift",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "silvermoon_node_3_tier_2",
+        "name": "Swift",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Swift",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "silvermoon_node_3_tier_3",
+        "name": "Swift",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Swift",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "silvermoon_node_4_tier_1",
+        "name": "Eagle Eye",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Eagle Eye",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "silvermoon_node_4_tier_2",
+        "name": "Eagle Eye",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Eagle Eye",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "silvermoon_node_4_tier_3",
+        "name": "Eagle Eye",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Eagle Eye",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "silvermoon_node_5_tier_1",
+        "name": "Hunters Instinct",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Hunters Instinct",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "silvermoon_node_5_tier_2",
+        "name": "Hunters Instinct",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Hunters Instinct",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "silvermoon_node_5_tier_3",
+        "name": "Hunters Instinct",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Hunters Instinct",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "silvermoon_node_6_tier_1",
+        "name": "Predator",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Predator",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "silvermoon_node_6_tier_2",
+        "name": "Predator",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Predator",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "silvermoon_node_6_tier_3",
+        "name": "Predator",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Predator",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "silvermoon_node_7_tier_1",
+        "name": "Silvermoon Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Silvermoon Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "silvermoon_node_7_tier_2",
+        "name": "Silvermoon Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Silvermoon Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "silvermoon_node_7_tier_3",
+        "name": "Silvermoon Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Silvermoon Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "assassin": [
+      {
+        "id": "assassin_node_0_tier_1",
+        "name": "Assassin Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Assassin Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "assassin_node_0_tier_2",
+        "name": "Assassin Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Assassin Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "assassin_node_0_tier_3",
+        "name": "Assassin Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Assassin Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "assassin_node_1_tier_1",
+        "name": "Deadly Poison",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Deadly Poison",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "assassin_node_1_tier_2",
+        "name": "Deadly Poison",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Deadly Poison",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "assassin_node_1_tier_3",
+        "name": "Deadly Poison",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Deadly Poison",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "assassin_node_2_tier_1",
+        "name": "Critical Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Critical Mastery",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "assassin_node_2_tier_2",
+        "name": "Critical Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Critical Mastery",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "assassin_node_2_tier_3",
+        "name": "Critical Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Critical Mastery",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "assassin_node_3_tier_1",
+        "name": "Evasion",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Evasion",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "assassin_node_3_tier_2",
+        "name": "Evasion",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Evasion",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "assassin_node_3_tier_3",
+        "name": "Evasion",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Evasion",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "assassin_node_4_tier_1",
+        "name": "Shadow Strike",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Strike",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "assassin_node_4_tier_2",
+        "name": "Shadow Strike",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Strike",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "assassin_node_4_tier_3",
+        "name": "Shadow Strike",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Strike",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "assassin_node_5_tier_1",
+        "name": "Nerve Strike",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Nerve Strike",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "assassin_node_5_tier_2",
+        "name": "Nerve Strike",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Nerve Strike",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "assassin_node_5_tier_3",
+        "name": "Nerve Strike",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Nerve Strike",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "assassin_node_6_tier_1",
+        "name": "Venom",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Venom",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "assassin_node_6_tier_2",
+        "name": "Venom",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Venom",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "assassin_node_6_tier_3",
+        "name": "Venom",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Venom",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "assassin_node_7_tier_1",
+        "name": "Assassin Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Assassin Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "assassin_node_7_tier_2",
+        "name": "Assassin Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Assassin Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "assassin_node_7_tier_3",
+        "name": "Assassin Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Assassin Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "saboteur": [
+      {
+        "id": "saboteur_node_0_tier_1",
+        "name": "Saboteur Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Saboteur Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "saboteur_node_0_tier_2",
+        "name": "Saboteur Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Saboteur Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "saboteur_node_0_tier_3",
+        "name": "Saboteur Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Saboteur Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "saboteur_node_1_tier_1",
+        "name": "Trap Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Trap Mastery",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "saboteur_node_1_tier_2",
+        "name": "Trap Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Trap Mastery",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "saboteur_node_1_tier_3",
+        "name": "Trap Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Trap Mastery",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "saboteur_node_2_tier_1",
+        "name": "Trap Cooldown",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Trap Cooldown",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "saboteur_node_2_tier_2",
+        "name": "Trap Cooldown",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Trap Cooldown",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "saboteur_node_2_tier_3",
+        "name": "Trap Cooldown",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Trap Cooldown",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "saboteur_node_3_tier_1",
+        "name": "Proximity Traps",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Proximity Traps",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "saboteur_node_3_tier_2",
+        "name": "Proximity Traps",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Proximity Traps",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "saboteur_node_3_tier_3",
+        "name": "Proximity Traps",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Proximity Traps",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "saboteur_node_4_tier_1",
+        "name": "Chain Traps",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Chain Traps",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "saboteur_node_4_tier_2",
+        "name": "Chain Traps",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Chain Traps",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "saboteur_node_4_tier_3",
+        "name": "Chain Traps",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Chain Traps",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "saboteur_node_5_tier_1",
+        "name": "Bunker",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Bunker",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "saboteur_node_5_tier_2",
+        "name": "Bunker",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Bunker",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "saboteur_node_5_tier_3",
+        "name": "Bunker",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Bunker",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "saboteur_node_6_tier_1",
+        "name": "Fortress",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Fortress",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "saboteur_node_6_tier_2",
+        "name": "Fortress",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Fortress",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "saboteur_node_6_tier_3",
+        "name": "Fortress",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Fortress",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "saboteur_node_7_tier_1",
+        "name": "Saboteur Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Saboteur Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "saboteur_node_7_tier_2",
+        "name": "Saboteur Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Saboteur Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "saboteur_node_7_tier_3",
+        "name": "Saboteur Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Saboteur Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ],
+    "trickster": [
+      {
+        "id": "trickster_node_0_tier_1",
+        "name": "Trickster Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Trickster Mastery",
+        "cost": 2,
+        "position": 0
+      },
+      {
+        "id": "trickster_node_0_tier_2",
+        "name": "Trickster Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Trickster Mastery",
+        "cost": 4,
+        "position": 0
+      },
+      {
+        "id": "trickster_node_0_tier_3",
+        "name": "Trickster Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Trickster Mastery",
+        "cost": 6,
+        "position": 0
+      },
+      {
+        "id": "trickster_node_1_tier_1",
+        "name": "Evasion Mastery",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Evasion Mastery",
+        "cost": 2,
+        "position": 2
+      },
+      {
+        "id": "trickster_node_1_tier_2",
+        "name": "Evasion Mastery",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Evasion Mastery",
+        "cost": 4,
+        "position": 2
+      },
+      {
+        "id": "trickster_node_1_tier_3",
+        "name": "Evasion Mastery",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Evasion Mastery",
+        "cost": 6,
+        "position": 2
+      },
+      {
+        "id": "trickster_node_2_tier_1",
+        "name": "Spell Dodge",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Spell Dodge",
+        "cost": 2,
+        "position": 4
+      },
+      {
+        "id": "trickster_node_2_tier_2",
+        "name": "Spell Dodge",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Spell Dodge",
+        "cost": 4,
+        "position": 4
+      },
+      {
+        "id": "trickster_node_2_tier_3",
+        "name": "Spell Dodge",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Spell Dodge",
+        "cost": 6,
+        "position": 4
+      },
+      {
+        "id": "trickster_node_3_tier_1",
+        "name": "Movement",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Movement",
+        "cost": 2,
+        "position": 6
+      },
+      {
+        "id": "trickster_node_3_tier_2",
+        "name": "Movement",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Movement",
+        "cost": 4,
+        "position": 6
+      },
+      {
+        "id": "trickster_node_3_tier_3",
+        "name": "Movement",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Movement",
+        "cost": 6,
+        "position": 6
+      },
+      {
+        "id": "trickster_node_4_tier_1",
+        "name": "Surprise Attack",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Surprise Attack",
+        "cost": 2,
+        "position": 8
+      },
+      {
+        "id": "trickster_node_4_tier_2",
+        "name": "Surprise Attack",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Surprise Attack",
+        "cost": 4,
+        "position": 8
+      },
+      {
+        "id": "trickster_node_4_tier_3",
+        "name": "Surprise Attack",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Surprise Attack",
+        "cost": 6,
+        "position": 8
+      },
+      {
+        "id": "trickster_node_5_tier_1",
+        "name": "Misdirection",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Misdirection",
+        "cost": 2,
+        "position": 10
+      },
+      {
+        "id": "trickster_node_5_tier_2",
+        "name": "Misdirection",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Misdirection",
+        "cost": 4,
+        "position": 10
+      },
+      {
+        "id": "trickster_node_5_tier_3",
+        "name": "Misdirection",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Misdirection",
+        "cost": 6,
+        "position": 10
+      },
+      {
+        "id": "trickster_node_6_tier_1",
+        "name": "Shadow Dance",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Shadow Dance",
+        "cost": 2,
+        "position": 12
+      },
+      {
+        "id": "trickster_node_6_tier_2",
+        "name": "Shadow Dance",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Shadow Dance",
+        "cost": 4,
+        "position": 12
+      },
+      {
+        "id": "trickster_node_6_tier_3",
+        "name": "Shadow Dance",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Shadow Dance",
+        "cost": 6,
+        "position": 12
+      },
+      {
+        "id": "trickster_node_7_tier_1",
+        "name": "Trickster Supreme",
+        "tier": 1,
+        "stat": "Tier 1 stat bonus for Trickster Supreme",
+        "cost": 2,
+        "position": 14
+      },
+      {
+        "id": "trickster_node_7_tier_2",
+        "name": "Trickster Supreme",
+        "tier": 2,
+        "stat": "Tier 2 stat bonus for Trickster Supreme",
+        "cost": 4,
+        "position": 14
+      },
+      {
+        "id": "trickster_node_7_tier_3",
+        "name": "Trickster Supreme",
+        "tier": 3,
+        "stat": "Tier 3 stat bonus for Trickster Supreme",
+        "cost": 6,
+        "position": 14
+      }
+    ]
+  }
+}

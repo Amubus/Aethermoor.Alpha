@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recover Account - Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+</head>
+<body class="auth-page">
+    <nav class="website-nav"><div class="nav-container"><a href="index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="login.html">Login</a></li></ul></div></nav>
+    <div class="auth-container">
+        <h1 class="auth-title">Account Recovery</h1>
+        <p style="color:#a090b0;text-align:center;margin-bottom:1.5rem">Lost access to your account? Provide details to recover it.</p>
+        <form id="recovery-form" class="auth-form">
+            <div class="input-group"><label>Username</label><input type="text" id="username" class="input" required></div>
+            <div class="input-group"><label>Old Email (if known)</label><input type="email" id="old-email" class="input"></div>
+            <div class="input-group"><label>New Email</label><input type="email" id="new-email" class="input" required></div>
+            <div class="input-group"><label>Account Details (creation date, last login, etc.)</label><textarea id="account-details" class="input" rows="4" required></textarea></div>
+            <div class="input-group"><label>Proof of Ownership (purchase receipts, character names, etc.)</label><textarea id="proof" class="input" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%">Submit Recovery Request</button>
+            <div id="recovery-error" class="auth-error hidden"></div>
+            <div id="recovery-success" class="auth-success hidden"></div>
+        </form>
+        <p class="auth-switch"><a href="login.html">Back to Login</a></p>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

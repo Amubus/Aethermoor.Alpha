@@ -1,0 +1,152 @@
+{
+  "items": [
+    {
+      "id": "sword_rusty",
+      "name": "Rusty Shortsword",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Sword",
+      "damage": { "min": 5, "max": 12, "type": "Physical" },
+      "attackSpeed": 1.4,
+      "range": 1.5,
+      "level": 1,
+      "quality": "Normal",
+      "ilvl": 1,
+      "requiredLevel": 1,
+      "sockets": 0,
+      "description": "A worn blade, still sharp enough to cut.",
+      "cost": 10,
+      "implicit": { "stat": "AttackSpeed", "value": 0.05 }
+    },
+    {
+      "id": "axe_crude",
+      "name": "Crude Battleaxe",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Axe",
+      "damage": { "min": 8, "max": 18, "type": "Physical" },
+      "attackSpeed": 1.0,
+      "range": 1.4,
+      "level": 3,
+      "quality": "Normal",
+      "ilvl": 3,
+      "requiredLevel": 3,
+      "sockets": 0,
+      "description": "Heavy and brutal.",
+      "cost": 25,
+      "implicit": { "stat": "Damage", "value": 2 }
+    },
+    {
+      "id": "staff_arcane",
+      "name": "Arcane Staff",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Staff",
+      "spellDamage": 15,
+      "attackSpeed": 1.1,
+      "range": 2.5,
+      "level": 5,
+      "quality": "Magic",
+      "ilvl": 5,
+      "requiredLevel": 5,
+      "sockets": 2,
+      "description": "Channels arcane energies.",
+      "cost": 80,
+      "implicit": { "stat": "SpellDamage", "value": 10 }
+    },
+    {
+      "id": "dagger_shadow",
+      "name": "Shadow Dagger",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Dagger",
+      "damage": { "min": 6, "max": 14, "type": "Physical" },
+      "attackSpeed": 1.8,
+      "range": 1.2,
+      "level": 2,
+      "quality": "Magic",
+      "ilvl": 2,
+      "requiredLevel": 2,
+      "sockets": 1,
+      "description": "Silent and deadly.",
+      "cost": 30,
+      "implicit": { "stat": "CriticalChance", "value": 3 }
+    }
+  ],
+  "armor_items": [
+    {
+      "id": "helm_leather",
+      "name": "Leather Cap",
+      "type": "Armor",
+      "slot": "Helm",
+      "defense": 5,
+      "level": 1,
+      "quality": "Normal",
+      "ilvl": 1,
+      "requiredLevel": 1,
+      "sockets": 0,
+      "description": "Basic head protection.",
+      "cost": 8
+    },
+    {
+      "id": "chest_cloth",
+      "name": "Cloth Robe",
+      "type": "Armor",
+      "slot": "Chest",
+      "defense": 8,
+      "energyShield": 12,
+      "level": 1,
+      "quality": "Normal",
+      "ilvl": 1,
+      "requiredLevel": 1,
+      "sockets": 1,
+      "description": "Light armor with magical protection.",
+      "cost": 15
+    },
+    {
+      "id": "shield_wooden",
+      "name": "Wooden Shield",
+      "type": "Armor",
+      "slot": "OffHand",
+      "defense": 10,
+      "block": 15,
+      "level": 2,
+      "quality": "Normal",
+      "ilvl": 2,
+      "requiredLevel": 2,
+      "sockets": 0,
+      "description": "Basic protection against attacks.",
+      "cost": 20
+    }
+  ],
+  "accessory_items": [
+    {
+      "id": "ring_copper",
+      "name": "Copper Ring",
+      "type": "Accessory",
+      "slot": "Ring",
+      "level": 1,
+      "quality": "Normal",
+      "ilvl": 1,
+      "requiredLevel": 1,
+      "description": "A simple band of copper.",
+      "cost": 5
+    },
+    {
+      "id": "amulet_protection",
+      "name": "Amulet of Protection",
+      "type": "Accessory",
+      "slot": "Neck",
+      "level": 3,
+      "quality": "Magic",
+      "ilvl": 3,
+      "requiredLevel": 3,
+      "description": "Provides basic protection.",
+      "cost": 50,
+      "stats": {
+        "MaxHealth": 20,
+        "Defense": 5
+      }
+    }
+  ]
+}

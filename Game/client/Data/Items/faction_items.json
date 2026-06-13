@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "relic_divinity",
+      "name": "Relic of Divinity",
+      "type": "Accessory",
+      "slot": "Neck",
+      "level": 10,
+      "quality": "Rare",
+      "ilvl": 15,
+      "requiredLevel": 10,
+      "sockets": 1,
+      "description": "Blessed by the Celestial Order.",
+      "cost": 500,
+      "factionOrigin": "celestial_order",
+      "stats": {
+        "MaxHealth": 50,
+        "HolyDamage": 15
+      }
+    },
+    {
+      "id": "ring_shadows",
+      "name": "Ring of Shadows",
+      "type": "Accessory",
+      "slot": "Ring",
+      "level": 8,
+      "quality": "Magic",
+      "ilvl": 12,
+      "requiredLevel": 8,
+      "description": "Forged in darkness.",
+      "cost": 200,
+      "factionOrigin": "shadow_covenant",
+      "stats": {
+        "CriticalChance": 5,
+        "PoisonDamage": 10
+      }
+    },
+    {
+      "id": "blade_nature",
+      "name": "Nature's Edge",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Sword",
+      "damage": { "min": 15, "max": 30, "type": "Physical" },
+      "attackSpeed": 1.5,
+      "range": 1.5,
+      "level": 12,
+      "quality": "Rare",
+      "ilvl": 18,
+      "requiredLevel": 12,
+      "sockets": 2,
+      "description": "Blessed by the Verdant Circle.",
+      "cost": 800,
+      "factionOrigin": "verdant_circle",
+      "implicit": { "stat": "LifeRegen", "value": 3 },
+      "stats": {
+        "MaxHealth": 30,
+        "PoisonDamage": 8
+      }
+    }
+  ],
+  "armor_items": [],
+  "accessory_items": []
+}

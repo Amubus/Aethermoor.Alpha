@@ -1,0 +1,1156 @@
+{
+  "zone_items": [
+    {
+      "zone_id": 1,
+      "zone_name": "Fallen Empire",
+      "theme": "Roman/Greek",
+      "level_range": [1, 15],
+      "class_boost_items": [
+        {
+          "id": "roman_gladius",
+          "name": "Gladius of the Legion",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandSword",
+          "damage": { "min": 10, "max": 16, "type": "Physical" },
+          "level": 1,
+          "quality": "Normal",
+          "sockets": 0,
+          "class_bonus": {
+            "barbarian": { "physical_damage": 5 },
+            "berserker": { "physical_damage": 5 },
+            "paladin": { "physical_damage": 3, "holy_damage": 3 }
+          },
+          "description": "Standard-issue sword of the Roman legion.",
+          "cost": 75
+        },
+        {
+          "id": "roman_scutum",
+          "name": "Scutum of the Guard",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 8,
+          "block": 15,
+          "level": 3,
+          "quality": "Normal",
+          "sockets": 0,
+          "class_bonus": {
+            "paladin": { "block_chance": 5 },
+            "templar": { "block_chance": 5 },
+            "guardian": { "block_chance": 7 }
+          },
+          "description": "A large rectangular shield used by Roman infantry.",
+          "cost": 60
+        },
+        {
+          "id": "roman_helmet",
+          "name": "Centurion's Helm",
+          "type": "Armor",
+          "slot": "Head",
+          "defense": 6,
+          "level": 5,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "armor": 5 },
+            "templar": { "armor": 5 },
+            "guardian": { "armor": 8 }
+          },
+          "description": "A decorated helmet of a Roman centurion.",
+          "cost": 200
+        },
+        {
+          "id": "roman_tunic",
+          "name": "Tunic of the Senate",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 8,
+          "level": 4,
+          "quality": "Normal",
+          "sockets": 0,
+          "class_bonus": {
+            "bard": { "mana": 20 },
+            "wizard": { "mana": 15 }
+          },
+          "description": "A ceremonial tunic worn by Roman senators.",
+          "cost": 80
+        },
+        {
+          "id": "roman_staff",
+          "name": "Staff of the Augur",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 6, "max": 10, "type": "Spell" },
+          "spell_damage": 12,
+          "level": 3,
+          "quality": "Normal",
+          "sockets": 1,
+          "class_bonus": {
+            "wizard": { "spell_damage": 8 },
+            "necromancer": { "spell_damage": 8 }
+          },
+          "description": "A staff used by Roman seers for divination.",
+          "cost": 90
+        },
+        {
+          "id": "roman_bow",
+          "name": "Bow of the auxiliary",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Shortbow",
+          "damage": { "min": 12, "max": 18, "type": "Physical" },
+          "range": 28,
+          "level": 5,
+          "quality": "Normal",
+          "sockets": 0,
+          "class_bonus": {
+            "ranger": { "ranged_damage": 8 },
+            "rogue": { "ranged_damage": 6 }
+          },
+          "description": "A simple bow used by Roman auxiliary archers.",
+          "cost": 100
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "roman_unique_sword",
+          "name": "Spatha of Emperor",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandSword",
+          "damage": { "min": 25, "max": 38, "type": "Physical" },
+          "level": 15,
+          "quality": "Unique",
+          "sockets": 2,
+          "class_bonus": {
+            "barbarian": { "physical_damage": 15, "critical_damage": 20 },
+            "paladin": { "holy_damage": 10, "physical_damage": 10 }
+          },
+          "description": "A legendary sword wielded by the emperors themselves.",
+          "cost": 5000,
+          "modifiers": [
+            { "type": "physical_damage", "value": 20 },
+            { "type": "critical_chance", "value": 5 },
+            { "type": "armor_pen", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 2,
+      "zone_name": "Frozen Necropolis",
+      "theme": "Nordic Ice",
+      "level_range": [15, 25],
+      "class_boost_items": [
+        {
+          "id": "ice_axe_battle",
+          "name": "Frost-Bite Battle Axe",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandAxe",
+          "damage": { "min": 18, "max": 28, "type": "Physical" },
+          "cold_damage": 8,
+          "level": 15,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "barbarian": { "cold_damage": 10 },
+            "berserker": { "cold_damage": 8, "bleed_damage": 8 }
+          },
+          "description": "An axe that freezes enemies on impact.",
+          "cost": 600
+        },
+        {
+          "id": "ice_shield_frost",
+          "name": "Aegis of Winter",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 18,
+          "block": 22,
+          "level": 18,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "cold_resistance": 15 },
+            "templar": { "cold_resistance": 12 },
+            "guardian": { "armor": 10 }
+          },
+          "description": "A shield that radiates freezing cold.",
+          "cost": 700
+        },
+        {
+          "id": "ice_staff_frozen",
+          "name": "Staff of Frozen Stars",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 10, "max": 16, "type": "Cold" },
+          "spell_damage": 35,
+          "level": 18,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "wizard": { "cold_damage": 15, "freeze_duration": 20 },
+            "druid": { "cold_damage": 10, "nature_damage": 10 }
+          },
+          "description": "A staff channeling the power of the frozen north.",
+          "cost": 850
+        },
+        {
+          "id": "ice_bow_long",
+          "name": "Longbow of the Hunt",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Longbow",
+          "damage": { "min": 22, "max": 34, "type": "Physical" },
+          "cold_damage": 6,
+          "level": 16,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "ranger": { "ranged_damage": 12, "cold_damage": 8 },
+            "rogue": { "ranged_damage": 10, "critical_chance": 3 }
+          },
+          "description": "A bow crafted from frozen timber.",
+          "cost": 650
+        },
+        {
+          "id": "ice_armor_plate",
+          "name": "Frost-Forged Plate",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 32,
+          "level": 20,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "cold_resistance": 20 },
+            "berserker": { "health": 30 }
+          },
+          "description": "Armor that remains cold to the touch.",
+          "cost": 900
+        },
+        {
+          "id": "ice_amulet_wolf",
+          "name": "Amulet of the White Wolf",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 17,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "ranger": { "pet_damage": 15 },
+            "druid": { "pet_health": 20 }
+          },
+          "description": "An amulet bearing the symbol of the Nordic wolf.",
+          "cost": 550
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "ice_unique_hammer",
+          "name": "Thor's Hammer Replica",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "TwoHandMace",
+          "damage": { "min": 45, "max": 65, "type": "Physical" },
+          "lightning_damage": 20,
+          "level": 25,
+          "quality": "Unique",
+          "sockets": 2,
+          "class_bonus": {
+            "barbarian": { "stun_duration": 30, "physical_damage": 20 },
+            "berserker": { "rage_gain": 25, "lifesteal": 15 }
+          },
+          "description": "A massive hammer said to be modeled after Thor's own.",
+          "cost": 12000,
+          "modifiers": [
+            { "type": "physical_damage", "value": 30 },
+            { "type": "lightning_damage", "value": 25 },
+            { "type": "stun_duration", "value": 30 },
+            { "type": "shock_chance", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 3,
+      "zone_name": "Sunken Cathedral",
+      "theme": "Gothic Catholic",
+      "level_range": [25, 35],
+      "class_boost_items": [
+        {
+          "id": "cathedral_mace_holy",
+          "name": "Mace of the Inquisitor",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandMace",
+          "damage": { "min": 25, "max": 38, "type": "Physical" },
+          "holy_damage": 12,
+          "level": 25,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "holy_damage": 15, "undead_damage": 20 },
+            "templar": { "holy_damage": 12, "stun_duration": 15 }
+          },
+          "description": "A mace used by the church's inquisitors.",
+          "cost": 1100
+        },
+        {
+          "id": "cathedral_staff_divine",
+          "name": "Staff of Divine Light",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 14, "max": 22, "type": "Holy" },
+          "spell_damage": 45,
+          "level": 28,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "wizard": { "holy_damage": 20 },
+            "bard": { "buff_duration": 20 }
+          },
+          "description": "A staff radiating pure holy energy.",
+          "cost": 1300
+        },
+        {
+          "id": "cathedral_armor_holy",
+          "name": "Sacred Plate Armor",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 48,
+          "level": 30,
+          "quality": "Magic",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "armor": 20, "holy_resistance": 15 },
+            "templar": { "armor": 18, "healing_received": 15 }
+          },
+          "description": "Armor blessed by cathedral priests.",
+          "cost": 1500
+        },
+        {
+          "id": "cathedral_shield_holy",
+          "name": "Shield of the Penitent",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 28,
+          "block": 35,
+          "level": 27,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "block_chance": 10, "holy_damage": 8 },
+            "guardian": { "armor": 15, "block_chance": 8 }
+          },
+          "description": "A shield bearing the symbol of penance.",
+          "cost": 950
+        },
+        {
+          "id": "cathedral_ring_blessed",
+          "name": "Ring of the Blessed",
+          "type": "Accessory",
+          "slot": "Ring",
+          "level": 26,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "healing_done": 15 },
+            "templar": { "holy_damage": 12 }
+          },
+          "description": "A ring that radiates holy warmth.",
+          "cost": 750
+        },
+        {
+          "id": "cathedral_dagger_shadow",
+          "name": "Blade of Confession",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Dagger",
+          "damage": { "min": 18, "max": 26, "type": "Physical" },
+          "holy_damage": 8,
+          "level": 24,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "rogue": { "critical_chance": 6 },
+            "assassin": { "critical_damage": 15 }
+          },
+          "description": "A dagger used for confessions... and their endings.",
+          "cost": 800
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "cathedral_unique_staff",
+          "name": "Bishop's Staff of Judgment",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 20, "max": 32, "type": "Holy" },
+          "spell_damage": 80,
+          "level": 35,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "wizard": { "spell_damage": 30, "holy_damage": 25 },
+            "paladin": { "spell_damage": 20, "healing_done": 20 }
+          },
+          "description": "A legendary staff wielded by the Bishop himself.",
+          "cost": 25000,
+          "modifiers": [
+            { "type": "spell_damage", "value": 45 },
+            { "type": "holy_damage", "value": 30 },
+            { "type": "undead_damage", "value": 40 },
+            { "type": "mana_regen", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 4,
+      "zone_name": "Deep Undercity",
+      "theme": "Lost Civilization",
+      "level_range": [35, 45],
+      "class_boost_items": [
+        {
+          "id": "undercity_sword_void",
+          "name": "Blade of the Lost",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandSword",
+          "damage": { "min": 32, "max": 48, "type": "Physical" },
+          "void_damage": 15,
+          "level": 35,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "warlock": { "void_damage": 20 },
+            "necromancer": { "minion_damage": 15 }
+          },
+          "description": "A blade that seems to absorb light around it.",
+          "cost": 1800
+        },
+        {
+          "id": "undercity_staff_cosmic",
+          "name": "Staff of Ancient Architects",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 18, "max": 28, "type": "Void" },
+          "spell_damage": 65,
+          "level": 40,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "spell_damage": 25 },
+            "warlock": { "spell_damage": 20, "curse_damage": 15 }
+          },
+          "description": "A staff from an age long past.",
+          "cost": 2800
+        },
+        {
+          "id": "undercity_armor_crystal",
+          "name": "Crystal-Weave Vest",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 40,
+          "energy_shield": 45,
+          "level": 38,
+          "quality": "Magic",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "energy_shield": 30 },
+            "necromancer": { "energy_shield": 25 }
+          },
+          "description": "Armor woven with crystalline energy.",
+          "cost": 2000
+        },
+        {
+          "id": "undercity_dagger_void",
+          "name": "Dagger of the Sphinx",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Dagger",
+          "damage": { "min": 24, "max": 34, "type": "Physical" },
+          "chaos_damage": 12,
+          "level": 36,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "rogue": { "critical_chance": 8 },
+            "assassin": { "critical_damage": 20 }
+          },
+          "description": "A dagger that seems to cut through reality.",
+          "cost": 1500
+        },
+        {
+          "id": "undercity_amulet_rune",
+          "name": "Amulet of Runic Power",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 42,
+          "quality": "Rare",
+          "sockets": 1,
+          "class_bonus": {
+            "shaman": { "totem_duration": 25 },
+            "druid": { "spell_damage": 20 }
+          },
+          "description": "An amulet inscribed with ancient runes.",
+          "cost": 2200,
+          "modifiers": [
+            { "type": "intelligence", "value": 15 },
+            { "type": "spell_damage", "value": 18 },
+            { "type": "mana", "value": 40 }
+          ]
+        },
+        {
+          "id": "undercity_axe_ancient",
+          "name": "Axe of the Rune Giants",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "TwoHandAxe",
+          "damage": { "min": 55, "max": 85, "type": "Physical" },
+          "level": 42,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "barbarian": { "physical_damage": 20 },
+            "berserker": { "bleed_damage": 25 }
+          },
+          "description": "A massive axe wielded by ancient rune giants.",
+          "cost": 3000,
+          "modifiers": [
+            { "type": "physical_damage", "value": 25 },
+            { "type": "armor_pen", "value": 20 }
+          ]
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "undercity_unique_staff",
+          "name": "Scepter of the Tessellated King",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 25, "max": 40, "type": "Void" },
+          "spell_damage": 100,
+          "level": 45,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "wizard": { "spell_damage": 40, "elemental_damage": 20 },
+            "warlock": { "spell_damage": 35, "lifesteal": 20 }
+          },
+          "description": "A scepter from the ruler of the lost civilization.",
+          "cost": 45000,
+          "modifiers": [
+            { "type": "spell_damage", "value": 60 },
+            { "type": "void_damage", "value": 35 },
+            { "type": "chaos_damage", "value": 25 },
+            { "type": "energy_shield", "value": 50 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 5,
+      "zone_name": "Blighted Wilds",
+      "theme": "Corrupted Nature",
+      "level_range": [45, 55],
+      "class_boost_items": [
+        {
+          "id": "blighted_staff_nature",
+          "name": "Staff of the Rot Mother",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 22, "max": 34, "type": "Nature" },
+          "poison_damage": 18,
+          "level": 48,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "druid": { "nature_damage": 25, "poison_damage": 20 },
+            "necromancer": { "poison_damage": 20 }
+          },
+          "description": "A staff corrupted by the Rot Mother.",
+          "cost": 3200
+        },
+        {
+          "id": "blighted_claws_predator",
+          "name": "Thornback's Claws",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Claw",
+          "damage": { "min": 30, "max": 45, "type": "Physical" },
+          "poison_damage": 12,
+          "level": 50,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "druid": { "beast_damage": 25 },
+            "monk": { "attack_speed": 15 }
+          },
+          "description": "Claws from the legendary Thornback beast.",
+          "cost": 2500
+        },
+        {
+          "id": "blighted_armor_bark",
+          "name": "Armor of the Old Oak",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 55,
+          "level": 52,
+          "quality": "Magic",
+          "sockets": 2,
+          "class_bonus": {
+            "druid": { "health": 50, "health_regen": 10 },
+            "ranger": { "pet_health": 25 }
+          },
+          "description": "Armor made from the bark of the Old Oak.",
+          "cost": 2800
+        },
+        {
+          "id": "blighted_bow_fungal",
+          "name": "Fungal Queen's Bow",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Shortbow",
+          "damage": { "min": 32, "max": 48, "type": "Physical" },
+          "poison_damage": 15,
+          "level": 49,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "ranger": { "ranged_damage": 18, "poison_damage": 15 },
+            "rogue": { "poison_damage": 12 }
+          },
+          "description": "A bow made from fungal growths.",
+          "cost": 2300
+        },
+        {
+          "id": "blighted_amulet_spore",
+          "name": "Amulet of the Fungal Queen",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 53,
+          "quality": "Rare",
+          "sockets": 1,
+          "class_bonus": {
+            "druid": { "pet_damage": 25 },
+            "shaman": { "poison_damage": 20 }
+          },
+          "description": "An amulet radiating spores.",
+          "cost": 3000,
+          "modifiers": [
+            { "type": "intelligence", "value": 18 },
+            { "type": "poison_damage", "value": 25 },
+            { "type": "pet_damage", "value": 20 }
+          ]
+        },
+        {
+          "id": "blighted_shield_vine",
+          "name": "Shield of Entangling Vines",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 35,
+          "block": 30,
+          "level": 47,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "druid": { "root_duration": 25 },
+            "shaman": { "totem_duration": 20 }
+          },
+          "description": "A shield made of living vines.",
+          "cost": 1600
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "blighted_unique_staff",
+          "name": "Crown of the Rot Mother",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 30, "max": 48, "type": "Poison" },
+          "spell_damage": 90,
+          "level": 55,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "druid": { "nature_damage": 35, "poison_damage": 30 },
+            "warlock": { "curse_damage": 30, "poison_damage": 25 }
+          },
+          "description": "The crown of the goddess of corruption.",
+          "cost": 55000,
+          "modifiers": [
+            { "type": "spell_damage", "value": 55 },
+            { "type": "poison_damage", "value": 40 },
+            { "type": "nature_damage", "value": 35 },
+            { "type": "health", "value": 60 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 6,
+      "zone_name": "Iron Fortress",
+      "theme": "Industrial/Mechanical",
+      "level_range": [55, 65],
+      "class_boost_items": [
+        {
+          "id": "iron_axe_steam",
+          "name": "Steam-Powered Axe",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandAxe",
+          "damage": { "min": 40, "max": 60, "type": "Physical" },
+          "fire_damage": 10,
+          "level": 58,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "barbarian": { "physical_damage": 20 },
+            "berserker": { "attack_speed": 15 }
+          },
+          "description": "An axe with a built-in steam mechanism.",
+          "cost": 3200
+        },
+        {
+          "id": "iron_staff_gear",
+          "name": "Staff of the Gear Priest",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 25, "max": 38, "type": "Physical" },
+          "spell_damage": 60,
+          "level": 60,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "spell_damage": 25 },
+            "shaman": { "totem_duration": 30 }
+          },
+          "description": "A staff incorporating actual gears.",
+          "cost": 3800
+        },
+        {
+          "id": "iron_armor_plate",
+          "name": "Steam-Forged Plate",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 70,
+          "level": 62,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "armor": 30 },
+            "guardian": { "armor": 35, "health": 40 }
+          },
+          "description": "Armor forged in the Iron Fortress forges.",
+          "cost": 4000,
+          "modifiers": [
+            { "type": "defense", "value": 50 },
+            { "type": "armor", "value": 40 }
+          ]
+        },
+        {
+          "id": "iron_crossbow_mech",
+          "name": "Mechanical Crossbow",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Crossbow",
+          "damage": { "min": 45, "max": 70, "type": "Physical" },
+          "level": 59,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "ranger": { "ranged_damage": 25, "critical_chance": 5 },
+            "rogue": { "ranged_damage": 20 }
+          },
+          "description": "A crossbow with a mechanical cocking mechanism.",
+          "cost": 3000
+        },
+        {
+          "id": "iron_shield_golem",
+          "name": "Shield of the Iron Golem",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 45,
+          "block": 40,
+          "level": 61,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "templar": { "block_chance": 12 },
+            "guardian": { "armor": 20 }
+          },
+          "description": "A shield crafted from golem fragments.",
+          "cost": 2500
+        },
+        {
+          "id": "iron_gauntlets_tinker",
+          "name": "Tinkerer's Gauntlets",
+          "type": "Armor",
+          "slot": "Gloves",
+          "defense": 22,
+          "level": 56,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "monk": { "attack_speed": 18 },
+            "rogue": { "attack_speed": 12 }
+          },
+          "description": "Gauntlets with small tools for tinkering.",
+          "cost": 1800
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "iron_unique_hammer",
+          "name": "The Steam Giant's Fist",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "TwoHandMace",
+          "damage": { "min": 80, "max": 120, "type": "Physical" },
+          "fire_damage": 25,
+          "level": 65,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "barbarian": { "physical_damage": 35, "stun_duration": 30 },
+            "berserker": { "rage_gain": 30, "lifesteal": 20 }
+          },
+          "description": "The massive fist of the legendary Steam Giant.",
+          "cost": 75000,
+          "modifiers": [
+            { "type": "physical_damage", "value": 50 },
+            { "type": "fire_damage", "value": 30 },
+            { "type": "stun_duration", "value": 35 },
+            { "type": "attack_speed", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 7,
+      "zone_name": "Infernal Abyss",
+      "theme": "Demonic",
+      "level_range": [65, 75],
+      "class_boost_items": [
+        {
+          "id": "infernal_sword_flame",
+          "name": "Blade of Moloch",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "TwoHandSword",
+          "damage": { "min": 65, "max": 95, "type": "Physical" },
+          "fire_damage": 30,
+          "level": 68,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "barbarian": { "fire_damage": 25, "physical_damage": 20 },
+            "berserker": { "lifesteal": 20, "fire_damage": 20 }
+          },
+          "description": "A blade forged in the fires of the Abyss.",
+          "cost": 5500,
+          "modifiers": [
+            { "type": "physical_damage", "value": 30 },
+            { "type": "fire_damage", "value": 35 }
+          ]
+        },
+        {
+          "id": "infernal_staff_demon",
+          "name": "Staff of the Demon Forge",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 30, "max": 45, "type": "Fire" },
+          "spell_damage": 85,
+          "level": 72,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "fire_damage": 35, "burn_duration": 40 },
+            "warlock": { "fire_damage": 25, "demon_damage": 30 }
+          },
+          "description": "A staff crafted in the demon forges.",
+          "cost": 6000,
+          "modifiers": [
+            { "type": "spell_damage", "value": 50 },
+            { "type": "fire_damage", "value": 40 }
+          ]
+        },
+        {
+          "id": "infernal_armor_demon",
+          "name": "Demon Plate Armor",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 80,
+          "level": 70,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "fire_resistance": 25 },
+            "warlock": { "fire_damage": 20 }
+          },
+          "description": "Armor forged from demon scales.",
+          "cost": 5000,
+          "modifiers": [
+            { "type": "defense", "value": 60 },
+            { "type": "armor", "value": 45 }
+          ]
+        },
+        {
+          "id": "infernal_shield_hell",
+          "name": "Shield of the Hell Knight",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 50,
+          "block": 45,
+          "level": 69,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "paladin": { "holy_damage": 15 },
+            "templar": { "block_chance": 15 }
+          },
+          "description": "A shield bearing the sigil of the Hell Knights.",
+          "cost": 3500
+        },
+        {
+          "id": "infernal_amulet_anguish",
+          "name": "Amulet of Anguish",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 73,
+          "quality": "Rare",
+          "sockets": 1,
+          "class_bonus": {
+            "warlock": { "lifesteal": 25, "curse_damage": 25 }
+          },
+          "description": "An amulet that feeds on the pain of others.",
+          "cost": 4500,
+          "modifiers": [
+            { "type": "intelligence", "value": 22 },
+            { "type": "lifesteal", "value": 25 },
+            { "type": "fire_damage", "value": 20 }
+          ]
+        },
+        {
+          "id": "infernal_wand_anguish",
+          "name": "Wand of the Burning Pits",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Wand",
+          "damage": { "min": 28, "max": 42, "type": "Fire" },
+          "spell_damage": 70,
+          "level": 71,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "wizard": { "fire_damage": 30 },
+            "warlock": { "fire_damage": 25 }
+          },
+          "description": "A wand channeling the fires of the Abyss.",
+          "cost": 4000
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "infernal_unique_scepter",
+          "name": "Moloch's Crown of Flames",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Scepter",
+          "damage": { "min": 45, "max": 70, "type": "Fire" },
+          "spell_damage": 110,
+          "level": 75,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "wizard": { "spell_damage": 50, "fire_damage": 45 },
+            "warlock": { "lifesteal": 30, "fire_damage": 40 }
+          },
+          "description": "The crown of the Lord of Flames himself.",
+          "cost": 95000,
+          "modifiers": [
+            { "type": "spell_damage", "value": 70 },
+            { "type": "fire_damage", "value": 55 },
+            { "type": "burn_duration", "value": 50 },
+            { "type": "lifesteal", "value": 25 }
+          ]
+        }
+      ]
+    },
+    {
+      "zone_id": 8,
+      "zone_name": "Celestial Realm",
+      "theme": "Angelic",
+      "level_range": [75, 85],
+      "class_boost_items": [
+        {
+          "id": "celestial_sword_light",
+          "name": "Sword of Seraphiel",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "OneHandSword",
+          "damage": { "min": 55, "max": 80, "type": "Holy" },
+          "level": 78,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "holy_damage": 35, "undead_damage": 45 },
+            "templar": { "holy_damage": 30, "healing_done": 20 }
+          },
+          "description": "A blade forged from pure celestial light.",
+          "cost": 7500,
+          "modifiers": [
+            { "type": "holy_damage", "value": 40 },
+            { "type": "undead_damage", "value": 50 }
+          ]
+        },
+        {
+          "id": "celestial_staff_radiance",
+          "name": "Staff of Divine Radiance",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Staff",
+          "damage": { "min": 35, "max": 52, "type": "Holy" },
+          "spell_damage": 100,
+          "level": 82,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "spell_damage": 40 },
+            "bard": { "buff_duration": 30, "healing_done": 20 }
+          },
+          "description": "A staff radiating overwhelming light.",
+          "cost": 8500,
+          "modifiers": [
+            { "type": "spell_damage", "value": 60 },
+            { "type": "holy_damage", "value": 45 }
+          ]
+        },
+        {
+          "id": "celestial_armor_aether",
+          "name": "Aether-Woven Vestments",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 60,
+          "energy_shield": 80,
+          "level": 80,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "wizard": { "energy_shield": 50 },
+            "bard": { "mana": 60 }
+          },
+          "description": "Armor woven from celestial energies.",
+          "cost": 7000,
+          "modifiers": [
+            { "type": "defense", "value": 45 },
+            { "type": "energy_shield", "value": 70 }
+          ]
+        },
+        {
+          "id": "celestial_shield_radiant",
+          "name": "Aegis of the Radiant",
+          "type": "Armor",
+          "slot": "OffHand",
+          "defense": 55,
+          "block": 50,
+          "level": 79,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "block_chance": 15, "holy_damage": 20 },
+            "guardian": { "armor": 25, "damage_reduction": 10 }
+          },
+          "description": "A shield that glows with divine light.",
+          "cost": 5500,
+          "modifiers": [
+            { "type": "defense", "value": 40 },
+            { "type": "block", "value": 35 }
+          ]
+        },
+        {
+          "id": "celestial_bow_star",
+          "name": "Bow of the Starry Host",
+          "type": "Weapon",
+          "slot": "MainHand",
+          "weaponType": "Longbow",
+          "damage": { "min": 50, "max": 75, "type": "Physical" },
+          "holy_damage": 20,
+          "level": 77,
+          "quality": "Magic",
+          "sockets": 1,
+          "class_bonus": {
+            "ranger": { "ranged_damage": 30, "holy_damage": 20 },
+            "rogue": { "critical_chance": 8 }
+          },
+          "description": "A bow that fires arrows of pure starlight.",
+          "cost": 4500
+        },
+        {
+          "id": "celestial_amulet_holiness",
+          "name": "Amulet of Holy Ascension",
+          "type": "Accessory",
+          "slot": "Amulet",
+          "level": 83,
+          "quality": "Rare",
+          "sockets": 2,
+          "class_bonus": {
+            "paladin": { "all_attributes": 15 },
+            "wizard": { "spell_damage": 30 }
+          },
+          "description": "An amulet containing pure divine essence.",
+          "cost": 8000,
+          "modifiers": [
+            { "type": "wisdom", "value": 25 },
+            { "type": "holy_damage", "value": 35 },
+            { "type": "all_attributes", "value": 10 }
+          ]
+        }
+      ],
+      "unique_items": [
+        {
+          "id": "celestial_unique_wings",
+          "name": "Seraphiel's Fallen Wings",
+          "type": "Armor",
+          "slot": "Body",
+          "defense": 75,
+          "energy_shield": 100,
+          "level": 85,
+          "quality": "Unique",
+          "sockets": 3,
+          "class_bonus": {
+            "wizard": { "spell_damage": 50, "energy_shield": 80 },
+            "paladin": { "holy_damage": 45, "armor": 40 }
+          },
+          "description": "The wings of the fallen archangel Seraphiel.",
+          "cost": 120000,
+          "modifiers": [
+            { "type": "defense", "value": 60 },
+            { "type": "energy_shield", "value": 100 },
+            { "type": "holy_damage", "value": 50 },
+            { "type": "all_attributes", "value": 20 }
+          ]
+        }
+      ]
+    }
+  ],
+  "class_boost_multipliers": {
+    "melee_classes": ["barbarian", "paladin", "berserker", "templar", "monk", "guardian"],
+    "ranged_classes": ["ranger", "rogue", "trickster", "sniper"],
+    "caster_classes": ["wizard", "necromancer", "warlock", "druid", "shaman"],
+    "support_classes": ["bard", "paladin", "templar"],
+    "summoner_classes": ["necromancer", "warlock", "ranger", "druid"]
+  }
+}

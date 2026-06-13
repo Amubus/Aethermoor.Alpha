@@ -1,0 +1,11 @@
+{
+    "enabled": false,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "your-email@gmail.com",
+    "smtp_password": "your-app-password",
+    "smtp_use_tls": true,
+    "from_email": "noreply@aethermoor.tech",
+    "from_name": "Aethermoor",
+    "reply_to": "support@aethermoor.tech"
+}

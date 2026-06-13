@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - Aethermoor</title>
+    <link rel="stylesheet" href="../css/website.css">
+</head>
+<body>
+    <nav class="website-nav"><div class="nav-container"><a href="../index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="settings.html">Settings</a></li><li><a href="characters.html">Characters</a></li><li><a href="billing.html">Billing</a></li></ul></div></nav>
+    <div class="page-content">
+        <div class="container">
+            <h1 class="page-title">Security Settings</h1>
+            <div class="settings-sections">
+                <div class="settings-section"><h2>Two-Factor Authentication</h2>
+                    <div class="twofa-status"><span class="status-badge disabled">Not Enabled</span></div>
+                    <p style="color:#a090b0;margin-bottom:1rem">Protect your account with an authenticator app.</p>
+                    <div class="twofa-setup"><div class="qr-placeholder">QR Code</div><div class="twofa-steps"><ol><li>Install an authenticator app (Google Authenticator, Authy)</li><li>Scan the QR code or enter the secret key manually</li><li>Enter the 6-digit code to verify</li></ol><input type="text" class="input" placeholder="Enter 6-digit code" maxlength="6"><button class="btn btn-gold">Enable 2FA</button></div></div>
+                </div>
+                <div class="settings-section"><h2>Login History</h2>
+                    <table class="data-table"><thead><tr><th>Date</th><th>IP Address</th><th>Location</th><th>Device</th><th>Status</th></tr></thead><tbody><tr><td>Apr 1, 2026 10:30</td><td>192.168.1.1</td><td>New York, US</td><td>Chrome / Windows</td><td><span class="badge badge-online">Success</span></td></tr><tr><td>Mar 31, 2026 18:45</td><td>192.168.1.1</td><td>New York, US</td><td>Chrome / Windows</td><td><span class="badge badge-online">Success</span></td></tr><tr><td>Mar 30, 2026 09:12</td><td>10.0.0.5</td><td>Unknown</td><td>Firefox / Linux</td><td><span class="badge badge-busy">Failed</span></td></tr></tbody></table>
+                </div>
+                <div class="settings-section"><h2>Active Sessions</h2>
+                    <div class="session-item"><div><strong>Current Session</strong><p style="color:#808080;font-size:0.85rem">Chrome / Windows - New York, US - Started 2 hours ago</p></div><span class="badge badge-online">Active</span></div>
+                    <div class="session-item"><div><strong>Mobile Session</strong><p style="color:#808080;font-size:0.85rem">Safari / iOS - New York, US - Started 1 day ago</p></div><button class="btn btn-xs btn-danger">Revoke</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+</body>
+</html>

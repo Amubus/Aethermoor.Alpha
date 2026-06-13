@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethermoor Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-logo"><i class="fas fa-dungeon"></i> Aethermoor</h1>
+                <span class="sidebar-subtitle">Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="users">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="characters">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Characters</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="items">
+                            <i class="fas fa-gem"></i>
+                            <span>Items</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="reports">
+                            <i class="fas fa-bug"></i>
+                            <span>Bug Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="chat">
+                            <i class="fas fa-comments"></i>
+                            <span>Chat Monitor</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="model-generator">
+                            <i class="fas fa-paint-brush"></i>
+                            <span>Model Generator</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="skin-manager">
+                            <i class="fas fa-tshirt"></i>
+                            <span>Skin Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="sprite-editor">
+                            <i class="fas fa-palette"></i>
+                            <span>Sprite Editor</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="dev-tools">
+                            <i class="fas fa-code"></i>
+                            <span>Dev Tools</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="zone-editor">
+                            <i class="fas fa-map"></i>
+                            <span>Zone Editor</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="client-compiler">
+                            <i class="fas fa-download"></i>
+                            <span>Client Compiler</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="logs">
+                            <i class="fas fa-scroll"></i>
+                            <span>Audit Logs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="realm-control">
+                            <i class="fas fa-globe"></i>
+                            <span>Realm Control</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="settings">
+                            <i class="fas fa-cogs"></i>
+                            <span>Server Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="admin-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="admin-details">
+                        <span class="admin-name" id="adminName">Loading...</span>
+                        <span class="admin-role" id="adminRole">...</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn-logout" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button id="sidebarToggle" class="btn-icon" title="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-title">
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="server-status" id="serverStatus">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">Online</span>
+                    </div>
+                    <button class="btn-icon" id="refreshBtn" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <div class="notification-bell" id="notifBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="section-dashboard" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p class="stat-value" id="statTotalUsers">0</p>
+                                <span class="stat-change positive" id="statUsersChange">+0 today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                            <div class="stat-info">
+                                <h3>Active Today</h3>
+                                <p class="stat-value" id="statActiveToday">0</p>
+                                <span class="stat-change" id="statActivePct">0% of total</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-slash"></i></div>
+                            <div class="stat-info">
+                                <h3>Banned Users</h3>
+                                <p class="stat-value" id="statBanned">0</p>
+                                <span class="stat-change negative" id="statBannedChange">+0 this week</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-hat-wizard"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Characters</h3>
+                                <p class="stat-value" id="statTotalChars">0</p>
+                                <span class="stat-change" id="statCharsByClass">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-gem"></i></div>
+                            <div class="stat-info">
+                                <h3>Items in Circulation</h3>
+                                <p class="stat-value" id="statItemsInCirc">0</p>
+                                <span class="stat-change" id="statItemsChange">+0 today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="stat-info">
+                                <h3>Exchange Activity</h3>
+                                <p class="stat-value" id="statExchanges">0</p>
+                                <span class="stat-change" id="statExchangesToday">0 today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-bug"></i></div>
+                            <div class="stat-info">
+                                <h3>Open Bug Reports</h3>
+                                <p class="stat-value" id="statOpenBugs">0</p>
+                                <span class="stat-change negative" id="statBugSeverity">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-server"></i></div>
+                            <div class="stat-info">
+                                <h3>Server Performance</h3>
+                                <p class="stat-value" id="statServerPerf">0ms</p>
+                                <span class="stat-change" id="statServerUptime">Uptime: 0h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> User Activity (7 Days)</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="userActivityChart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-pie"></i> Item Circulation by Rarity</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="itemPieChart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-exclamation-triangle"></i> Bug Report Severity</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="bugSeverityChart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-server"></i> Server Metrics</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="serverMetricsChart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Recent Admin Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <table class="data-table" id="recentActionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Admin</th>
+                                        <th>Action</th>
+                                        <th>Target</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentActionsBody">
+                                    <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="section-users" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="userSearch" class="search-input" placeholder="Search users...">
+                            <select id="userStatusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="banned">Banned</option>
+                                <option value="muted">Muted</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="exportUsersBtn"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+                    <div id="usersTableContainer"></div>
+                    <div id="userDetailModal" class="modal-overlay" style="display:none;"></div>
+                </section>
+
+                <!-- Characters Section -->
+                <section id="section-characters" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="charSearch" class="search-input" placeholder="Search characters...">
+                            <select id="charClassFilter" class="filter-select">
+                                <option value="all">All Classes</option>
+                            </select>
+                            <input type="number" id="charLevelMin" class="filter-input" placeholder="Min Level" min="1">
+                            <input type="number" id="charLevelMax" class="filter-input" placeholder="Max Level" min="1">
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="exportCharsBtn"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+                    <div id="charactersTableContainer"></div>
+                    <div id="charDetailModal" class="modal-overlay" style="display:none;"></div>
+                </section>
+
+                <!-- Items Section -->
+                <section id="section-items" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="itemSearch" class="search-input" placeholder="Search items...">
+                            <select id="itemRarityFilter" class="filter-select">
+                                <option value="all">All Rarities</option>
+                                <option value="common">Common</option>
+                                <option value="uncommon">Uncommon</option>
+                                <option value="rare">Rare</option>
+                                <option value="epic">Epic</option>
+                                <option value="legendary">Legendary</option>
+                                <option value="mythic">Mythic</option>
+                            </select>
+                            <select id="itemTypeFilter" class="filter-select">
+                                <option value="all">All Types</option>
+                                <option value="weapon">Weapon</option>
+                                <option value="armor">Armor</option>
+                                <option value="accessory">Accessory</option>
+                                <option value="consumable">Consumable</option>
+                                <option value="material">Material</option>
+                                <option value="quest">Quest Item</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-primary" id="createItemBtn"><i class="fas fa-plus"></i> New Item</button>
+                            <button class="btn btn-secondary" id="exportItemsBtn"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+                    <div id="itemsTableContainer"></div>
+                    <div id="itemDetailModal" class="modal-overlay" style="display:none;"></div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="section-reports" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="reportSearch" class="search-input" placeholder="Search reports...">
+                            <select id="reportStatusFilter" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="open">Open</option>
+                                <option value="investigating">Investigating</option>
+                                <option value="fixed">Fixed</option>
+                                <option value="wontfix">Won't Fix</option>
+                                <option value="duplicate">Duplicate</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                            <select id="reportSeverityFilter" class="filter-select">
+                                <option value="all">All Severity</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                            <select id="reportCategoryFilter" class="filter-select">
+                                <option value="all">All Categories</option>
+                                <option value="bug">Bug</option>
+                                <option value="exploit">Exploit</option>
+                                <option value="abuse">Abuse</option>
+                                <option value="suggestion">Suggestion</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="exportReportsBtn"><i class="fas fa-download"></i> Export Stats</button>
+                        </div>
+                    </div>
+                    <div id="reportsTableContainer"></div>
+                    <div id="reportDetailModal" class="modal-overlay" style="display:none;"></div>
+                </section>
+
+                <!-- Chat Section -->
+                <section id="section-chat" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="chatSearch" class="search-input" placeholder="Search messages...">
+                            <input type="text" id="chatUserFilter" class="filter-input" placeholder="Filter by username">
+                            <input type="date" id="chatDateFilter" class="filter-input">
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="exportChatBtn"><i class="fas fa-download"></i> Export Logs</button>
+                            <button class="btn btn-warning" id="profanityConfigBtn"><i class="fas fa-filter"></i> Profanity Filter</button>
+                        </div>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-feed" id="chatFeed"></div>
+                    </div>
+                </section>
+
+                <!-- Model Generator Section -->
+                <section id="section-model-generator" class="content-section">
+                    <div class="model-generator-layout">
+                        <div class="mg-panel mg-controls">
+                            <h3><i class="fas fa-sliders-h"></i> Controls</h3>
+                            <div class="mg-form-group">
+                                <label for="mgPrompt">Natural Language Description</label>
+                                <textarea id="mgPrompt" rows="4" placeholder="Describe the character model... e.g. 'A tall elven warrior with silver armor and glowing blue eyes'"></textarea>
+                            </div>
+                            <div class="mg-form-row">
+                                <div class="mg-form-group">
+                                    <label for="mgClass">Class</label>
+                                    <select id="mgClass">
+                                        <option value="">Select class...</option>
+                                        <option value="warrior">Warrior</option>
+                                        <option value="mage">Mage</option>
+                                        <option value="ranger">Ranger</option>
+                                        <option value="rogue">Rogue</option>
+                                        <option value="cleric">Cleric</option>
+                                        <option value="necromancer">Necromancer</option>
+                                        <option value="berserker">Berserker</option>
+                                        <option value="paladin">Paladin</option>
+                                    </select>
+                                </div>
+                                <div class="mg-form-group">
+                                    <label for="mgGender">Gender</label>
+                                    <select id="mgGender">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="androgynous">Androgynous</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mg-form-row">
+                                <div class="mg-form-group">
+                                    <label for="mgStyle">Art Style</label>
+                                    <select id="mgStyle">
+                                        <option value="pixel">Pixel Art</option>
+                                        <option value="handdrawn">Hand-drawn</option>
+                                        <option value="minimalist">Minimalist</option>
+                                        <option value="detailed">Detailed</option>
+                                    </select>
+                                </div>
+                                <div class="mg-form-group">
+                                    <label for="mgSize">Size</label>
+                                    <select id="mgSize">
+                                        <option value="16x16">16x16</option>
+                                        <option value="32x32">32x32</option>
+                                        <option value="48x48">48x48</option>
+                                        <option value="64x64">64x64</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mg-form-group">
+                                <label>Color Palette</label>
+                                <div class="color-palette-row">
+                                    <div class="color-swatch">
+                                        <label>Primary</label>
+                                        <input type="color" id="mgColorPrimary" value="#4a0e4e">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Secondary</label>
+                                        <input type="color" id="mgColorSecondary" value="#ffd700">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Accent</label>
+                                        <input type="color" id="mgColorAccent" value="#1a1a2e">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Skin</label>
+                                        <input type="color" id="mgColorSkin" value="#e8b89d">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Hair</label>
+                                        <input type="color" id="mgColorHair" value="#2c1810">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mg-form-group">
+                                <label>Animation Frames</label>
+                                <div class="animation-checkboxes">
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameIdle" checked> Idle</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameWalk" checked> Walk</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameAttack" checked> Attack</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameHurt"> Hurt</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameDeath"> Death</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameCast"> Cast</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgFrameVictory"> Victory</label>
+                                </div>
+                            </div>
+                            <div class="mg-form-group">
+                                <label>Component Layers</label>
+                                <div class="layer-list">
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerBody" checked> Body</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerArmor"> Armor</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerWeapon"> Weapon</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerEffects"> Effects</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerCompanions"> Companions</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerMount"> Mount</label>
+                                    <label class="checkbox-label"><input type="checkbox" id="mgLayerAura"> Aura</label>
+                                </div>
+                            </div>
+                            <div class="mg-actions">
+                                <button class="btn btn-primary" id="mgGenerateBtn"><i class="fas fa-magic"></i> Generate Preview</button>
+                                <button class="btn btn-secondary" id="mgSaveTemplateBtn"><i class="fas fa-save"></i> Save Template</button>
+                                <button class="btn btn-secondary" id="mgExportSheetBtn"><i class="fas fa-file-export"></i> Export Sprite Sheet</button>
+                                <button class="btn btn-secondary" id="mgExportJsonBtn"><i class="fas fa-code"></i> Export JSON</button>
+                                <button class="btn btn-warning" id="mgAssignClassBtn"><i class="fas fa-link"></i> Assign to Class</button>
+                            </div>
+                            <div class="mg-actions" style="margin-top: 15px; border-top: 1px solid #333; padding-top: 15px;">
+                                <button class="btn btn-success" id="mgGenerateBaseSpritesBtn" onclick="window.ModelGenerator.generateBaseSprites()">
+                                    <i class="fas fa-images"></i> Generate Base Class Sprites
+                                </button>
+                                <button class="btn btn-secondary" id="mgCheckSpriteStatusBtn" onclick="window.ModelGenerator.checkSpriteStatus()">
+                                    <i class="fas fa-info-circle"></i> Check Sprite Status
+                                </button>
+                            </div>
+                            <div id="spriteStatus" class="mg-form-group" style="margin-top: 15px;"></div>
+                        </div>
+                        <div class="mg-panel mg-preview">
+                            <h3><i class="fas fa-eye"></i> Preview</h3>
+                            <div class="mg-preview-area" id="mgPreviewArea">
+                                <canvas id="mgPreviewCanvas" width="256" height="256"></canvas>
+                                <div class="mg-preview-placeholder">
+                                    <i class="fas fa-image"></i>
+                                    <p>Configure parameters and click Generate Preview</p>
+                                </div>
+                            </div>
+                            <div class="mg-preview-info" id="mgPreviewInfo"></div>
+                        </div>
+                        <div class="mg-panel mg-output">
+                            <h3><i class="fas fa-code"></i> Sprite Definition</h3>
+                            <div class="mg-output-area">
+                                <pre id="mgOutputJson" class="json-output">{}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skin Manager Section -->
+                <section id="section-skin-manager" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="skinSearch" class="search-input" placeholder="Search skins...">
+                            <select id="skinUnlockFilter" class="filter-select">
+                                <option value="all">All Unlock Methods</option>
+                                <option value="default">Default</option>
+                                <option value="drop">Drop</option>
+                                <option value="event">Event</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-primary" id="createSkinBtn"><i class="fas fa-plus"></i> New Skin</button>
+                        </div>
+                    </div>
+                    <div id="skinsGrid" class="skins-grid"></div>
+                    <div id="skinDetailModal" class="modal-overlay" style="display:none;"></div>
+                </section>
+
+                <!-- Sprite Editor Section -->
+                <section id="section-sprite-editor" class="content-section">
+                    <div class="sprite-editor-layout">
+                        <div class="se-panel se-controls">
+                            <h3><i class="fas fa-palette"></i> Sprite Controls</h3>
+                            <div class="se-form-group">
+                                <label for="seSpriteType">Sprite Type</label>
+                                <select id="seSpriteType">
+                                    <option value="character">Character</option>
+                                    <option value="monster">Monster</option>
+                                    <option value="item">Item</option>
+                                    <option value="tile">Tile</option>
+                                </select>
+                            </div>
+                            <div class="se-form-row">
+                                <div class="se-form-group">
+                                    <label for="seSubtype">Subtype</label>
+                                    <select id="seSubtype">
+                                        <option value="warrior">Warrior</option>
+                                        <option value="mage">Mage</option>
+                                        <option value="ranger">Ranger</option>
+                                        <option value="rogue">Rogue</option>
+                                        <option value="paladin">Paladin</option>
+                                        <option value="necromancer">Necromancer</option>
+                                        <option value="druid">Druid</option>
+                                        <option value="monk">Monk</option>
+                                    </select>
+                                </div>
+                                <div class="se-form-group">
+                                    <label for="seTier">Tier</label>
+                                    <select id="seTier">
+                                        <option value="normal">Normal</option>
+                                        <option value="elite">Elite</option>
+                                        <option value="boss">Boss</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="se-form-group">
+                                <label for="seRarity">Rarity (Items)</label>
+                                <select id="seRarity">
+                                    <option value="common">Common</option>
+                                    <option value="uncommon">Uncommon</option>
+                                    <option value="rare">Rare</option>
+                                    <option value="epic">Epic</option>
+                                    <option value="legendary">Legendary</option>
+                                    <option value="mythical">Mythical</option>
+                                </select>
+                            </div>
+                            <div class="se-form-group">
+                                <label>Custom Colors</label>
+                                <div class="color-palette-row">
+                                    <div class="color-swatch">
+                                        <label>Primary</label>
+                                        <input type="color" id="seColorPrimary" value="#4a0e4e">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Secondary</label>
+                                        <input type="color" id="seColorSecondary" value="#ffd700">
+                                    </div>
+                                    <div class="color-swatch">
+                                        <label>Accent</label>
+                                        <input type="color" id="seColorAccent" value="#1a1a2e">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="se-actions">
+                                <button class="btn btn-primary" id="seGenerateBtn"><i class="fas fa-magic"></i> Generate Sprite</button>
+                                <button class="btn btn-secondary" id="seRandomizeBtn"><i class="fas fa-dice"></i> Randomize</button>
+                                <button class="btn btn-secondary" id="seExportPngBtn"><i class="fas fa-download"></i> Export PNG</button>
+                                <button class="btn btn-secondary" id="seExportJsonBtn"><i class="fas fa-code"></i> Export JSON</button>
+                            </div>
+                        </div>
+                        <div class="se-panel se-preview">
+                            <h3><i class="fas fa-eye"></i> Preview</h3>
+                            <div class="se-preview-area" id="sePreviewArea">
+                                <canvas id="sePreviewCanvas" width="128" height="192"></canvas>
+                                <div class="se-preview-placeholder" id="sePreviewPlaceholder">
+                                    <i class="fas fa-image"></i>
+                                    <p>Configure parameters and click Generate Sprite</p>
+                                </div>
+                            </div>
+                            <div class="se-preview-info" id="sePreviewInfo"></div>
+                        </div>
+                        <div class="se-panel se-library">
+                            <h3><i class="fas fa-book"></i> Sprite Library</h3>
+                            <div class="se-library-controls">
+                                <input type="text" id="seLibrarySearch" class="search-input" placeholder="Search sprites...">
+                                <select id="seLibraryFilter">
+                                    <option value="all">All Types</option>
+                                    <option value="character">Characters</option>
+                                    <option value="monster">Monsters</option>
+                                    <option value="item">Items</option>
+                                    <option value="tile">Tiles</option>
+                                </select>
+                            </div>
+                            <div class="se-library-grid" id="seLibraryGrid"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dev Tools Section -->
+                <section id="section-dev-tools" class="content-section">
+                    <div class="dev-tools-tabs">
+                        <button class="tab-btn active" data-tab="item-creator">Item Creator</button>
+                        <button class="tab-btn" data-tab="xp-events">XP & Events</button>
+                        <button class="tab-btn" data-tab="world-debug">World Debug</button>
+                        <button class="tab-btn" data-tab="test-login">Test Login</button>
+                    </div>
+                    <div class="dev-tools-content">
+                        <!-- Item Creator Panel -->
+                        <div class="dev-panel active" id="tab-item-creator">
+                            <h3><i class="fas fa-gem"></i> Create Custom Item</h3>
+                            <form id="itemCreatorForm" class="dev-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devItemName">Item Name</label>
+                                        <input type="text" id="devItemName" placeholder="Enter item name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemType">Type</label>
+                                        <select id="devItemType">
+                                            <option value="weapon">Weapon</option>
+                                            <option value="armor">Armor</option>
+                                            <option value="helmet">Helmet</option>
+                                            <option value="shield">Shield</option>
+                                            <option value="ring">Ring</option>
+                                            <option value="amulet">Amulet</option>
+                                            <option value="potion">Potion</option>
+                                            <option value="gem">Gem</option>
+                                            <option value="material">Material</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devItemRarity">Rarity</label>
+                                        <select id="devItemRarity">
+                                            <option value="common">Common</option>
+                                            <option value="uncommon">Uncommon</option>
+                                            <option value="rare">Rare</option>
+                                            <option value="epic">Epic</option>
+                                            <option value="legendary">Legendary</option>
+                                            <option value="mythical">Mythical</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemLevel">Item Level</label>
+                                        <input type="number" id="devItemLevel" value="1" min="1" max="100">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devItemDamage">Base Damage</label>
+                                        <input type="number" id="devItemDamage" value="10" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemArmor">Base Armor</label>
+                                        <input type="number" id="devItemArmor" value="0" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemHp">Bonus HP</label>
+                                        <input type="number" id="devItemHp" value="0" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devItemStr">Bonus Strength</label>
+                                        <input type="number" id="devItemStr" value="0" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemDex">Bonus Dexterity</label>
+                                        <input type="number" id="devItemDex" value="0" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devItemInt">Bonus Intelligence</label>
+                                        <input type="number" id="devItemInt" value="0" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="devItemDesc">Description</label>
+                                    <textarea id="devItemDesc" rows="2" placeholder="Item description..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="devItemTarget">Target Character</label>
+                                    <input type="text" id="devItemTarget" placeholder="Character name (leave empty for no player)">
+                                    <small>Leave empty to just create the item template without granting</small>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Create Item</button>
+                                    <button type="reset" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- XP & Events Panel -->
+                        <div class="dev-panel" id="tab-xp-events">
+                            <h3><i class="fas fa-star"></i> XP & Event Controls</h3>
+                            <form id="xpEventForm" class="dev-form">
+                                <div class="form-group">
+                                    <label for="devXpTarget">Target Character</label>
+                                    <input type="text" id="devXpTarget" placeholder="Character name">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devXpAmount">XP Amount</label>
+                                        <input type="number" id="devXpAmount" value="1000" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devGoldAmount">Gold Amount</label>
+                                        <input type="number" id="devGoldAmount" value="0" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" id="devGrantXpBtn"><i class="fas fa-star"></i> Grant XP</button>
+                                    <button type="button" class="btn btn-primary" id="devGrantGoldBtn"><i class="fas fa-coins"></i> Grant Gold</button>
+                                    <button type="button" class="btn btn-warning" id="devForceLevelUpBtn"><i class="fas fa-arrow-up"></i> Force Level Up</button>
+                                </div>
+                            </form>
+                            <h4 style="margin-top: 30px;">Trigger Game Event</h4>
+                            <form id="devEventForm" class="dev-form">
+                                <div class="form-group">
+                                    <label for="devEventType">Event Type</label>
+                                    <select id="devEventType">
+                                        <option value="blood_moon">Blood Moon</option>
+                                        <option value="harvest">Harvest Festival</option>
+                                        <option value="double_xp">Double XP</option>
+                                        <option value="double_drop">Double Drop Rate</option>
+                                        <option value="invasion">Monster Invasion</option>
+                                        <option value="custom">Custom</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="devCustomEventGroup" style="display:none;">
+                                    <label for="devCustomEvent">Custom Event Name</label>
+                                    <input type="text" id="devCustomEvent" placeholder="Enter custom event ID">
+                                </div>
+                                <div class="form-group">
+                                    <label for="devEventDuration">Duration (minutes)</label>
+                                    <input type="number" id="devEventDuration" value="60" min="1">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-danger" id="devTriggerEventBtn"><i class="fas fa-bolt"></i> Trigger Event</button>
+                                    <button type="button" class="btn btn-secondary" id="devStopEventBtn"><i class="fas fa-stop"></i> Stop Event</button>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- World Debug Panel -->
+                        <div class="dev-panel" id="tab-world-debug">
+                            <h3><i class="fas fa-globe"></i> World Debugger</h3>
+                            <form id="worldDebugForm" class="dev-form">
+                                <div class="form-group">
+                                    <label for="devZoneId">Zone ID</label>
+                                    <input type="text" id="devZoneId" placeholder="e.g., coastal_village">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="devSpawnX">Spawn X</label>
+                                        <input type="number" id="devSpawnX" value="50" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="devSpawnY">Spawn Y</label>
+                                        <input type="number" id="devSpawnY" value="50" min="0">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="devTeleportTarget">Teleport Character</label>
+                                    <input type="text" id="devTeleportTarget" placeholder="Character name">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" id="devLoadZoneBtn"><i class="fas fa-map"></i> Load Zone Data</button>
+                                    <button type="button" class="btn btn-primary" id="devTeleportBtn"><i class="fas fa-door-open"></i> Teleport</button>
+                                    <button type="button" class="btn btn-secondary" id="devSpawnMonsterBtn"><i class="fas fa-skull"></i> Spawn Monster</button>
+                                </div>
+                            </form>
+                            <h4 style="margin-top: 30px;">Zone Information</h4>
+                            <div id="devZoneInfo" class="code-block">
+                                <pre>No zone loaded. Click "Load Zone Data" to view zone information.</pre>
+                            </div>
+                        </div>
+                        <!-- Test Login Panel -->
+                        <div class="dev-panel" id="tab-test-login">
+                            <h3><i class="fas fa-user-secret"></i> Admin Test Login</h3>
+                            <div class="warning-box">
+                                <p><strong>⚠️ Developer Mode Only</strong></p>
+                                <p>This allows admins to test the game as any player without their password. All actions are logged.</p>
+                            </div>
+                            <form id="testLoginForm" class="dev-form">
+                                <div class="form-group">
+                                    <label for="devTestUsername">Player Username</label>
+                                    <input type="text" id="devTestUsername" placeholder="Enter player username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="devTestChar">Character Name</label>
+                                    <input type="text" id="devTestChar" placeholder="Enter character name">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-danger"><i class="fas fa-user-secret"></i> Login as Player</button>
+                                </div>
+                            </form>
+                            <div id="devTestLoginInfo" class="code-block" style="margin-top: 20px;">
+                                <pre>Not currently logged in as any player.</pre>
+                            </div>
+                            <button class="btn btn-secondary" id="devExitTestBtn" style="margin-top: 10px; display:none;"><i class="fas fa-sign-out-alt"></i> Exit Test Mode</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Zone Editor Section -->
+                <section id="section-zone-editor" class="content-section">
+                    <div class="zone-editor-layout">
+                        <div class="ze-toolbar">
+                            <div class="ze-toolbar-left">
+                                <select id="zoneSelect" class="filter-select">
+                                    <option value="">Select Zone...</option>
+                                </select>
+                                <button class="btn btn-secondary" id="loadZoneBtn"><i class="fas fa-upload"></i> Load Zone</button>
+                                <button class="btn btn-secondary" id="newZoneBtn"><i class="fas fa-plus"></i> New Zone</button>
+                            </div>
+                            <div class="ze-toolbar-right">
+                                <button class="btn btn-primary" id="saveZoneBtn"><i class="fas fa-save"></i> Save Zone</button>
+                                <button class="btn btn-warning" id="regenerateZoneBtn"><i class="fas fa-sync"></i> Regenerate</button>
+                            </div>
+                        </div>
+                        <div class="ze-workspace">
+                            <div class="ze-canvas-container">
+                                <canvas id="zoneCanvas" width="800" height="600"></canvas>
+                                <div class="ze-canvas-overlay" id="zoneCanvasOverlay">
+                                    <span>Select or create a zone to begin editing</span>
+                                </div>
+                            </div>
+                            <div class="ze-panels">
+                                <div class="ze-panel">
+                                    <h4><i class="fas fa-tools"></i> Tools</h4>
+                                    <div class="ze-tools-grid">
+                                        <button class="ze-tool-btn active" data-tool="select" title="Select">
+                                            <i class="fas fa-mouse-pointer"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="pan" title="Pan">
+                                            <i class="fas fa-hand-paper"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="room" title="Draw Room">
+                                            <i class="fas fa-square"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="corridor" title="Draw Corridor">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="tile" title="Paint Tiles">
+                                            <i class="fas fa-brush"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="entity" title="Place Entity">
+                                            <i class="fas fa-skull"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="poi" title="Place POI">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                        </button>
+                                        <button class="ze-tool-btn" data-tool="spawn" title="Set Spawn">
+                                            <i class="fas fa-flag"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="ze-panel">
+                                    <h4><i class="fas fa-layer-group"></i> Tile Types</h4>
+                                    <div class="ze-tiles-grid" id="tilePalette">
+                                        <div class="ze-tile" data-tile="floor" style="background:#3a3a3a;" title="Floor"></div>
+                                        <div class="ze-tile" data-tile="wall" style="background:#1a1a1a;" title="Wall"></div>
+                                        <div class="ze-tile" data-tile="water" style="background:#1a4a6e;" title="Water"></div>
+                                        <div class="ze-tile" data-tile="lava" style="background:#6e1a1a;" title="Lava"></div>
+                                        <div class="ze-tile" data-tile="door" style="background:#4a3a1a;" title="Door"></div>
+                                        <div class="ze-tile" data-tile="secret" style="background:#2a2a3a;" title="Secret"></div>
+                                    </div>
+                                </div>
+                                <div class="ze-panel">
+                                    <h4><i class="fas fa-sliders-h"></i> Zone Properties</h4>
+                                    <form id="zonePropertiesForm" class="ze-form">
+                                        <div class="form-group">
+                                            <label for="zoneName">Zone Name</label>
+                                            <input type="text" id="zoneName" placeholder="e.g., Darkwood Forest">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zoneWidth">Width</label>
+                                            <input type="number" id="zoneWidth" value="200" min="50" max="500">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zoneHeight">Height</label>
+                                            <input type="number" id="zoneHeight" value="200" min="50" max="500">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zoneDifficulty">Difficulty</label>
+                                            <select id="zoneDifficulty">
+                                                <option value="1">Easy</option>
+                                                <option value="2">Normal</option>
+                                                <option value="3">Hard</option>
+                                                <option value="4">Nightmare</option>
+                                                <option value="5">Hell</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zoneLevelMin">Min Level</label>
+                                            <input type="number" id="zoneLevelMin" value="1" min="1" max="100">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zoneLevelMax">Max Level</label>
+                                            <input type="number" id="zoneLevelMax" value="10" min="1" max="100">
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="ze-panel">
+                                    <h4><i class="fas fa-info-circle"></i> Selection Info</h4>
+                                    <div id="selectionInfo" class="ze-info">
+                                        <p class="text-muted">No selection</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ze-statusbar">
+                            <span id="zoneStatus">No zone loaded</span>
+                            <span id="zoneCursorPos">X: 0, Y: 0</span>
+                            <span id="zoneZoom">Zoom: 100%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logs Section -->
+                <section id="section-logs" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="logSearch" class="search-input" placeholder="Search logs...">
+                            <select id="logAdminFilter" class="filter-select">
+                                <option value="all">All Admins</option>
+                            </select>
+                            <select id="logActionFilter" class="filter-select">
+                                <option value="all">All Actions</option>
+                                <option value="ban">Ban</option>
+                                <option value="unban">Unban</option>
+                                <option value="mute">Mute</option>
+                                <option value="edit_character">Edit Character</option>
+                                <option value="edit_item">Edit Item</option>
+                                <option value="teleport">Teleport</option>
+                                <option value="reset_skills">Reset Skills</option>
+                                <option value="grant_premium">Grant Premium</option>
+                                <option value="settings_change">Settings Change</option>
+                                <option value="login">Login</option>
+                            </select>
+                            <input type="date" id="logDateFrom" class="filter-input" title="From date">
+                            <input type="date" id="logDateTo" class="filter-input" title="To date">
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="exportLogsBtn"><i class="fas fa-download"></i> Export</button>
+                            <button class="btn btn-warning" id="streamLogsBtn"><i class="fas fa-broadcast-tower"></i> Stream</button>
+                        </div>
+                    </div>
+                    <div id="logsTableContainer"></div>
+                </section>
+
+                <!-- Realm Control Section -->
+                <section id="section-realm-control" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <h2><i class="fas fa-globe"></i> Realm Control</h2>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="refreshRealmStatus">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="realm-container">
+                        <div class="realm-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-play-circle"></i> Server Control</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="realm-status-display">
+                                    <div class="status-indicator online"></div>
+                                    <span>Realm Status: <strong id="realmStatusText">Online</strong></span>
+                                </div>
+                                <div class="realm-actions">
+                                    <button class="btn btn-success btn-lg" id="startAllZones">
+                                        <i class="fas fa-play"></i> Start All Zones
+                                    </button>
+                                    <button class="btn btn-warning" id="startZonesSequential">
+                                        <i class="fas fa-list-ol"></i> Start Sequential
+                                    </button>
+                                    <button class="btn btn-danger" id="stopAllZones">
+                                        <i class="fas fa-stop"></i> Stop All Zones
+                                    </button>
+                                </div>
+                                <div class="form-row" style="margin-top: 15px;">
+                                    <div class="form-group">
+                                        <label>Sequential Delay (seconds)</label>
+                                        <input type="number" id="sequentialDelay" value="1.0" step="0.5" min="0.5" max="5" style="width: 100px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="realm-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-sliders-h"></i> Global Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="realmGlobalSettings">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Global Spawn Rate</label>
+                                            <div class="input-with-unit">
+                                                <input type="number" id="globalSpawnRate" value="1.0" step="0.1" min="0" max="10">
+                                                <span class="unit">x</span>
+                                            </div>
+                                            <small>Multiplier for all monster spawn rates</small>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Global Loot Multiplier</label>
+                                            <div class="input-with-unit">
+                                                <input type="number" id="globalLootMultiplier" value="1.0" step="0.1" min="0" max="10">
+                                                <span class="unit">x</span>
+                                            </div>
+                                            <small>Multiplier for all loot drops</small>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>NPC System</label>
+                                            <select id="npcEnabled">
+                                                <option value="true">Enabled</option>
+                                                <option value="false">Disabled</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Events</label>
+                                            <select id="eventsEnabled">
+                                                <option value="true">Enabled</option>
+                                                <option value="false">Disabled</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save Global Settings
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="realm-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-map"></i> Zone Management</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="zoneListContainer">
+                                    <p class="text-muted">Loading zones...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="realm-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-terminal"></i> Startup Log</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="realm-log" id="realmStartupLog">
+                                    <pre>Realm startup activity will appear here...</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="section-settings" class="content-section">
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" data-tab="game-balance">Game Balance</button>
+                        <button class="tab-btn" data-tab="events">Events</button>
+                        <button class="tab-btn" data-tab="server">Server</button>
+                        <button class="tab-btn" data-tab="broadcasts">Broadcasts</button>
+                        <button class="tab-btn" data-tab="rate-limiting">Rate Limiting</button>
+                        <button class="tab-btn" data-tab="database">Database</button>
+                    </div>
+                    <div class="settings-content">
+                        <div class="settings-panel active" id="tab-game-balance">
+                            <h3>Game Balance Multipliers</h3>
+                            <form id="gameBalanceForm" class="settings-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="xpMultiplier">XP Multiplier</label>
+                                        <input type="number" id="xpMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="dropRateMultiplier">Drop Rate Multiplier</label>
+                                        <input type="number" id="dropRateMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="goldMultiplier">Gold Multiplier</label>
+                                        <input type="number" id="goldMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="hpMultiplier">HP Multiplier</label>
+                                        <input type="number" id="hpMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="damageMultiplier">Damage Multiplier</label>
+                                        <input type="number" id="damageMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="critMultiplier">Crit Rate Multiplier</label>
+                                        <input type="number" id="critMultiplier" step="0.1" min="0.1" max="10" value="1.0">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Balance Settings</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="settings-panel" id="tab-events">
+                            <h3>Event Scheduling</h3>
+                            <div class="events-list" id="eventsList"></div>
+                            <form id="createEventForm" class="settings-form">
+                                <h4>Create New Event</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="eventName">Event Name</label>
+                                        <select id="eventName">
+                                            <option value="harvest">Harvest Festival</option>
+                                            <option value="beyond">The Beyond</option>
+                                            <option value="blood_moon">Blood Moon</option>
+                                            <option value="custom">Custom Event</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="eventStart">Start Date</label>
+                                        <input type="datetime-local" id="eventStart">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="eventEnd">End Date</label>
+                                        <input type="datetime-local" id="eventEnd">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Schedule Event</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="settings-panel" id="tab-server">
+                            <h3>Server Controls</h3>
+                            <div class="server-controls">
+                                <div class="control-card">
+                                    <h4>Maintenance Mode</h4>
+                                    <p>Toggle server maintenance mode. Players will be unable to log in.</p>
+                                    <div class="toggle-container">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="maintenanceToggle">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <span id="maintenanceStatus">Disabled</span>
+                                    </div>
+                                    <div class="form-group" id="maintenanceMessageGroup" style="display:none;">
+                                        <label for="maintenanceMessage">Maintenance Message</label>
+                                        <textarea id="maintenanceMessage" rows="3" placeholder="Message shown to players during maintenance"></textarea>
+                                    </div>
+                                    <button class="btn btn-warning" id="applyMaintenanceBtn"><i class="fas fa-save"></i> Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-panel" id="tab-broadcasts">
+                            <h3>Broadcast Messages</h3>
+                            <form id="broadcastForm" class="settings-form">
+                                <div class="form-group">
+                                    <label for="broadcastMessage">Message</label>
+                                    <textarea id="broadcastMessage" rows="3" placeholder="Enter broadcast message..."></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="broadcastColor">Color</label>
+                                        <input type="color" id="broadcastColor" value="#ffd700">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="broadcastDuration">Duration (seconds)</label>
+                                        <input type="number" id="broadcastDuration" value="10" min="1" max="60">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-bullhorn"></i> Send Broadcast</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="settings-panel" id="tab-rate-limiting">
+                            <h3>Rate Limiting Configuration</h3>
+                            <form id="rateLimitForm" class="settings-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="rateLogin">Login Attempts / minute</label>
+                                        <input type="number" id="rateLogin" value="5" min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateChat">Chat Messages / minute</label>
+                                        <input type="number" id="rateChat" value="30" min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateTrade">Trades / minute</label>
+                                        <input type="number" id="rateTrade" value="10" min="1">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="rateExchange">Exchanges / minute</label>
+                                        <input type="number" id="rateExchange" value="5" min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateApi">API Requests / minute</label>
+                                        <input type="number" id="rateApi" value="60" min="1">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="rateBanDuration">Auto-ban Duration (minutes)</label>
+                                        <input type="number" id="rateBanDuration" value="30" min="1">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Rate Limits</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="settings-panel" id="tab-database">
+                            <h3>Database Management</h3>
+                            <div class="db-controls">
+                                <div class="control-card">
+                                    <h4>Backup</h4>
+                                    <p>Create a full database backup.</p>
+                                    <button class="btn btn-primary" id="dbBackupBtn"><i class="fas fa-database"></i> Trigger Backup</button>
+                                </div>
+                                <div class="control-card">
+                                    <h4>Last Backup</h4>
+                                    <p id="lastBackupTime">No backup recorded</p>
+                                </div>
+                                <div class="control-card">
+                                    <h4>Database Stats</h4>
+                                    <div id="dbStats">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Client Compiler Section -->
+                <section id="section-client-compiler" class="content-section">
+                    <div class="section-toolbar">
+                        <div class="toolbar-left">
+                            <h2><i class="fas fa-download"></i> Windows Game Client Compiler</h2>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-secondary" id="refreshCompilerStatus">
+                                <i class="fas fa-sync-alt"></i> Refresh Status
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="compiler-container">
+                        <div class="compiler-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-cogs"></i> Build Configuration</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="compilerForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="serverUrl">Game Server URL</label>
+                                            <input type="text" id="compilerServerUrl" placeholder="https://your-server.com" value="https://aethermoor.tech">
+                                            <small>This URL will be embedded in the compiled client</small>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="clientVersion">Client Version</label>
+                                            <input type="text" id="compilerVersion" placeholder="0.1.0" value="0.1.0">
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="compiler-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-rocket"></i> Build Actions</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="build-actions">
+                                    <button class="btn btn-primary btn-lg" id="buildExeBtn">
+                                        <i class="fas fa-hammer"></i> Compile Windows Executable
+                                    </button>
+                                    <button class="btn btn-secondary" id="buildInstallerBtn">
+                                        <i class="fas fa-box"></i> Build Installer Package
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="compiler-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-spinner"></i> Build Progress</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="build-progress" id="buildProgress">
+                                    <div class="progress-status" id="buildStatus">Ready to build</div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="buildProgressBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="progress-log" id="buildLog">
+                                        <pre>Build output will appear here...</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="compiler-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-file-archive"></i> Download Links</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="downloadLinks">
+                                    <p class="text-muted">Compiled executables will appear here after building</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container"></div>
+
+    <!-- Scripts -->
+    <script src="components/toast.js"></script>
+    <script src="components/modal.js"></script>
+    <script src="components/table.js"></script>
+    <script src="components/form.js"></script>
+    <script src="components/chart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/characters.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/model_generator.js"></script>
+    <script src="js/skin_manager.js"></script>
+    <script src="js/sprite_editor.js"></script>
+    <script src="js/dev_tools.js"></script>
+    <script src="js/zone_editor.js"></script>
+    <script src="js/client_compiler.js"></script>
+    <script src="js/logs.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/realm_control.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

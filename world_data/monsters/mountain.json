@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Mountain Zone Monster Definitions",
+  "zone_id": "ironpeak_mountains",
+  "zone_name": "Ironpeak Mountains",
+  "spawn_groups": [
+    {"group_id": "mountain_foothills", "monsters": [{"monster_id": "mountain_dwarf", "weight": 35, "min_count": 2, "max_count": 4}, {"monster_id": "mountain_harpy", "weight": 25, "min_count": 1, "max_count": 2}], "spawn_rate": 30, "max_groups": 8},
+    {"group_id": "mountain_deep", "monsters": [{"monster_id": "mountain_golem", "weight": 25, "min_count": 1, "max_count": 2}, {"monster_id": "mountain_troll", "weight": 20, "min_count": 1, "max_count": 1}, {"monster_id": "mountain_harpy", "weight": 20, "min_count": 1, "max_count": 3}], "spawn_rate": 45, "max_groups": 6},
+    {"group_id": "mountain_boss", "monsters": [{"monster_id": "mountain_wyvern", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "rockfall", "damage": 15, "interval": 10, "zones": ["cliff_paths"]}, {"type": "thin_air", "effect": "stamina_regen", "value": -30, "zones": ["high_peaks"]}],
+  "special_behaviors": {"mountain_golem": "stone_skin_passive", "mountain_troll": "regeneration", "mountain_wyvern": "aerial_phase"}
+}

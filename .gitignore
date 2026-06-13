@@ -1,0 +1,35 @@
+# ============================================================
+#  Secrets — NEVER COMMIT
+# ============================================================
+backend/.env
+.env
+setup/secrets.php
+
+# ============================================================
+#  Python runtime / generated
+# ============================================================
+__pycache__/
+*.py[cod]
+backend/logs/
+backend/tmp/
+flask_session/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/configured.json
+keys/*.pem
+
+# ============================================================
+#  Local artifacts
+# ============================================================
+*.log
+storage/
+Aethermoor.zip
+
+# ============================================================
+#  Abandoned C# stack (Game/) — build output (see docs/recovery_plan.md)
+# ============================================================
+Game/.vs/
+Game/**/bin/
+Game/**/obj/
+Game/**/publish/

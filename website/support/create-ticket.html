@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Support Ticket - Aethermoor</title>
+    <link rel="stylesheet" href="../css/website.css">
+    <link rel="stylesheet" href="../css/support.css">
+</head>
+<body>
+    <nav class="website-nav"><div class="nav-container"><a href="../index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Support</a></li></ul></div></nav>
+    <div class="page-content">
+        <div class="container">
+            <h1 class="page-title">Create Support Ticket</h1>
+            <form id="ticket-form" class="ticket-form">
+                <div class="form-row"><div class="input-group"><label>Category</label><select class="input" required><option value="">Select Category</option><option>Bug Report</option><option>Account Issue</option><option>Payment Issue</option><option>Performance</option><option>Other</option></select></div><div class="input-group"><label>Severity</label><select class="input" required><option value="">Select Severity</option><option>Low - Cosmetic</option><option>Medium - Annoying</option><option>High - Game Breaking</option><option>Critical - Crash</option></select></div></div>
+                <div class="input-group"><label>Subject</label><input type="text" class="input" required placeholder="Brief description of the issue"></div>
+                <div class="input-group"><label>Description</label><textarea class="input" rows="6" required placeholder="Describe the issue in detail..."></textarea></div>
+                <div class="input-group"><label>Steps to Reproduce</label><textarea class="input" rows="4" placeholder="1. Go to...&#10;2. Click on...&#10;3. Observe..."></textarea></div>
+                <div class="form-row"><div class="input-group"><label>Expected Behavior</label><textarea class="input" rows="2" placeholder="What should happen?"></textarea></div><div class="input-group"><label>Actual Behavior</label><textarea class="input" rows="2" placeholder="What actually happens?"></textarea></div></div>
+                <div class="form-row"><div class="input-group"><label>Character Name</label><input type="text" class="input" placeholder="Your character name"></div><div class="input-group"><label>Server</label><select class="input"><option>US East</option><option>US West</option><option>EU</option><option>Asia</option></select></div></div>
+                <div class="input-group"><label>Time of Issue</label><input type="datetime-local" class="input"></div>
+                <div class="input-group"><label>Attachments (screenshots, logs)</label><input type="file" class="input" multiple accept="image/*,.txt,.log"></div>
+                <button type="submit" class="btn btn-gold btn-lg">Submit Ticket</button>
+            </form>
+        </div>
+    </div>
+    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+    <script src="../js/support.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+{
+  "spriteGenerator": {
+    "version": "1.0",
+    "description": "Procedural sprite definitions for The Fallen Empire",
+    "totalSprites": 65
+  },
+  "classes": {
+    "warrior": {
+      "spriteName": "class_warrior",
+      "width": 32,
+      "height": 48,
+      "description": "Heavy armored melee fighter",
+      "primaryColor": "#8B4513",
+      "animations": ["idle", "walk", "attack", "block", "death"]
+    },
+    "mage": {
+      "spriteName": "class_mage",
+      "width": 32,
+      "height": 48,
+      "description": "Staff-wielding spellcaster",
+      "primaryColor": "#4B0082",
+      "animations": ["idle", "walk", "cast", "channel", "death"]
+    },
+    "ranger": {
+      "spriteName": "class_ranger",
+      "width": 32,
+      "height": 48,
+      "description": "Bow and dagger expert",
+      "primaryColor": "#228B22",
+      "animations": ["idle", "walk", "shoot", "stealth", "death"]
+    },
+    "cleric": {
+      "spriteName": "class_cleric",
+      "width": 32,
+      "height": 48,
+      "description": "Holy magic healer",
+      "primaryColor": "#FFD700",
+      "animations": ["idle", "walk", "heal", "smite", "death"]
+    }
+  },
+  "factions": {
+    "celestial_order": {
+      "minionSprite": "minion_celestial",
+      "color": "#FFFFCC",
+      "description": "Holy warriors of light"
+    },
+    "shadow_covenant": {
+      "minionSprite": "minion_shadow",
+      "color": "#320032",
+      "description": "Dark assassins and spies"
+    },
+    "verdant_circle": {
+      "minionSprite": "minion_verdant",
+      "color": "#329632",
+      "description": "Nature guardians"
+    },
+    "infernal_legion": {
+      "minionSprite": "minion_infernal",
+      "color": "#C83200",
+      "description": "Fire demons"
+    },
+    "frostborn": {
+      "minionSprite": "minion_frost",
+      "color": "#96C8FF",
+      "description": "Ice elementals"
+    },
+    "void_reachers": {
+      "minionSprite": "minion_void",
+      "color": "#140028",
+      "description": "Eldritch abominations"
+    }
+  },
+  "enemies": {
+    "cave_rat": {
+      "spriteName": "enemy_cave_rat",
+      "width": 20,
+      "height": 12,
+      "level": 1,
+      "zone": "verdant_grove"
+    },
+    "venom_spider": {
+      "spriteName": "enemy_venom_spider",
+      "width": 28,
+      "height": 20,
+      "level": 2,
+      "zone": "verdant_grove"
+    },
+    "dire_wolf": {
+      "spriteName": "enemy_dire_wolf",
+      "width": 40,
+      "height": 28,
+      "level": 4,
+      "zone": "sunlit_plains"
+    },
+    "forest_troll": {
+      "spriteName": "enemy_forest_troll",
+      "width": 36,
+      "height": 44,
+      "level": 5,
+      "zone": "sunlit_plains"
+    },
+    "bone_skeleton": {
+      "spriteName": "enemy_bone_skeleton",
+      "width": 28,
+      "height": 44,
+      "level": 6,
+      "zone": "mystic_thicket"
+    },
+    "lich": {
+      "spriteName": "enemy_lich",
+      "width": 32,
+      "height": 48,
+      "level": 10,
+      "zone": "ancient_ruins"
+    },
+    "frost_giant": {
+      "spriteName": "enemy_frost_giant",
+      "width": 56,
+      "height": 72,
+      "level": 12,
+      "zone": "crystal_caverns"
+    },
+    "fire_elemental": {
+      "spriteName": "enemy_fire_elemental",
+      "width": 40,
+      "height": 48,
+      "level": 11,
+      "zone": "crystal_caverns"
+    },
+    "ruins_boss": {
+      "spriteName": "enemy_boss_ruins",
+      "width": 64,
+      "height": 80,
+      "level": 15,
+      "zone": "ancient_ruins",
+      "isBoss": true
+    }
+  },
+  "npcs": {
+    "vendor": {
+      "spriteName": "npc_vendor",
+      "width": 28,
+      "height": 40,
+      "canTrade": true,
+      "services": ["buy", "sell"]
+    },
+    "quest_giver": {
+      "spriteName": "npc_quest",
+      "width": 28,
+      "height": 40,
+      "hasQuests": true,
+      "services": ["quests"]
+    },
+    "smith": {
+      "spriteName": "npc_smith",
+      "width": 32,
+      "height": 44,
+      "services": ["repair", "upgrade"]
+    },
+    "enchanter": {
+      "spriteName": "npc_enchanter",
+      "width": 28,
+      "height": 44,
+      "services": ["enchant", "socket"]
+    },
+    "trainer": {
+      "spriteName": "npc_trainer",
+      "width": 28,
+      "height": 44,
+      "services": ["skills", "attributes"]
+    },
+    "guard": {
+      "spriteName": "npc_guard",
+      "width": 32,
+      "height": 48,
+      "isHostile": false,
+      "services": []
+    }
+  },
+  "items": {
+    "weapons": {
+      "sword": { "spriteName": "item_sword", "slot": "Weapon" },
+      "axe": { "spriteName": "item_axe", "slot": "Weapon" },
+      "staff": { "spriteName": "item_staff", "slot": "Weapon" },
+      "dagger": { "spriteName": "item_dagger", "slot": "Weapon" },
+      "bow": { "spriteName": "item_bow", "slot": "Weapon" }
+    },
+    "armor": {
+      "shield": { "spriteName": "item_shield", "slot": "OffHand" },
+      "helm": { "spriteName": "item_helm", "slot": "Helm" },
+      "chest": { "spriteName": "item_chest", "slot": "Chest" }
+    },
+    "accessories": {
+      "ring": { "spriteName": "item_ring", "slot": "Ring" },
+      "amulet": { "spriteName": "item_amulet", "slot": "Neck" }
+    },
+    "consumables": {
+      "health_potion": { "spriteName": "item_potion_health", "effect": "Heal" },
+      "mana_potion": { "spriteName": "item_potion_mana", "effect": "RestoreMana" }
+    },
+    "gems": {
+      "red_gem": { "spriteName": "item_gem_red", "socketColor": "Red" },
+      "blue_gem": { "spriteName": "item_gem_blue", "socketColor": "Blue" },
+      "green_gem": { "spriteName": "item_gem_green", "socketColor": "Green" }
+    }
+  },
+  "tiles": {
+    "grass": { "spriteName": "tile_grass", "walkable": true },
+    "stone": { "spriteName": "tile_stone", "walkable": true },
+    "water": { "spriteName": "tile_water", "walkable": false },
+    "sand": { "spriteName": "tile_sand", "walkable": true },
+    "dirt": { "spriteName": "tile_dirt", "walkable": true },
+    "wood_floor": { "spriteName": "tile_wood_floor", "walkable": true },
+    "stone_wall": { "spriteName": "tile_wall_stone", "walkable": false, "isWall": true }
+  },
+  "effects": {
+    "heal": { "spriteName": "effect_heal", "duration": 1000 },
+    "fire": { "spriteName": "effect_fire", "duration": 500 },
+    "ice": { "spriteName": "effect_ice", "duration": 2000 },
+    "lightning": { "spriteName": "effect_lightning", "duration": 300 },
+    "poison": { "spriteName": "effect_poison", "duration": 3000 },
+    "hit": { "spriteName": "effect_hit", "duration": 200 }
+  }
+}

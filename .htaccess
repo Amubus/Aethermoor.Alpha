@@ -1,0 +1,22 @@
+# Aethermoor - Apache Configuration
+# ==========================================
+# This file is a fallback - index.php handles routing now
+# ==========================================
+
+# If PHP is working, this file is mostly ignored
+# But we keep it for security headers and blocking sensitive files
+
+# Disable directory listing
+Options -Indexes
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Block sensitive files from web access
+<FilesMatch "\.(py|db|sql|env|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

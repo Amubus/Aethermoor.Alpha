@@ -1,0 +1,18 @@
+[Unit]
+Description=Fallen Empire Auth Server
+After=network.target postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=feuser
+WorkingDirectory=/var/fallen-empire
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_RUNNING_IN_CONTAINER=true
+ExecStart=/usr/bin/dotnet /var/fallen-empire/auth-server.dll --urls=http://0.0.0.0:8081
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/var/log/fallen-empire/auth-server.log
+StandardError=append:/var/log/fallen-empire/auth-server-error.log
+
+[Install]
+WantedBy=multi-user.target

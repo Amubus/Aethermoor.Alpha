@@ -1,0 +1,83 @@
+{
+  "_comment": "Aethermoor - World Event Definitions",
+  "events": [
+    {
+      "id": "event_harvest",
+      "name": "Harvest Festival",
+      "type": "seasonal",
+      "description": "A celebration of abundance. Gathering yields are doubled and special harvest monsters appear.",
+      "duration": 7200,
+      "cooldown": 86400,
+      "trigger": "time_based",
+      "effects": [{"type": "gathering_yield", "multiplier": 2.0}, {"type": "special_monsters", "spawn_rate": 0.3}],
+      "zones": ["all"],
+      "rewards": {"special_items": ["harvest_basket", "festival_food"], "faction_reputation": [{"faction": "merchants_guild", "amount": 25}]},
+      "requirements": {"server_time": "weekend"}
+    },
+    {
+      "id": "event_beyond",
+      "name": "Beyond the Veil",
+      "type": "world",
+      "description": "Rifts to other dimensions open, spawning waves of extra-dimensional creatures with enhanced rewards.",
+      "duration": 1800,
+      "cooldown": 43200,
+      "trigger": "random",
+      "effects": [{"type": "rift_spawn", "count": 5}, {"type": "monster_density", "multiplier": 3.0}, {"type": "loot_rarity", "bonus": 1}],
+      "zones": ["whispering_woods", "murkmire_fen", "sunscorched_wastes", "ironpeak_mountains"],
+      "rewards": {"special_items": ["beyond_relic", "dimensional_shard"], "currency": ["currency_exalted"]},
+      "requirements": {"min_zone_level": 10}
+    },
+    {
+      "id": "event_blood_moon",
+      "name": "Blood Moon",
+      "type": "world",
+      "description": "A blood moon rises, empowering undead and demonic creatures. Unique monsters appear with legendary drops.",
+      "duration": 3600,
+      "cooldown": 172800,
+      "trigger": "time_based",
+      "effects": [{"type": "undead_spawn", "multiplier": 2.0}, {"type": "demon_spawn", "multiplier": 2.0}, {"type": "unique_chance", "bonus": 0.05}],
+      "zones": ["crypts_of_sorrow", "abyssal_gates", "the_void"],
+      "rewards": {"special_items": ["blood_moon_amulet", "lunar_essence"], "unique_drop_chance": 0.1},
+      "requirements": {"server_time": "night"}
+    },
+    {
+      "id": "event_delve",
+      "name": "The Deep Delve",
+      "type": "world",
+      "description": "New mineral veins appear in all mining nodes. Rare and legendary minerals can be found.",
+      "duration": 3600,
+      "cooldown": 86400,
+      "trigger": "random",
+      "effects": [{"type": "mining_yield", "multiplier": 2.0}, {"type": "rare_mineral_spawn", "chance": 0.15}],
+      "zones": ["ironpeak_mountains", "sunscorched_wastes"],
+      "rewards": {"special_items": ["deep_delve_pickaxe", "rare_crystal"], "mining_proficiency": 50},
+      "requirements": {"min_mining_proficiency": 2}
+    },
+    {
+      "id": "event_legion",
+      "name": "Legion Invasion",
+      "type": "world",
+      "description": "A massive army of monsters invades a zone. Players must work together to defeat the legion commander.",
+      "duration": 2400,
+      "cooldown": 259200,
+      "trigger": "random",
+      "effects": [{"type": "legion_spawn", "waves": 10}, {"type": "boss_spawn", "monster_id": "legion_commander"}],
+      "zones": ["crossroads", "whispering_woods", "murkmire_fen"],
+      "rewards": {"special_items": ["legion_banner", "commander_trophy"], "faction_reputation": [{"faction": "iron_council", "amount": 100}], "currency": ["currency_exalted", "currency_divine"]},
+      "requirements": {"min_players": 5}
+    },
+    {
+      "id": "event_blight",
+      "name": "The Blight",
+      "type": "world",
+      "description": "A corrupting blight spreads through a zone, creating dangerous blighted monsters and blight towers that must be defended.",
+      "duration": 3600,
+      "cooldown": 172800,
+      "trigger": "random",
+      "effects": [{"type": "blight_spread", "rate": 0.1}, {"type": "tower_spawn", "count": 5}, {"type": "blight_monster_spawn", "multiplier": 2.0}],
+      "zones": ["whispering_woods", "murkmire_fen"],
+      "rewards": {"special_items": ["blight_oil", "blight_tower_blueprint"], "blight_resistance": 10},
+      "requirements": {"min_zone_level": 8}
+    }
+  ]
+}

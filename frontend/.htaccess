@@ -1,0 +1,44 @@
+# Apache Configuration for Aethermoor Frontend
+# =============================================
+# This file is for when frontend is deployed separately
+# If deployed with root .htaccess, this may not be needed
+
+# Disable directory listing
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # If it's a real file, serve it
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    
+    # If it's a real directory, serve it  
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    
+    # SPA routing - all other requests go to index.html
+    RewriteRule ^(.*)$ /index.html [L,QSA]
+</IfModule>
+
+# Default index
+DirectoryIndex index.html
+
+# MIME types
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css .css
+    AddType application/json .json
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Block sensitive files
+<FilesMatch "\.(py|db|sql|env|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

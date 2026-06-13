@@ -1,0 +1,95 @@
+{
+  "_comment": "Aethermoor - All Faction Definitions",
+  "factions": [
+    {
+      "id": "rangers",
+      "name": "The Rangers",
+      "description": "Protectors of the wilderness and guardians of the natural order. The Rangers patrol the forests and wild lands of Aethermoor, defending against corruption and those who would harm nature.",
+      "sprite_id": "faction_rangers_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_ranger_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["ranger_patrol_quests", "ranger_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["ranger_faction_vendor", "ranger_mount"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["ranger_unique_items", "ranger_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["ranger_legendary_items", "ranger_cloak"]}
+      ]
+    },
+    {
+      "id": "iron_council",
+      "name": "The Iron Council",
+      "description": "A military organization dedicated to protecting Aethermoor through strength and discipline. The Iron Council trains warriors, forges weapons, and maintains the continent's defenses.",
+      "sprite_id": "faction_iron_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_iron_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["iron_training", "iron_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["iron_faction_vendor", "iron_armor_set"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["iron_unique_weapons", "iron_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["iron_legendary_armor", "iron_banner"]}
+      ]
+    },
+    {
+      "id": "arcane_order",
+      "name": "The Arcane Order",
+      "description": "Scholars and practitioners of the magical arts. The Arcane Order studies the Aether, develops new spells, and maintains the portal network that connects Aethermoor.",
+      "sprite_id": "faction_arcane_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_arcane_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["arcane_training", "arcane_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["arcane_faction_vendor", "arcane_staff"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["arcane_unique_spells", "arcane_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["arcane_legendary_robes", "arcane_pet"]}
+      ]
+    },
+    {
+      "id": "death_cult",
+      "name": "The Death Cult",
+      "description": "A mysterious faction that studies death and the afterlife. While often misunderstood, the Death Cult seeks to understand the cycle of life and death, and prevent the undead from threatening the living.",
+      "sprite_id": "faction_death_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_death_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["death_quests", "death_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["death_faction_vendor", "necromancy_skills"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["death_unique_items", "death_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["death_legendary_items", "death_aura"]}
+      ]
+    },
+    {
+      "id": "void_walkers",
+      "name": "The Void Walkers",
+      "description": "A secretive group that studies the Void and its entities. They believe that understanding the Void is the key to defeating the Void King. Their methods are controversial but effective.",
+      "sprite_id": "faction_void_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_void_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["void_quests", "void_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["void_faction_vendor", "void_resistance"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["void_unique_items", "void_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["void_legendary_items", "void_pet"]}
+      ]
+    },
+    {
+      "id": "merchants_guild",
+      "name": "The Merchant's Guild",
+      "description": "The economic powerhouse of Aethermoor. The Merchant's Guild controls trade routes, manages the banking system, and funds expeditions into dangerous territories.",
+      "sprite_id": "faction_merchant_01",
+      "reputation_tiers": [
+        {"tier": 0, "name": "Hostile", "min_rep": -9999, "max_rep": -500, "unlocks": []},
+        {"tier": 1, "name": "Unfriendly", "min_rep": -500, "max_rep": -100, "unlocks": []},
+        {"tier": 2, "name": "Neutral", "min_rep": -100, "max_rep": 100, "unlocks": ["basic_merchant_vendor"]},
+        {"tier": 3, "name": "Friendly", "min_rep": 100, "max_rep": 500, "unlocks": ["merchant_discounts", "merchant_vendor"]},
+        {"tier": 4, "name": "Honored", "min_rep": 500, "max_rep": 1000, "unlocks": ["merchant_faction_vendor", "bank_expansion"]},
+        {"tier": 5, "name": "Revered", "min_rep": 1000, "max_rep": 2000, "unlocks": ["merchant_unique_items", "merchant_title"]},
+        {"tier": 6, "name": "Exalted", "min_rep": 2000, "max_rep": 9999, "unlocks": ["merchant_legendary_items", "trade_routes"]}
+      ]
+    }
+  ]
+}

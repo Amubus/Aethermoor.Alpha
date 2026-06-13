@@ -1,0 +1,189 @@
+{
+  "skillGems": [
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "description": "Hurls a ball of fire that explodes on impact.",
+      "socketColor": "Red",
+      "requiredLevel": 1,
+      "level": 1,
+      "stats": {
+        "Damage": 20,
+        "FireDamage": 15
+      },
+      "skillTree": "mage",
+      "manaCost": 10,
+      "cooldown": 0.5,
+      "damageType": "Fire"
+    },
+    {
+      "id": "ice_shard",
+      "name": "Ice Shard",
+      "description": "Fires a piercing shard of ice.",
+      "socketColor": "Blue",
+      "requiredLevel": 1,
+      "level": 1,
+      "stats": {
+        "Damage": 15,
+        "ColdDamage": 10
+      },
+      "skillTree": "mage",
+      "manaCost": 8,
+      "cooldown": 0.4,
+      "damageType": "Cold"
+    },
+    {
+      "id": "lightning_bolt",
+      "name": "Lightning Bolt",
+      "description": "Strikes an enemy with lightning.",
+      "socketColor": "Blue",
+      "requiredLevel": 3,
+      "level": 1,
+      "stats": {
+        "Damage": 25,
+        "LightningDamage": 20
+      },
+      "skillTree": "mage",
+      "manaCost": 12,
+      "cooldown": 0.6,
+      "damageType": "Lightning"
+    },
+    {
+      "id": "strike",
+      "name": "Strike",
+      "description": "A powerful melee attack.",
+      "socketColor": "Red",
+      "requiredLevel": 1,
+      "level": 1,
+      "stats": {
+        "Damage": 30
+      },
+      "skillTree": "warrior",
+      "manaCost": 5,
+      "cooldown": 0.8,
+      "damageType": "Physical"
+    },
+    {
+      "id": "heavy_blow",
+      "name": "Heavy Blow",
+      "description": "A slow but devastating strike.",
+      "socketColor": "Red",
+      "requiredLevel": 5,
+      "level": 1,
+      "stats": {
+        "Damage": 60,
+        "StunChance": 20
+      },
+      "skillTree": "warrior",
+      "manaCost": 15,
+      "cooldown": 1.5,
+      "damageType": "Physical"
+    },
+    {
+      "id": "poison_arrow",
+      "name": "Poison Arrow",
+      "description": "Fires an arrow that applies poison.",
+      "socketColor": "Green",
+      "requiredLevel": 2,
+      "level": 1,
+      "stats": {
+        "Damage": 15,
+        "PoisonDamage": 8
+      },
+      "skillTree": "ranger",
+      "manaCost": 7,
+      "cooldown": 0.5,
+      "damageType": "Poison"
+    },
+    {
+      "id": "heal",
+      "name": "Heal",
+      "description": "Restores health over time.",
+      "socketColor": "White",
+      "requiredLevel": 1,
+      "level": 1,
+      "stats": {
+        "HealAmount": 20,
+        "HealOverTime": 5
+      },
+      "skillTree": "cleric",
+      "manaCost": 15,
+      "cooldown": 3.0,
+      "damageType": "Holy"
+    },
+    {
+      "id": "smite",
+      "name": "Smite",
+      "description": "Calls divine lightning upon your enemies.",
+      "socketColor": "White",
+      "requiredLevel": 3,
+      "level": 1,
+      "stats": {
+        "Damage": 35,
+        "HolyDamage": 20
+      },
+      "skillTree": "cleric",
+      "manaCost": 18,
+      "cooldown": 1.0,
+      "damageType": "Holy"
+    }
+  ],
+  "supportGems": [
+    {
+      "id": "more_damage",
+      "name": "More Damage",
+      "description": "Increases damage of supported skill.",
+      "socketColor": "Red",
+      "requiredLevel": 5,
+      "level": 1,
+      "stats": {
+        "MoreDamage": 15
+      },
+      "supportedSkillTypes": "attack",
+      "moreDamage": 15.0,
+      "lessDamage": null
+    },
+    {
+      "id": "increased_critical",
+      "name": "Increased Critical",
+      "description": "Increases critical strike chance.",
+      "socketColor": "Red",
+      "requiredLevel": 8,
+      "level": 1,
+      "stats": {
+        "CriticalChance": 10
+      },
+      "supportedSkillTypes": "attack",
+      "moreDamage": null,
+      "lessDamage": null
+    },
+    {
+      "id": "faster_attack",
+      "name": "Faster Attack",
+      "description": "Increases attack speed.",
+      "socketColor": "Green",
+      "requiredLevel": 5,
+      "level": 1,
+      "stats": {
+        "AttackSpeed": 10
+      },
+      "supportedSkillTypes": "attack",
+      "moreDamage": null,
+      "lessDamage": null
+    },
+    {
+      "id": "spell_damage",
+      "name": "Spell Damage",
+      "description": "Increases spell damage.",
+      "socketColor": "Blue",
+      "requiredLevel": 5,
+      "level": 1,
+      "stats": {
+        "SpellDamage": 20
+      },
+      "supportedSkillTypes": "spell",
+      "moreDamage": null,
+      "lessDamage": null
+    }
+  ]
+}

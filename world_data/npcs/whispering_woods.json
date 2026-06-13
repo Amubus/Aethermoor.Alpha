@@ -1,0 +1,11 @@
+{
+  "_comment": "Aethermoor - Whispering Woods NPCs (Forest Zone)",
+  "zone_id": "whispering_woods",
+  "zone_name": "Whispering Woods",
+  "npcs": [
+    {"id": "npc_sylas", "name": "Sylas the Ranger", "type": "quest_giver", "position": {"x": 30, "y": 45}, "sprite_id": "npc_ranger_01", "faction": "rangers", "reputation_required": 0, "dialogue_id": "sylas", "quests_offered": ["quest_main_005", "quest_side_005"], "sells": ["bow_long", "arrow_iron"], "buys": ["wolf_pelt", "spider_silk"], "restock_time": 3600, "description": "A ranger who protects the forest from corruption."},
+    {"id": "npc_bramble", "name": "Bramble the Herbalist", "type": "vendor", "position": {"x": 25, "y": 55}, "sprite_id": "npc_herbalist_01", "faction": "none", "reputation_required": 0, "dialogue_id": "bramble", "quests_offered": ["quest_side_006"], "sells": ["flask_health_medium", "flask_mana_medium", "crimson_herb", "azure_bloom"], "buys": ["wild_herb", "wind_leaf", "ironroot"], "restock_time": 1800, "description": "An old herbalist who knows every plant in the forest."},
+    {"id": "npc_thorn", "name": "Thorn the Scout", "type": "quest_giver", "position": {"x": 35, "y": 35}, "sprite_id": "npc_scout_01", "faction": "rangers", "reputation_required": 50, "dialogue_id": "thorn", "quests_offered": ["quest_side_007"], "sells": [], "buys": [], "restock_time": 0, "description": "A scout who maps the deeper reaches of the forest."},
+    {"id": "npc_oakheart", "name": "Oakheart", "type": "special", "position": {"x": 20, "y": 20}, "sprite_id": "npc_treant_01", "faction": "none", "reputation_required": 100, "dialogue_id": "oakheart", "quests_offered": ["quest_main_006"], "sells": [], "buys": [], "restock_time": 0, "description": "An ancient treant, guardian of the forest's heart."}
+  ]
+}

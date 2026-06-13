@@ -1,0 +1,15 @@
+This is a placeholder for the pre-generated game guide PDF.
+
+The actual PDF file (game-guide.pdf) should be generated separately and placed in this directory.
+
+The PDF can be generated using the in-game PDF export functionality
+(Settings panel → Game Guide → Export as PDF) or through the
+PDFExportGuide class in frontend/js/ui/pdf_export_guide.js.
+
+Expected content:
+- Full game guide with table of contents
+- All sections: Getting Started, Classes, Combat, Skills, Equipment,
+  Crafting, Quests, Guilds, Trading, Housing, Mini-Games, Challenges,
+  Codex, Key Bindings
+- Appendices: Item Rarity Guide, Elemental System
+- Branded with Aethermoor dark fantasy theme (purple/gold colors)

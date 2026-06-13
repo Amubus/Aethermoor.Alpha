@@ -1,0 +1,381 @@
+{
+  "biomes": [
+    {
+      "id": 1,
+      "name": "Fallen Empire",
+      "theme": "Roman/Greek",
+      "description": "The ruins of a once-great Roman empire, now populated by ghosts and cultists",
+      "levelRange": { "min": 1, "max": 15 },
+      "music": "music/roman_ruins.ogg",
+      "atmosphere": "dark, melancholy",
+      "color": "#8B4513",
+      "elderGod": {
+        "id": "valerius",
+        "name": "Valerius, God of Ruins",
+        "description": "The ghost of the greatest emperor, bound to his crumbling empire"
+      },
+      "minorDeities": [
+        { "id": "crixus", "name": "Crixus the Gladiator" },
+        { "id": "venus", "name": "Venus of the Broken Column" },
+        { "id": "mars", "name": "Mars, Shattered Statue" },
+        { "id": "pluto", "name": "Pluto's Shadow" },
+        { "id": "juno", "name": "Juno's Wraith" },
+        { "id": "neptune", "name": "Neptune's Curse" },
+        { "id": "minerva", "name": "Minerva's Wisdom" }
+      ],
+      "enemyTypes": ["skeleton", "cultist", "ghost", "roman_soldier"],
+      "architecture": "roman_columns, aqueducts, latin_inscriptions",
+      "spawnRate": 1.0,
+      "lootQuality": 1.0,
+      "experienceMultiplier": 1.0
+    },
+    {
+      "id": 2,
+      "name": "Frozen Necropolis",
+      "theme": "Nordic Ice",
+      "description": "Viking ice tombs frozen in eternal winter, home to the undead and valkyries",
+      "levelRange": { "min": 15, "max": 25 },
+      "music": "music/nordic_ice.ogg",
+      "atmosphere": "cold, harsh, mysterious",
+      "color": "#ADD8E6",
+      "elderGod": {
+        "id": "ymir",
+        "name": "Ymir Frostborn",
+        "description": "The first giant, frozen in eternal winter"
+      },
+      "minorDeities": [
+        { "id": "thor", "name": "Thor's Frozen Hammer" },
+        { "id": "odin", "name": "Odin the One-Eyed" },
+        { "id": "freya", "name": "Freya's Winter Kiss" },
+        { "id": "loki", "name": "Loki's Mirror" },
+        { "id": "sif", "name": "Sif's Golden Wolves" },
+        { "id": "balder", "name": "Balder's Dying Light" },
+        { "id": "hel", "name": "Hel's Cold Embrace" }
+      ],
+      "enemyTypes": ["ice_wraith", "valkyrie", "frost_giant", "wolf"],
+      "architecture": "longhouses, rune_stones, ice_fjords",
+      "spawnRate": 1.0,
+      "lootQuality": 1.0,
+      "experienceMultiplier": 1.1
+    },
+    {
+      "id": 3,
+      "name": "Sunken Cathedral",
+      "theme": "Gothic Catholic",
+      "description": "Flooded gothic cathedrals with dark religious horror",
+      "levelRange": { "min": 25, "max": 35 },
+      "music": "music/gothic_cathedral.ogg",
+      "atmosphere": "dark, religious, horror",
+      "color": "#2F4F4F",
+      "elderGod": {
+        "id": "malachai",
+        "name": "Malachai, The Penitent",
+        "description": "An excommunicated bishop who became a monster of faith"
+      },
+      "minorDeities": [
+        { "id": "inquisitor", "name": "The Inquisitor-General" },
+        { "id": "st_carna", "name": "St. Carna's Remains" },
+        { "id": "penitent", "name": "The Penitent One" },
+        { "id": "cardinal", "name": "Cardinal Sin" },
+        { "id": "gargoyle", "name": "Gargoyle Prime" },
+        { "id": "underground_pope", "name": "The Underground Pope" },
+        { "id": "martyr", "name": "Blood of the Martyr" }
+      ],
+      "enemyTypes": ["undead_priest", "gargoyle", "inquisitor", "confessor"],
+      "architecture": "pointed_arches, gargoyles, stained_glass, catacombs",
+      "spawnRate": 1.1,
+      "lootQuality": 1.1,
+      "experienceMultiplier": 1.2
+    },
+    {
+      "id": 4,
+      "name": "Deep Undercity",
+      "theme": "Lost Civilization",
+      "description": "Alien geometry and impossible structures of a forgotten age",
+      "levelRange": { "min": 35, "max": 45 },
+      "music": "music/lost_civ.ogg",
+      "atmosphere": "alien, cosmic, mysterious",
+      "color": "#800080",
+      "elderGod": {
+        "id": "azathul",
+        "name": "Azathul, Architect of Ages",
+        "description": "The builder of the predecessor civilization"
+      },
+      "minorDeities": [
+        { "id": "tessellated", "name": "The Tessellated King" },
+        { "id": "sphinx", "name": "Elder Sphinx" },
+        { "id": "architect", "name": "Void Architect" },
+        { "id": "crystal", "name": "Crystal Sentinel" },
+        { "id": "rune_giant", "name": "Rune Giant" },
+        { "id": "forgotten", "name": "The Forgotten One" },
+        { "id": "labyrinth", "name": "The Labyrinth Builder" }
+      ],
+      "enemyTypes": ["construct", "elemental", "geo_ghoul", "ancient_horror"],
+      "architecture": "non_euclidean, glowing_runes, crystal_formations",
+      "spawnRate": 1.2,
+      "lootQuality": 1.2,
+      "experienceMultiplier": 1.3
+    },
+    {
+      "id": 5,
+      "name": "Blighted Wilds",
+      "theme": "Corrupted Nature",
+      "description": "Overgrown ruins twisted by corruption and plague",
+      "levelRange": { "min": 45, "max": 55 },
+      "music": "music/blighted_nature.ogg",
+      "atmosphere": "corrupted, organic, eerie",
+      "color": "#228B22",
+      "elderGod": {
+        "id": "verda",
+        "name": "Verda, The Rot Mother",
+        "description": "A nature goddess corrupted by blight"
+      },
+      "minorDeities": [
+        { "id": "old_oak", "name": "The Old Oak" },
+        { "id": "mire_lady", "name": "Lady of the Mire" },
+        { "id": "thornback", "name": "Thornback" },
+        { "id": "fungal_queen", "name": "Fungal Queen" },
+        { "id": "vine_serpent", "name": "Vine Serpent" },
+        { "id": "pack_mother", "name": "The Pack Mother" },
+        { "id": "blossom", "name": "Blossom of Decay" }
+      ],
+      "enemyTypes": ["corrupted_beast", "plant_horror", "fungal_monster", "swarm"],
+      "architecture": "carnivorous_plants, fungal_growths, root_systems",
+      "spawnRate": 1.2,
+      "lootQuality": 1.2,
+      "experienceMultiplier": 1.3
+    },
+    {
+      "id": 6,
+      "name": "Iron Fortress",
+      "theme": "Industrial/Mechanical",
+      "description": "Steam-powered mechanical fortress of war",
+      "levelRange": { "min": 55, "max": 65 },
+      "music": "music/industrial.ogg",
+      "atmosphere": "mechanical, loud, industrial",
+      "color": "#696969",
+      "elderGod": {
+        "id": "ferrum",
+        "name": "Ferrum, The Iron Will",
+        "description": "A god of war transformed into a machine"
+      },
+      "minorDeities": [
+        { "id": "steam_giant", "name": "The Steam Giant" },
+        { "id": "gear_priest", "name": "Gear Priest" },
+        { "id": "tinkerer", "name": "The Tinkerer" },
+        { "id": "iron_horse", "name": "Iron Horseman" },
+        { "id": "forge_master", "name": "Forge Master" },
+        { "id": "copper_spider", "name": "Copper Spider" },
+        { "id": "clockwork", "name": "The Clockwork Prophet" }
+      ],
+      "enemyTypes": ["mechanical_soldier", "golem", "automaton", "steam_creature"],
+      "architecture": "pistons, gears, steam_vents, war_machines",
+      "spawnRate": 1.3,
+      "lootQuality": 1.3,
+      "experienceMultiplier": 1.4
+    },
+    {
+      "id": 7,
+      "name": "Infernal Abyss",
+      "theme": "Demonic",
+      "description": "Hell dimensions filled with fire and demon legions",
+      "levelRange": { "min": 65, "max": 75 },
+      "music": "music/infernal.ogg",
+      "atmosphere": "hot, fiery, hellish",
+      "color": "#FF4500",
+      "elderGod": {
+        "id": "moloch",
+        "name": "Moloch, Lord of Flames",
+        "description": "Demon lord of the burning pits"
+      },
+      "minorDeities": [
+        { "id": "belial", "name": "Belial the Deceiver" },
+        { "id": "asmodeus", "name": "Asmodeus's Pride" },
+        { "id": "baphomet", "name": "Baphomet" },
+        { "id": "malphas", "name": "Malphas the Crow" },
+        { "id": "foras", "name": "Foras the Warden" },
+        { "id": "andrealphus", "name": "Andrealphus" },
+        { "id": "aimon", "name": "Aimon's Son" }
+      ],
+      "enemyTypes": ["demon", "imp", "hell_hound", "hell_knight"],
+      "architecture": "lava_rivers, demon_forge, sulfur, brimstone",
+      "spawnRate": 1.4,
+      "lootQuality": 1.4,
+      "experienceMultiplier": 1.5
+    },
+    {
+      "id": 8,
+      "name": "Celestial Realm",
+      "theme": "Angelic",
+      "description": "Heaven domains corrupted by pride and tyranny",
+      "levelRange": { "min": 75, "max": 85 },
+      "music": "music/celestial.ogg",
+      "atmosphere": "radiant, holy, divine",
+      "color": "#FFD700",
+      "elderGod": {
+        "id": "seraphiel",
+        "name": "Seraphiel, The Radiant",
+        "description": "The highest archangel fallen to pride"
+      },
+      "minorDeities": [
+        { "id": "michael", "name": "Michael's Fury" },
+        { "id": "gabriel", "name": "Gabriel's Omen" },
+        { "id": "raphael", "name": "Raphael's Heal" },
+        { "id": "uriel", "name": "Uriel's Flame" },
+        { "id": "jegudiel", "name": "Jegudiel's Chain" },
+        { "id": "samael", "name": "Samael's Shadow" },
+        { "id": "azrael", "name": "Azrael's Edge" }
+      ],
+      "enemyTypes": ["fallen_angel", "celestial_construct", "light_horror", "seraph"],
+      "architecture": "clouds, light_rays, golden_towers, radiant_portals",
+      "spawnRate": 1.5,
+      "lootQuality": 1.5,
+      "experienceMultiplier": 1.6
+    },
+    {
+      "id": 9,
+      "name": "Void Nexus",
+      "theme": "Chaos",
+      "description": "Void space where reality warps and sanity breaks",
+      "levelRange": { "min": 85, "max": 90 },
+      "music": "music/void.ogg",
+      "atmosphere": "eldritch, sanity-breaking, cosmic",
+      "color": "#4B0082",
+      "elderGod": {
+        "id": "nyarlathotep",
+        "name": "Nyarlathotep, The Crawling Chaos",
+        "description": "Messenger of the outer gods"
+      },
+      "minorDeities": [
+        { "id": "dark_young", "name": "The Dark Young" },
+        { "id": "shoggoth", "name": "Shoggoth Spawn" },
+        { "id": "high_priest", "name": "The High Priest" },
+        { "id": "shambler", "name": "Dimensional Shambler" },
+        { "id": "color", "name": "Colour Out of Space" },
+        { "id": "cthulhu", "name": "Star-Spawn of Cthulhu" },
+        { "id": "yog_sothoth", "name": "Yog-Sothoth's Gate" }
+      ],
+      "enemyTypes": ["void_horror", "eldritch_creature", "cosmic_entity", "mind_shatter"],
+      "architecture": "purple_void, tentacles, impossible_geometry, eyes_everywhere",
+      "spawnRate": 1.6,
+      "lootQuality": 1.6,
+      "experienceMultiplier": 1.7
+    },
+    {
+      "id": 10,
+      "name": "Sacred Light",
+      "theme": "Divine",
+      "description": "Pure divine realm of blinding light before creation",
+      "levelRange": { "min": 90, "max": 93 },
+      "music": "music/sacred.ogg",
+      "atmosphere": "pure, blinding, divine",
+      "color": "#FFFFF0",
+      "elderGod": {
+        "id": "solarius",
+        "name": "Solarius, God of Light",
+        "description": "God of light before creation, now returning"
+      },
+      "minorDeities": [
+        { "id": "dawn_bringer", "name": "The Dawn Bringer" },
+        { "id": "luna", "name": "Luna's Mirror" },
+        { "id": "solar_disk", "name": "The Solar Disk" },
+        { "id": "truth_seeker", "name": "Truth Seeker" },
+        { "id": "daybreak", "name": "Daybreak Guardian" },
+        { "id": "evening", "name": "Evening Star" },
+        { "id": "light_eternal", "name": "The Light Eternal" }
+      ],
+      "enemyTypes": ["light_construct", "pure_being", "divine_warden", "radiant_horror"],
+      "architecture": "pure_white, golden_light, divine_energy, sun_temples",
+      "spawnRate": 1.7,
+      "lootQuality": 1.7,
+      "experienceMultiplier": 1.8
+    },
+    {
+      "id": 11,
+      "name": "Shattered Lust",
+      "theme": "Temptation",
+      "description": "Realm of desire and corruption spreading temptation",
+      "levelRange": { "min": 93, "max": 95 },
+      "music": "music/lust.ogg",
+      "atmosphere": "seductive, tempting, dangerous",
+      "color": "#FF69B4",
+      "elderGod": {
+        "id": "succara",
+        "name": "Succara, The Wanton",
+        "description": "Goddess of desire who corrupted everything"
+      },
+      "minorDeities": [
+        { "id": "temptation_prince", "name": "Prince of Temptation" },
+        { "id": "seductress", "name": "The Seductress" },
+        { "id": "desire_echo", "name": "Desire's Echo" },
+        { "id": "jealous_one", "name": "The Jealous One" },
+        { "id": "passion_flame", "name": "Passion's Flame" },
+        { "id": "lust_chains", "name": "Lust's Chains" },
+        { "id": "obsessed", "name": "The Obsessed" }
+      ],
+      "enemyTypes": ["desire_spirit", "temptation_construct", "emotional_horror", "siren"],
+      "architecture": "pink_red, hearts, seductive_imagery, mirror_rooms",
+      "spawnRate": 1.8,
+      "lootQuality": 1.8,
+      "experienceMultiplier": 1.9
+    },
+    {
+      "id": 12,
+      "name": "Blighted Mire",
+      "theme": "Disease/Corruption",
+      "description": "Swamp of corruption and disease spreading plague",
+      "levelRange": { "min": 95, "max": 97 },
+      "music": "music/blight.ogg",
+      "atmosphere": "diseased, corrupt, nauseating",
+      "color": "#556B2F",
+      "elderGod": {
+        "id": "pestilentia",
+        "name": "Pestilentia, The Plague Queen",
+        "description": "Goddess of disease spreading corruption everywhere"
+      },
+      "minorDeities": [
+        { "id": "fever_dream", "name": "The Fever Dream" },
+        { "id": "lord_pestilence", "name": "Lord of Pestilence" },
+        { "id": "rotting_king", "name": "The Rotting King" },
+        { "id": "swamp_witch", "name": "Swamp Witch" },
+        { "id": "leper_saint", "name": "The Leper Saint" },
+        { "id": "plague_rat", "name": "Plague Rat King" },
+        { "id": "blighted_one", "name": "The Blighted" }
+      ],
+      "enemyTypes": ["plague_victim", "disease_spirit", "corrupted_creature", "pest_swarm"],
+      "architecture": "green_pus, oozing_corruption, pest_havens, diseased_temples",
+      "spawnRate": 1.9,
+      "lootQuality": 1.9,
+      "experienceMultiplier": 2.0
+    },
+    {
+      "id": 13,
+      "name": "Eternal Shadow",
+      "theme": "Void/Darkness",
+      "description": "Pure void of absolute darkness wanting to return universe to nothing",
+      "levelRange": { "min": 97, "max": 99 },
+      "music": "music/shadow.ogg",
+      "atmosphere": "dark, empty, terrifying",
+      "color": "#000000",
+      "elderGod": {
+        "id": "umbraxis",
+        "name": "Umbraxis, The Endless Night",
+        "description": "God of darkness before light existed"
+      },
+      "minorDeities": [
+        { "id": "night_walker", "name": "The Night Walker" },
+        { "id": "void_hunter", "name": "Void Hunter" },
+        { "id": "empty_one", "name": "The Empty" },
+        { "id": "shadow_doubt", "name": "Shadow of Doubt" },
+        { "id": "endless", "name": "The Endless" },
+        { "id": "gloom_bringer", "name": "Gloom Bringer" },
+        { "id": "nothing", "name": "The Nothing" }
+      ],
+      "enemyTypes": ["shadow_being", "void_entity", "darkness_construct", "null_horror"],
+      "architecture": "absolute_black, starless_void, shadow_tendrils, empty_throne",
+      "spawnRate": 2.0,
+      "lootQuality": 2.0,
+      "experienceMultiplier": 2.2
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "_comment": "Aethermoor Expanded Item System - Complete item definitions, set bonuses, affix pools, and class-specific items",
+  "_version": "1.0",
+  "socket_types": {
+    "red": {"color": "#ff0000", "stat": "strength"},
+    "green": {"color": "#00ff00", "stat": "dexterity"},
+    "blue": {"color": "#0000ff", "stat": "intelligence"},
+    "white": {"color": "#ffffff", "stat": "all_stats"}
+  },
+  "socket_links": {
+    "body_armor": {"max_sockets": 6, "max_links": 4, "socket_chances": [0, 0, 0, 40, 30, 20, 10]},
+    "two_hand_weapon": {"max_sockets": 6, "max_links": 6, "socket_chances": [0, 0, 0, 50, 30, 15, 5]},
+    "one_hand_weapon": {"max_sockets": 3, "max_links": 3, "socket_chances": [0, 40, 40, 15, 5, 0, 0]},
+    "helmet": {"max_sockets": 3, "max_links": 2, "socket_chances": [0, 30, 50, 20, 0, 0, 0]},
+    "gloves": {"max_sockets": 3, "max_links": 2, "socket_chances": [0, 30, 50, 20, 0, 0, 0]},
+    "boots": {"max_sockets": 3, "max_links": 2, "socket_chances": [0, 30, 50, 20, 0, 0, 0]},
+    "shield": {"max_sockets": 3, "max_links": 2, "socket_chances": [0, 30, 45, 20, 5, 0, 0]},
+    "amulet": {"max_sockets": 1, "max_links": 1, "socket_chances": [50, 50, 0, 0, 0, 0, 0]},
+    "ring": {"max_sockets": 1, "max_links": 1, "socket_chances": [60, 40, 0, 0, 0, 0, 0]},
+    "belt": {"max_sockets": 3, "max_links": 2, "socket_chances": [0, 25, 45, 25, 5, 0, 0]}
+  },
+  "rarity_tiers": {
+    "normal": {"max_mods": 0, "mod_tier_multiplier": 0.5, "enchant_slots": 0},
+    "magic": {"max_mods": 1, "mod_tier_multiplier": 0.75, "enchant_slots": 0},
+    "rare": {"max_mods": 3, "mod_tier_multiplier": 1.0, "enchant_slots": 1},
+    "unique": {"max_mods": 5, "mod_tier_multiplier": 1.5, "enchant_slots": 2}
+  },
+  "stat_categories": {
+    "offensive": ["physical_damage_min", "physical_damage_max", "fire_damage", "cold_damage", "lightning_damage", "chaos_damage", "holy_damage", "spell_damage_percent", "attack_speed_percent", "critical_chance", "spell_critical_chance", "area_damage_percent", "projectile_damage_percent", "life_leech", "mana_leech", "fire_penetration", "cold_penetration", "lightning_penetration"],
+    "defensive": ["armor_rating", "evasion_rating", "energy_shield", "block_chance", " dodge_chance", "fire_resistance", "cold_resistance", "lightning_resistance", "chaos_resistance", "void_resistance", "all_elemental_resist", "damage_taken_percent", "life_regen", "mana_regen", "movement_speed", "attack_speed_percent"],
+    "utility": ["strength", "dexterity", "intelligence", "all_stats", "life_percent", "mana_percent", "experience_percent", "gold_drop_percent", "magic_find_percent", "cooldown_recovery", "mana_cost_percent", "health_restore", "mana_restore", "stun_chance", "freeze_chance", "shock_chance"]
+  },
+  "affix_pools": {
+    "prefixes": [
+      {"name": "of Strength", "stat": "strength", "values": [5, 10, 15, 20, 30], "tiers": [1, 5, 10, 20, 30], "weight": 100, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Dexterity", "stat": "dexterity", "values": [5, 10, 15, 20, 30], "tiers": [1, 5, 10, 20, 30], "weight": 100, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Intelligence", "stat": "intelligence", "values": [5, 10, 15, 20, 30], "tiers": [1, 5, 10, 20, 30], "weight": 100, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Warrior", "stat": "physical_damage_min", "values": [2, 4, 6, 8, 12], "tiers": [1, 5, 10, 20, 30], "weight": 80, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Mage", "stat": "spell_damage_percent", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 80, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Fire", "stat": "fire_damage", "values": [3, 6, 10, 15, 20], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Frost", "stat": "cold_damage", "values": [3, 6, 10, 15, 20], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Lightning", "stat": "lightning_damage", "values": [3, 6, 10, 15, 20], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Phoenix", "stat": "fire_resistance", "values": [10, 20, 30, 40, 50], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Bear", "stat": "cold_resistance", "values": [10, 20, 30, 40, 50], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Eagle", "stat": "lightning_resistance", "values": [10, 20, 30, 40, 50], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Sentinel", "stat": "armor_rating", "values": [15, 30, 50, 75, 100], "tiers": [1, 5, 10, 20, 30], "weight": 80, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Shadow", "stat": "evasion_rating", "values": [15, 30, 50, 75, 100], "tiers": [1, 5, 10, 20, 30], "weight": 80, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Arcanist", "stat": "energy_shield", "values": [10, 20, 35, 50, 70], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Vitality", "stat": "life_percent", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 90, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Clarity", "stat": "mana_percent", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 90, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Swiftness", "stat": "movement_speed", "values": [2, 4, 6, 8, 10], "tiers": [1, 5, 10, 20, 30], "weight": 75, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Berserker", "stat": "attack_speed_percent", "values": [5, 8, 12, 16, 20], "tiers": [1, 5, 10, 20, 30], "weight": 65, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Assassin", "stat": "critical_chance", "values": [3, 5, 7, 10, 12], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Archmage", "stat": "spell_critical_chance", "values": [3, 5, 7, 10, 12], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Vampire", "stat": "life_leech", "values": [1, 2, 3, 4, 5], "tiers": [1, 5, 10, 20, 30], "weight": 50, "required_level": [10, 20, 30, 40, 55]},
+      {"name": "of Regeneration", "stat": "life_regen", "values": [2, 5, 10, 15, 20], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Void", "stat": "chaos_resistance", "values": [5, 10, 15, 20, 30], "tiers": [1, 5, 10, 20, 30], "weight": 55, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Challenger", "stat": "stun_chance", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of the Frozen", "stat": "freeze_chance", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of the Shocked", "stat": "shock_chance", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of the Explorer", "stat": "experience_percent", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 40, "required_level": [1, 15, 30, 45, 60]},
+      {"name": "of Fortune", "stat": "gold_drop_percent", "values": [10, 20, 30, 40, 50], "tiers": [1, 5, 10, 20, 30], "weight": 40, "required_level": [1, 15, 30, 45, 60]},
+      {"name": "of the Treasure Hunter", "stat": "magic_find_percent", "values": [10, 20, 30, 40, 50], "tiers": [1, 5, 10, 20, 30], "weight": 40, "required_level": [1, 15, 30, 45, 60]}
+    ],
+    "suffixes": [
+      {"name": "of Blocking", "stat": "block_chance", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 70, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Dodging", "stat": "dodge_chance", "values": [3, 5, 8, 10, 12], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Leeching", "stat": "mana_leech", "values": [1, 2, 3, 4, 5], "tiers": [1, 5, 10, 20, 30], "weight": 50, "required_level": [10, 20, 30, 40, 55]},
+      {"name": "of Penetration", "stat": "fire_penetration", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [15, 25, 35, 45, 60]},
+      {"name": "of Cooling", "stat": "cold_penetration", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [15, 25, 35, 45, 60]},
+      {"name": "of Grounding", "stat": "lightning_penetration", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [15, 25, 35, 45, 60]},
+      {"name": "of Area", "stat": "area_damage_percent", "values": [10, 15, 20, 25, 30], "tiers": [1, 5, 10, 20, 30], "weight": 55, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of Projectiles", "stat": "projectile_damage_percent", "values": [10, 15, 20, 25, 30], "tiers": [1, 5, 10, 20, 30], "weight": 55, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of Efficiency", "stat": "cooldown_recovery", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 50, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of Conservation", "stat": "mana_cost_percent", "values": [-5, -10, -15, -20, -25], "tiers": [1, 5, 10, 20, 30], "weight": 60, "required_level": [5, 15, 25, 40, 55]},
+      {"name": "of the Healer", "stat": "health_restore", "values": [50, 100, 200, 350, 500], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of the Sage", "stat": "mana_restore", "values": [30, 60, 120, 200, 300], "tiers": [1, 5, 10, 20, 30], "weight": 45, "required_level": [1, 10, 20, 35, 50]},
+      {"name": "of Balance", "stat": "all_stats", "values": [3, 5, 8, 12, 15], "tiers": [1, 5, 10, 20, 30], "weight": 35, "required_level": [10, 20, 30, 45, 60]},
+      {"name": "of the Divine", "stat": "all_elemental_resist", "values": [5, 10, 15, 20, 25], "tiers": [1, 5, 10, 20, 30], "weight": 40, "required_level": [10, 20, 35, 50, 65]},
+      {"name": "of the Undying", "stat": "damage_taken_percent", "values": [-5, -8, -10, -12, -15], "tiers": [1, 5, 10, 20, 30], "weight": 30, "required_level": [20, 30, 40, 55, 70]}
+    ]
+  },
+  "class_items": {
+    "warrior": {
+      "preferred_weapons": ["sword", "axe", "mace", "2h_sword", "2h_axe", "2h_mace"],
+      "preferred_armor": ["heavy_plate", "heavy_boots", "heavy_gloves", "heavy_helmet", "shield"],
+      "bonus_stats": {"str": 2, "vit": 1},
+      "skill_orientations": ["melee", "physical", "defensive"]
+    },
+    "mage": {
+      "preferred_weapons": ["staff", "wand", "scepter"],
+      "preferred_armor": ["cloth_robes", "cloth_boots", "cloth_gloves", "cloth_helmet"],
+      "bonus_stats": {"int": 3, "mana": 1},
+      "skill_orientations": ["spell", "elemental", "utility"]
+    },
+    "ranger": {
+      "preferred_weapons": ["bow", "crossbow", "dagger"],
+      "preferred_armor": ["leather_armor", "leather_boots", "leather_gloves", "leather_helmet"],
+      "bonus_stats": {"dex": 2, "agi": 1},
+      "skill_orientations": ["projectile", "trap", "evasion"]
+    },
+    "rogue": {
+      "preferred_weapons": ["dagger", "claw", "sword"],
+      "preferred_armor": ["light_leather", "light_boots", "light_gloves", "light_helmet"],
+      "bonus_stats": {"dex": 2, "agi": 1},
+      "skill_orientations": ["assassin", "crit", "evasion"]
+    },
+    "paladin": {
+      "preferred_weapons": ["sword", "mace", "scepter", "2h_sword"],
+      "preferred_armor": ["plate_armor", "heavy_boots", "heavy_gloves", "heavy_helmet", "shield"],
+      "bonus_stats": {"str": 1, "int": 1, "vit": 1},
+      "skill_orientations": ["holy", "melee", "aura"]
+    },
+    "necromancer": {
+      "preferred_weapons": ["staff", "scepter", "wand"],
+      "preferred_armor": ["cloth_robes", "cloth_boots", "cloth_gloves", "cloth_helmet"],
+      "bonus_stats": {"int": 2, "vit": 1},
+      "skill_orientations": ["summoning", "dark", "curse"]
+    },
+    "druid": {
+      "preferred_weapons": ["staff", "scepter", "claw"],
+      "preferred_armor": ["leather_armor", "leather_boots", "leather_gloves", "leather_helmet"],
+      "bonus_stats": {"int": 1, "dex": 1, "vit": 1},
+      "skill_orientations": ["nature", "transform", "spell"]
+    },
+    "monk": {
+      "preferred_weapons": ["fist_weapon", "staff", "scepter"],
+      "preferred_armor": ["light_armor", "light_boots", "light_gloves", "light_helmet"],
+      "bonus_stats": {"dex": 2, "str": 1},
+      "skill_orientations": ["martial", "evasion", "buff"]
+    },
+    "priest": {
+      "preferred_weapons": ["scepter", "staff", "wand"],
+      "preferred_armor": ["cloth_robes", "cloth_boots", "cloth_gloves", "cloth_helmet"],
+      "bonus_stats": {"int": 2, "vit": 1},
+      "skill_orientations": ["holy", "healing", "buff"]
+    },
+    "aura_knight": {
+      "preferred_weapons": ["sword", "mace", "2h_sword"],
+      "preferred_armor": ["plate_armor", "heavy_boots", "heavy_gloves", "heavy_helmet", "shield"],
+      "bonus_stats": {"str": 2, "int": 1},
+      "skill_orientations": ["aura", "melee", "buff"]
+    },
+    "spellblade": {
+      "preferred_weapons": ["sword", "claw", "scepter"],
+      "preferred_armor": ["medium_armor", "medium_boots", "medium_gloves", "medium_helmet"],
+      "bonus_stats": {"str": 1, "int": 2},
+      "skill_orientations": ["spell", "melee", "hybrid"]
+    },
+    "bard": {
+      "preferred_weapons": ["scepter", "wand", "dagger"],
+      "preferred_armor": ["light_armor", "light_boots", "light_gloves", "light_helmet"],
+      "bonus_stats": {"dex": 1, "int": 1, "agi": 1},
+      "skill_orientations": ["buff", "debuff", "utility"]
+    },
+    "shaman": {
+      "preferred_weapons": ["staff", "scepter", "axe"],
+      "preferred_armor": ["leather_armor", "leather_boots", "leather_gloves", "leather_helmet"],
+      "bonus_stats": {"int": 1, "dex": 1, "vit": 1},
+      "skill_orientations": ["elemental", "totem", "buff"]
+    },
+    "assassin": {
+      "preferred_weapons": ["claw", "dagger", "sword"],
+      "preferred_armor": ["light_leather", "light_boots", "light_gloves", "light_helmet"],
+      "bonus_stats": {"dex": 2, "agi": 2},
+      "skill_orientations": ["assassin", "crit", "trap"]
+    },
+    "berserker": {
+      "preferred_weapons": ["axe", "2h_axe", "fist_weapon"],
+      "preferred_armor": ["heavy_plate", "heavy_boots", "heavy_gloves", "heavy_helmet"],
+      "bonus_stats": {"str": 3, "vit": 1},
+      "skill_orientations": ["rage", "melee", "self-buff"]
+    },
+    "aura_master": {
+      "preferred_weapons": ["scepter", "staff", "wand"],
+      "preferred_armor": ["cloth_robes", "medium_armor", "medium_boots", "medium_gloves", "cloth_helmet"],
+      "bonus_stats": {"int": 2, "vit": 1, "dex": 1},
+      "skill_orientations": ["aura", "buff", "party"]
+    }
+  },
+  "set_bonuses": {
+    "sets": [
+      {
+        "id": "ironforge_set",
+        "name": "Ironforge's Might",
+        "pieces": ["iron_helmet", "iron_chest", "iron_boots", "iron_gloves"],
+        "bonuses": {
+          "2": [{"stat": "armor_rating", "value": 50}, {"stat": "strength", "value": 10}],
+          "3": [{"stat": "armor_rating", "value": 100}, {"stat": "block_chance", "value": 5}],
+          "4": [{"stat": "armor_rating", "value": 200}, {"stat": "stun_chance", "value": 15}, {"stat": "damage_taken_percent", "value": -10}]
+        },
+        "flavor": "Forged in the heart of Mount Ironforge, this armor turns warriors into living fortresses."
+      },
+      {
+        "id": "shadowstep_set",
+        "name": "Shadowstep Regalia",
+        "pieces": ["shadow_helmet", "shadow_chest", "shadow_boots", "shadow_gloves"],
+        "bonuses": {
+          "2": [{"stat": "evasion_rating", "value": 80}, {"stat": "dexterity", "value": 10}],
+          "3": [{"stat": "evasion_rating", "value": 150}, {"stat": "attack_speed_percent", "value": 10}],
+          "4": [{"stat": "evasion_rating", "value": 300}, {"stat": "dodge_chance", "value": 15}, {"stat": "critical_chance", "value": 10}]
+        },
+        "flavor": "Those who wear the Shadowstep Regalia become one with the darkness itself."
+      },
+      {
+        "id": "arcanist_set",
+        "name": "Arcanist's Vestments",
+        "pieces": ["arcane_helmet", "arcane_chest", "arcane_boots", "arcane_gloves"],
+        "bonuses": {
+          "2": [{"stat": "energy_shield", "value": 60}, {"stat": "intelligence", "value": 15}],
+          "3": [{"stat": "energy_shield", "value": 120}, {"stat": "spell_damage_percent", "value": 15}],
+          "4": [{"stat": "energy_shield", "value": 250}, {"stat": "mana_regen", "value": 10}, {"stat": "cooldown_recovery", "value": 20}]
+        },
+        "flavor": "Worn by the archmages of the Celestial Spire, these vestments channel pure arcane energy."
+      },
+      {
+        "id": "wildheart_set",
+        "name": "Wildheart Ensemble",
+        "pieces": ["wild_helmet", "wild_chest", "wild_boots", "wild_gloves"],
+        "bonuses": {
+          "2": [{"stat": "armor_rating", "value": 40}, {"stat": "evasion_rating", "value": 40}, {"stat": "nature_resistance", "value": 20}],
+          "3": [{"stat": "movement_speed", "value": 10}, {"stat": "life_regen", "value": 8}],
+          "4": [{"stat": "armor_rating", "value": 100}, {"stat": "evasion_rating", "value": 100}, {"stat": "life_percent", "value": 15}]
+        },
+        "flavor": " blessed by the forest spirits, Wildheart armor grows stronger among nature."
+      },
+      {
+        "id": "dragonscale_set",
+        "name": "Dragonscale Battlegear",
+        "pieces": ["dragon_helmet", "dragon_chest", "dragon_boots", "dragon_gloves", "dragon_shield"],
+        "bonuses": {
+          "2": [{"stat": "fire_resistance", "value": 30}, {"stat": "armor_rating", "value": 80}],
+          "3": [{"stat": "fire_resistance", "value": 50}, {"stat": "physical_damage_min", "value": 10}],
+          "4": [{"stat": "fire_resistance", "value": 75}, {"stat": "fire_damage", "value": 25}, {"stat": "attack_speed_percent", "value": 10}],
+          "5": [{"stat": "fire_resistance", "value": 100}, {"stat": "all_elemental_resist", "value": 30}, {"stat": "life_leech", "value": 5}]
+        },
+        "flavor": "Crafted from the scales of the great dragon Pyraxes, this armor radiates ancient power."
+      },
+      {
+        "id": "voidwalker_set",
+        "name": "Voidwalker Insignia",
+        "pieces": ["void_helmet", "void_chest", "void_boots", "void_gloves"],
+        "bonuses": {
+          "2": [{"stat": "void_resistance", "value": 30}, {"stat": "chaos_resistance", "value": 20}],
+          "3": [{"stat": "energy_shield", "value": 100}, {"stat": "spell_damage_percent", "value": 15}],
+          "4": [{"stat": "void_resistance", "value": 60}, {"stat": "chaos_damage", "value": 30}, {"stat": "cooldown_recovery", "value": 25}]
+        },
+        "flavor": "Those who walk the void must become like it. The Voidwalker Insignia grants such a gift."
+      },
+      {
+        "id": "crusader_set",
+        "name": "Crusader's Oath",
+        "pieces": ["crusader_helmet", "crusader_chest", "crusader_boots", "crusader_gloves", "crusader_shield"],
+        "bonuses": {
+          "2": [{"stat": "holy_damage", "value": 15}, {"stat": "armor_rating", "value": 60}],
+          "3": [{"stat": "holy_damage", "value": 30}, {"stat": "spell_damage_percent", "value": 10}],
+          "4": [{"stat": "holy_damage", "value": 50}, {"stat": "life_regen", "value": 15}, {"stat": "block_chance", "value": 10}],
+          "5": [{"stat": "holy_damage", "value": 80}, {"stat": "all_elemental_resist", "value": 25}, {"stat": "damage_taken_percent", "value": -15}]
+        },
+        "flavor": "Under the banner of the Light, the Crusader's Oath shields the faithful from darkness."
+      },
+      {
+        "id": "elementalist_set",
+        "name": "Elementalist's Regalia",
+        "pieces": ["elemental_helmet", "elemental_chest", "elemental_boots", "elemental_gloves"],
+        "bonuses": {
+          "2": [{"stat": "fire_resistance", "value": 20}, {"stat": "cold_resistance", "value": 20}, {"stat": "lightning_resistance", "value": 20}],
+          "3": [{"stat": "spell_damage_percent", "value": 20}, {"stat": "all_elemental_resist", "value": 15}],
+          "4": [{"stat": "fire_damage", "value": 20}, {"stat": "cold_damage", "value": 20}, {"stat": "lightning_damage", "value": 20}, {"stat": "cooldown_recovery", "value": 30}]
+        },
+        "flavor": "The elements bow to those who wear the Elementalist's Regalia."
+      },
+      {
+        "id": "bloodthirst_set",
+        "name": "Bloodthirst Visage",
+        "pieces": ["blood_helmet", "blood_chest", "blood_boots", "blood_gloves"],
+        "bonuses": {
+          "2": [{"stat": "life_leech", "value": 2}, {"stat": "physical_damage_min", "value": 8}],
+          "3": [{"stat": "life_leech", "value": 4}, {"stat": "attack_speed_percent", "value": 12}],
+          "4": [{"stat": "life_leech", "value": 7}, {"stat": "critical_chance", "value": 15}, {"stat": "stun_chance", "value": 20}]
+        },
+        "flavor": "Thirsting for battle, the Bloodthirst armor fuels itself on the blood of enemies."
+      },
+      {
+        "id": "spiritlink_set",
+        "name": "Spiritlink Mantle",
+        "pieces": ["spirit_helmet", "spirit_chest", "spirit_boots", "spirit_gloves"],
+        "bonuses": {
+          "2": [{"stat": "mana_regen", "value": 8}, {"stat": "spell_damage_percent", "value": 10}],
+          "3": [{"stat": "mana_regen", "value": 15}, {"stat": "cooldown_recovery", "value": 15}],
+          "4": [{"stat": "mana_percent", "value": 20}, {"stat": "spell_critical_chance", "value": 12}, {"stat": "mana_cost_percent", "value": -20}]
+        },
+        "flavor": "The Spiritlink Mantle binds the wearer to the spirit world, granting endless arcane insight."
+      },
+      {
+        "id": "aurasource_set",
+        "name": "Aurasource Vestments",
+        "pieces": ["aura_helmet", "aura_chest", "aura_boots", "aura_gloves"],
+        "bonuses": {
+          "2": [{"stat": "intelligence", "value": 20}, {"stat": "aura_radius", "value": 15}],
+          "3": [{"stat": "aura_effect_percent", "value": 25}, {"stat": "buff_duration", "value": 20}],
+          "4": [{"stat": "aura_effect_percent", "value": 50}, {"stat": "party_armor_rating", "value": 150}, {"stat": "party_damage_percent", "value": 10}]
+        },
+        "flavor": "The Aurasource Vestments are said to amplify the very air around the wearer."
+      },
+      {
+        "id": "tankmaster_set",
+        "name": "Tankmaster's Bulwark",
+        "pieces": ["tank_helmet", "tank_chest", "tank_boots", "tank_gloves", "tank_shield"],
+        "bonuses": {
+          "2": [{"stat": "armor_rating", "value": 150}, {"stat": "block_chance", "value": 10}],
+          "3": [{"stat": "armor_rating", "value": 300}, {"stat": "damage_taken_percent", "value": -8}],
+          "4": [{"stat": "armor_rating", "value": 500}, {"stat": "block_chance", "value": 20}, {"stat": "stun_chance", "value": 25}],
+          "5": [{"stat": "armor_rating", "value": 800}, {"stat": "damage_taken_percent", "value": -20}, {"stat": "life_percent", "value": 25}]
+        },
+        "flavor": "The Tankmaster's Bulwark has protected kingdoms from fell beasts for a thousand years."
+      }
+    ]
+  },
+  "base_items": {
+    "weapons": {
+      "one_hand": [
+        {"id": "sword_iron", "name": "Iron Sword", "base_damage": [3, 7], "speed": 1.4, "required_str": 5, "required_dex": 0, "required_int": 0, "sprite_id": "sword_iron", "drop_tiers": [1, 2, 3]},
+        {"id": "sword_steel", "name": "Steel Longsword", "base_damage": [8, 15], "speed": 1.5, "required_str": 15, "required_dex": 0, "required_int": 0, "sprite_id": "sword_steel", "drop_tiers": [3, 4, 5]},
+        {"id": "sword_blood", "name": "Bloodletter", "base_damage": [12, 22], "speed": 1.6, "required_str": 25, "required_dex": 0, "required_int": 0, "sprite_id": "sword_blood", "drop_tiers": [5, 6, 7]},
+        {"id": "sword_arcane", "name": "Arcane Blade", "base_damage": [10, 18], "speed": 1.5, "required_str": 10, "required_dex": 0, "required_int": 20, "sprite_id": "sword_arcane", "drop_tiers": [5, 6, 7]},
+        {"id": "axe_iron", "name": "Iron Hand Axe", "base_damage": [5, 10], "speed": 1.3, "required_str": 8, "required_dex": 0, "required_int": 0, "sprite_id": "axe_iron", "drop_tiers": [1, 2, 3]},
+        {"id": "axe_battle", "name": "Battle Axe", "base_damage": [12, 22], "speed": 1.2, "required_str": 22, "required_dex": 0, "required_int": 0, "sprite_id": "axe_battle", "drop_tiers": [3, 4, 5]},
+        {"id": "axe_cleave", "name": "Cleaver", "base_damage": [18, 32], "speed": 1.1, "required_str": 35, "required_dex": 0, "required_int": 0, "sprite_id": "axe_cleave", "drop_tiers": [6, 7, 8]},
+        {"id": "mace_wood", "name": "Wooden Club", "base_damage": [4, 8], "speed": 1.2, "required_str": 6, "required_dex": 0, "required_int": 0, "sprite_id": "mace_wood", "drop_tiers": [1, 2, 3]},
+        {"id": "mace_war", "name": "War Hammer", "base_damage": [10, 20], "speed": 1.0, "required_str": 25, "required_dex": 0, "required_int": 0, "sprite_id": "mace_war", "drop_tiers": [3, 4, 5]},
+        {"id": "mace_crush", "name": "Skullcrusher", "base_damage": [16, 35], "speed": 0.9, "required_str": 40, "required_dex": 0, "required_int": 0, "sprite_id": "mace_crush", "drop_tiers": [6, 7, 8]},
+        {"id": "dagger_iron", "name": "Iron Dagger", "base_damage": [2, 5], "speed": 1.8, "required_str": 0, "required_dex": 5, "required_int": 0, "sprite_id": "dagger_iron", "drop_tiers": [1, 2, 3]},
+        {"id": "dagger_poison", "name": "Venom Fang", "base_damage": [4, 10], "speed": 1.9, "required_str": 0, "required_dex": 15, "required_int": 0, "sprite_id": "dagger_poison", "drop_tiers": [4, 5, 6]},
+        {"id": "claw_iron", "name": "Iron Claw", "base_damage": [3, 6], "speed": 1.7, "required_str": 0, "required_dex": 8, "required_int": 0, "sprite_id": "claw_iron", "drop_tiers": [2, 3, 4]},
+        {"id": "claw_demon", "name": "Demon's Claw", "base_damage": [8, 16], "speed": 1.8, "required_str": 0, "required_dex": 25, "required_int": 0, "sprite_id": "claw_demon", "drop_tiers": [5, 6, 7]},
+        {"id": "wand_apprentice", "name": "Apprentice Wand", "base_damage": [6, 10], "speed": 1.6, "required_str": 0, "required_dex": 0, "required_int": 8, "sprite_id": "wand_apprentice", "drop_tiers": [1, 2, 3]},
+        {"id": "wand_crystal", "name": "Crystal Wand", "base_damage": [10, 18], "speed": 1.7, "required_str": 0, "required_dex": 0, "required_int": 25, "sprite_id": "wand_crystal", "drop_tiers": [4, 5, 6]},
+        {"id": "scepter_holy", "name": "Holy Scepter", "base_damage": [8, 14], "speed": 1.4, "required_str": 5, "required_dex": 0, "required_int": 15, "sprite_id": "scepter_holy", "drop_tiers": [3, 4, 5]},
+        {"id": "scepter_life", "name": "Life Scepter", "base_damage": [12, 20], "speed": 1.3, "required_str": 10, "required_dex": 0, "required_int": 30, "sprite_id": "scepter_life", "drop_tiers": [5, 6, 7]}
+      ],
+      "two_hand": [
+        {"id": "2h_sword_iron", "name": "Iron Greatsword", "base_damage": [12, 20], "speed": 0.9, "required_str": 20, "required_dex": 0, "required_int": 0, "sprite_id": "2h_sword_iron", "drop_tiers": [3, 4, 5]},
+        {"id": "2h_sword_runed", "name": "Runed Greatsword", "base_damage": [20, 38], "speed": 0.85, "required_str": 40, "required_dex": 0, "required_int": 20, "sprite_id": "2h_sword_runed", "drop_tiers": [6, 7, 8]},
+        {"id": "2h_axe_iron", "name": "Iron Greataxe", "base_damage": [15, 28], "speed": 0.8, "required_str": 25, "required_dex": 0, "required_int": 0, "sprite_id": "2h_axe_iron", "drop_tiers": [3, 4, 5]},
+        {"id": "2h_axe_war", "name": "Warmaul", "base_damage": [25, 45], "speed": 0.75, "required_str": 50, "required_dex": 0, "required_int": 0, "sprite_id": "2h_axe_war", "drop_tiers": [6, 7, 8]},
+        {"id": "2h_mace_iron", "name": "Iron Mauler", "base_damage": [18, 32], "speed": 0.7, "required_str": 30, "required_dex": 0, "required_int": 0, "sprite_id": "2h_mace_iron", "drop_tiers": [4, 5, 6]},
+        {"id": "2h_mace_crush", "name": "Crusher", "base_damage": [30, 55], "speed": 0.65, "required_str": 55, "required_dex": 0, "required_int": 0, "sprite_id": "2h_mace_crush", "drop_tiers": [7, 8, 9]},
+        {"id": "bow_short", "name": "Short Bow", "base_damage": [6, 12], "speed": 1.5, "required_str": 0, "required_dex": 8, "required_int": 0, "sprite_id": "bow_short", "drop_tiers": [1, 2, 3]},
+        {"id": "bow_long", "name": "Long Bow", "base_damage": [12, 22], "speed": 1.3, "required_str": 0, "required_dex": 18, "required_int": 0, "sprite_id": "bow_long", "drop_tiers": [4, 5, 6]},
+        {"id": "bow_crystal", "name": "Crystal Bow", "base_damage": [18, 35], "speed": 1.2, "required_str": 0, "required_dex": 35, "required_int": 15, "sprite_id": "bow_crystal", "drop_tiers": [6, 7, 8]},
+        {"id": "staff_oak", "name": "Oak Staff", "base_damage": [8, 14], "speed": 1.0, "required_str": 0, "required_dex": 0, "required_int": 5, "sprite_id": "staff_oak", "drop_tiers": [1, 2, 3]},
+        {"id": "staff_arcane", "name": "Arcane Focus Staff", "base_damage": [14, 24], "speed": 1.0, "required_str": 0, "required_dex": 0, "required_int": 30, "sprite_id": "staff_arcane", "drop_tiers": [4, 5, 6]},
+        {"id": "staff_eternal", "name": "Eternal Conduit", "base_damage": [22, 40], "speed": 0.95, "required_str": 0, "required_dex": 0, "required_int": 55, "sprite_id": "staff_eternal", "drop_tiers": [7, 8, 9]},
+        {"id": "fist_iron", "name": "Iron Knuckles", "base_damage": [8, 14], "speed": 1.6, "required_str": 10, "required_dex": 5, "required_int": 0, "sprite_id": "fist_iron", "drop_tiers": [2, 3, 4]},
+        {"id": "fist_dragon", "name": "Dragon Fist", "base_damage": [16, 28], "speed": 1.7, "required_str": 25, "required_dex": 20, "required_int": 0, "sprite_id": "fist_dragon", "drop_tiers": [6, 7, 8]}
+      ]
+    },
+    "armor": {
+      "body": [
+        {"id": "cloth_robes", "name": "Cloth Robes", "armor": 5, "evasion": 10, "energy_shield": 15, "required_str": 0, "required_dex": 0, "required_int": 0, "sprite_id": "cloth_robes", "drop_tiers": [1, 2, 3]},
+        {"id": "cloth_enchanted", "name": "Enchanted Robes", "armor": 8, "evasion": 15, "energy_shield": 30, "required_str": 0, "required_dex": 0, "required_int": 15, "sprite_id": "cloth_enchanted", "drop_tiers": [4, 5, 6]},
+        {"id": "leather_armor", "name": "Leather Armor", "armor": 20, "evasion": 25, "energy_shield": 0, "required_str": 5, "required_dex": 5, "required_int": 0, "sprite_id": "leather_armor", "drop_tiers": [1, 2, 3]},
+        {"id": "leather_reinforced", "name": "Reinforced Leather", "armor": 35, "evasion": 45, "energy_shield": 0, "required_str": 12, "required_dex": 12, "required_int": 0, "sprite_id": "leather_reinforced", "drop_tiers": [4, 5, 6]},
+        {"id": "medium_armor", "name": "Medium Armor", "armor": 45, "evasion": 20, "energy_shield": 5, "required_str": 15, "required_dex": 8, "required_int": 0, "sprite_id": "medium_armor", "drop_tiers": [3, 4, 5]},
+        {"id": "medium_tempered", "name": "Tempered Mail", "armor": 75, "evasion": 35, "energy_shield": 10, "required_str": 28, "required_dex": 18, "required_int": 0, "sprite_id": "medium_tempered", "drop_tiers": [5, 6, 7]},
+        {"id": "chain_mail", "name": "Chain Mail", "armor": 60, "evasion": 5, "energy_shield": 0, "required_str": 18, "required_dex": 0, "required_int": 0, "sprite_id": "chain_mail", "drop_tiers": [3, 4, 5]},
+        {"id": "chain_iron", "name": "Iron Chain", "armor": 100, "evasion": 10, "energy_shield": 0, "required_str": 30, "required_dex": 0, "required_int": 0, "sprite_id": "chain_iron", "drop_tiers": [5, 6, 7]},
+        {"id": "plate_armor", "name": "Plate Armor", "armor": 120, "evasion": 0, "energy_shield": 0, "required_str": 35, "required_dex": 0, "required_int": 0, "sprite_id": "plate_armor", "drop_tiers": [5, 6, 7]},
+        {"id": "plate_runed", "name": "Runed Plate", "armor": 180, "evasion": 0, "energy_shield": 20, "required_str": 50, "required_dex": 0, "required_int": 20, "sprite_id": "plate_runed", "drop_tiers": [7, 8, 9]}
+      ],
+      "helmet": [
+        {"id": "helm_leather", "name": "Leather Cap", "armor": 8, "evasion": 8, "energy_shield": 0, "required_str": 0, "required_dex": 0, "required_int": 0, "sprite_id": "helm_leather", "drop_tiers": [1, 2, 3]},
+        {"id": "helm_iron", "name": "Iron Helm", "armor": 25, "evasion": 0, "energy_shield": 0, "required_str": 10, "required_dex": 0, "required_int": 0, "sprite_id": "helm_iron", "drop_tiers": [3, 4, 5]},
+        {"id": "helm_crown", "name": "Crown", "armor": 40, "evasion": 0, "energy_shield": 15, "required_str": 20, "required_dex": 0, "required_int": 10, "sprite_id": "helm_crown", "drop_tiers": [5, 6, 7]},
+        {"id": "hood_shadow", "name": "Shadow Hood", "armor": 5, "evasion": 25, "energy_shield": 10, "required_str": 0, "required_dex": 10, "required_int": 0, "sprite_id": "hood_shadow", "drop_tiers": [2, 3, 4]},
+        {"id": "hood_arcane", "name": "Arcane Hood", "armor": 0, "evasion": 10, "energy_shield": 30, "required_str": 0, "required_dex": 0, "required_int": 15, "sprite_id": "hood_arcane", "drop_tiers": [4, 5, 6]}
+      ],
+      "gloves": [
+        {"id": "gloves_leather", "name": "Leather Gloves", "armor": 6, "evasion": 6, "energy_shield": 0, "required_str": 0, "required_dex": 0, "required_int": 0, "sprite_id": "gloves_leather", "drop_tiers": [1, 2, 3]},
+        {"id": "gloves_gauntlets", "name": "Iron Gauntlets", "armor": 22, "evasion": 0, "energy_shield": 0, "required_str": 12, "required_dex": 0, "required_int": 0, "sprite_id": "gloves_gauntlets", "drop_tiers": [3, 4, 5]},
+        {"id": "gloves_chain", "name": "Chain Gloves", "armor": 18, "evasion": 8, "energy_shield": 0, "required_str": 10, "required_dex": 5, "required_int": 0, "sprite_id": "gloves_chain", "drop_tiers": [3, 4, 5]},
+        {"id": "gloves_shadow", "name": "Shadow Wraps", "armor": 4, "evasion": 18, "energy_shield": 5, "required_str": 0, "required_dex": 12, "required_int": 0, "sprite_id": "gloves_shadow", "drop_tiers": [2, 3, 4]},
+        {"id": "gloves_arcane", "name": "Arcane Gloves", "armor": 0, "evasion": 5, "energy_shield": 20, "required_str": 0, "required_dex": 0, "required_int": 15, "sprite_id": "gloves_arcane", "drop_tiers": [4, 5, 6]}
+      ],
+      "boots": [
+        {"id": "boots_leather", "name": "Leather Boots", "armor": 6, "evasion": 8, "energy_shield": 0, "required_str": 0, "required_dex": 0, "required_int": 0, "movement_speed": 3, "sprite_id": "boots_leather", "drop_tiers": [1, 2, 3]},
+        {"id": "boots_iron", "name": "Iron Greaves", "armor": 22, "evasion": 0, "energy_shield": 0, "required_str": 12, "required_dex": 0, "required_int": 0, "movement_speed": 2, "sprite_id": "boots_iron", "drop_tiers": [3, 4, 5]},
+        {"id": "boots_plate", "name": "Plated Boots", "armor": 35, "evasion": 0, "energy_shield": 0, "required_str": 22, "required_dex": 0, "required_int": 0, "movement_speed": 0, "sprite_id": "boots_plate", "drop_tiers": [5, 6, 7]},
+        {"id": "boots_shadow", "name": "Shadowstep Boots", "armor": 5, "evasion": 20, "energy_shield": 8, "required_str": 0, "required_dex": 12, "required_int": 0, "movement_speed": 6, "sprite_id": "boots_shadow", "drop_tiers": [3, 4, 5]},
+        {"id": "boots_arcane", "name": "Arcane Slippers", "armor": 0, "evasion": 8, "energy_shield": 18, "required_str": 0, "required_dex": 0, "required_int": 12, "movement_speed": 4, "sprite_id": "boots_arcane", "drop_tiers": [4, 5, 6]}
+      ],
+      "shield": [
+        {"id": "shield_wood", "name": "Wooden Shield", "armor": 15, "block_chance": 18, "required_str": 5, "required_dex": 0, "required_int": 0, "sprite_id": "shield_wood", "drop_tiers": [1, 2, 3]},
+        {"id": "shield_iron", "name": "Iron Kite Shield", "armor": 40, "block_chance": 24, "required_str": 15, "required_dex": 0, "required_int": 0, "sprite_id": "shield_iron", "drop_tiers": [3, 4, 5]},
+        {"id": "shield_tower", "name": "Tower Shield", "armor": 70, "block_chance": 30, "required_str": 30, "required_dex": 0, "required_int": 0, "sprite_id": "shield_tower", "drop_tiers": [5, 6, 7]},
+        {"id": "shield_spirit", "name": "Spirit Ward", "armor": 20, "block_chance": 15, "energy_shield": 45, "required_str": 0, "required_dex": 0, "required_int": 25, "sprite_id": "shield_spirit", "drop_tiers": [4, 5, 6]},
+        {"id": "shield_aegis", "name": "Aegis", "armor": 90, "block_chance": 35, "energy_shield": 30, "required_str": 40, "required_dex": 0, "required_int": 20, "sprite_id": "shield_aegis", "drop_tiers": [7, 8, 9]}
+      ]
+    },
+    "accessories": {
+      "amulet": [
+        {"id": "amulet_basic", "name": "Rough Amulet", "required_level": 1, "sprite_id": "amulet_basic", "drop_tiers": [1, 2, 3]},
+        {"id": "amulet_silver", "name": "Silver Amulet", "required_level": 10, "sprite_id": "amulet_silver", "drop_tiers": [3, 4, 5]},
+        {"id": "amulet_gold", "name": "Golden Amulet", "required_level": 25, "sprite_id": "amulet_gold", "drop_tiers": [5, 6, 7]},
+        {"id": "amulet_dragon", "name": "Dragonstone Amulet", "required_level": 40, "sprite_id": "amulet_dragon", "drop_tiers": [7, 8, 9]}
+      ],
+      "ring": [
+        {"id": "ring_iron", "name": "Iron Ring", "required_level": 1, "sprite_id": "ring_iron", "drop_tiers": [1, 2, 3]},
+        {"id": "ring_silver", "name": "Silver Ring", "required_level": 10, "sprite_id": "ring_silver", "drop_tiers": [3, 4, 5]},
+        {"id": "ring_gold", "name": "Gold Ring", "required_level": 25, "sprite_id": "ring_gold", "drop_tiers": [5, 6, 7]},
+        {"id": "ring_diamond", "name": "Diamond Ring", "required_level": 40, "sprite_id": "ring_diamond", "drop_tiers": [7, 8, 9]}
+      ],
+      "belt": [
+        {"id": "belt_leather", "name": "Leather Belt", "required_level": 1, "required_str": 0, "sprite_id": "belt_leather", "drop_tiers": [1, 2, 3]},
+        {"id": "belt_studded", "name": "Studded Belt", "required_level": 10, "required_str": 10, "sprite_id": "belt_studded", "drop_tiers": [3, 4, 5]},
+        {"id": "belt_chain", "name": "Chain Belt", "required_level": 20, "required_str": 18, "sprite_id": "belt_chain", "drop_tiers": [5, 6, 7]},
+        {"id": "belt_plate", "name": "Plate Belt", "required_level": 35, "required_str": 30, "sprite_id": "belt_plate", "drop_tiers": [7, 8, 9]}
+      ]
+    },
+    "consumables": {
+      "flask_health": [
+        {"id": "flask_health_minor", "name": "Minor Health Flask", "restore": 50, "duration": 3, "required_level": 1, "sprite_id": "flask_health_01", "drop_tiers": [1, 2, 3]},
+        {"id": "flask_health_small", "name": "Small Health Flask", "restore": 150, "duration": 4, "required_level": 10, "sprite_id": "flask_health_02", "drop_tiers": [3, 4, 5]},
+        {"id": "flask_health_medium", "name": "Medium Health Flask", "restore": 400, "duration": 5, "required_level": 25, "sprite_id": "flask_health_03", "drop_tiers": [5, 6, 7]},
+        {"id": "flask_health_large", "name": "Large Health Flask", "restore": 800, "duration": 6, "required_level": 40, "sprite_id": "flask_health_04", "drop_tiers": [7, 8, 9]},
+        {"id": "flask_health_grand", "name": "Grand Health Flask", "restore": 1500, "duration": 8, "required_level": 55, "sprite_id": "flask_health_05", "drop_tiers": [9, 10, 10]}
+      ],
+      "flask_mana": [
+        {"id": "flask_mana_minor", "name": "Minor Mana Flask", "restore": 40, "duration": 3, "required_level": 1, "sprite_id": "flask_mana_01", "drop_tiers": [1, 2, 3]},
+        {"id": "flask_mana_small", "name": "Small Mana Flask", "restore": 120, "duration": 4, "required_level": 10, "sprite_id": "flask_mana_02", "drop_tiers": [3, 4, 5]},
+        {"id": "flask_mana_medium", "name": "Medium Mana Flask", "restore": 300, "duration": 5, "required_level": 25, "sprite_id": "flask_mana_03", "drop_tiers": [5, 6, 7]},
+        {"id": "flask_mana_large", "name": "Large Mana Flask", "restore": 600, "duration": 6, "required_level": 40, "sprite_id": "flask_mana_04", "drop_tiers": [7, 8, 9]}
+      ],
+      "flask_utility": [
+        {"id": "flask_quicksilver", "name": "Quicksilver Flask", "effect": "movement_speed", "value": 30, "duration": 4, "required_level": 1, "sprite_id": "flask_quicksilver", "drop_tiers": [2, 3, 4]},
+        {"id": "flask_basalt", "name": "Basalt Flask", "effect": "damage_taken_percent", "value": -15, "duration": 5, "required_level": 15, "sprite_id": "flask_basalt", "drop_tiers": [4, 5, 6]},
+        {"id": "flask_ruby", "name": "Ruby Flask", "effect": "fire_resistance", "value": 40, "duration": 6, "required_level": 20, "sprite_id": "flask_ruby", "drop_tiers": [5, 6, 7]},
+        {"id": "flask_sapphire", "name": "Sapphire Flask", "effect": "cold_resistance", "value": 40, "duration": 6, "required_level": 20, "sprite_id": "flask_sapphire", "drop_tiers": [5, 6, 7]},
+        {"id": "flask_topaz", "name": "Topaz Flask", "effect": "lightning_resistance", "value": 40, "duration": 6, "required_level": 20, "sprite_id": "flask_topaz", "drop_tiers": [5, 6, 7]},
+        {"id": "flask_adrenaline", "name": "Adrenaline Flask", "effect": "attack_speed_percent", "value": 25, "duration": 3, "required_level": 30, "sprite_id": "flask_adrenaline", "drop_tiers": [6, 7, 8]}
+      ]
+    },
+    "jewels": [
+      {"id": "jewel_ruby", "name": "Ruby", "effect_type": "resistance", "effect": "fire_resistance", "value": 12, "required_level": 1, "socket_color": "red", "sprite_id": "jewel_ruby", "drop_tiers": [2, 3, 4]},
+      {"id": "jewel_sapphire", "name": "Sapphire", "effect_type": "resistance", "effect": "cold_resistance", "value": 12, "required_level": 1, "socket_color": "blue", "sprite_id": "jewel_sapphire", "drop_tiers": [2, 3, 4]},
+      {"id": "jewel_emerald", "name": "Emerald", "effect_type": "resistance", "effect": "lightning_resistance", "value": 12, "required_level": 1, "socket_color": "green", "sprite_id": "jewel_emerald", "drop_tiers": [2, 3, 4]},
+      {"id": "jewel_topaz", "name": "Topaz", "effect_type": "resistance", "effect": "chaos_resistance", "value": 8, "required_level": 5, "socket_color": "white", "sprite_id": "jewel_topaz", "drop_tiers": [3, 4, 5]},
+      {"id": "jewel_amethyst", "name": "Amethyst", "effect_type": "resistance", "effect": "void_resistance", "value": 10, "required_level": 10, "socket_color": "white", "sprite_id": "jewel_amethyst", "drop_tiers": [4, 5, 6]},
+      {"id": "jewel_diamond", "name": "Diamond", "effect_type": "stat", "effect": "all_stats", "value": 5, "required_level": 15, "socket_color": "white", "sprite_id": "jewel_diamond", "drop_tiers": [5, 6, 7]},
+      {"id": "jewel_prismatic", "name": "Prismatic Jewel", "effect_type": "multi_resistance", "effect": "all_elemental_resist", "value": 8, "required_level": 20, "socket_color": "white", "sprite_id": "jewel_prismatic", "drop_tiers": [6, 7, 8]}
+    ],
+    "currency": [
+      {"id": "gold", "name": "Gold Coin", "stack_size": 99999, "sprite_id": "gold_coin"},
+      {"id": "chaos_orb", "name": "Chaos Orb", "stack_size": 20, "sprite_id": "chaos_orb", "description": "Reforges all modifiers with new random values"},
+      {"id": "exalted_orb", "name": "Exalted Orb", "stack_size": 20, "sprite_id": "exalted_orb", "description": "Adds a new random modifier to a rare item"},
+      {"id": "divine_orb", "name": "Divine Orb", "stack_size": 20, "sprite_id": "divine_orb", "description": "Randomizes existing modifier values"},
+      {"id": "alteration_orb", "name": "Alteration Orb", "stack_size": 20, "sprite_id": "alteration_orb", "description": "Reforges a magic item with new modifiers"},
+      {"id": "alchemy_orb", "name": "Alchemy Orb", "stack_size": 20, "sprite_id": "alchemy_orb", "description": "Upgrades a normal item to rare"},
+      {"id": "scouring_orb", "name": "Scouring Orb", "stack_size": 20, "sprite_id": "scouring_orb", "description": "Returns item to normal rarity"},
+      {"id": "fusing_orb", "name": "Gemcutter's Prism", "stack_size": 20, "sprite_id": "fusing_orb", "description": "Improves gem quality"},
+      {"id": "blessed_orb", "name": "Blessed Orb", "stack_size": 20, "sprite_id": "blessed_orb", "description": "Randomizes implicit modifiers"},
+      {"id": "regret_orb", "name": "Orb of Regret", "stack_size": 20, "sprite_id": "regret_orb", "description": "Grants passive skill point refund"},
+      {"id": "vaal_orb", "name": "Vaal Orb", "stack_size": 20, "sprite_id": "vaal_orb", "description": "Corrupts an item, making it more powerful but uncorruptible"}
+    ]
+  },
+  "uniques": {
+    "weapons": [
+      {"id": "voidreaver", "name": "Voidreaver", "base_item": "sword_steel", "implicit_mods": [{"stat": "physical_damage_min", "value": 25}, {"stat": "physical_damage_max", "value": 45}, {"stat": "chaos_damage", "value": 10}], "explicit_mods": [{"stat": "life_leech", "value": 3}, {"stat": "void_resistance", "value": 15}, {"stat": "attack_speed_percent", "value": 12}], "required_level": 45, "required_str": 40, "required_dex": 25, "flavor": "A blade forged in the void between worlds. It hungers."},
+      {"id": "stormcleave", "name": "Stormcleave", "base_item": "axe_battle", "implicit_mods": [{"stat": "physical_damage_min", "value": 30}, {"stat": "physical_damage_max", "value": 55}, {"stat": "lightning_damage", "value": 15}], "explicit_mods": [{"stat": "lightning_resistance", "value": 20}, {"stat": "shock_chance", "value": 15}, {"stat": "area_damage_percent", "value": 20}], "required_level": 50, "required_str": 50, "flavor": "Crackling with lightning, this axe splits the sky with each swing."},
+      {"id": "eternal_conduit", "name": "Eternal Conduit", "base_item": "staff_arcane", "implicit_mods": [{"stat": "spell_damage_percent", "value": 50}, {"stat": "mana_regen", "value": 10}, {"stat": "all_elemental_resist", "value": 5}], "explicit_mods": [{"stat": "cooldown_recovery", "value": 15}, {"stat": "mana_cost_percent", "value": -20}, {"stat": "spell_critical_chance", "value": 10}], "required_level": 55, "required_int": 60, "flavor": "The staff of the first Archmage. Its power is inexhaustible."},
+      {"id": "windrunner", "name": "Windrunner's Grace", "base_item": "bow_long", "implicit_mods": [{"stat": "physical_damage_min", "value": 20}, {"stat": "physical_damage_max", "value": 40}, {"stat": "attack_speed_percent", "value": 15}], "explicit_mods": [{"stat": "projectile_speed", "value": 30}, {"stat": "evasion_rating", "value": 200}, {"stat": "movement_speed", "value": 8}], "required_level": 40, "required_dex": 45, "flavor": "The arrows fly true, guided by the wind itself."},
+      {"id": "venom_fang", "name": "Venom Fang", "base_item": "dagger_poison", "implicit_mods": [{"stat": "physical_damage_min", "value": 12}, {"stat": "physical_damage_max", "value": 24}, {"stat": "chaos_damage", "value": 12}], "explicit_mods": [{"stat": "poison_duration", "value": 40}, {"stat": "critical_chance", "value": 15}, {"stat": "attack_speed_percent", "value": 20}], "required_level": 30, "required_dex": 35, "flavor": "Coated with a potent toxin that never dulls."}
+    ],
+    "armor": [
+      {"id": "voidguard_aegis", "name": "Voidguard Aegis", "base_item": "plate_armor", "implicit_mods": [{"stat": "armor_rating", "value": 200}, {"stat": "energy_shield", "value": 80}, {"stat": "all_elemental_resist", "value": 10}], "explicit_mods": [{"stat": "void_resistance", "value": 30}, {"stat": "damage_taken_percent", "value": -10}, {"stat": "life_regen", "value": 15}], "required_level": 50, "required_str": 40, "required_int": 40, "flavor": "Forged from void-touched metal, it bends reality to protect the wearer."},
+      {"id": "crown_fallen_king", "name": "Crown of the Fallen King", "base_item": "helm_crown", "implicit_mods": [{"stat": "armor_rating", "value": 60}, {"stat": "energy_shield", "value": 30}, {"stat": "all_elemental_resist", "value": 5}], "explicit_mods": [{"stat": "minion_damage", "value": 25}, {"stat": "minion_life", "value": 20}, {"stat": "mana_cost_percent", "value": -15}], "required_level": 45, "required_str": 30, "required_int": 30, "flavor": "The last crown of a king who refused to die."},
+      {"id": "spirit_ward_unique", "name": "Spirit Ward", "base_item": "shield_spirit", "implicit_mods": [{"stat": "block_chance", "value": 30}, {"stat": "energy_shield", "value": 40}, {"stat": "spell_damage_percent", "value": 10}], "explicit_mods": [{"stat": "spirit_damage", "value": 25}, {"stat": "mana_regen", "value": 8}, {"stat": "cooldown_recovery", "value": 15}], "required_level": 35, "required_int": 45, "flavor": "A shield woven from spiritual energy."},
+      {"id": "shadowstep_boots", "name": "Shadowstep Treads", "base_item": "boots_shadow", "implicit_mods": [{"stat": "evasion_rating", "value": 40}, {"stat": "movement_speed", "value": 8}], "explicit_mods": [{"stat": "dodge_chance", "value": 12}, {"stat": "attack_speed_percent", "value": 15}, {"stat": "cooldown_recovery", "value": 20}], "required_level": 40, "required_dex": 35, "flavor": "With each step, the shadows themselves guide your path."}
+    ],
+    "accessories": [
+      {"id": "voidstone_annihilation", "name": "Voidstone of Annihilation", "base_item": "jewel_voidstone", "implicit_mods": [{"stat": "all_elemental_resist", "value": 5}, {"stat": "void_resistance", "value": 10}, {"stat": "spell_damage_percent", "value": 8}], "explicit_mods": [{"stat": "chaos_damage", "value": 20}, {"stat": "mana_cost_percent", "value": -10}, {"stat": "cooldown_recovery", "value": 8}], "required_level": 40, "flavor": "A fragment of the void itself. Gazing into it reveals the end of all things."}
+    ]
+  }
+}

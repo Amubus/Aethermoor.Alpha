@@ -1,0 +1,56 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.pdb
+*.exe
+*.dll
+
+# MonoGame
+*.xnb
+*.mgcb
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Build output
+publish/
+dist/
+out/
+
+# Node modules
+web/admin-panel/node_modules/
+web/web-forum/node_modules/
+web/web-shop/node_modules/
+
+# Secrets
+*.env
+appsettings.*.json
+!appsettings.json
+
+# Temp
+tmp/
+temp/
+*.tmp
+
+# Backup
+*.bak
+*.backup

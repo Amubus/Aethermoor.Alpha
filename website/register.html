@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+</head>
+<body class="auth-page">
+    <nav class="website-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">AETHERMOOR</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="auth-container">
+        <h1 class="auth-title">Create Account</h1>
+        <form id="register-form" class="auth-form">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" class="input" required minlength="3" maxlength="20" autocomplete="username">
+                <small id="username-status" class="input-status"></small>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" class="input" required autocomplete="email">
+                <small id="email-status" class="input-status"></small>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" class="input" required minlength="8" autocomplete="new-password">
+                <small class="input-hint">Minimum 8 characters</small>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirm-password" class="input" required autocomplete="new-password">
+                <small id="password-match" class="input-status"></small>
+            </div>
+            <label class="checkbox-label"><input type="checkbox" id="tos" required> I agree to the <a href="#">Terms of Service</a></label>
+            <div id="register-error" class="auth-error hidden"></div>
+            <div id="register-success" class="auth-success hidden"></div>
+            <button type="submit" id="submit-btn" class="btn btn-gold btn-lg" style="width:100%">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+    <script src="js/auth.js"></script>
+    <script>
+    const API_BASE = '/api';
+    
+    // Real-time email availability check
+    let emailTimeout;
+    document.getElementById('email')?.addEventListener('input', function() {
+        const email = this.value.trim();
+        const status = document.getElementById('email-status');
+        
+        clearTimeout(emailTimeout);
+        
+        if (!email || !email.includes('@')) {
+            if (status) { status.textContent = ''; status.className = 'input-status'; }
+            return;
+        }
+        
+        if (status) { status.textContent = 'Checking...'; status.className = 'input-status checking'; }
+        
+        emailTimeout = setTimeout(async () => {
+            try {
+                const response = await fetch(`${API_BASE}/auth/check-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await response.json();
+                
+                if (status) {
+                    if (data.available) {
+                        status.textContent = '✓ Email available';
+                        status.className = 'input-status available';
+                    } else {
+                        status.textContent = '✗ ' + (data.message || 'Email already registered');
+                        status.className = 'input-status taken';
+                    }
+                }
+            } catch (e) {
+                if (status) { status.textContent = ''; }
+            }
+        }, 500);
+    });
+    
+    // Real-time username availability check
+    let usernameTimeout;
+    document.getElementById('username')?.addEventListener('input', function() {
+        const username = this.value.trim();
+        const status = document.getElementById('username-status');
+        
+        clearTimeout(usernameTimeout);
+        
+        if (!username || username.length < 3) {
+            if (status) { status.textContent = ''; status.className = 'input-status'; }
+            return;
+        }
+        
+        if (status) { status.textContent = 'Checking...'; status.className = 'input-status checking'; }
+        
+        usernameTimeout = setTimeout(async () => {
+            try {
+                const response = await fetch(`${API_BASE}/auth/check-username`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+                const data = await response.json();
+                
+                if (status) {
+                    if (data.available) {
+                        status.textContent = '✓ Username available';
+                        status.className = 'input-status available';
+                    } else {
+                        status.textContent = '✗ ' + (data.message || 'Username taken');
+                        status.className = 'input-status taken';
+                    }
+                }
+            } catch (e) {
+                if (status) { status.textContent = ''; }
+            }
+        }, 500);
+    });
+    
+    // Password match check
+    document.getElementById('confirm-password')?.addEventListener('input', function() {
+        const password = document.getElementById('password')?.value;
+        const confirm = this.value;
+        const status = document.getElementById('password-match');
+        
+        if (!confirm) {
+            if (status) { status.textContent = ''; }
+            return;
+        }
+        
+        if (status) {
+            if (password === confirm) {
+                status.textContent = '✓ Passwords match';
+                status.className = 'input-status available';
+            } else {
+                status.textContent = '✗ Passwords do not match';
+                status.className = 'input-status taken';
+            }
+        }
+    });
+    </script>
+    <style>
+    .input-status { display: block; margin-top: 4px; font-size: 0.85rem; }
+    .input-status.checking { color: #888; }
+    .input-status.available { color: #2ecc71; }
+    .input-status.taken { color: #e74c3c; }
+    </style>
+</body>
+</html>

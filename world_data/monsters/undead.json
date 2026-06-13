@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Undead Zone Monster Definitions",
+  "zone_id": "crypts_of_sorrow",
+  "zone_name": "Crypts of Sorrow",
+  "spawn_groups": [
+    {"group_id": "crypt_entrance", "monsters": [{"monster_id": "undead_skeleton", "weight": 40, "min_count": 3, "max_count": 6}, {"monster_id": "undead_zombie", "weight": 35, "min_count": 2, "max_count": 4}], "spawn_rate": 20, "max_groups": 12},
+    {"group_id": "crypt_deep", "monsters": [{"monster_id": "undead_ghost", "weight": 30, "min_count": 1, "max_count": 2}, {"monster_id": "undead_death_knight", "weight": 15, "min_count": 1, "max_count": 1}, {"monster_id": "undead_skeleton", "weight": 30, "min_count": 3, "max_count": 5}], "spawn_rate": 35, "max_groups": 8},
+    {"group_id": "crypt_boss", "monsters": [{"monster_id": "undead_lich", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "despair_aura", "effect": "damage_percent", "value": -10, "zones": ["inner_sanctum"]}, {"type": "corpse_explosion", "damage": 20, "interval": 0, "zones": ["all"], "trigger": "corpse_age"}],
+  "special_behaviors": {"undead_skeleton": "reanimate_from_corpse", "undead_ghost": "phase_through_walls", "undead_lich": "raise_dead_continuously"}
+}

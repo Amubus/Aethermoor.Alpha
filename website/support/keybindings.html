@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Bindings Reference - Aethermoor</title>
+    <link rel="stylesheet" href="../css/website.css">
+    <link rel="stylesheet" href="../css/support.css">
+</head>
+<body>
+    <nav class="website-nav"><div class="nav-container"><a href="../index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Support</a></li></ul></div></nav>
+    <div class="page-content">
+        <div class="container">
+            <h1 class="page-title">Key Bindings Reference</h1>
+            <div class="kb-toolbar"><input type="text" class="input" id="kb-filter" placeholder="Filter bindings..." style="max-width:300px"><select class="input" id="kb-category-filter" style="max-width:200px"><option value="all">All Categories</option><option value="movement">Movement</option><option value="skills">Skills</option><option value="panels">Panels</option><option value="actions">Actions</option></select><button class="btn btn-outline" onclick="window.print()">Print</button></div>
+            <div class="kb-table-container">
+                <table class="data-table kb-table"><thead><tr><th>Action</th><th>Key(s)</th><th>Category</th></tr></thead><tbody>
+                    <tr data-category="movement"><td>Move Up</td><td><kbd>W</kbd> / <kbd>↑</kbd></td><td>Movement</td></tr>
+                    <tr data-category="movement"><td>Move Down</td><td><kbd>S</kbd> / <kbd>↓</kbd></td><td>Movement</td></tr>
+                    <tr data-category="movement"><td>Move Left</td><td><kbd>A</kbd> / <kbd>←</kbd></td><td>Movement</td></tr>
+                    <tr data-category="movement"><td>Move Right</td><td><kbd>D</kbd> / <kbd>→</kbd></td><td>Movement</td></tr>
+                    <tr data-category="skills"><td>Skill 1-8</td><td><kbd>1</kbd> - <kbd>8</kbd></td><td>Skills</td></tr>
+                    <tr data-category="panels"><td>Inventory</td><td><kbd>I</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Character</td><td><kbd>C</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Skill Tree</td><td><kbd>T</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Quest Journal</td><td><kbd>Q</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>World Map</td><td><kbd>M</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Chat</td><td><kbd>Enter</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Guild</td><td><kbd>G</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Friends</td><td><kbd>F</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Settings</td><td><kbd>Esc</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Pet</td><td><kbd>P</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Mail</td><td><kbd>L</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Codex</td><td><kbd>K</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Proficiencies</td><td><kbd>U</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Reputation</td><td><kbd>R</kbd></td><td>Panels</td></tr>
+                    <tr data-category="panels"><td>Challenges</td><td><kbd>J</kbd></td><td>Panels</td></tr>
+                    <tr data-category="actions"><td>Interact</td><td><kbd>E</kbd></td><td>Actions</td></tr>
+                    <tr data-category="actions"><td>Pickup</td><td><kbd>Space</kbd></td><td>Actions</td></tr>
+                    <tr data-category="actions"><td>Toggle Auto-Pickup</td><td><kbd>V</kbd></td><td>Actions</td></tr>
+                    <tr data-category="actions"><td>Minimap</td><td><kbd>Tab</kbd></td><td>Actions</td></tr>
+                    <tr data-category="actions"><td>Debug Console</td><td><kbd>`</kbd></td><td>Actions</td></tr>
+                </tbody></table>
+            </div>
+        </div>
+    </div>
+    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+    <script>
+        document.getElementById('kb-filter')?.addEventListener('input', function() {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('.kb-table tbody tr').forEach(r => {
+                r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+        document.getElementById('kb-category-filter')?.addEventListener('change', function() {
+            const cat = this.value;
+            document.querySelectorAll('.kb-table tbody tr').forEach(r => {
+                r.style.display = (cat === 'all' || r.dataset.category === cat) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

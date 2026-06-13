@@ -1,0 +1,30 @@
+# Aethermoor - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web Framework
+Flask==3.1.0
+Flask-CORS==5.0.0
+Flask-Session==0.6.0
+Flask-SocketIO==5.4.1
+
+# Async support (for Flask-SocketIO)
+gevent==25.9.1
+gevent-websocket==0.10.1
+
+# Database
+SQLAlchemy==2.0.36
+
+# Security & Encryption
+bcrypt==4.2.1
+PyJWT==2.10.1
+cryptography==44.0.0
+
+# Utilities
+python-dotenv==1.0.1
+Werkzeug==3.1.3
+
+# Logging & Monitoring
+python-json-logger==2.0.7
+
+# Production Server (optional - for non-shared hosting)
+gunicorn==25.3.0

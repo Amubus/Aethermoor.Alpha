@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "id": "helm_verdant",
+      "name": "Verdant Grove Helm",
+      "type": "Armor",
+      "slot": "Helm",
+      "defense": 12,
+      "level": 5,
+      "quality": "Magic",
+      "ilvl": 8,
+      "requiredLevel": 5,
+      "sockets": 1,
+      "description": "Found in the Verdant Grove.",
+      "cost": 75,
+      "zoneOrigin": "verdant_grove",
+      "implicit": { "stat": "PoisonResistance", "value": 10 },
+      "stats": {
+        "MaxHealth": 15
+      }
+    },
+    {
+      "id": "sword_sunlit",
+      "name": "Sunlit Plains Blade",
+      "type": "Weapon",
+      "slot": "Weapon",
+      "weaponType": "Sword",
+      "damage": { "min": 12, "max": 25, "type": "Physical" },
+      "attackSpeed": 1.4,
+      "range": 1.5,
+      "level": 6,
+      "quality": "Magic",
+      "ilvl": 10,
+      "requiredLevel": 6,
+      "sockets": 1,
+      "description": "Forged under the endless sun.",
+      "cost": 150,
+      "zoneOrigin": "sunlit_plains",
+      "implicit": { "stat": "FireResistance", "value": 8 },
+      "stats": {
+        "FireDamage": 5
+      }
+    },
+    {
+      "id": "robe_mystic",
+      "name": "Mystic Thicket Robe",
+      "type": "Armor",
+      "slot": "Chest",
+      "defense": 10,
+      "energyShield": 25,
+      "level": 8,
+      "quality": "Rare",
+      "ilvl": 14,
+      "requiredLevel": 8,
+      "sockets": 2,
+      "description": "Woven with arcane threads.",
+      "cost": 300,
+      "zoneOrigin": "mystic_thicket",
+      "implicit": { "stat": "SpellDamage", "value": 15 },
+      "stats": {
+        "MaxMana": 40,
+        "ManaRegen": 5
+      }
+    },
+    {
+      "id": "shield_ancient",
+      "name": "Ancient Ruins Shield",
+      "type": "Armor",
+      "slot": "OffHand",
+      "defense": 25,
+      "block": 30,
+      "level": 12,
+      "quality": "Rare",
+      "ilvl": 18,
+      "requiredLevel": 12,
+      "sockets": 2,
+      "description": "Carried from fallen kingdoms.",
+      "cost": 600,
+      "zoneOrigin": "ancient_ruins",
+      "implicit": { "stat": "Block", "value": 5 },
+      "stats": {
+        "Defense": 15,
+        "MaxHealth": 50
+      }
+    },
+    {
+      "id": "crown_crystal",
+      "name": "Crystal Caverns Crown",
+      "type": "Armor",
+      "slot": "Helm",
+      "defense": 18,
+      "energyShield": 30,
+      "level": 15,
+      "quality": "Rare",
+      "ilvl": 22,
+      "requiredLevel": 15,
+      "sockets": 3,
+      "description": "Crystalized power from the depths.",
+      "cost": 1200,
+      "zoneOrigin": "crystal_caverns",
+      "implicit": { "stat": "ColdResistance", "value": 20 },
+      "stats": {
+        "MaxMana": 60,
+        "SpellDamage": 25
+      }
+    }
+  ],
+  "armor_items": [],
+  "accessory_items": []
+}

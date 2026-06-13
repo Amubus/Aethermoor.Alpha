@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+</head>
+<body class="auth-page">
+    <nav class="website-nav"><div class="nav-container"><a href="index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="register.html">Register</a></li></ul></div></nav>
+    <div class="auth-container">
+        <h1 class="auth-title">Sign In</h1>
+        <form id="login-form" class="auth-form">
+            <div class="input-group"><label>Username or Email</label><input type="text" id="username" class="input" required autocomplete="username"></div>
+            <div class="input-group"><label>Password</label><input type="password" id="password" class="input" required autocomplete="current-password"></div>
+            <div class="auth-options"><label><input type="checkbox" id="remember"> Remember Me</label><a href="forgot-password.html">Forgot Password?</a></div>
+            <div id="twofa-section" class="hidden"><div class="input-group"><label>2FA Code</label><input type="text" id="twofa-code" class="input" maxlength="6" placeholder="000000"></div></div>
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%">Sign In</button>
+            <div id="login-error" class="auth-error hidden"></div>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="register.html">Register</a></p>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

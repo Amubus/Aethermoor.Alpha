@@ -1,0 +1,69 @@
+{
+  "atlas": {
+    "name": "FallenEmpireSprites",
+    "width": 2048,
+    "height": 2048,
+    "format": "RGBA8888"
+  },
+  "regions": [
+    { "name": "class_warrior", "x": 0, "y": 0, "width": 32, "height": 48 },
+    { "name": "class_mage", "x": 32, "y": 0, "width": 32, "height": 48 },
+    { "name": "class_ranger", "x": 64, "y": 0, "width": 32, "height": 48 },
+    { "name": "class_cleric", "x": 96, "y": 0, "width": 32, "height": 48 },
+    
+    { "name": "minion_celestial", "x": 0, "y": 48, "width": 24, "height": 24 },
+    { "name": "minion_shadow", "x": 24, "y": 48, "width": 24, "height": 24 },
+    { "name": "minion_verdant", "x": 48, "y": 48, "width": 24, "height": 24 },
+    { "name": "minion_infernal", "x": 72, "y": 48, "width": 24, "height": 24 },
+    { "name": "minion_frost", "x": 96, "y": 48, "width": 24, "height": 24 },
+    { "name": "minion_void", "x": 120, "y": 48, "width": 24, "height": 24 },
+    
+    { "name": "enemy_cave_rat", "x": 0, "y": 72, "width": 20, "height": 12 },
+    { "name": "enemy_venom_spider", "x": 20, "y": 72, "width": 28, "height": 20 },
+    { "name": "enemy_dire_wolf", "x": 0, "y": 84, "width": 40, "height": 28 },
+    { "name": "enemy_forest_troll", "x": 0, "y": 112, "width": 36, "height": 44 },
+    { "name": "enemy_bone_skeleton", "x": 36, "y": 112, "width": 28, "height": 44 },
+    { "name": "enemy_lich", "x": 0, "y": 156, "width": 32, "height": 48 },
+    { "name": "enemy_frost_giant", "x": 0, "y": 204, "width": 56, "height": 72 },
+    { "name": "enemy_fire_elemental", "x": 56, "y": 204, "width": 40, "height": 48 },
+    { "name": "enemy_boss_ruins", "x": 0, "y": 276, "width": 64, "height": 80 },
+    
+    { "name": "npc_vendor", "x": 0, "y": 356, "width": 28, "height": 40 },
+    { "name": "npc_quest", "x": 28, "y": 356, "width": 28, "height": 40 },
+    { "name": "npc_smith", "x": 56, "y": 356, "width": 32, "height": 44 },
+    { "name": "npc_enchanter", "x": 88, "y": 356, "width": 28, "height": 44 },
+    { "name": "npc_trainer", "x": 116, "y": 356, "width": 28, "height": 44 },
+    { "name": "npc_guard", "x": 144, "y": 356, "width": 32, "height": 48 },
+    
+    { "name": "item_sword", "x": 0, "y": 400, "width": 8, "height": 24 },
+    { "name": "item_axe", "x": 8, "y": 400, "width": 12, "height": 24 },
+    { "name": "item_staff", "x": 20, "y": 400, "width": 8, "height": 28 },
+    { "name": "item_dagger", "x": 28, "y": 400, "width": 6, "height": 18 },
+    { "name": "item_bow", "x": 34, "y": 400, "width": 20, "height": 24 },
+    { "name": "item_shield", "x": 0, "y": 424, "width": 20, "height": 24 },
+    { "name": "item_helm", "x": 20, "y": 424, "width": 20, "height": 20 },
+    { "name": "item_chest", "x": 40, "y": 424, "width": 24, "height": 28 },
+    { "name": "item_ring", "x": 64, "y": 424, "width": 12, "height": 12 },
+    { "name": "item_amulet", "x": 76, "y": 424, "width": 16, "height": 20 },
+    { "name": "item_potion_health", "x": 92, "y": 424, "width": 12, "height": 16 },
+    { "name": "item_potion_mana", "x": 104, "y": 424, "width": 12, "height": 16 },
+    { "name": "item_gem_red", "x": 116, "y": 424, "width": 10, "height": 10 },
+    { "name": "item_gem_blue", "x": 126, "y": 424, "width": 10, "height": 10 },
+    { "name": "item_gem_green", "x": 136, "y": 424, "width": 10, "height": 10 },
+    
+    { "name": "tile_grass", "x": 0, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_stone", "x": 32, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_water", "x": 64, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_sand", "x": 96, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_dirt", "x": 128, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_wood_floor", "x": 160, "y": 448, "width": 32, "height": 32 },
+    { "name": "tile_wall_stone", "x": 192, "y": 448, "width": 32, "height": 32 },
+    
+    { "name": "effect_heal", "x": 0, "y": 480, "width": 16, "height": 24 },
+    { "name": "effect_fire", "x": 16, "y": 480, "width": 20, "height": 28 },
+    { "name": "effect_ice", "x": 36, "y": 480, "width": 20, "height": 24 },
+    { "name": "effect_lightning", "x": 56, "y": 480, "width": 12, "height": 32 },
+    { "name": "effect_poison", "x": 68, "y": 480, "width": 16, "height": 16 },
+    { "name": "effect_hit", "x": 84, "y": 480, "width": 16, "height": 16 }
+  ]
+}

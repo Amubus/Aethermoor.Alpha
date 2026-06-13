@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Ticket - Aethermoor</title>
+    <link rel="stylesheet" href="../css/website.css">
+    <link rel="stylesheet" href="../css/support.css">
+</head>
+<body>
+    <nav class="website-nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">AETHERMOOR</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Support</a></li>
+                <li><a href="create-ticket.html">New Ticket</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="page-content">
+        <div class="container">
+            <h1 class="page-title">View Support Ticket</h1>
+            
+            <div class="ticket-lookup" style="margin-bottom: 2rem;">
+                <div class="input-group" style="display: flex; gap: 1rem;">
+                    <input type="text" id="ticket-number" class="input" placeholder="Enter ticket number (e.g., TKT-12345)">
+                    <button id="view-ticket-btn" class="btn btn-gold">View Ticket</button>
+                </div>
+            </div>
+            
+            <div id="ticket-display"></div>
+            
+            <div class="ticket-reply-form" id="reply-form" style="display: none; margin-top: 2rem;">
+                <h3>Add Reply</h3>
+                <textarea id="reply-message" class="input" rows="4" placeholder="Type your reply..."></textarea>
+                <button id="submit-reply" class="btn btn-gold" style="margin-top: 1rem;">Submit Reply</button>
+            </div>
+        </div>
+    </div>
+    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+    <script src="../js/support.js"></script>
+</body>
+</html>

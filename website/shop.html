@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Shop - Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+</head>
+<body>
+    <nav class="website-nav"><div class="nav-container"><a href="index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="download.html">Download</a></li><li><a href="account/billing.html">Billing</a></li></ul></div></nav>
+    <div class="page-content">
+        <div class="container">
+            <h1 class="page-title">Item Shop</h1>
+            <div class="shop-header">
+                <span class="premium-currency">💰 Aether Coins: <strong>0</strong></span>
+                <a href="account/billing.html" class="btn btn-sm btn-gold">Purchase Coins</a>
+            </div>
+            <div class="shop-tabs"><button class="tab active" data-tab="featured">Featured</button><button class="tab" data-tab="new">New Arrivals</button><button class="tab" data-tab="armor">Armor Sets</button><button class="tab" data-tab="weapons">Weapon Skins</button><button class="tab" data-tab="pets">Pet Cosmetics</button><button class="tab" data-tab="effects">Effects</button></div>
+            <div class="shop-grid">
+                <div class="shop-item"><div class="shop-item-image">🗡</div><h3>Shadow Blade Skin</h3><p class="shop-item-price">500 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+                <div class="shop-item"><div class="shop-item-image">🛡</div><h3>Dragon Armor Set</h3><p class="shop-item-price">1200 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+                <div class="shop-item"><div class="shop-item-image">🐉</div><h3>Dragon Pet</h3><p class="shop-item-price">800 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+                <div class="shop-item"><div class="shop-item-image">✨</div><h3>Golden Aura Effect</h3><p class="shop-item-price">300 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+                <div class="shop-item"><div class="shop-item-image">🏹</div><h3>Elven Bow Skin</h3><p class="shop-item-price">400 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+                <div class="shop-item"><div class="shop-item-image">🔮</div><h3>Arcane Staff Skin</h3><p class="shop-item-price">450 Aether Coins</p><button class="btn btn-sm btn-gold">Purchase</button></div>
+            </div>
+            <div class="shop-cart">
+                <h2>Shopping Cart</h2>
+                <div id="cart-items" class="cart-items"><p style="color:#808080">Cart is empty</p></div>
+                <div class="cart-total"><span>Total:</span><span id="cart-total">0 Aether Coins</span></div>
+                <button class="btn btn-gold btn-lg" id="checkout-btn" disabled>Checkout</button>
+            </div>
+        </div>
+    </div>
+    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+    <script src="js/shop.js"></script>
+</body>
+</html>

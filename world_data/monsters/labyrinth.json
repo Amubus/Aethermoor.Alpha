@@ -1,0 +1,13 @@
+{
+  "_comment": "Aethermoor - Labyrinth Boss Monster Definitions",
+  "zone_id": "eternal_labyrinth",
+  "zone_name": "Eternal Labyrinth",
+  "spawn_groups": [
+    {"group_id": "lab_entrance", "monsters": [{"monster_id": "lab_gargoyle", "weight": 50, "min_count": 2, "max_count": 3}, {"monster_id": "lab_minotaur", "weight": 30, "min_count": 1, "max_count": 1}], "spawn_rate": 40, "max_groups": 5},
+    {"group_id": "lab_mid", "monsters": [{"monster_id": "lab_sphinx", "weight": 35, "min_count": 1, "max_count": 1}, {"monster_id": "lab_gargoyle", "weight": 30, "min_count": 1, "max_count": 2}, {"monster_id": "lab_minotaur", "weight": 25, "min_count": 1, "max_count": 1}], "spawn_rate": 50, "max_groups": 4},
+    {"group_id": "lab_final", "monsters": [{"monster_id": "lab_izaro", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 0, "max_groups": 1, "is_boss": true},
+    {"group_id": "lab_ultimate", "monsters": [{"monster_id": "lab_shaper", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 0, "max_groups": 1, "is_boss": true, "is_ultimate": true}
+  ],
+  "environmental_hazards": [{"type": "blade_trap", "damage": 30, "interval": 0, "zones": ["trap_corridors"], "trigger": "pressure_plate"}, {"type": "dart_trap", "damage": 15, "interval": 0, "zones": ["trap_corridors"], "trigger": "proximity"}],
+  "special_behaviors": {"lab_minotaur": "charge_on_sight", "lab_sphinx": "riddle_mechanic", "lab_izaro": "immortality_phase", "lab_shaper": "reality_shaping"}
+}

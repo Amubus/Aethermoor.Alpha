@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Swamp Zone Monster Definitions",
+  "zone_id": "murkmire_fen",
+  "zone_name": "Murkmire Fen",
+  "spawn_groups": [
+    {"group_id": "swamp_edge", "monsters": [{"monster_id": "swamp_slime", "weight": 45, "min_count": 2, "max_count": 4}, {"monster_id": "swamp_frog", "weight": 35, "min_count": 1, "max_count": 3}], "spawn_rate": 25, "max_groups": 10},
+    {"group_id": "swamp_deep", "monsters": [{"monster_id": "swamp_crocodile", "weight": 30, "min_count": 1, "max_count": 2}, {"monster_id": "swamp_witch", "weight": 20, "min_count": 1, "max_count": 1}, {"monster_id": "swamp_slime", "weight": 25, "min_count": 2, "max_count": 3}], "spawn_rate": 40, "max_groups": 6},
+    {"group_id": "swamp_boss", "monsters": [{"monster_id": "swamp_hydra", "weight": 100, "min_count": 1, "max_count": 1}], "spawn_rate": 300, "max_groups": 1, "is_boss": true}
+  ],
+  "environmental_hazards": [{"type": "mud_slow", "effect": "movement_speed", "value": -20, "zones": ["deep_fen"]}, {"type": "poison_gas", "damage": 8, "interval": 3, "zones": ["witch_hollow"]}],
+  "special_behaviors": {"swamp_crocodile": "ambush_from_water", "swamp_slime": "split_on_death", "swamp_witch": "summon_frogs"}
+}

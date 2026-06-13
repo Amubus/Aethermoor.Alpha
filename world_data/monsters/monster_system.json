@@ -1,0 +1,440 @@
+{
+  "version": "1.0",
+  "description": "Aethermoor Expanded Monster System - Normal, Spiritual, Faction, and Terrain Types",
+  
+  "damage_types": {
+    "physical": {
+      "tags": ["melee", "ranged"],
+      "description": "Physical damage from weapons and natural attacks",
+      "color": "#ff4444",
+      "resistance_stat": "physical_resistance"
+    },
+    "fire": {
+      "tags": ["mage", "spell"],
+      "description": "Fire and burn damage",
+      "color": "#ff6600",
+      "resistance_stat": "fire_resistance",
+      "effects": ["ignite", "burning"]
+    },
+    "cold": {
+      "tags": ["mage", "spell"],
+      "description": "Cold and ice damage",
+      "color": "#00ccff",
+      "resistance_stat": "cold_resistance",
+      "effects": ["chill", "freeze", "brittle"]
+    },
+    "lightning": {
+      "tags": ["mage", "spell"],
+      "description": "Lightning and shock damage",
+      "color": "#ffff00",
+      "resistance_stat": "lightning_resistance",
+      "effects": ["shock", "chain_lightning"]
+    },
+    "chaos": {
+      "tags": ["mage", "spell"],
+      "description": "Chaos damage bypassing armor",
+      "color": "#9933ff",
+      "resistance_stat": "chaos_resistance",
+      "effects": ["poison", "corruption"]
+    },
+    "holy": {
+      "tags": ["mage", "melee"],
+      "description": "Holy divine damage",
+      "color": "#ffffff",
+      "resistance_stat": "holy_resistance",
+      "effects": ["smite", "divine_strike"]
+    },
+    "shadow": {
+      "tags": ["assassin", "mage"],
+      "description": "Shadow and darkness damage",
+      "color": "#660066",
+      "resistance_stat": "shadow_resistance",
+      "effects": ["curse", "life_drain"]
+    },
+    "nature": {
+      "tags": ["mage", "melee"],
+      "description": "Nature and poison damage",
+      "color": "#33cc33",
+      "resistance_stat": "nature_resistance",
+      "effects": ["poison", "regeneration_boost"]
+    },
+    "arcane": {
+      "tags": ["mage"],
+      "description": "Pure arcane magical damage",
+      "color": "#cc00ff",
+      "resistance_stat": "arcane_resistance",
+      "effects": ["arcane_surge", "mana_burn"]
+    }
+  },
+
+  "combat_types": {
+    "melee": {
+      "description": "Close combat fighters",
+      "attack_range": "melee",
+      "common_skills": ["strike", "cleave", "charge"],
+      "preferred_weapons": ["sword", "axe", "mace", "claw"]
+    },
+    "knight": {
+      "description": "Heavy armored warriors with shields",
+      "attack_range": "melee",
+      "defense_bonus": 0.4,
+      "common_skills": ["shield_bash", "fortify", "challenge"],
+      "preferred_weapons": ["sword", "mace", "shield"]
+    },
+    "archer": {
+      "description": "Ranged physical damage dealers",
+      "attack_range": "ranged",
+      "attack_speed": "fast",
+      "common_skills": ["aimed_shot", "multi_shot", "trap"],
+      "preferred_weapons": ["bow", "crossbow", "thrown"]
+    },
+    "mage": {
+      "description": "Spell casters using elemental damage",
+      "attack_range": "ranged_spell",
+      "mana_pool": "large",
+      "common_skills": ["fireball", "ice_nova", "lightning"],
+      "preferred_weapons": ["staff", "wand", "scepter"]
+    },
+    "assassin": {
+      "description": "High burst damage, critical focused",
+      "attack_range": "melee",
+      "crit_multiplier": 2.0,
+      "common_skills": ["backstab", "poison_blade", "vanish"],
+      "preferred_weapons": ["claw", "dagger", "dual_dagger"]
+    },
+    "aura": {
+      "description": "Buffer/Support - provides buffs to allies",
+      "attack_range": "aura",
+      "buff_range": 15,
+      "common_skills": ["battle_hardiness", "warding_aura", "blessing"],
+      "preferred_weapons": ["scepter", "staff"]
+    }
+  },
+
+  "primary_types": {
+    "normal": {
+      "description": "Standard monsters of the world",
+      "factions": ["beast", "human", "undead"],
+      "commonality": 0.50,
+      "base_xp_modifier": 1.0,
+      "drop_rarity_modifier": 1.0
+    },
+    "spiritual": {
+      "description": "Souls, spirits, and ethereal beings",
+      "factions": ["spirit", "ghost", "elemental", "celestial", "fiend"],
+      "commonality": 0.20,
+      "base_xp_modifier": 1.3,
+      "drop_rarity_modifier": 1.2,
+      "spiritual_traits": {
+        "phasing": true,
+        "ethereal_form": true,
+        "life_drain_affinity": 0.3
+      }
+    },
+    "faction": {
+      "description": "Monsters aligned with specific gods/deities",
+      "factions": {
+        "solarius": {
+          "god": "Solarius, God of Light",
+          "alignment": "lawful",
+          "color_theme": "#ffd700",
+          "monster_types": ["solar_knight", "light_warden", "dawn_sentinel"],
+          "resistances": {"shadow": 0.5, "chaos": 0.3}
+        },
+        "lunara": {
+          "god": "Lunara, Goddess of Moon",
+          "alignment": "chaotic",
+          "color_theme": "#c0c0ff",
+          "monster_types": ["moon_priestess", "night_blade", "lunar_wanderer"],
+          "resistances": {"fire": 0.3, "physical": 0.2}
+        },
+        "terros": {
+          "god": "Terros, God of Earth",
+          "alignment": "neutral",
+          "color_theme": "#8b4513",
+          "monster_types": ["earthen_guardian", "stone_golem", "gem_elemental"],
+          "resistances": {"lightning": 0.4, "cold": 0.2}
+        },
+        "ventris": {
+          "god": "Ventris, God of Storms",
+          "alignment": "chaotic",
+          "color_theme": "#4169e1",
+          "monster_types": ["storm_spirit", "wind_walker", "thunder_caller"],
+          "resistances": {"physical": 0.3, "fire": 0.2}
+        },
+        "mortis": {
+          "god": "Mortis, God of Death",
+          "alignment": "neutral",
+          "color_theme": "#2f4f4f",
+          "monster_types": ["death_knight", "grave_warden", "soul_reaper"],
+          "resistances": {"holy": 0.5, "physical": 0.2}
+        },
+        "natura": {
+          "god": "Natura, Goddess of Nature",
+          "alignment": "neutral",
+          "color_theme": "#228b22",
+          "monster_types": ["forest_guardian", "beast_tamer", "verdant_shaman"],
+          "resistances": {"fire": 0.4, "cold": 0.2}
+        },
+        " infernus": {
+          "god": "Infernus, God of Fire",
+          "alignment": "chaotic",
+          "color_theme": "#ff4500",
+          "monster_types": ["infernal_spawn", "flame_caller", "pyromaniac"],
+          "resistances": {"cold": 0.5, "fire": -0.3}
+        },
+        "aether": {
+          "god": "Aether, God of Magic",
+          "alignment": "neutral",
+          "color_theme": "#9400d3",
+          "monster_types": ["arcane_golem", "spell_weaver", "mystic_guardian"],
+          "resistances": {"arcane": 0.5, "all_physical": 0.1}
+        }
+      },
+      "commonality": 0.20,
+      "base_xp_modifier": 1.5,
+      "drop_rarity_modifier": 1.5
+    },
+    "terrain": {
+      "description": "Monsters adapted to specific environments",
+      "factions": {
+        "coastal": {
+          "terrain": "beach, shallow water",
+          "monster_types": ["crab_clancer", "tide_caller", "coral_golem"],
+          "aquatic": true,
+          "resistances": {"cold": 0.3, "physical": 0.2}
+        },
+        "forest": {
+          "terrain": "dense woods, clearings",
+          "monster_types": ["wolf_pack", "treant_sapling", "fey_wanderer"],
+          "stealth_bonus": 0.2,
+          "resistances": {"fire": 0.3, "nature": 0.2}
+        },
+        "mountain": {
+          "terrain": "peaks, caves, cliffs",
+          "monster_types": ["stone_roller", "eagle_swooper", "cave_dweller"],
+          "highground_bonus": true,
+          "resistances": {"physical": 0.3, "cold": 0.2}
+        },
+        "swamp": {
+          "terrain": "murky water, dead trees",
+          "monster_types": ["mosquito_swarm", "bog_creeper", "alligator"],
+          "disease_affinity": 0.3,
+          "resistances": {"fire": 0.4, "physical": 0.1}
+        },
+        "desert": {
+          "terrain": "sand dunes, oases, ruins",
+          "monster_types": ["scarab_swarm", "sand_worm", "mirage_phantom"],
+          "heat_damage_affinity": true,
+          "resistances": {"cold": 0.3, "water": 0.4}
+        },
+        "volcanic": {
+          "terrain": "lava fields, ashlands, magma chambers",
+          "monster_types": ["lava_golem", "fire_elemental", "ash_wraith"],
+          "fire_affinity": 0.5,
+          "resistances": {"fire": 0.5, "cold": 0.8}
+        },
+        "arctic": {
+          "terrain": "snow plains, ice caves, frozen peaks",
+          "monster_types": ["polar_bear", "ice_elememental", "frost_wraith"],
+          "cold_affinity": 0.5,
+          "resistances": {"fire": 0.6, "cold": -0.3}
+        },
+        "underdark": {
+          "terrain": "caverns, underground lakes, fungal groves",
+          "monster_types": ["hook_spider", "myconid", "cave_fisher", "umber_hulk"],
+          "darkvision": true,
+          "bioluminescent": true,
+          "resistances": {"light": 0.5, "physical": 0.2}
+        },
+        "celestial": {
+          "terrain": "floating islands, cloud seas, starfields",
+          "monster_types": ["star_sprite", "cloud_giant", "meteor_fallen"],
+          "gravity_independent": true,
+          "resistances": {"lightning": 0.3, "arcane": 0.3}
+        },
+        "void": {
+          "terrain": "ancient ruins, void rifts, dark void",
+          "monster_types": ["void_spawn", "aberration", "eye_tyrant", "beholder"],
+          "reality_distortion": true,
+          "resistances": {"all": 0.1, "void": -0.5}
+        }
+      },
+      "commonality": 0.10,
+      "base_xp_modifier": 1.2,
+      "drop_rarity_modifier": 1.3
+    }
+  },
+
+  "movement_types": {
+    "ground": {
+      "description": "Standard ground movement",
+      "speed_modifier": 1.0,
+      "can_swim": false,
+      "can_fly": false,
+      "can_phase": false
+    },
+    "flying": {
+      "description": "Aerial movement, ignores terrain",
+      "speed_modifier": 1.3,
+      "can_swim": false,
+      "can_fly": true,
+      "can_phase": true,
+      "elevation_levels": ["low", "medium", "high"],
+      "attack_modifiers": {
+        "vs_ground": 0.1,
+        "vs_flying": 0.0
+      }
+    },
+    "underground": {
+      "description": "Subterranean movement, can emerge",
+      "speed_modifier": 0.8,
+      "can_swim": true,
+      "can_fly": false,
+      "can_phase": false,
+      "emergence_mechanic": true,
+      "burrow_time": 2.0,
+      "attack_modifiers": {
+        "surprise": 0.3,
+        "vs_surface": 0.15
+      }
+    },
+    "aquatic": {
+      "description": "Water-based movement",
+      "speed_modifier": 1.2,
+      "can_swim": true,
+      "can_fly": false,
+      "can_phase": false,
+      "depth_levels": ["surface", "shallow", "deep"]
+    },
+    "phasing": {
+      "description": "Can pass through walls and obstacles",
+      "speed_modifier": 1.0,
+      "can_swim": true,
+      "can_fly": true,
+      "can_phase": true,
+      "wall_pass": true
+    }
+  },
+
+  "monster_templates": {
+    "base": {
+      "stats": {
+        "hp": 100,
+        "mp": 50,
+        "attack": 10,
+        "defense": 5,
+        "speed": 10,
+        "xp_reward": 50,
+        "gold_reward": 25
+      },
+      "drops": {
+        "base_items": ["health_potion", "mana_potion"],
+        "drop_chance": 0.15
+      }
+    },
+
+    "tier_ratings": {
+      "normal": {
+        "stat_multiplier": 1.0,
+        "skill_multiplier": 1.0,
+        "elite_chance": 0.05,
+        "boss_chance": 0.0
+      },
+      "elite": {
+        "stat_multiplier": 2.5,
+        "skill_multiplier": 1.5,
+        "elite_chance": 1.0,
+        "boss_chance": 0.0,
+        "guaranteed_unique_skill": true
+      },
+      "rare": {
+        "stat_multiplier": 4.0,
+        "skill_multiplier": 2.0,
+        "elite_chance": 1.0,
+        "boss_chance": 0.0,
+        "guaranteed_unique_skill": true,
+        "elite_affix_pool": ["swift", "brutal", "arcane", "ancient"]
+      },
+      "unique": {
+        "stat_multiplier": 6.0,
+        "skill_multiplier": 2.5,
+        "elite_chance": 1.0,
+        "boss_chance": 0.5,
+        "guaranteed_unique_skill": true,
+        "guaranteed_elite_affix": true,
+        "special_ability_pool": true,
+        "boss_reward_multiplier": 3.0
+      },
+      "boss": {
+        "stat_multiplier": 10.0,
+        "skill_multiplier": 3.0,
+        "elite_chance": 1.0,
+        "boss_chance": 1.0,
+        "guaranteed_unique_skill": true,
+        "guaranteed_elite_affix": true,
+        "multiple_phases": true,
+        "enrage_timer": 180,
+        "boss_reward_multiplier": 10.0,
+        "always_drop_rare": true
+      }
+    },
+
+    "elite_affixes": {
+      "swift": { "speed": 0.3, "attack_speed": 0.2 },
+      "brutal": { "attack": 0.4, "crit_chance": 0.15 },
+      "arcane": { "mp": 0.5, "spell_damage": 0.3 },
+      "ancient": { "hp": 0.5, "defense": 0.3 },
+      "vampiric": { "life_steal": 0.1 },
+      "phoenix": { "fire_damage": 0.3, "respawn": true },
+      "frost": { "cold_damage": 0.3, "chill_affinity": 0.5 },
+      "storm": { "lightning_damage": 0.3, "shock_affinity": 0.5 },
+      "toxic": { "poison_damage": 0.3, "poison_affinity": 0.5 },
+      "shadow": { "shadow_damage": 0.3, "stealth": true },
+      "titan": { "hp": 0.8, "speed": -0.2, "knockback_immune": true },
+      "phantom": { "evasion": 0.3, " phasing": true },
+      "spectral": { "physical_resist": 0.3, "spirit_form": true }
+    }
+  },
+
+  "spawn_rules": {
+    "zone_level_scaling": {
+      "min_level": 1,
+      "max_level": 100,
+      "level_range_spread": 5,
+      "boss_level": "zone_level + 3"
+    },
+    "population_density": {
+      "sparse": { "monsters_per_tile": 0.01 },
+      "normal": { "monsters_per_tile": 0.03 },
+      "dense": { "monsters_per_tile": 0.08 },
+      "swarm": { "monsters_per_tile": 0.15 }
+    },
+    "elite_spawn_rules": {
+      "min_elites_per_zone": 1,
+      "max_elites_per_zone": 5,
+      "elite_level_bonus": 2,
+      "faction_elite_chance": 0.2
+    },
+    "boss_spawn_rules": {
+      "boss_per_zone_chance": 0.15,
+      "mini_boss_chance": 0.30,
+      "world_boss_chance": 0.02,
+      "world_boss_respawn_hours": 24
+    }
+  },
+
+  "skills_pool": {
+    "passive": [
+      "toughness", "evasion", "spell_surge", "bloodlust", "armor_mastery",
+      "elemental_attunement", "spirit_link", "terrain_adaptation"
+    ],
+    "active": {
+      "melee": ["strike", "cleave", "whirlwind", "charge", "shield_bash", " execute"],
+      "archer": ["aimed_shot", "multi_shot", "arrow_storm", "caltrops", "trick_shot"],
+      "mage": ["fireball", "ice_nova", "lightning_bolt", "arcane_missiles", "meteor"],
+      "assassin": ["backstab", "poison_blade", "vanish", "blade_dance", "death_mark"],
+      "aura": ["battle_hardiness", "mystic_ward", "blessing_of_solarius", "moonlit_shadows"]
+    }
+  }
+}

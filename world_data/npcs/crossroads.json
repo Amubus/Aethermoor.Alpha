@@ -1,0 +1,13 @@
+{
+  "_comment": "Aethermoor - Crossroads Town Hub NPCs",
+  "zone_id": "crossroads",
+  "zone_name": "The Crossroads",
+  "npcs": [
+    {"id": "npc_gareth", "name": "Gareth the Guildmaster", "type": "quest_giver", "position": {"x": 50, "y": 50}, "sprite_id": "npc_guildmaster_01", "faction": "merchants_guild", "reputation_required": 100, "dialogue_id": "gareth", "quests_offered": ["quest_main_010", "quest_side_010"], "sells": [], "buys": [], "restock_time": 0, "description": "The head of the Merchant's Guild at the Crossroads."},
+    {"id": "npc_elena", "name": "Elena the Banker", "type": "banker", "position": {"x": 45, "y": 45}, "sprite_id": "npc_banker_01", "faction": "merchants_guild", "reputation_required": 0, "dialogue_id": "elena", "quests_offered": [], "sells": [], "buys": [], "restock_time": 0, "description": "Manages the shared bank vault for all adventurers."},
+    {"id": "npc_zara", "name": "Zara the Enchanter", "type": "vendor", "position": {"x": 55, "y": 40}, "sprite_id": "npc_enchanter_01", "faction": "arcane_order", "reputation_required": 50, "dialogue_id": "zara", "quests_offered": ["quest_side_011"], "sells": ["currency_alteration", "currency_alchemy", "currency_blessed"], "buys": ["arcane_crystal", "mana_crystal_ore"], "restock_time": 7200, "description": "An enchanter who deals in magical currency and materials."},
+    {"id": "npc_darius", "name": "Darius the Bounty Hunter", "type": "quest_giver", "position": {"x": 60, "y": 55}, "sprite_id": "npc_bounty_01", "faction": "none", "reputation_required": 0, "dialogue_id": "darius", "quests_offered": ["quest_side_012", "quest_side_013"], "sells": [], "buys": [], "restock_time": 0, "description": "Posts bounties on dangerous monsters."},
+    {"id": "npc_mira", "name": "Mira the Trainer", "type": "trainer", "position": {"x": 40, "y": 55}, "sprite_id": "npc_trainer_01", "faction": "none", "reputation_required": 0, "dialogue_id": "mira", "quests_offered": [], "sells": [], "buys": [], "restock_time": 0, "description": "Offers proficiency training for all gathering and crafting skills."},
+    {"id": "npc_kael", "name": "Kael the Portal Master", "type": "transport", "position": {"x": 50, "y": 60}, "sprite_id": "npc_portal_01", "faction": "arcane_order", "reputation_required": 0, "dialogue_id": "kael", "quests_offered": [], "sells": [], "buys": [], "restock_time": 0, "description": "Maintains the portal network connecting all major zones."}
+  ]
+}

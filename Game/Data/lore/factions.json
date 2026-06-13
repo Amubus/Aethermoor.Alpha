@@ -1,0 +1,84 @@
+{
+  "factions": [
+    {
+      "id": "circle_of_magi",
+      "name": "Circle of Magi",
+      "description": "Ancient order of arcane practitioners dedicated to preserving magical knowledge.",
+      "allegiance": "Neutral",
+      "bonus_classes": ["Wizard", "Warlock"],
+      "perks": ["spell_damage_5", "mana_regen_10", "craft_discount_10"],
+      "reputation_ranks": ["Initiate", "Apprentice", "Journeyman", "Master", "Archmage", "Grand Magus"],
+      "lore": "For centuries, the Circle has collected and protected arcane knowledge from across the realm. Their towers serve as havens for those who seek magical power."
+    },
+    {
+      "id": "order_of_the_solar",
+      "name": "Order of the Solar",
+      "description": "Holy knights dedicated to fighting the shadow corruption.",
+      "allegiance": "Light",
+      "bonus_classes": ["Paladin", "Templar"],
+      "perks": ["holy_damage_5", "healing_10", "undead_damage_10"],
+      "reputation_ranks": ["Squire", "Knight", "Captain", "Commander", "Lord", "High Lord"],
+      "lore": "TheOrder was founded to protect the realm from the shadow corruption that seeps from beyond. Their paladins are trained to smite undead and demonic forces."
+    },
+    {
+      "id": "druids_of_the_grove",
+      "name": "Druids of the Grove",
+      "description": "Guardians of nature who protect the wild places.",
+      "allegiance": "Nature",
+      "bonus_classes": ["Druid", "Ranger"],
+      "perks": ["nature_damage_5", "pet_health_15", "beast_damage_5"],
+      "reputation_ranks": [" sapling", "Druid", "Elder Druid", "Archdruid", "Keeper", "Voice of Nature"],
+      "lore": "The Druids serve as stewards of the wild places. They maintain the balance between civilization and nature, fighting those who would despoil the land."
+    },
+    {
+      "id": "brotherhood_of_blood",
+      "name": "Brotherhood of Blood",
+      "description": "Warlike society that embraces the destructive aspects of magic.",
+      "allegiance": "Chaos",
+      "bonus_classes": ["Berserker", "Barbarian"],
+      "perks": ["physical_damage_5", "lifesteal_5", "rage_bonus_10"],
+      "reputation_ranks": ["Basher", "Slayer", "Warrior", "Champion", "Warlord", "Blood Lord"],
+      "lore": "The Brotherhood believes that combat purifies the soul. They train warriors in the arts of war and seek to prove their strength against all challengers."
+    },
+    {
+      "id": "covenant_of_shadows",
+      "name": "Covenant of Shadows",
+      "description": "Secret society operating in darkness, gathering intelligence.",
+      "allegiance": "Shadow",
+      "bonus_classes": ["Rogue", "Assassin"],
+      "perks": ["critical_chance_3", "evasion_10", "stealth_bonus_15"],
+      "reputation_ranks": ["Drifter", "Shadow", "Keeper", "Master", "Patriarch", "Covenant Leader"],
+      "lore": "The Covenant operates in the shadows, gathering secrets and performing missions that others cannot. Their network spans the entire realm."
+    },
+    {
+      "id": "elders_of_the_void",
+      "name": "Elders of the Void",
+      "description": "Mysterious beings who understand the cosmic forces.",
+      "allegiance": "Cosmic",
+      "bonus_classes": ["Necromancer", "Warlock"],
+      "perks": ["void_damage_5", "minion_damage_10", "soul_absorption_10"],
+      "reputation_ranks": ["Seeker", "Scholar", "Adept", "Elder", "Void Speaker", "Elder of the Void"],
+      "lore": "The Elders understand truths that mortal minds cannot comprehend. They study the cosmic forces that bind reality together."
+    },
+    {
+      "id": "crafters_guild",
+      "name": "Crafters Guild",
+      "description": "Organization of artisans who create magical items.",
+      "allegiance": "Neutral",
+      "bonus_classes": ["All"],
+      "perks": ["craft_success_10", "material_discount_15", "salvage_boost_20"],
+      "reputation_ranks": ["Apprentice", "Journeyman", "Artisan", "Master Crafter", "Grand Crafter", "Guild Master"],
+      "lore": "The Crafters Guild creates the finest magical items in the realm. Their members are skilled artisans who understand the arcane arts of creation."
+    },
+    {
+      "id": "merchants_union",
+      "name": "Merchants Union",
+      "description": "Traders who facilitate commerce across the realm.",
+      "allegiance": "Neutral",
+      "bonus_classes": ["All"],
+      "perks": ["trade_tax_discount_10", "vendor_prices_5", "auction_discount_5"],
+      "reputation_ranks": ["Peddler", "Trader", "Merchant", "Senior Merchant", "Master Merchant", "Trade Prince"],
+      "lore": "The Merchants Union controls trade across the known world. Their caravans travel between cities, bringing goods to every corner of the realm."
+    }
+  ]
+}

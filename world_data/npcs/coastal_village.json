@@ -1,0 +1,12 @@
+{
+  "_comment": "Aethermoor - Coastal Village NPCs (Starting Zone)",
+  "zone_id": "coastal_village",
+  "zone_name": "Coastal Village",
+  "npcs": [
+    {"id": "npc_eldric", "name": "Eldric the Elder", "type": "quest_giver", "position": {"x": 50, "y": 30}, "sprite_id": "npc_elder_01", "faction": "none", "reputation_required": 0, "dialogue_id": "eldric", "quests_offered": ["quest_main_001", "quest_main_002"], "sells": [], "buys": [], "description": "The village elder who guides new adventurers."},
+    {"id": "npc_mara", "name": "Mara the Merchant", "type": "vendor", "position": {"x": 45, "y": 35}, "sprite_id": "npc_merchant_01", "faction": "merchants_guild", "reputation_required": 0, "dialogue_id": "mara", "quests_offered": [], "sells": ["flask_health_small", "flask_mana_small", "sword_iron", "bow_short", "staff_oak", "armor_leather"], "buys": ["all"], "restock_time": 3600, "description": "A friendly merchant selling basic supplies."},
+    {"id": "npc_tomas", "name": "Tomas the Blacksmith", "type": "vendor", "position": {"x": 55, "y": 25}, "sprite_id": "npc_blacksmith_01", "faction": "iron_council", "reputation_required": 0, "dialogue_id": "tomas", "quests_offered": ["quest_side_001"], "sells": ["mace_wood", "shield_wood", "helm_leather", "gloves_leather", "boots_leather"], "buys": ["iron_ore", "copper_ore", "coal"], "restock_time": 7200, "description": "The village blacksmith, eager for quality ore."},
+    {"id": "npc_lily", "name": "Lily the Healer", "type": "healer", "position": {"x": 48, "y": 40}, "sprite_id": "npc_healer_01", "faction": "none", "reputation_required": 0, "dialogue_id": "lily", "quests_offered": [], "sells": ["flask_health_small", "flask_mana_small"], "buys": [], "restock_time": 1800, "heal_cost": 0, "description": "A gentle healer who tends to wounded adventurers."},
+    {"id": "npc_finn", "name": "Finn the Fisher", "type": "quest_giver", "position": {"x": 60, "y": 50}, "sprite_id": "npc_fisher_01", "faction": "none", "reputation_required": 0, "dialogue_id": "finn", "quests_offered": ["quest_side_002"], "sells": [], "buys": ["raw_fish"], "restock_time": 0, "description": "A fisherman who knows the coastal waters well."}
+  ]
+}

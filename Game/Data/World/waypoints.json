@@ -1,0 +1,51 @@
+[
+  {
+    "id": "tutorial_town",
+    "name": "Training Grounds",
+    "biome": "verdant_glades",
+    "zoneId": "tutorial",
+    "unlocked": true
+  },
+  {
+    "id": "verdant_town",
+    "name": "Verdant Town",
+    "biome": "verdant_glades",
+    "zoneId": "verdant_town",
+    "unlocked": true
+  },
+  {
+    "id": "forest_entrance",
+    "name": "Forest Entrance",
+    "biome": "verdant_glades",
+    "zoneId": "forest_1",
+    "unlocked": false
+  },
+  {
+    "id": "deep_forest",
+    "name": "Deep Forest",
+    "biome": "verdant_glades",
+    "zoneId": "forest_deep",
+    "unlocked": false
+  },
+  {
+    "id": "crimson_camp",
+    "name": "Crimson Camp",
+    "biome": "crimson_wastes",
+    "zoneId": "crimson_camp",
+    "unlocked": false
+  },
+  {
+    "id": "frosthold_entrance",
+    "name": "Frosthold Gates",
+    "biome": "frosthold",
+    "zoneId": "frosthold_outside",
+    "unlocked": false
+  },
+  {
+    "id": "shadowfen_enter",
+    "name": "Shadowfen Entry",
+    "biome": "shadowfen",
+    "zoneId": "shadowfen_border",
+    "unlocked": false
+  }
+]

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethermoor - Dark Fantasy Roguelike</title>
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/panels.css">
+    <!-- jsPDF loaded from CDN for PDF export functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js" defer></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1 class="loading-title">AETHERMOOR</h1>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loading-bar"></div>
+            </div>
+            <p class="loading-text" id="loading-text">Initializing...</p>
+            <p class="loading-version">v0.1.0-alpha</p>
+        </div>
+    </div>
+
+    <!-- Connection Status Overlay -->
+    <div id="connection-status" class="connection-overlay hidden">
+        <div class="connection-icon"></div>
+        <span id="connection-text">Reconnecting...</span>
+    </div>
+
+    <!-- Login/Auth Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-container">
+            <h1 class="auth-title">AETHERMOOR</h1>
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <h2>Sign In</h2>
+                <input type="text" id="login-username" placeholder="Username or Email" autocomplete="username">
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+                <div class="auth-options">
+                    <label><input type="checkbox" id="remember-me"> Remember Me</label>
+                    <a href="#" id="forgot-password-link">Forgot Password?</a>
+                </div>
+                <button id="login-btn" class="btn-primary">Sign In</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Register</a></p>
+                <div id="login-error" class="auth-error hidden"></div>
+            </div>
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <input type="text" id="reg-username" placeholder="Username" autocomplete="username">
+                <input type="email" id="reg-email" placeholder="Email" autocomplete="email">
+                <input type="password" id="reg-password" placeholder="Password" autocomplete="new-password">
+                <input type="password" id="reg-password-confirm" placeholder="Confirm Password" autocomplete="new-password">
+                <label class="checkbox-label"><input type="checkbox" id="reg-tos"> I agree to the <a href="/terms" target="_blank">Terms of Service</a></label>
+                <div id="captcha-container" class="captcha-placeholder">[Captcha Verification]</div>
+                <button id="register-btn" class="btn-primary">Create Account</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                <div id="register-error" class="auth-error hidden"></div>
+            </div>
+            <!-- Forgot Password Form -->
+            <div id="forgot-form" class="auth-form hidden">
+                <h2>Reset Password</h2>
+                <p>Enter your email address and we'll send you a reset link.</p>
+                <input type="email" id="forgot-email" placeholder="Email Address" autocomplete="email">
+                <button id="forgot-btn" class="btn-primary">Send Reset Link</button>
+                <p class="auth-switch"><a href="#" id="back-to-login">Back to Login</a></p>
+                <div id="forgot-error" class="auth-error hidden"></div>
+                <div id="forgot-success" class="auth-success hidden"></div>
+            </div>
+            <!-- 2FA Verification Form -->
+            <div id="twofa-form" class="auth-form hidden">
+                <h2>Two-Factor Authentication</h2>
+                <p>Enter the 6-digit code from your authenticator app.</p>
+                <input type="text" id="twofa-code" placeholder="000000" maxlength="6" autocomplete="one-time-code">
+                <button id="twofa-btn" class="btn-primary">Verify</button>
+                <p class="auth-switch"><a href="#" id="back-to-login-2fa">Back to Login</a></p>
+                <div id="twofa-error" class="auth-error hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Selection Screen -->
+    <div id="character-select" class="character-select hidden">
+        <h1>Choose Your Champion</h1>
+        <div id="character-list" class="character-list"></div>
+        <button id="create-character-btn" class="btn-primary">Create New Character</button>
+        <div id="character-select-error" class="auth-error hidden"></div>
+    </div>
+
+    <!-- Create Character Modal -->
+    <div id="create-character-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Create New Character</h2>
+            <input type="text" id="char-name" placeholder="Character Name" maxlength="20">
+            <select id="char-class">
+                <option value="">Select Class</option>
+                <option value="marauder">Marauder</option>
+                <option value="witch">Witch</option>
+                <option value="occultist">Occultist</option>
+                <option value="healer">Healer</option>
+                <option value="fighter">Fighter</option>
+                <option value="necromancer">Necromancer</option>
+                <option value="ranger">Ranger</option>
+                <option value="shadow">Shadow</option>
+            </select>
+            <select id="char-difficulty">
+                <option value="normal">Normal</option>
+                <option value="hard">Hard</option>
+                <option value="brutal">Brutal</option>
+            </select>
+            <div class="modal-actions">
+                <button id="char-create-btn" class="btn-primary">Create</button>
+                <button id="char-cancel-btn" class="btn-secondary">Cancel</button>
+            </div>
+            <div id="char-create-error" class="auth-error hidden"></div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container" class="game-container hidden">
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD Overlay -->
+        <div id="hud" class="hud">
+            <!-- Top Bar -->
+            <div id="top-bar" class="top-bar">
+                <div id="player-info" class="player-info">
+                    <span id="player-name" class="player-name"></span>
+                    <span id="player-level" class="player-level"></span>
+                </div>
+                <div id="zone-name" class="zone-name"></div>
+                <div id="fps-counter" class="fps-counter">FPS: 60</div>
+                <div id="ping-display" class="ping-display">Ping: --</div>
+            </div>
+
+            <!-- HP/Mana/XP Bars -->
+            <div id="resource-bars" class="resource-bars">
+                <div class="bar-container hp-bar-container">
+                    <div class="bar-label">HP</div>
+                    <div class="bar-fill hp-bar" id="hp-bar"></div>
+                    <span class="bar-text" id="hp-text">0 / 0</span>
+                </div>
+                <div class="bar-container mana-bar-container">
+                    <div class="bar-label">Mana</div>
+                    <div class="bar-fill mana-bar" id="mana-bar"></div>
+                    <span class="bar-text" id="mana-text">0 / 0</span>
+                </div>
+                <div class="bar-container xp-bar-container">
+                    <div class="bar-label">XP</div>
+                    <div class="bar-fill xp-bar" id="xp-bar"></div>
+                    <span class="bar-text" id="xp-text">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- Buff/Debuff Icons -->
+            <div id="buff-bar" class="buff-bar">
+                <div id="buff-icons" class="buff-icons"></div>
+                <div id="debuff-icons" class="debuff-icons"></div>
+            </div>
+
+            <!-- Skill Bar -->
+            <div id="skill-bar" class="skill-bar" style="position: relative;">
+                <div class="skill-slot" data-slot="1" data-key="1"><span class="skill-key">1</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="2" data-key="2"><span class="skill-key">2</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="3" data-key="3"><span class="skill-key">3</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="4" data-key="4"><span class="skill-key">4</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="5" data-key="5"><span class="skill-key">5</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="6" data-key="6"><span class="skill-key">6</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="7" data-key="7"><span class="skill-key">7</span><span class="skill-cooldown"></span></div>
+                <div class="skill-slot" data-slot="8" data-key="8"><span class="skill-key">8</span><span class="skill-cooldown"></span></div>
+                <button class="skill-bar-edit-btn" id="skill-layout-btn" title="Edit Skill Layout">⚙</button>
+            </div>
+
+            <!-- Minimap -->
+            <div id="minimap-container" class="minimap-container">
+                <canvas id="minimap-canvas" width="200" height="200"></canvas>
+                <div id="minimap-controls" class="minimap-controls">
+                    <button id="minimap-zoom-in" title="Zoom In">+</button>
+                    <button id="minimap-zoom-out" title="Zoom Out">-</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Draggable Panels Container -->
+        <div id="panels-container" class="panels-container">
+            <!-- Inventory Panel -->
+            <div id="panel-inventory" class="game-panel hidden" data-panel="inventory">
+                <div class="panel-header">
+                    <span class="panel-title">Inventory</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="inventory-toolbar">
+                        <input type="text" id="inventory-search" placeholder="Search items..." class="search-input">
+                        <button id="inv-sort-btn" class="btn-small">Sort</button>
+                        <select id="inv-filter-select">
+                            <option value="all">All</option>
+                            <option value="weapon">Weapons</option>
+                            <option value="armor">Armor</option>
+                            <option value="consumable">Consumables</option>
+                            <option value="material">Materials</option>
+                        </select>
+                    </div>
+                    <div id="inventory-grid" class="inventory-grid"></div>
+                    <div class="inventory-footer">
+                        <span id="inventory-count">0 / 60</span>
+                        <span id="inventory-gold">Gold: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Panel -->
+            <div id="panel-character" class="game-panel hidden" data-panel="character">
+                <div class="panel-header">
+                    <span class="panel-title">Character</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="character-layout">
+                        <div class="paper-doll" id="paper-doll">
+                            <div class="equip-slot" data-slot="head" title="Head"></div>
+                            <div class="equip-slot" data-slot="chest" title="Chest"></div>
+                            <div class="equip-slot" data-slot="legs" title="Legs"></div>
+                            <div class="equip-slot" data-slot="feet" title="Feet"></div>
+                            <div class="equip-slot" data-slot="hands" title="Hands"></div>
+                            <div class="equip-slot" data-slot="mainhand" title="Main Hand"></div>
+                            <div class="equip-slot" data-slot="offhand" title="Off Hand"></div>
+                            <div class="equip-slot" data-slot="ring1" title="Ring 1"></div>
+                            <div class="equip-slot" data-slot="ring2" title="Ring 2"></div>
+                            <div class="equip-slot" data-slot="amulet" title="Amulet"></div>
+                            <div class="equip-slot" data-slot="belt" title="Belt"></div>
+                            <div class="equip-slot" data-slot="cloak" title="Cloak"></div>
+                        </div>
+                        <div class="character-stats" id="character-stats"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Tree Panel -->
+            <div id="panel-skill-tree" class="game-panel hidden" data-panel="skill-tree">
+                <div class="panel-header">
+                    <span class="panel-title">Skill Tree</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="skill-tree-toolbar">
+                        <span id="skill-points">Skill Points: 0</span>
+                        <button id="respec-btn" class="btn-small">Respec</button>
+                        <button id="skill-tree-zoom-in" class="btn-small">+</button>
+                        <button id="skill-tree-zoom-out" class="btn-small">-</button>
+                        <button id="skill-tree-reset-view" class="btn-small">Reset View</button>
+                    </div>
+                    <canvas id="skill-tree-canvas" class="skill-tree-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Quest Journal Panel -->
+            <div id="panel-quests" class="game-panel hidden" data-panel="quests">
+                <div class="panel-header">
+                    <span class="panel-title">Quest Journal</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="quest-tabs">
+                        <button class="tab-btn active" data-tab="active-quests">Active</button>
+                        <button class="tab-btn" data-tab="completed-quests">Completed</button>
+                        <button class="tab-btn" data-tab="failed-quests">Failed</button>
+                    </div>
+                    <div id="quest-list" class="quest-list"></div>
+                    <div id="quest-detail" class="quest-detail hidden"></div>
+                </div>
+            </div>
+
+            <!-- World Map Panel -->
+            <div id="panel-map" class="game-panel hidden" data-panel="map">
+                <div class="panel-header">
+                    <span class="panel-title">World Map</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="map-toolbar">
+                        <input type="text" id="map-search" placeholder="Search zones..." class="search-input">
+                        <select id="map-filter">
+                            <option value="all">All Zones</option>
+                            <option value="explored">Explored</option>
+                            <option value="unexplored">Unexplored</option>
+                        </select>
+                    </div>
+                    <canvas id="world-map-canvas" class="world-map-canvas"></canvas>
+                    <div id="map-info" class="map-info"></div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div id="panel-chat" class="game-panel" data-panel="chat">
+                <div class="panel-header">
+                    <span class="panel-title">Chat</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chat-tabs" id="chat-tabs">
+                        <button class="tab-btn active" data-channel="global">Global</button>
+                        <button class="tab-btn" data-channel="guild">Guild</button>
+                        <button class="tab-btn" data-channel="trade">Trade</button>
+                        <button class="tab-btn" data-channel="party">Party</button>
+                        <button class="tab-btn" data-channel="system">System</button>
+                        <button class="tab-btn" data-channel="whisper">Whisper</button>
+                    </div>
+                    <div id="chat-messages" class="chat-messages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Press Enter to chat..." maxlength="200">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minion Panel -->
+            <div id="panel-minions" class="game-panel hidden" data-panel="minions">
+                <div class="panel-header">
+                    <span class="panel-title">Minions</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="minion-list" class="minion-list"></div>
+                </div>
+            </div>
+
+            <!-- Vendor Panel -->
+            <div id="panel-vendor" class="game-panel hidden" data-panel="vendor">
+                <div class="panel-header">
+                    <span class="panel-title">Vendor</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="vendor-tabs">
+                        <button class="tab-btn active" data-tab="buy">Buy</button>
+                        <button class="tab-btn" data-tab="sell">Sell</button>
+                        <button class="tab-btn" data-tab="buyback">Buyback</button>
+                    </div>
+                    <div id="vendor-inventory" class="vendor-grid"></div>
+                    <div class="vendor-footer">
+                        <span id="vendor-gold">Your Gold: 0</span>
+                        <span id="vendor-restock">Restock: --</span>
+                        <button id="haggle-btn" class="btn-small">Haggle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crafting Panel -->
+            <div id="panel-crafting" class="game-panel hidden" data-panel="crafting">
+                <div class="panel-header">
+                    <span class="panel-title">Crafting</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="crafting-layout">
+                        <div id="crafting-recipes" class="crafting-recipes"></div>
+                        <div id="crafting-preview" class="crafting-preview"></div>
+                        <div id="crafting-materials" class="crafting-materials"></div>
+                    </div>
+                    <button id="craft-btn" class="btn-primary" disabled>Craft</button>
+                </div>
+            </div>
+
+            <!-- Trade Panel -->
+            <div id="panel-trade" class="game-panel hidden" data-panel="trade">
+                <div class="panel-header">
+                    <span class="panel-title">Trade</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="trade-layout">
+                        <div class="trade-offer">
+                            <h3>Your Offer</h3>
+                            <div id="trade-player-items" class="trade-items"></div>
+                            <div id="trade-player-gold">Gold: 0</div>
+                            <button id="trade-accept-btn" class="btn-primary">Accept Trade</button>
+                        </div>
+                        <div class="trade-offer">
+                            <h3>Their Offer</h3>
+                            <div id="trade-other-items" class="trade-items"></div>
+                            <div id="trade-other-gold">Gold: 0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guild Panel -->
+            <div id="panel-guild" class="game-panel hidden" data-panel="guild">
+                <div class="panel-header">
+                    <span class="panel-title">Guild</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="guild-tabs">
+                        <button class="tab-btn active" data-tab="members">Members</button>
+                        <button class="tab-btn" data-tab="missions">Missions</button>
+                        <button class="tab-btn" data-tab="stash">Stash</button>
+                        <button class="tab-btn" data-tab="settings">Settings</button>
+                    </div>
+                    <div id="guild-content" class="guild-content"></div>
+                </div>
+            </div>
+
+            <!-- Housing Panel -->
+            <div id="panel-housing" class="game-panel hidden" data-panel="housing">
+                <div class="panel-header">
+                    <span class="panel-title">Housing</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="housing-toolbar">
+                        <button id="housing-edit-btn" class="btn-small">Edit Mode</button>
+                        <button id="housing-visitor-btn" class="btn-small">Toggle Visitor Mode</button>
+                    </div>
+                    <div id="housing-content" class="housing-content"></div>
+                </div>
+            </div>
+
+            <!-- Fishing Panel -->
+            <div id="panel-fishing" class="game-panel hidden" data-panel="fishing">
+                <div class="panel-header">
+                    <span class="panel-title">Fishing</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="fishing-minigame" class="fishing-minigame">
+                        <canvas id="fishing-canvas" width="300" height="100"></canvas>
+                        <div id="fishing-status">Cast your line...</div>
+                    </div>
+                    <div id="fishing-log" class="fishing-log"></div>
+                </div>
+            </div>
+
+            <!-- Cooking Panel -->
+            <div id="panel-cooking" class="game-panel hidden" data-panel="cooking">
+                <div class="panel-header">
+                    <span class="panel-title">Cooking</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="cooking-recipes" class="cooking-recipes"></div>
+                    <div id="cooking-preview" class="cooking-preview"></div>
+                    <button id="cook-btn" class="btn-primary" disabled>Cook</button>
+                </div>
+            </div>
+
+            <!-- Challenges Panel -->
+            <div id="panel-challenges" class="game-panel hidden" data-panel="challenges">
+                <div class="panel-header">
+                    <span class="panel-title">Challenges</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="challenge-tabs">
+                        <button class="tab-btn active" data-tab="daily">Daily</button>
+                        <button class="tab-btn" data-tab="weekly">Weekly</button>
+                    </div>
+                    <div id="challenge-list" class="challenge-list"></div>
+                </div>
+            </div>
+
+            <!-- Filter Config Panel -->
+            <div id="panel-filter-config" class="game-panel hidden" data-panel="filter-config">
+                <div class="panel-header">
+                    <span class="panel-title">Item Filter Config</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="filter-config-content" class="filter-config-content"></div>
+                </div>
+            </div>
+
+            <!-- Bug Report Panel -->
+            <div id="panel-bug-report" class="game-panel hidden" data-panel="bug-report">
+                <div class="panel-header">
+                    <span class="panel-title">Report Bug</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <form id="bug-report-form" class="bug-report-form">
+                        <select id="bug-category" required>
+                            <option value="">Select Category</option>
+                            <option value="combat">Combat</option>
+                            <option value="inventory">Inventory</option>
+                            <option value="quest">Quest</option>
+                            <option value="skill">Skill</option>
+                            <option value="performance">Performance</option>
+                            <option value="ui">UI/UX</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="bug-severity" required>
+                            <option value="">Select Severity</option>
+                            <option value="low">Low - Cosmetic</option>
+                            <option value="medium">Medium - Annoying</option>
+                            <option value="high">High - Game Breaking</option>
+                            <option value="critical">Critical - Crash</option>
+                        </select>
+                        <input type="text" id="bug-title" placeholder="Brief Title" required>
+                        <textarea id="bug-description" placeholder="Describe the bug..." rows="4" required></textarea>
+                        <textarea id="bug-steps" placeholder="Steps to reproduce..." rows="3"></textarea>
+                        <textarea id="bug-expected" placeholder="Expected behavior..." rows="2"></textarea>
+                        <textarea id="bug-actual" placeholder="Actual behavior..." rows="2"></textarea>
+                        <input type="text" id="bug-character" placeholder="Character Name">
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </form>
+                    <div id="bug-reports-list" class="bug-reports-list"></div>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div id="panel-settings" class="game-panel hidden" data-panel="settings">
+                <div class="panel-header">
+                    <span class="panel-title">Settings</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" data-tab="graphics">Graphics</button>
+                        <button class="tab-btn" data-tab="audio">Audio</button>
+                        <button class="tab-btn" data-tab="controls">Controls</button>
+                        <button class="tab-btn" data-tab="gameplay">Gameplay</button>
+                        <button class="tab-btn" data-tab="server">Server</button>
+                        <button class="tab-btn" data-tab="ui">UI</button>
+                    </div>
+                    <div id="settings-content" class="settings-content"></div>
+                </div>
+            </div>
+
+            <!-- Game Guide Panel -->
+            <div id="panel-game-guide" class="game-panel hidden" data-panel="game-guide">
+                <div class="panel-header">
+                    <span class="panel-title">Game Guide</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="game-guide-content" class="game-guide-content"></div>
+                    <button id="export-guide-pdf" class="btn-small">Export as PDF</button>
+                </div>
+            </div>
+
+            <!-- Codex Panel -->
+            <div id="panel-codex" class="game-panel hidden" data-panel="codex">
+                <div class="panel-header">
+                    <span class="panel-title">Codex</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="codex-tabs">
+                        <button class="tab-btn active" data-tab="bestiary">Bestiary</button>
+                        <button class="tab-btn" data-tab="items">Items</button>
+                        <button class="tab-btn" data-tab="zones">Zones</button>
+                        <button class="tab-btn" data-tab="npcs">NPCs</button>
+                        <button class="tab-btn" data-tab="recipes">Recipes</button>
+                        <button class="tab-btn" data-tab="mechanics">Mechanics</button>
+                        <button class="tab-btn" data-tab="story">Story</button>
+                        <button class="tab-btn" data-tab="achievements">Achievements</button>
+                    </div>
+                    <input type="text" id="codex-search" placeholder="Search codex..." class="search-input">
+                    <div id="codex-content" class="codex-content"></div>
+                </div>
+            </div>
+
+            <!-- Proficiency Panel -->
+            <div id="panel-proficiency" class="game-panel hidden" data-panel="proficiency">
+                <div class="panel-header">
+                    <span class="panel-title">Proficiencies</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="proficiency-list" class="proficiency-list"></div>
+                </div>
+            </div>
+
+            <!-- Reputation Panel -->
+            <div id="panel-reputation" class="game-panel hidden" data-panel="reputation">
+                <div class="panel-header">
+                    <span class="panel-title">Reputation</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="reputation-list" class="reputation-list"></div>
+                </div>
+            </div>
+
+            <!-- Mail Panel -->
+            <div id="panel-mail" class="game-panel hidden" data-panel="mail">
+                <div class="panel-header">
+                    <span class="panel-title">Mail</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="mail-tabs">
+                        <button class="tab-btn active" data-tab="inbox">Inbox</button>
+                        <button class="tab-btn" data-tab="compose">Compose</button>
+                    </div>
+                    <div id="mail-list" class="mail-list"></div>
+                    <div id="mail-compose" class="mail-compose hidden"></div>
+                </div>
+            </div>
+
+            <!-- Friends Panel -->
+            <div id="panel-friends" class="game-panel hidden" data-panel="friends">
+                <div class="panel-header">
+                    <span class="panel-title">Friends</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="friends-tabs">
+                        <button class="tab-btn active" data-tab="friends">Friends</button>
+                        <button class="tab-btn" data-tab="blocked">Blocked</button>
+                    </div>
+                    <div id="friends-list" class="friends-list"></div>
+                    <div id="add-friend-form" class="add-friend-form">
+                        <input type="text" id="friend-name-input" placeholder="Enter player name...">
+                        <button id="add-friend-btn" class="btn-small">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet Panel -->
+            <div id="panel-pet" class="game-panel hidden" data-panel="pet">
+                <div class="panel-header">
+                    <span class="panel-title">Pet</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="pet-content" class="pet-content"></div>
+                </div>
+            </div>
+
+            <!-- Navigation Panel -->
+            <div id="panel-navigation" class="game-panel hidden" data-panel="navigation">
+                <div class="panel-header">
+                    <span class="panel-title">Navigation</span>
+                    <div class="panel-controls">
+                        <button class="panel-minimize" title="Minimize">-</button>
+                        <button class="panel-close" title="Close">x</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div id="navigation-content" class="navigation-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context Menu -->
+        <div id="context-menu" class="context-menu hidden"></div>
+
+        <!-- Tooltip -->
+        <div id="tooltip" class="tooltip hidden"></div>
+
+        <!-- Notification Container -->
+        <div id="notification-container" class="notification-container"></div>
+
+        <!-- Debug Console -->
+        <div id="debug-console" class="debug-console hidden">
+            <div class="debug-header">
+                <span>Debug Console</span>
+                <button id="debug-close-btn">x</button>
+            </div>
+            <div id="debug-output" class="debug-output"></div>
+            <input type="text" id="debug-input" placeholder="Enter command..." class="debug-input">
+        </div>
+
+        <!-- NPC Dialogue Overlay -->
+        <div id="npc-dialogue" class="npc-dialogue hidden">
+            <div class="dialogue-portrait" id="dialogue-portrait"></div>
+            <div class="dialogue-content">
+                <h3 id="dialogue-speaker"></h3>
+                <p id="dialogue-text"></p>
+                <div id="dialogue-options" class="dialogue-options"></div>
+            </div>
+            <div class="dialogue-footer">
+                <span id="dialogue-hint">Press Space to continue</span>
+            </div>
+        </div>
+
+        <!-- Cutscene Overlay -->
+        <div id="cutscene-overlay" class="cutscene-overlay hidden">
+            <canvas id="cutscene-canvas"></canvas>
+            <div id="cutscene-text" class="cutscene-text"></div>
+            <div id="cutscene-skip" class="cutscene-skip">Hold ESC to skip</div>
+        </div>
+
+        <!-- Death Screen -->
+        <div id="death-screen" class="death-screen hidden">
+            <h1>YOU HAVE DIED</h1>
+            <p id="death-cause"></p>
+            <div class="death-options">
+                <button id="respawn-btn" class="btn-primary">Respawn at Checkpoint</button>
+                <button id="waypoint-btn" class="btn-secondary">Choose Waypoint</button>
+                <button id="revive-btn" class="btn-tertiary">Revive (Premium)</button>
+            </div>
+        </div>
+
+        <!-- Waypoint Selection Modal -->
+        <div id="waypoint-modal" class="waypoint-modal hidden">
+            <div class="waypoint-modal-content">
+                <div class="waypoint-modal-header">
+                    <h2>Choose Respawn Location</h2>
+                    <button id="waypoint-modal-close" class="close-btn">×</button>
+                </div>
+                <div id="waypoint-list" class="waypoint-list"></div>
+            </div>
+        </div>
+
+        <!-- Combat Dialogue -->
+        <div id="combat-dialogue" class="combat-dialogue hidden">
+            <span id="combat-text"></span>
+        </div>
+
+        <!-- Damage Numbers Container (rendered on canvas, but this tracks state) -->
+        <div id="damage-numbers" class="damage-numbers"></div>
+    </div>
+
+    <!-- Game Scripts - Load order matters -->
+    <!-- Core Libraries -->
+    <script src="js/lib/jspdf.min.js"></script>
+    <script src="js/lib/jspdf-autotable.min.js"></script>
+    <!-- Core Systems -->
+    <script src="js/encryption.js"></script>
+    <script src="js/error_handler.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <!-- Engine -->
+    <script src="js/engine/renderer.js"></script>
+    <script src="js/engine/physics.js"></script>
+    <script src="js/engine/input.js"></script>
+    <script src="js/engine/camera.js"></script>
+    <script src="js/engine/audio.js"></script>
+    <script src="js/engine/particles.js"></script>
+    <!-- Game Systems -->
+    <script src="js/engine/bug_report_system.js"></script>
+    <script src="js/game/player.js"></script>
+    <script src="js/game/monsters.js"></script>
+    <script src="js/game/combat.js"></script>
+    <script src="js/game/inventory.js"></script>
+    <script src="js/game/skills.js"></script>
+    <script src="js/game/crafting.js"></script>
+    <script src="js/game/minimap.js"></script>
+    <script src="js/game/chat.js"></script>
+    <script src="js/game/trade.js"></script>
+    <script src="js/game/guild.js"></script>
+    <script src="js/game/pet.js"></script>
+    <script src="js/game/housing.js"></script>
+    <script src="js/game/fishing.js"></script>
+    <script src="js/game/cooking.js"></script>
+    <script src="js/game/challenges.js"></script>
+    <script src="js/game/mail.js"></script>
+    <script src="js/game/friends.js"></script>
+    <script src="js/game/npcs.js"></script>
+    <script src="js/game/quests.js"></script>
+    <script src="js/game/map.js"></script>
+    <script src="js/game/navigation.js"></script>
+    <script src="js/game/elemental.js"></script>
+    <script src="js/game/codex.js"></script>
+    <script src="js/game/discovery.js"></script>
+    <script src="js/game/gathering.js"></script>
+    <script src="js/game/story.js"></script>
+    <script src="js/game/vendors.js"></script>
+    <script src="js/game/loot_filter.js"></script>
+    <script src="js/game/auto_pickup.js"></script>
+    <script src="js/game/dps_meter.js"></script>
+    <script src="js/game/targeting.js"></script>
+    <!-- UI Systems -->
+    <script src="js/ui/panels.js"></script>
+    <script src="js/ui/dialogs.js"></script>
+    <script src="js/ui/tooltips.js"></script>
+    <script src="js/ui/notifications.js"></script>
+    <script src="js/ui/bug_report.js"></script>
+    <script src="js/ui/filter_config.js"></script>
+    <script src="js/ui/settings.js"></script>
+    <script src="js/ui/proficiency.js"></script>
+    <script src="js/ui/reputation.js"></script>
+    <script src="js/ui/keybinding_search.js"></script>
+    <script src="js/ui/pdf_export_keybindings.js"></script>
+    <script src="js/ui/pdf_export_guide.js"></script>
+    <script src="js/ui/skill_layout_editor.js"></script>
+    <!-- Debug -->
+    <script src="js/debug_console.js"></script>
+    <!-- Main Entry Point -->
+    <script src="js/main.js"></script>
+</body>
+</html>
