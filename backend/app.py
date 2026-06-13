@@ -167,8 +167,23 @@ def create_app(config_name=None):
     ]
     
     registered_blueprints = {}
-    
+
+    # SECURITY (Phase 0.5): dangerous dev/cheat surfaces are NEVER registered in
+    # production. They expose cheat actions (grant gold/xp, spawn, teleport,
+    # /test-login auth bypass) and a client build/download endpoint. They load
+    # only when APP_ENV=development is explicitly set. See docs/security_remediation.md.
+    DEV_ONLY_BLUEPRINTS = {"dev_bp", "compiler_bp"}
+    app_env = os.environ.get("APP_ENV", "production").strip().lower()
+    dev_mode = app_env in ("development", "dev", "local")
+
     for url_prefix, bp_name, module_path, use_prefix in blueprint_configs:
+        if bp_name in DEV_ONLY_BLUEPRINTS and not dev_mode:
+            import logging
+            logging.getLogger(__name__).warning(
+                f"SECURITY: blueprint '{bp_name}' ({module_path}) disabled "
+                f"(APP_ENV={app_env!r}; set APP_ENV=development to enable)."
+            )
+            continue
         try:
             module = __import__(module_path, fromlist=[bp_name])
             bp = getattr(module, bp_name)
