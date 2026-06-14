@@ -384,4 +384,36 @@ $r->post('/api/admin/assets/package-patch',           [AssetWorkspaceController:
 // Public asset manifest endpoint (launcher calls before login)
 $r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSummary']);
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Phase 5.5 — Launcher, Client Distribution & Release Management
+// ─────────────────────────────────────────────────────────────────────────────
+
+use Aethermoor\Controllers\LauncherApiController;
+use Aethermoor\Controllers\ReleaseManagementController;
+
+// --- Public Launcher API (no auth — called by desktop launcher before login) ---
+$r->get('/api/launcher/status',   [LauncherApiController::class, 'status']);
+$r->get('/api/launcher/version',  [LauncherApiController::class, 'versionCheck']);
+$r->get('/api/launcher/news',     [LauncherApiController::class, 'news']);
+$r->get('/api/launcher/manifest', [LauncherApiController::class, 'manifest']);
+$r->get('/api/launcher/patch',    [LauncherApiController::class, 'patchInfo']);
+$r->post('/api/launcher/telemetry', [LauncherApiController::class, 'telemetry']);
+
+// --- Admin Release Management Dashboard ---
+$r->get('/api/admin/releases/dashboard',            [ReleaseManagementController::class, 'dashboard'],       ['admin' => 2]);
+$r->get('/api/admin/releases',                      [ReleaseManagementController::class, 'listReleases'],    ['admin' => 2]);
+$r->post('/api/admin/releases',                     [ReleaseManagementController::class, 'createRelease'],   ['admin' => 2]);
+$r->get('/api/admin/releases/history',              [ReleaseManagementController::class, 'releaseHistory'],  ['admin' => 2]);
+$r->get('/api/admin/releases/{id}',                 [ReleaseManagementController::class, 'showRelease'],     ['admin' => 2]);
+$r->put('/api/admin/releases/{id}',                 [ReleaseManagementController::class, 'updateRelease'],   ['admin' => 2]);
+$r->post('/api/admin/releases/{id}/publish',        [ReleaseManagementController::class, 'publishRelease'],  ['admin' => 3]);
+$r->post('/api/admin/releases/{id}/rollback',       [ReleaseManagementController::class, 'rollbackRelease'], ['admin' => 3]);
+$r->post('/api/admin/releases/patches',             [ReleaseManagementController::class, 'registerPatch'],   ['admin' => 2]);
+
+// --- Admin Launcher News ---
+$r->get('/api/admin/launcher/news',                 [ReleaseManagementController::class, 'listNews'],   ['admin' => 2]);
+$r->post('/api/admin/launcher/news',                [ReleaseManagementController::class, 'createNews'], ['admin' => 2]);
+$r->put('/api/admin/launcher/news/{id}',            [ReleaseManagementController::class, 'updateNews'], ['admin' => 2]);
+$r->delete('/api/admin/launcher/news/{id}',         [ReleaseManagementController::class, 'deleteNews'], ['admin' => 2]);
+
 return $r;
