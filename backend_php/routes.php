@@ -13,6 +13,7 @@ use Aethermoor\Controllers\HealthController;
 use Aethermoor\Controllers\AuthController;
 use Aethermoor\Controllers\CharacterController;
 use Aethermoor\Controllers\WorldController;
+use Aethermoor\Controllers\GameController;
 use Aethermoor\Controllers\CombatController;
 use Aethermoor\Controllers\InventoryController;
 use Aethermoor\Controllers\AdminController;
@@ -55,6 +56,11 @@ $r->post('/api/characters/{id}/skills/learn',       [SkillController::class, 'le
 $r->get('/api/characters/{id}/hotbar',              [SkillController::class, 'getHotbar'],     ['auth' => true]);
 $r->put('/api/characters/{id}/hotbar/{slot}',       [SkillController::class, 'setHotbarSlot'], ['auth' => true]);
 $r->delete('/api/characters/{id}/hotbar/{slot}',    [SkillController::class, 'clearHotbarSlot'],['auth' => true]);
+
+// --- Game session (HTTP polling, replaces WebSocket) ---
+$r->post('/api/game/join', [GameController::class, 'join'], ['auth' => true]);
+$r->get('/api/game/poll',  [GameController::class, 'poll'], ['auth' => true]);
+$r->post('/api/game/sync', [GameController::class, 'sync'], ['auth' => true]);
 
 // --- World ---
 $r->get('/api/world/zones',      [WorldController::class, 'zones'],    ['auth' => true]);
@@ -101,6 +107,7 @@ $r->get('/api/admin/monsters',   [AdminController::class, 'monsters'],  ['admin'
 $r->get('/api/admin/items',      [AdminController::class, 'items'],     ['admin' => 2]);
 $r->get('/api/admin/audit-log',  [AdminController::class, 'auditLog'],  ['admin' => 2]);
 $r->post('/api/admin/world/respawn', [AdminController::class, 'forceRespawn'], ['admin' => 2]);
+$r->post('/api/admin/world/seed',    [AdminController::class, 'seedWorldData'], ['admin' => 2]);
 $r->get('/api/admin/bugs',       [BugController::class, 'adminList'],   ['admin' => 2]);
 $r->put('/api/admin/bugs/{id}',  [BugController::class, 'adminUpdate'], ['admin' => 2]);
 

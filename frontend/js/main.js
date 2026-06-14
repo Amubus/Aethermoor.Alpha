@@ -568,21 +568,34 @@ class GameEngine {
 
     async _checkSession() {
         if (window.GameAPI?.isSessionValid()) {
-            // Valid session — try to connect and get world state
             this._sessionChecked = true;
-            try {
-                const connected = await window.GameAPI.connect();
-                if (connected) {
-                    // Request world state
-                    window.GameAPI.sendGameMessage({ type: 'sync_request' });
-                } else {
+            // Try to resume the session from saved character ID (HTTP polling mode)
+            let charId = window.GameAPI.characterId;
+            if (!charId) {
+                try {
+                    const session = JSON.parse(localStorage.getItem('aethermoor_session') || '{}');
+                    charId = session.characterId || 0;
+                } catch (_) {}
+            }
+            if (charId) {
+                try {
+                    window.GameAPI.characterId = charId;
+                    const result = await window.GameAPI.joinGame(charId);
+                    window.GameAPI.isConnected = true;
+                    window.GameAPI.gameSocketReady = true;
+                    window.GameAPI.startTimers();
+                    // Show game and fire world_state
+                    document.getElementById('game-container')?.classList.remove('hidden');
+                    document.getElementById('auth-container')?.classList.add('hidden');
+                    window.GameAPI.handleGameMessage({ type: 'world_state', data: result });
+                } catch (e) {
                     this.handleStateChange('auth');
                 }
-            } catch (e) {
-                this.handleStateChange('auth');
+            } else {
+                // Logged in but no character selected — go to character select
+                this.handleStateChange('character_select');
             }
         } else {
-            // No valid session — show login
             this.handleStateChange('auth');
         }
     }
@@ -762,9 +775,11 @@ class GameEngine {
 
         const entities = [];
 
-        // Add player entity
+        // Add player entity with equipment color data for sprite painter
         const player = state.player;
         if (player && !player.isDead) {
+            // Collect equipment colors from current world state (set on joinGame)
+            const equipColors = this.worldState?.playerData?.colors || {};
             entities.push({
                 id: player.id || 'player',
                 x: player.x,
@@ -778,7 +793,9 @@ class GameEngine {
                 hp: player.hp,
                 maxHp: player.maxHp,
                 name: player.name,
-                isPlayer: true
+                isPlayer: true,
+                colors: equipColors,     // Equipment visual state
+                classKey: player.classKey || state.classKey || 'warrior',
             });
         }
 
@@ -972,8 +989,10 @@ class GameEngine {
             window.GameState.startGame();
         }
 
-        // Start API timers
-        window.GameAPI?.startTimers?.();
+        // Load zone terrain, NPCs, monsters, and portals
+        if (worldState.zoneData) {
+            this.loadZone(worldState.zoneData);
+        }
 
         // Start the game loop
         this.isRunning = true;
@@ -1370,5 +1389,6 @@ class GameEngine {
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
     window.GameEngine = new GameEngine();
+    window.GameMain = window.GameEngine; // alias expected by auth.js enterGame
     window.GameEngine.init();
 });

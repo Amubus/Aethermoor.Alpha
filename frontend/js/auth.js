@@ -423,18 +423,29 @@ class AuthManager {
 
         try {
             const api = window.GameAPI;
-            const result = await api.joinGame(this.selectedCharacterId);
+            const charId = parseInt(this.selectedCharacterId, 10);
 
-            // Connect to WebSocket servers
-            await api.connect();
+            // Store character ID on API so timers and sync can use it
+            api.characterId = charId;
 
-            // Show game
+            // Persist character ID in session so resume on refresh works
+            try {
+                const session = JSON.parse(localStorage.getItem('aethermoor_session') || '{}');
+                session.characterId = charId;
+                localStorage.setItem('aethermoor_session', JSON.stringify(session));
+            } catch (_) {}
+
+            // Fetch full world state via HTTP (no WebSocket needed)
+            const result = await api.joinGame(charId);
+            api.isConnected = true;
+            api.gameSocketReady = true;
+            api.startTimers();
+
+            // Show game canvas
             this.showGame();
 
-            // Initialize game systems with loaded data
-            if (window.GameMain) {
-                window.GameMain.start(result);
-            }
+            // Bootstrap the game engine via the world_state event pipeline
+            api.handleGameMessage({ type: 'world_state', data: result });
 
         } catch (error) {
             const errorEl = document.getElementById('character-select-error');

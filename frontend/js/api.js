@@ -443,7 +443,7 @@ class GameAPI {
      * @returns {object} { worldState, playerData, inventory, skills, quests }
      */
     async joinGame(characterId) {
-        return this.request('POST', this._gameUrl('/game/join'), { characterId });
+        return this.request('POST', this._gameUrl('/game/join'), { character_id: characterId });
     }
 
     /**
@@ -993,62 +993,34 @@ class GameAPI {
     // ============================================================
 
     /** Connect to game server WebSocket */
+    /**
+     * HTTP-polling mode — shared hosting has no WebSocket support.
+     * Immediately marks the connection ready; polling timer handles entity updates.
+     */
     connectGameServer() {
-        return new Promise((resolve, reject) => {
-            const wsUrl = `${this.servers.game.protocol}://${this.servers.game.host}:${this.servers.game.port}/ws/game`;
-
-            try {
-                this.gameSocket = new WebSocket(wsUrl);
-
-                this.gameSocket.onopen = () => {
-                    this.gameSocketReady = true;
-                    this.reconnectAttempts = 0;
-                    // Authenticate the WebSocket connection
-                    this.gameSocket.send(JSON.stringify({
-                        type: 'auth',
-                        token: this.sessionToken,
-                        characterId: this.characterId
-                    }));
-                    resolve();
-                };
-
-                this.gameSocket.onmessage = (event) => {
-                    try {
-                        const message = JSON.parse(event.data);
-                        this.handleGameMessage(message);
-                    } catch (e) {
-                        this.errorHandler?.capture(e, { context: 'game_ws_parse' });
-                    }
-                };
-
-                this.gameSocket.onclose = (event) => {
-                    this.gameSocketReady = false;
-                    this.handleGameDisconnect(event);
-                };
-
-                this.gameSocket.onerror = (error) => {
-                    this.errorHandler?.capture(error, { context: 'game_ws_error' });
-                    reject(error);
-                };
-            } catch (error) {
-                this.errorHandler?.capture(error, { context: 'game_ws_connect' });
-                reject(error);
-            }
-        });
+        this.gameSocketReady = true;
+        this.reconnectAttempts = 0;
+        return Promise.resolve();
     }
 
-    /** Send a message to the game server */
+    /** No-op — no WebSocket to send on; position is synced via HTTP POST /api/world/move */
     sendGameMessage(data) {
-        if (this.gameSocket && this.gameSocket.readyState === WebSocket.OPEN) {
-            const message = JSON.stringify({
-                ...data,
-                timestamp: Date.now(),
-                requestId: ++this.requestIdCounter
-            });
-            this.gameSocket.send(message);
-            return true;
+        if (data && data.type === 'sync_request' && this.characterId) {
+            // Respond to sync_request by re-joining via HTTP (e.g. session resume)
+            this._httpSync();
         }
-        return false;
+        return true;
+    }
+
+    /** HTTP-based world-state sync (called on session resume) */
+    async _httpSync() {
+        if (!this.characterId) return;
+        try {
+            const result = await this.joinGame(this.characterId);
+            this.handleGameMessage({ type: 'world_state', data: result });
+        } catch (e) {
+            // Non-fatal; game is already running
+        }
     }
 
     /** Handle incoming game server messages */
@@ -1098,19 +1070,20 @@ class GameAPI {
         }
     }
 
-    /** Reconnect to game server */
+    /** Reconnect — HTTP mode is always ready; just re-trigger world-state sync */
     async reconnectGameServer() {
         if (this.isReconnecting) return;
         this.isReconnecting = true;
 
         try {
-            await this.connectGameServer();
+            this.gameSocketReady = true;
             this.isConnected = true;
             this.hideConnectionStatus();
-            // Re-sync state
-            this.sendGameMessage({ type: 'sync_request' });
+            if (this.characterId) {
+                await this._httpSync();
+            }
         } catch (e) {
-            this.handleGameDisconnect(e);
+            // Non-fatal
         } finally {
             this.isReconnecting = false;
         }
@@ -1120,47 +1093,10 @@ class GameAPI {
     // WEBSOCKET - Chat Server (Port 5003)
     // ============================================================
 
-    /** Connect to chat server WebSocket */
+    /** Chat server — no WebSocket on shared hosting; resolves immediately. */
     connectChatServer() {
-        return new Promise((resolve, reject) => {
-            const wsUrl = `${this.servers.chat.protocol}://${this.servers.chat.host}:${this.servers.chat.port}/ws/chat`;
-
-            try {
-                this.chatSocket = new WebSocket(wsUrl);
-
-                this.chatSocket.onopen = () => {
-                    this.chatSocketReady = true;
-                    this.chatSocket.send(JSON.stringify({
-                        type: 'auth',
-                        token: this.sessionToken,
-                        playerId: this.playerId
-                    }));
-                    resolve();
-                };
-
-                this.chatSocket.onmessage = (event) => {
-                    try {
-                        const message = JSON.parse(event.data);
-                        this.handleChatMessage(message);
-                    } catch (e) {
-                        this.errorHandler?.capture(e, { context: 'chat_ws_parse' });
-                    }
-                };
-
-                this.chatSocket.onclose = () => {
-                    this.chatSocketReady = false;
-                    setTimeout(() => this.reconnectChatServer(), 5000);
-                };
-
-                this.chatSocket.onerror = (error) => {
-                    this.errorHandler?.capture(error, { context: 'chat_ws_error' });
-                    reject(error);
-                };
-            } catch (error) {
-                this.errorHandler?.capture(error, { context: 'chat_ws_connect' });
-                reject(error);
-            }
-        });
+        this.chatSocketReady = false; // chat disabled in HTTP mode
+        return Promise.resolve();
     }
 
     /** Send a chat message */
@@ -1185,14 +1121,8 @@ class GameAPI {
         }
     }
 
-    /** Reconnect to chat server */
-    async reconnectChatServer() {
-        try {
-            await this.connectChatServer();
-        } catch (e) {
-            setTimeout(() => this.reconnectChatServer(), 10000);
-        }
-    }
+    /** No-op — chat runs HTTP-only, no reconnect needed */
+    async reconnectChatServer() {}
 
     // ============================================================
     // Message Handler Registration
@@ -1226,22 +1156,35 @@ class GameAPI {
         // Auto-save every 60 seconds
         this.autoSaveTimer = setInterval(() => this.autoSave(), 60000);
 
-        // Position sync every 200ms
-        this.positionSyncTimer = setInterval(() => this.syncPosition(), 200);
+        // Position sync every 500ms via HTTP (replaces WebSocket position_update)
+        this.positionSyncTimer = setInterval(() => this.syncPosition(), 500);
+
+        // Entity poll every 500ms — updates monsters/NPCs without WebSocket
+        this.entityPollTimer = setInterval(() => this._pollEntities(), 500);
 
         // Session refresh check every 5 minutes
         this.sessionRefreshTimer = setInterval(() => this.checkSessionRefresh(), 300000);
+    }
 
-        // Ping every 15 seconds
-        this.pingTimer = setInterval(() => this.sendPing(), 15000);
+    /** Poll for entity updates (monsters, NPC positions) via HTTP */
+    async _pollEntities() {
+        if (!this.isConnected || !this.characterId) return;
+        try {
+            const data = await this.request('GET', this._gameUrl(`/game/poll?character_id=${this.characterId}`));
+            if (data && data.ok) {
+                this.handleGameMessage({ type: 'entity_update', data });
+            }
+        } catch (e) {
+            // Non-fatal; next poll will retry
+        }
     }
 
     /** Stop all timers */
     stopTimers() {
         clearInterval(this.autoSaveTimer);
         clearInterval(this.positionSyncTimer);
+        clearInterval(this.entityPollTimer);
         clearInterval(this.sessionRefreshTimer);
-        clearInterval(this.pingTimer);
     }
 
     /** Auto-save game state */
@@ -1265,20 +1208,17 @@ class GameAPI {
         }
     }
 
-    /** Sync player position to server */
+    /** Sync player position via HTTP POST /api/world/move */
     syncPosition() {
-        if (!this.isConnected || !this.gameSocketReady) return;
-
+        if (!this.isConnected || !this.characterId) return;
         const player = window.GamePlayer;
-        if (player) {
-            this.sendGameMessage({
-                type: 'position_update',
-                x: player.x,
-                y: player.y,
-                zone: player.currentZone,
-                direction: player.direction
-            });
-        }
+        if (!player) return;
+        // Fire-and-forget; errors are non-fatal during play
+        this.request('POST', this._gameUrl('/world/move'), {
+            character_id: this.characterId,
+            x: Math.round(player.x),
+            y: Math.round(player.y),
+        }).catch(() => {});
     }
 
     /** Check if session needs refresh */
@@ -1295,11 +1235,9 @@ class GameAPI {
         }
     }
 
-    /** Send ping to game server */
+    /** Ping replaced by HTTP polling — no-op in HTTP mode */
     sendPing() {
-        if (this.gameSocketReady) {
-            this.sendGameMessage({ type: 'ping', timestamp: Date.now() });
-        }
+        // HTTP polling via startTimers() handles entity updates; no WebSocket ping needed
     }
 
     // ============================================================

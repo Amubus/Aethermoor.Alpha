@@ -104,6 +104,15 @@ final class AdminController
         Response::ok(['respawned' => $n]);
     }
 
+    /** POST /api/admin/world/seed — (re)seed world_data/ into DB. */
+    public function seedWorldData(Request $req, ?array $auth = null): void
+    {
+        $results = \Aethermoor\Services\WorldDataService::importAll();
+        AuditRepository::log((int)$auth['account_id'], 'admin.seed_world_data', null,
+            $results, $req->ip());
+        Response::ok(['seeded' => $results]);
+    }
+
     // -------------------------------------------------------------------------
     //  Phase 2 — Skill Manager
     // -------------------------------------------------------------------------

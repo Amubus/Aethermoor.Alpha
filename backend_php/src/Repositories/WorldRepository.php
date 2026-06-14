@@ -81,4 +81,16 @@ final class WorldRepository
             [$zoneKey, $monsterKey, $group, $x, $y, $hp]
         );
     }
+
+    /** Published NPCs for a zone (from npc_templates). */
+    public static function zoneNpcs(string $zoneKey): array
+    {
+        return Database::fetchAll(
+            "SELECT npc_key, name, npc_type, pos_x, pos_y, shop_key, dialogue_key, faction_key, data_json
+             FROM npc_templates
+             WHERE zone_key = ? AND status = 'published'
+             ORDER BY name",
+            [$zoneKey]
+        );
+    }
 }

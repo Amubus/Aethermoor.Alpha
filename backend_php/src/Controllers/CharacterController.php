@@ -43,8 +43,8 @@ final class CharacterController
         $payload = array_merge($stats, [
             'account_id' => (int)$auth['account_id'],
             'name' => $name,
-            'zone_key' => 'whispering_woods',
-            'pos_x' => 50, 'pos_y' => 50,
+            'zone_key' => 'ashfall_crossing',
+            'pos_x' => 1024, 'pos_y' => 1024,
         ]);
         $id = CharacterRepository::create($payload);
         AuditRepository::log((int)$auth['account_id'], 'character.create', "character:$id",

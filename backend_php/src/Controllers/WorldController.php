@@ -7,6 +7,8 @@ use Aethermoor\Repositories\CharacterRepository;
 use Aethermoor\Repositories\WorldRepository;
 use Aethermoor\Services\EntityService;
 use Aethermoor\Services\MonsterAIService;
+use Aethermoor\Services\WorldDataService;
+use Aethermoor\Services\ZoneRuntimeGenerator;
 
 final class WorldController
 {
@@ -23,6 +25,8 @@ final class WorldController
     public function loadZone(Request $req, ?array $auth = null): void
     {
         $char = self::ownedChar($req, $auth);
+        // Ensure world data is seeded on first call
+        WorldDataService::ensureSeeded();
         // Lazy respawn so the world feels alive between cron ticks.
         WorldRepository::respawnDue();
 
@@ -44,6 +48,9 @@ final class WorldController
             $aiStates[(int)$spawn['id']] = $ai['state'];
         }
 
+        // Full runtime zone data (tiles, portals, NPCs) for this zone
+        $zoneData = ZoneRuntimeGenerator::generate($char['zone_key'], $char);
+
         Response::ok([
             'zone' => [
                 'key'         => $zone['zone_key'],
@@ -55,7 +62,14 @@ final class WorldController
             'character_pos' => ['x' => (int)$char['pos_x'], 'y' => (int)$char['pos_y']],
             'entities'      => EntityService::snapshot($char['zone_key'], $instanceId),
             'ai_states'     => $aiStates,
-            // Legacy field kept for backwards compatibility with existing client
+            // Runtime tile/portal/npc data for the frontend renderer
+            'tiles'      => $zoneData['tiles'],
+            'spawnPoint' => $zoneData['spawnPoint'],
+            'portals'    => $zoneData['portals'],
+            'npcs'       => $zoneData['npcs'],
+            'music'      => $zoneData['music'],
+            'weather'    => $zoneData['weather'],
+            // Legacy field kept for backwards compatibility
             'monsters' => array_map(static fn($s) => [
                 'spawn_id'    => (int)$s['id'],
                 'monster_key' => $s['monster_key'],
