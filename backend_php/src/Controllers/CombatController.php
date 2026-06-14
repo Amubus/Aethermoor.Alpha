@@ -9,7 +9,8 @@ use Aethermoor\Repositories\ItemRepository;
 use Aethermoor\Repositories\WorldRepository;
 use Aethermoor\Services\CharacterService;
 use Aethermoor\Services\CombatService;
-use Aethermoor\Services\LootService;
+use Aethermoor\Services\LootEngine;
+use Aethermoor\Services\MonsterAIService;
 
 final class CombatController
 {
@@ -56,6 +57,9 @@ final class CombatController
                 'monster_hp' => $hit['defender_hp'],
             ],
         ];
+
+        // Record threat for the hit
+        MonsterAIService::addThreat((int)$spawn['id'], (int)$char['id'], $hit['damage']);
 
         if ($hit['killed']) {
             $result['kill'] = $this->handleKill($char, $spawn, $req);
@@ -116,19 +120,10 @@ final class CombatController
             $fields['gold'] = (int)$char['gold'] + $reward['gold'];
             CharacterRepository::save((int)$char['id'], $fields);
 
-            // Loot
-            $drops = LootService::roll(self::decode($spawn['loot_table']));
-            $looted = [];
-            foreach ($drops as $templateKey) {
-                if (!ItemRepository::template($templateKey)) {
-                    continue; // skip drops with no template
-                }
-                $itemId = ItemRepository::createInstance($templateKey, (int)$char['id']);
-                $slot = ItemRepository::addToInventory((int)$char['id'], $itemId);
-                if ($slot >= 0) {
-                    $looted[] = ['item_id' => $itemId, 'template_key' => $templateKey, 'slot' => $slot];
-                }
-            }
+            // Loot — use full LootEngine with rarity + affixes
+            $lootTable = self::decode($spawn['loot_table']);
+            $specs  = LootEngine::rollDrops($lootTable, (int)$char['level']);
+            $looted = LootEngine::createAndGrant($specs, (int)$char['id']);
 
             return [
                 'monster' => $spawn['name'],

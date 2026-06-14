@@ -5,6 +5,8 @@ use Aethermoor\Core\Request;
 use Aethermoor\Core\Response;
 use Aethermoor\Repositories\CharacterRepository;
 use Aethermoor\Repositories\WorldRepository;
+use Aethermoor\Services\EntityService;
+use Aethermoor\Services\MonsterAIService;
 
 final class WorldController
 {
@@ -13,7 +15,11 @@ final class WorldController
         Response::ok(['zones' => WorldRepository::zones()]);
     }
 
-    /** POST /api/world/zone/load {character_id} -> zone data + living monsters. */
+    /**
+     * POST /api/world/zone/load {character_id, instance_id?}
+     * Returns the full entity snapshot for the zone. This is the polling endpoint
+     * that replaces WebSockets: clients call it every ~500ms to update zone state.
+     */
     public function loadZone(Request $req, ?array $auth = null): void
     {
         $char = self::ownedChar($req, $auth);
@@ -24,24 +30,40 @@ final class WorldController
         if (!$zone) {
             Response::error('zone_not_found', 'Zone not found', 404);
         }
+
+        $instanceId = (int)($req->input('instance_id') ?? 0) ?: null;
+
+        // Evaluate AI states for monsters in zone (lazy, per-poll)
+        $playersInZone = EntityService::players($char['zone_key']);
         $spawns = WorldRepository::aliveSpawns($char['zone_key']);
+        $aiStates = [];
+        foreach ($spawns as $spawn) {
+            $ai = MonsterAIService::evaluate($spawn, array_map(fn($p) => array_merge($p, [
+                'pos_x' => $p['pos_x'], 'pos_y' => $p['pos_y'],
+            ]), $playersInZone));
+            $aiStates[(int)$spawn['id']] = $ai['state'];
+        }
+
         Response::ok([
             'zone' => [
-                'key' => $zone['zone_key'],
-                'name' => $zone['name'],
-                'region' => $zone['region'],
+                'key'         => $zone['zone_key'],
+                'name'        => $zone['name'],
+                'region'      => $zone['region'],
                 'level_range' => [(int)$zone['level_min'], (int)$zone['level_max']],
-                'size' => ['width' => (int)$zone['width'], 'height' => (int)$zone['height']],
+                'size'        => ['width' => (int)$zone['width'], 'height' => (int)$zone['height']],
             ],
             'character_pos' => ['x' => (int)$char['pos_x'], 'y' => (int)$char['pos_y']],
+            'entities'      => EntityService::snapshot($char['zone_key'], $instanceId),
+            'ai_states'     => $aiStates,
+            // Legacy field kept for backwards compatibility with existing client
             'monsters' => array_map(static fn($s) => [
-                'spawn_id' => (int)$s['id'],
+                'spawn_id'    => (int)$s['id'],
                 'monster_key' => $s['monster_key'],
-                'name' => $s['name'],
-                'level' => (int)$s['level'],
-                'hp' => (int)$s['current_hp'],
-                'max_hp' => (int)$s['max_hp'],
-                'pos' => ['x' => (int)$s['pos_x'], 'y' => (int)$s['pos_y']],
+                'name'        => $s['name'],
+                'level'       => (int)$s['level'],
+                'hp'          => (int)$s['current_hp'],
+                'max_hp'      => (int)$s['max_hp'],
+                'pos'         => ['x' => (int)$s['pos_x'], 'y' => (int)$s['pos_y']],
             ], $spawns),
         ]);
     }

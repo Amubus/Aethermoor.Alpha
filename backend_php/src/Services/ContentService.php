@@ -57,6 +57,41 @@ final class ContentService
         return self::classes()[$key] ?? null;
     }
 
+    /** Look up a monster template from world_data JSON (does not hit the DB). */
+    public static function monsterTemplate(string $key): ?array
+    {
+        if (!$key) {
+            return null;
+        }
+        $data = self::load('templates/monsters.json');
+        // Flatten nested theme→list or direct list
+        $monsters = $data['monsters'] ?? $data;
+        $flat = self::flattenMonsters($monsters);
+        foreach ($flat as $m) {
+            if (($m['id'] ?? null) === $key) {
+                return $m;
+            }
+        }
+        return null;
+    }
+
+    private static function flattenMonsters($node): array
+    {
+        if (!is_array($node)) {
+            return [];
+        }
+        if (isset($node['id'])) {
+            return [$node];
+        }
+        $out = [];
+        foreach ($node as $value) {
+            if (is_array($value)) {
+                $out = array_merge($out, self::flattenMonsters($value));
+            }
+        }
+        return $out;
+    }
+
     public static function slug(string $s): string
     {
         return preg_replace('/[^a-z0-9_]+/', '_', strtolower(trim($s)));
