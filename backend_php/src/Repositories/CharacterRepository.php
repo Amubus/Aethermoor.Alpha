@@ -24,6 +24,12 @@ final class CharacterRepository
         return Database::fetch('SELECT * FROM characters WHERE id = ? LIMIT 1', [$id]);
     }
 
+    /** Alias for findOwned — used by GameController and poll endpoints. */
+    public static function find(int $id, int $accountId): ?array
+    {
+        return self::findOwned($id, $accountId);
+    }
+
     /** Find by id AND owner — the authorization check for all character actions. */
     public static function findOwned(int $id, int $accountId): ?array
     {

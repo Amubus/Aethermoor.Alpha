@@ -30,6 +30,7 @@ use Aethermoor\Controllers\SkillBuilderController;
 use Aethermoor\Controllers\ContentVersionController;
 use Aethermoor\Controllers\ClientPublishingController;
 use Aethermoor\Controllers\ContentApiController;
+use Aethermoor\Controllers\QuestController;
 
 $r = new Router();
 
@@ -93,6 +94,12 @@ $r->post('/api/instance/enter',        [InstanceController::class, 'enter'],    
 $r->get('/api/instance/{id}',          [InstanceController::class, 'show'],        ['auth' => true]);
 $r->post('/api/instance/{id}/attack',  [InstanceController::class, 'attack'],      ['auth' => true]);
 $r->post('/api/instance/{id}/exit',    [InstanceController::class, 'exitInstance'],['auth' => true]);
+
+// --- Quests (player-facing) ---
+$r->get('/api/quests',             [QuestController::class, 'index'],    ['auth' => true]);
+$r->post('/api/quests/start',      [QuestController::class, 'start'],    ['auth' => true]);
+$r->post('/api/quests/progress',   [QuestController::class, 'progress'], ['auth' => true]);
+$r->post('/api/quests/complete',   [QuestController::class, 'complete'], ['auth' => true]);
 
 // --- Bug tracking (players submit; admins manage) ---
 $r->post('/api/bugs',      [BugController::class, 'submit'], ['auth' => true]);

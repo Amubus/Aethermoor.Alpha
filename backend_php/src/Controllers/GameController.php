@@ -8,6 +8,7 @@ use Aethermoor\Repositories\ItemRepository;
 use Aethermoor\Repositories\SkillRepository;
 use Aethermoor\Repositories\QuestRepository;
 use Aethermoor\Repositories\WorldRepository;
+use Aethermoor\Services\CharacterService;
 use Aethermoor\Services\WorldDataService;
 use Aethermoor\Services\ZoneRuntimeGenerator;
 
@@ -82,11 +83,20 @@ final class GameController
         $entities = WorldRepository::aliveSpawns($zoneKey);
         $npcs     = WorldRepository::zoneNpcs($zoneKey);
 
+        // Passive mana regeneration: +2/tick when below max
+        $mana    = (int)$char['mana'];
+        $maxMana = (int)$char['max_mana'];
+        if ($mana < $maxMana) {
+            $mana = min($maxMana, $mana + 2);
+            CharacterRepository::save($charId, ['mana' => $mana]);
+        }
+
         $res->json([
             'ok'       => true,
             'tick'     => time(),
             'zone'     => $zoneKey,
             'pos'      => ['x' => (int)$char['pos_x'], 'y' => (int)$char['pos_y']],
+            'mana'     => $mana,
             'entities' => self::entitySnapshot($entities),
             'npcs'     => $npcs,
         ]);
@@ -105,7 +115,7 @@ final class GameController
     private static function buildPlayerData(array $char, array $equipment): array
     {
         $level  = (int)($char['level'] ?? 1);
-        $xpNext = (int)round(100 * ($level ** 2.1));
+        $xpNext = \Aethermoor\Services\CharacterService::xpForNextLevel($level);
 
         // Build equipment color map for the sprite generator
         $colors = [];
@@ -121,9 +131,9 @@ final class GameController
             'level'       => $level,
             'xp'          => (int)($char['experience'] ?? 0),
             'xpNext'      => $xpNext,
-            'hp'          => (int)($char['current_hp'] ?? $char['max_hp'] ?? 100),
+            'hp'          => (int)($char['hp'] ?? $char['max_hp'] ?? 100),
             'maxHp'       => (int)($char['max_hp'] ?? 100),
-            'mana'        => (int)($char['current_mana'] ?? $char['max_mana'] ?? 50),
+            'mana'        => (int)($char['mana'] ?? $char['max_mana'] ?? 50),
             'maxMana'     => (int)($char['max_mana'] ?? 50),
             'strength'    => (int)($char['strength'] ?? 10),
             'dexterity'   => (int)($char['dexterity'] ?? 10),

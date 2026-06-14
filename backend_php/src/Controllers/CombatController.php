@@ -102,8 +102,8 @@ final class CombatController
             'is_dead' => 0,
             'hp' => (int)$char['max_hp'],
             'mana' => (int)$char['max_mana'],
-            'zone_key' => 'whispering_woods',
-            'pos_x' => 50, 'pos_y' => 50,
+            'zone_key' => 'ashfall_crossing',
+            'pos_x' => 1024, 'pos_y' => 1024,
         ]);
         Response::ok(['respawned' => true, 'hp' => (int)$char['max_hp']]);
     }

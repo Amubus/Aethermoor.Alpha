@@ -63,7 +63,7 @@ final class ContentService
         if (!$key) {
             return null;
         }
-        $data = self::load('templates/monsters.json');
+        $data = self::load('monsters/act1_monsters.json');
         // Flatten nested theme→list or direct list
         $monsters = $data['monsters'] ?? $data;
         $flat = self::flattenMonsters($monsters);

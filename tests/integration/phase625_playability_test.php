@@ -27,7 +27,7 @@ use Aethermoor\Repositories\QuestRepository;
 use Aethermoor\Repositories\WorldRepository;
 use Aethermoor\Repositories\AccountRepository;
 use Aethermoor\Services\CombatService;
-use Aethermoor\Services\LootService;
+use Aethermoor\Services\LootEngine;
 
 // ─── Test harness ─────────────────────────────────────────────────────────────
 
@@ -301,10 +301,9 @@ if ($spawn) {
     assert_that('Killed monster is no longer alive', (int)($dead['is_alive'] ?? 1) === 0);
 
     // Loot generation
-    use Aethermoor\Services\LootService;
-    $loot = LootService::rollLoot($spawn);
-    assert_that('LootService::rollLoot returns array', is_array($loot));
-    assert_that('Loot has gold field', array_key_exists('gold', $loot));
+    $lootTable = is_string($spawn['loot_table'] ?? null) ? json_decode($spawn['loot_table'], true) : ($spawn['loot_table'] ?? []);
+    $loot = LootEngine::rollDrops($lootTable ?? [], (int)($testChar['level'] ?? 1));
+    assert_that('LootEngine::rollDrops returns array', is_array($loot));
 } else {
     assert_that('At least one monster spawn exists for combat test', false, 'No spawns in DB — seeder may have failed');
 }

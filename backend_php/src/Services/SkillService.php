@@ -5,6 +5,7 @@ use Aethermoor\Core\Database;
 use Aethermoor\Repositories\CharacterRepository;
 use Aethermoor\Repositories\ItemRepository;
 use Aethermoor\Repositories\SkillRepository;
+use Aethermoor\Repositories\WorldRepository;
 
 /**
  * Data-driven skill execution engine. All skill behaviour is derived from the
@@ -103,8 +104,13 @@ final class SkillService
                          'resistances' => self::decode($target['resistances'] ?? null)],
                         ['element' => $element, 'skill_coeff' => $effectiveness, 'seed' => $seed]
                     );
+                    if ($hit['killed']) {
+                        WorldRepository::killSpawn((int)$target['id'], 60);
+                    } else {
+                        WorldRepository::damageSpawn((int)$target['id'], $hit['defender_hp']);
+                    }
                     $result['effects'][] = [
-                        'target_spawn_id' => $target['id'],
+                        'target_spawn_id' => (int)$target['id'],
                         'damage'          => $hit['damage'],
                         'crit'            => $hit['crit'],
                         'monster_hp'      => $hit['defender_hp'],
@@ -122,8 +128,13 @@ final class SkillService
                          'resistances' => self::decode($t['resistances'] ?? null)],
                         ['element' => $element, 'skill_coeff' => $effectiveness * 0.7, 'seed' => $seed]
                     );
+                    if ($hit['killed']) {
+                        WorldRepository::killSpawn((int)$t['id'], 60);
+                    } else {
+                        WorldRepository::damageSpawn((int)$t['id'], $hit['defender_hp']);
+                    }
                     $result['effects'][] = [
-                        'target_spawn_id' => $t['id'],
+                        'target_spawn_id' => (int)$t['id'],
                         'damage'          => $hit['damage'],
                         'crit'            => $hit['crit'],
                         'monster_hp'      => $hit['defender_hp'],
@@ -134,7 +145,7 @@ final class SkillService
                 break;
 
             case 'heal':
-                $healAmount = (int)round($attacker['max_hp'] * 0.20 * $effectiveness);
+                $healAmount = (int)round((int)$char['max_hp'] * 0.20 * $effectiveness);
                 $newHp = min((int)$char['max_hp'], (int)$char['hp'] + $healAmount);
                 CharacterRepository::save($characterId, ['hp' => $newHp]);
                 $result['effects'][] = ['healed' => $healAmount, 'hp' => $newHp];
@@ -163,7 +174,7 @@ final class SkillService
                 break;
 
             case 'summon':
-                // Phase 2 summon placeholder: deal a pulse of arcane damage to one target.
+                // Summon placeholder: deal a pulse of arcane damage (minion strike proxy).
                 if ($target) {
                     $hit = CombatService::resolveAttack(
                         array_merge($attacker, ['damage' => (int)($attacker['damage'] * 0.5)]),
@@ -172,9 +183,14 @@ final class SkillService
                          'resistances' => self::decode($target['resistances'] ?? null)],
                         ['element' => 'arcane', 'skill_coeff' => $effectiveness, 'seed' => $seed]
                     );
+                    if ($hit['killed']) {
+                        WorldRepository::killSpawn((int)$target['id'], 60);
+                    } else {
+                        WorldRepository::damageSpawn((int)$target['id'], $hit['defender_hp']);
+                    }
                     $result['effects'][] = [
                         'summon_pulse'    => true,
-                        'target_spawn_id' => $target['id'],
+                        'target_spawn_id' => (int)$target['id'],
                         'damage'          => $hit['damage'],
                         'monster_hp'      => $hit['defender_hp'],
                         'killed'          => $hit['killed'],

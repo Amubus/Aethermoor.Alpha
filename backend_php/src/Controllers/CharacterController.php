@@ -6,6 +6,7 @@ use Aethermoor\Core\Response;
 use Aethermoor\Core\Validator;
 use Aethermoor\Repositories\AuditRepository;
 use Aethermoor\Repositories\CharacterRepository;
+use Aethermoor\Repositories\SkillRepository;
 use Aethermoor\Services\CharacterService;
 use Aethermoor\Services\ContentService;
 
@@ -47,6 +48,14 @@ final class CharacterController
             'pos_x' => 1024, 'pos_y' => 1024,
         ]);
         $id = CharacterRepository::create($payload);
+
+        // Grant first 3 class skills and place them on the hotbar.
+        $classSkills = $classes[$classKey]['class_skills'] ?? [];
+        foreach (array_slice($classSkills, 0, 3) as $slot => $skillKey) {
+            SkillRepository::learnSkill($id, $skillKey);
+            SkillRepository::setHotbarSlot($id, $slot, $skillKey);
+        }
+
         AuditRepository::log((int)$auth['account_id'], 'character.create', "character:$id",
             ['name' => $name, 'class' => $classKey], $req->ip());
 

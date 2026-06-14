@@ -13,8 +13,7 @@ final class CharacterService
     /** XP required to advance FROM the given level to the next. */
     public static function xpForNextLevel(int $level): int
     {
-        // Smooth super-linear curve: 100 * level^1.5 (rounded).
-        return (int)round(100 * pow($level, 1.5));
+        return (int)round(100 * pow($level, 2.1));
     }
 
     public static function maxHp(int $vitality, int $level): int
@@ -27,28 +26,43 @@ final class CharacterService
         return 10 + ($intelligence * 4) + ($level * 2);
     }
 
+    // Maps JSON attribute names that don't exist in the DB to their closest equivalent.
+    private const ATTR_ALIAS = ['wisdom' => 'intelligence', 'charisma' => 'dexterity'];
+
     /** Derive a fresh level-1 character payload for a class. */
     public static function newCharacterStats(string $classKey): array
     {
         $class = ContentService::class($classKey);
         $attrs = self::DEFAULT_ATTRS;
-        if ($class && isset($class['base_stats']) && is_array($class['base_stats'])) {
-            foreach (['strength', 'dexterity', 'intelligence', 'vitality'] as $a) {
-                if (isset($class['base_stats'][$a])) {
-                    $attrs[$a] = (int)$class['base_stats'][$a];
+
+        if ($class) {
+            // Map primary/secondary attribute names to our 4 DB columns.
+            $primary   = self::ATTR_ALIAS[$class['primary_attribute']   ?? ''] ?? ($class['primary_attribute']   ?? null);
+            $secondary = self::ATTR_ALIAS[$class['secondary_attribute'] ?? ''] ?? ($class['secondary_attribute'] ?? null);
+
+            // Boost the class's key stats above the default 10 baseline.
+            if ($primary && array_key_exists($primary, $attrs))   { $attrs[$primary]   = 14; }
+            if ($secondary && array_key_exists($secondary, $attrs)) { $attrs[$secondary] = 12; }
+            // Non-primary/secondary attrs drop slightly to 8 for differentiation.
+            foreach ($attrs as $a => $v) {
+                if ($a !== $primary && $a !== $secondary) {
+                    $attrs[$a] = 8;
                 }
             }
         }
-        $maxHp = self::maxHp($attrs['vitality'], 1);
-        $maxMana = self::maxMana($attrs['intelligence'], 1);
+
+        // Use class base_hp/base_mp from JSON when available; fall back to formula.
+        $maxHp   = isset($class['base_hp'])  ? (int)$class['base_hp']  : self::maxHp($attrs['vitality'], 1);
+        $maxMana = isset($class['base_mp'])  ? (int)$class['base_mp']  : self::maxMana($attrs['intelligence'], 1);
+
         return [
-            'class_key' => $classKey,
-            'strength' => $attrs['strength'],
-            'dexterity' => $attrs['dexterity'],
-            'intelligence' => $attrs['intelligence'],
-            'vitality' => $attrs['vitality'],
-            'hp' => $maxHp, 'max_hp' => $maxHp,
-            'mana' => $maxMana, 'max_mana' => $maxMana,
+            'class_key'     => $classKey,
+            'strength'      => $attrs['strength'],
+            'dexterity'     => $attrs['dexterity'],
+            'intelligence'  => $attrs['intelligence'],
+            'vitality'      => $attrs['vitality'],
+            'hp'      => $maxHp,  'max_hp'   => $maxHp,
+            'mana'    => $maxMana, 'max_mana' => $maxMana,
         ];
     }
 
@@ -109,12 +123,21 @@ final class CharacterService
         $vit = (int)$char['vitality'];
         $gained = 0;
 
+        // Determine which two attributes grow per level based on class primary/secondary.
+        $class         = ContentService::class($char['class_key'] ?? '');
+        $primary       = self::ATTR_ALIAS[$class['primary_attribute']   ?? ''] ?? ($class['primary_attribute']   ?? 'strength');
+        $secondary     = self::ATTR_ALIAS[$class['secondary_attribute'] ?? ''] ?? ($class['secondary_attribute'] ?? 'vitality');
+        // Fallback: primary must be one of our 4 DB attrs.
+        if (!array_key_exists($primary, self::DEFAULT_ATTRS))   { $primary   = 'strength'; }
+        if (!array_key_exists($secondary, self::DEFAULT_ATTRS)) { $secondary = 'vitality'; }
+
         while ($level < 100 && $exp >= self::xpForNextLevel($level)) {
             $exp -= self::xpForNextLevel($level);
             $level++;
             $gained++;
-            // +3 attribute points per level, archetype-weighted toward primary stats.
-            $str += 1; $dex += 1; $int += 1; $vit += 1; // baseline +1 each (4 pts) keeps growth steady
+            // Class-weighted growth: +1 to primary and +1 to secondary per level.
+            switch ($primary)   { case 'strength': $str += 1; break; case 'dexterity': $dex += 1; break; case 'intelligence': $int += 1; break; case 'vitality': $vit += 1; break; }
+            switch ($secondary) { case 'strength': $str += 1; break; case 'dexterity': $dex += 1; break; case 'intelligence': $int += 1; break; case 'vitality': $vit += 1; break; }
         }
 
         $maxHp = self::maxHp($vit, $level);

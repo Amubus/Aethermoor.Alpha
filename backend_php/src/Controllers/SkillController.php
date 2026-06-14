@@ -11,6 +11,9 @@ use Aethermoor\Repositories\WorldRepository;
 use Aethermoor\Repositories\InstanceRepository;
 use Aethermoor\Services\SkillService;
 use Aethermoor\Services\MonsterAIService;
+use Aethermoor\Services\CharacterService;
+use Aethermoor\Services\CombatService;
+use Aethermoor\Services\LootEngine;
 
 /**
  * Skill Execution API. All endpoints require auth.
@@ -89,7 +92,8 @@ final class SkillController
                 array_diff_key($result, ['ok' => 1, 'error' => 1, 'message' => 1]));
         }
 
-        // Record threat for each hit target
+        // Record threat and process kill rewards for each hit target
+        $killRewards = [];
         foreach ($result['result']['effects'] as $eff) {
             if (!empty($eff['target_spawn_id']) && !empty($eff['damage'])) {
                 MonsterAIService::addThreat(
@@ -99,9 +103,31 @@ final class SkillController
                     $instanceId > 0
                 );
             }
+            // Grant XP/loot for single-target skill kills (target has full spawn template data).
+            if (!empty($eff['killed']) && $instanceId === 0 && $target && (int)$eff['target_spawn_id'] === (int)$target['id']) {
+                $reward   = CombatService::killReward($target);
+                $progress = CharacterService::grantExperience($char, $reward['xp']);
+                $fields   = $progress['fields'];
+                $fields['gold'] = (int)$char['gold'] + $reward['gold'];
+                CharacterRepository::save((int)$char['id'], $fields);
+                $lootTable = is_string($target['loot_table'] ?? null) ? json_decode($target['loot_table'], true) : ($target['loot_table'] ?? []);
+                $specs  = LootEngine::rollDrops($lootTable ?? [], (int)$char['level']);
+                $looted = LootEngine::createAndGrant($specs, (int)$char['id']);
+                $char   = CharacterRepository::findOwned((int)$char['id'], (int)$auth['account_id']); // refresh
+                $killRewards[] = [
+                    'xp_gained'     => $reward['xp'],
+                    'gold_gained'   => $reward['gold'],
+                    'levels_gained' => $progress['levels_gained'],
+                    'loot'          => $looted,
+                ];
+            }
         }
 
-        Response::ok($result['result']);
+        $output = $result['result'];
+        if ($killRewards) {
+            $output['kill_rewards'] = $killRewards;
+        }
+        Response::ok($output);
     }
 
     /** GET /api/characters/{id}/skills — list known skills with cooldown status. */
