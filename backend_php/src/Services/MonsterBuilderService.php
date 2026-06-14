@@ -21,16 +21,18 @@ final class MonsterBuilderService
         if (Database::fetch('SELECT 1 FROM monster_templates WHERE monster_key = ? LIMIT 1', [$data['monster_key']])) {
             return self::err('duplicate_key', "Monster '{$data['monster_key']}' already exists");
         }
+        $goldMin = (int)($data['gold_reward_min'] ?? $data['gold_reward'] ?? $data['gold_min'] ?? 1);
+        $goldMax = (int)($data['gold_reward_max'] ?? $data['gold_reward'] ?? $data['gold_max'] ?? $goldMin);
         Database::run(
             'INSERT INTO monster_templates
-             (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_reward,
+             (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_min, gold_max,
               loot_table, resistances, status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [
                 $data['monster_key'], $data['name'], (int)$data['level'],
                 (int)$data['max_hp'], (int)$data['damage'],
                 (int)($data['armor'] ?? 0), (int)($data['xp_reward'] ?? 10),
-                (int)($data['gold_reward'] ?? 1),
+                $goldMin, $goldMax,
                 isset($data['loot_table']) ? json_encode($data['loot_table']) : null,
                 isset($data['resistances']) ? json_encode($data['resistances']) : null,
                 $data['status'] ?? 'draft',
@@ -48,7 +50,7 @@ final class MonsterBuilderService
         }
         $sets   = [];
         $params = [];
-        foreach (['name', 'level', 'max_hp', 'damage', 'armor', 'xp_reward', 'gold_reward', 'status'] as $f) {
+        foreach (['name', 'level', 'max_hp', 'damage', 'armor', 'xp_reward', 'gold_min', 'gold_max', 'status'] as $f) {
             if (array_key_exists($f, $data)) {
                 $sets[]   = "$f = ?";
                 $params[] = $data[$f];
@@ -90,11 +92,11 @@ final class MonsterBuilderService
         }
         Database::run(
             'INSERT INTO monster_templates
-             (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_reward,
+             (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_min, gold_max,
               loot_table, resistances, status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [$newKey, $newName, $src['level'], $src['max_hp'], $src['damage'],
-             $src['armor'], $src['xp_reward'], $src['gold_reward'],
+             $src['armor'], $src['xp_reward'], $src['gold_min'], $src['gold_max'],
              $src['loot_table'], $src['resistances'], 'draft']
         );
         $srcSkills = Database::fetchAll('SELECT skill_key, use_chance FROM monster_skills WHERE monster_key = ?', [$sourceKey]);

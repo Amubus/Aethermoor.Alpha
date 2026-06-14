@@ -28,6 +28,12 @@ final class Request
         return $this->body[$key] ?? $this->query[$key] ?? $default;
     }
 
+    /** Return the full merged body + query array (body takes precedence). */
+    public function all(): array
+    {
+        return array_merge($this->query, $this->body);
+    }
+
     public function bearerToken(): ?string
     {
         $headers = function_exists('getallheaders') ? getallheaders() : [];

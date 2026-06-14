@@ -67,13 +67,15 @@ final class WorldBuilderService
         if (Database::fetch('SELECT 1 FROM zones WHERE zone_key = ? LIMIT 1', [$data['zone_key']])) {
             return self::err('duplicate_key', "Zone '{$data['zone_key']}' already exists");
         }
+        $extraData = array_diff_key($data, array_flip(['zone_key','name','level_min','level_max','region_key','status','weather_enabled']));
         Database::run(
-            'INSERT INTO zones (zone_key, name, description, level_min, level_max, region_key, status)
+            'INSERT INTO zones (zone_key, name, level_min, level_max, region_key, status, data)
              VALUES (?, ?, ?, ?, ?, ?, ?)',
             [
-                $data['zone_key'], $data['name'], $data['description'] ?? null,
+                $data['zone_key'], $data['name'],
                 (int)($data['level_min'] ?? 1), (int)($data['level_max'] ?? 5),
                 $data['region_key'] ?? null, $data['status'] ?? 'draft',
+                $extraData ? json_encode($extraData) : null,
             ]
         );
         ContentVersioningService::draft('zone', $data['zone_key'], $data, $actorId, 'Initial creation');
@@ -89,7 +91,7 @@ final class WorldBuilderService
         }
         $sets   = [];
         $params = [];
-        foreach (['name', 'description', 'level_min', 'level_max', 'region_key', 'status', 'weather_enabled'] as $f) {
+        foreach (['name', 'level_min', 'level_max', 'region_key', 'status', 'weather_enabled'] as $f) {
             if (array_key_exists($f, $data)) {
                 $sets[]   = "$f = ?";
                 $params[] = $data[$f];
@@ -113,10 +115,10 @@ final class WorldBuilderService
             return self::err('duplicate_key', "Zone '$newKey' already exists");
         }
         Database::run(
-            'INSERT INTO zones (zone_key, name, description, level_min, level_max, region_key, status)
+            'INSERT INTO zones (zone_key, name, level_min, level_max, region_key, status, data)
              VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [$newKey, $newName, $src['description'], $src['level_min'], $src['level_max'],
-             $src['region_key'], 'draft']
+            [$newKey, $newName, $src['level_min'], $src['level_max'],
+             $src['region_key'], 'draft', $src['data']]
         );
         AuditRepository::log($actorId, 'world.zone.clone', $newKey, ['source' => $sourceKey], '');
         return ['ok' => true, 'zone' => Database::fetch('SELECT * FROM zones WHERE zone_key = ? LIMIT 1', [$newKey])];

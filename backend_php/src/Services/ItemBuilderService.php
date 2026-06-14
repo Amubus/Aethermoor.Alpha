@@ -34,13 +34,13 @@ final class ItemBuilderService
         }
         Database::run(
             'INSERT INTO item_templates
-             (template_key, name, item_type, equip_slot, base_stats, level_req, value, status)
+             (template_key, name, item_type, equip_slot, base_stats, level_req, vendor_value, status)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
             [
                 $data['template_key'], $data['name'],
                 $data['item_type'] ?? 'misc', $data['equip_slot'] ?? null,
                 isset($data['base_stats']) ? json_encode($data['base_stats']) : null,
-                (int)($data['level_req'] ?? 1), (int)($data['value'] ?? 0),
+                (int)($data['level_req'] ?? 1), (int)($data['vendor_value'] ?? $data['value'] ?? 0),
                 $data['status'] ?? 'draft',
             ]
         );
@@ -56,7 +56,7 @@ final class ItemBuilderService
         }
         $sets   = [];
         $params = [];
-        foreach (['name', 'item_type', 'equip_slot', 'level_req', 'value', 'status'] as $f) {
+        foreach (['name', 'item_type', 'equip_slot', 'level_req', 'vendor_value', 'status'] as $f) {
             if (array_key_exists($f, $data)) {
                 $sets[]   = "$f = ?";
                 $params[] = $data[$f];
@@ -95,10 +95,10 @@ final class ItemBuilderService
         }
         Database::run(
             'INSERT INTO item_templates
-             (template_key, name, item_type, equip_slot, base_stats, level_req, value, status)
+             (template_key, name, item_type, equip_slot, base_stats, level_req, vendor_value, status)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
             [$newKey, $newName, $src['item_type'], $src['equip_slot'],
-             $src['base_stats'], $src['level_req'], $src['value'], 'draft']
+             $src['base_stats'], $src['level_req'], $src['vendor_value'] ?? 0, 'draft']
         );
         AuditRepository::log($actorId, 'item.clone', $newKey, ['source' => $sourceKey], '');
         return ['ok' => true, 'item' => self::findFull($newKey)];

@@ -38,6 +38,11 @@ final class Response
         self::json(['ok' => true, 'data' => $data], $status);
     }
 
+    public static function created($data = null): void
+    {
+        self::ok($data, 201);
+    }
+
     public static function error(string $code, string $message, int $status = 400, array $extra = []): void
     {
         self::json(['ok' => false, 'error' => array_merge(

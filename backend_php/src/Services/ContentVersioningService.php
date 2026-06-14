@@ -127,19 +127,24 @@ final class ContentVersioningService
         if ($exists) {
             $sets = [];
             $params = [];
-            foreach (['name','level','max_hp','damage','armor','xp_reward','gold_reward'] as $f) {
+            foreach (['name','level','max_hp','damage','armor','xp_reward','gold_min','gold_max'] as $f) {
                 if (array_key_exists($f, $d)) {
                     $sets[] = "$f = ?";
                     $params[] = $d[$f];
                 }
             }
+            // Accept gold_reward as alias for gold_min
+            if (!array_key_exists('gold_min', $d) && array_key_exists('gold_reward', $d)) {
+                $sets[]   = 'gold_min = ?';
+                $params[] = $d['gold_reward'];
+            }
             if (array_key_exists('loot_table', $d)) {
                 $sets[]   = 'loot_table = ?';
-                $params[] = json_encode($d['loot_table']);
+                $params[] = is_array($d['loot_table']) ? json_encode($d['loot_table']) : $d['loot_table'];
             }
             if (array_key_exists('resistances', $d)) {
                 $sets[]   = 'resistances = ?';
-                $params[] = json_encode($d['resistances']);
+                $params[] = is_array($d['resistances']) ? json_encode($d['resistances']) : $d['resistances'];
             }
             if ($sets) {
                 $sets[]   = "status = 'published'";
@@ -147,16 +152,18 @@ final class ContentVersioningService
                 Database::run('UPDATE monster_templates SET ' . implode(', ', $sets) . ' WHERE monster_key = ?', $params);
             }
         } else {
+            $goldMin = (int)($d['gold_min'] ?? $d['gold_reward'] ?? 1);
+            $goldMax = (int)($d['gold_max'] ?? $d['gold_reward'] ?? $goldMin);
             Database::run(
                 'INSERT INTO monster_templates
-                 (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_reward,
+                 (monster_key, name, level, max_hp, damage, armor, xp_reward, gold_min, gold_max,
                   loot_table, resistances, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     $key, $d['name'] ?? $key, (int)($d['level'] ?? 1),
                     (int)($d['max_hp'] ?? 30), (int)($d['damage'] ?? 5),
                     (int)($d['armor'] ?? 0), (int)($d['xp_reward'] ?? 10),
-                    (int)($d['gold_reward'] ?? 1),
+                    $goldMin, $goldMax,
                     isset($d['loot_table']) ? json_encode($d['loot_table']) : null,
                     isset($d['resistances']) ? json_encode($d['resistances']) : null,
                     'published',
@@ -171,15 +178,20 @@ final class ContentVersioningService
         if ($exists) {
             $sets = [];
             $params = [];
-            foreach (['name', 'item_type', 'equip_slot', 'level_req', 'value'] as $f) {
+            foreach (['name', 'item_type', 'equip_slot', 'level_req', 'vendor_value'] as $f) {
                 if (array_key_exists($f, $d)) {
                     $sets[]   = "$f = ?";
                     $params[] = $d[$f];
                 }
             }
+            // Accept 'value' as alias for vendor_value
+            if (!array_key_exists('vendor_value', $d) && array_key_exists('value', $d)) {
+                $sets[]   = 'vendor_value = ?';
+                $params[] = $d['value'];
+            }
             if (array_key_exists('base_stats', $d)) {
                 $sets[]   = 'base_stats = ?';
-                $params[] = json_encode($d['base_stats']);
+                $params[] = is_array($d['base_stats']) ? json_encode($d['base_stats']) : $d['base_stats'];
             }
             if ($sets) {
                 $sets[]   = "status = 'published'";
@@ -189,13 +201,14 @@ final class ContentVersioningService
         } else {
             Database::run(
                 'INSERT INTO item_templates
-                 (template_key, name, item_type, equip_slot, base_stats, level_req, value, status)
+                 (template_key, name, item_type, equip_slot, base_stats, level_req, vendor_value, status)
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     $key, $d['name'] ?? $key, $d['item_type'] ?? 'misc',
                     $d['equip_slot'] ?? null,
                     isset($d['base_stats']) ? json_encode($d['base_stats']) : null,
-                    (int)($d['level_req'] ?? 1), (int)($d['value'] ?? 0),
+                    (int)($d['level_req'] ?? 1),
+                    (int)($d['vendor_value'] ?? $d['value'] ?? 0),
                     'published',
                 ]
             );
@@ -204,39 +217,41 @@ final class ContentVersioningService
 
     private static function syncSkill(string $key, array $d): void
     {
+        // skill_templates table: skill_key, name, skill_type, class_key, data (JSON), status
+        // Extra fields (tags, mana_cost, etc.) live in the data JSON column.
         $exists = Database::fetch('SELECT skill_key FROM skill_templates WHERE skill_key = ? LIMIT 1', [$key]);
-        $tags   = isset($d['tags']) ? (is_array($d['tags']) ? implode(',', $d['tags']) : $d['tags']) : null;
+        if (isset($d['tags']) && is_array($d['tags'])) {
+            $d['tags'] = implode(',', array_filter($d['tags']));
+        }
+        $extraData = array_diff_key($d, array_flip(['skill_key', 'name', 'skill_type', 'class_key', 'status']));
+
         if ($exists) {
             $sets = [];
             $params = [];
-            foreach (['name', 'description', 'mana_cost', 'cooldown_seconds', 'damage_effectiveness',
-                      'element', 'max_level', 'required_level'] as $f) {
+            foreach (['name', 'skill_type', 'class_key'] as $f) {
                 if (array_key_exists($f, $d)) {
                     $sets[]   = "$f = ?";
                     $params[] = $d[$f];
                 }
             }
-            if ($tags !== null) {
-                $sets[]   = 'tags = ?';
-                $params[] = $tags;
-            }
-            if ($sets) {
-                $sets[]   = "status = 'published'";
-                $params[] = $key;
-                Database::run('UPDATE skill_templates SET ' . implode(', ', $sets) . ' WHERE skill_key = ?', $params);
-            }
+            // Merge extra fields into data JSON
+            $current = Database::fetch('SELECT data FROM skill_templates WHERE skill_key = ? LIMIT 1', [$key]);
+            $currentData = $current ? (json_decode($current['data'] ?? '{}', true) ?? []) : [];
+            $merged = array_merge($currentData, $extraData);
+            $sets[]   = 'data = ?';
+            $params[] = json_encode($merged);
+            $sets[]   = "status = 'published'";
+            $params[] = $key;
+            Database::run('UPDATE skill_templates SET ' . implode(', ', $sets) . ' WHERE skill_key = ?', $params);
         } else {
             Database::run(
-                'INSERT INTO skill_templates
-                 (skill_key, name, description, tags, mana_cost, cooldown_seconds,
-                  damage_effectiveness, element, max_level, required_level, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                'INSERT INTO skill_templates (skill_key, name, skill_type, class_key, data, status)
+                 VALUES (?, ?, ?, ?, ?, ?)',
                 [
-                    $key, $d['name'] ?? $key, $d['description'] ?? null, $tags,
-                    (int)($d['mana_cost'] ?? 0), (int)($d['cooldown_seconds'] ?? 0),
-                    (float)($d['damage_effectiveness'] ?? 100),
-                    $d['element'] ?? null,
-                    (int)($d['max_level'] ?? 5), (int)($d['required_level'] ?? 1),
+                    $key, $d['name'] ?? $key,
+                    $d['skill_type'] ?? 'active',
+                    $d['class_key']  ?? null,
+                    $extraData ? json_encode($extraData) : null,
                     'published',
                 ]
             );
@@ -249,7 +264,7 @@ final class ContentVersioningService
         if ($exists) {
             $sets = [];
             $params = [];
-            foreach (['name', 'description', 'level_min', 'level_max', 'region_key'] as $f) {
+            foreach (['name', 'level_min', 'level_max', 'region_key'] as $f) {
                 if (array_key_exists($f, $d)) {
                     $sets[]   = "$f = ?";
                     $params[] = $d[$f];
@@ -262,10 +277,10 @@ final class ContentVersioningService
             }
         } else {
             Database::run(
-                'INSERT INTO zones (zone_key, name, description, level_min, level_max, region_key, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)',
+                'INSERT INTO zones (zone_key, name, level_min, level_max, region_key, status)
+                 VALUES (?, ?, ?, ?, ?, ?)',
                 [
-                    $key, $d['name'] ?? $key, $d['description'] ?? null,
+                    $key, $d['name'] ?? $key,
                     (int)($d['level_min'] ?? 1), (int)($d['level_max'] ?? 5),
                     $d['region_key'] ?? null, 'published',
                 ]

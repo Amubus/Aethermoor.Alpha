@@ -136,7 +136,7 @@ final class ContentApiService
     public static function skills(): array
     {
         $rows = Database::fetchAll(
-            "SELECT * FROM skill_templates WHERE status = 'published' ORDER BY required_level, name"
+            "SELECT * FROM skill_templates WHERE status = 'published' ORDER BY name"
         );
         return array_map([self::class, 'decodeSkill'], $rows);
     }

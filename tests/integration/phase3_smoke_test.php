@@ -84,7 +84,7 @@ $reg   = apiPost('/api/auth/register', [
 check('register player', $reg['ok'] === true);
 $PLAYER_TOKEN = $reg['data']['token'] ?? null;
 
-$adminLogin = apiPost('/api/auth/login', ['username' => 'admin', 'password' => 'admin_password_set_by_installer']);
+$adminLogin = apiPost('/api/auth/login', ['username' => 'admin', 'password' => 'Admin@Test123!']);
 if (!$adminLogin['ok']) {
     echo "  INFO Admin login failed — admin system tests will be skipped\n";
     $ADMIN_TOKEN = null;
