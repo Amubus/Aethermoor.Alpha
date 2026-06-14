@@ -1,0 +1,704 @@
+{
+  "_comment": "Aethermoor - Act 1 NPC Definitions (Phase 6, L1-20 playable experience)",
+  "_act": "act_1",
+  "npcs": [
+
+    {
+      "id": "halveth_aldric", "name": "Halveth Aldric", "zone": "ashfall_crossing",
+      "role": "quest_giver_main", "faction": "ashforged", "level": 45,
+      "archetype": "veteran_leader",
+      "description": "Grizzled commander of Ashfall Crossing's militia. Missing two fingers on his left hand from the Sundering-era wars. One of the few people who still remembers what the land looked like before the ash.",
+      "services": ["quest_hub", "faction_ashforged_reputation"],
+      "quests_given": ["first_contact", "bales_bounty", "western_patrols", "the_ash_remembers"],
+      "dialogue": {
+        "greeting": "You're either lost or desperate. Either way, you're in the right place.",
+        "after_bale": "One less problem on the road. Don't celebrate yet — the Tide doesn't run out of bodies.",
+        "late_game": "You've done things I stopped believing were possible. Maybe this coast has a future after all."
+      },
+      "lore": "Halveth was a Silver Warden before the Wardens collapsed. He built Ashfall Crossing with his own hands and a handful of survivors."
+    },
+
+    {
+      "id": "mira_halveth", "name": "Mira Halveth", "zone": "ashfall_crossing",
+      "role": "merchant_healer", "faction": "ashforged", "level": 30,
+      "archetype": "pragmatic_healer",
+      "description": "Halveth's daughter. Runs the settlement's infirmary out of a repurposed grain store. Learned medicine from necessity, not training. Has very little patience for theatrics.",
+      "services": ["healing", "potions_vendor", "identify_items", "revive_if_dead"],
+      "quests_given": ["field_medicine", "missing_supply_runner"],
+      "dialogue": {
+        "greeting": "If you're bleeding, sit. If you're not, then you're shopping.",
+        "on_heal": "Hold still. This will hurt. It's supposed to.",
+        "after_helrath": "You brought back the research notes? Good. I needed to know what they were putting in people."
+      },
+      "lore": "Mira has kept a log of every person she couldn't save. She doesn't share it."
+    },
+
+    {
+      "id": "torven_ironmark", "name": "Torven Ironmark", "zone": "ashfall_crossing",
+      "role": "crafting_vendor", "faction": "iron_brotherhood", "level": 40,
+      "archetype": "craftsman",
+      "description": "Iron Brotherhood representative who came to Ashfall Crossing to establish a trading post and found himself unable to leave. Enormous man, quiet voice, genuinely delighted by well-made things.",
+      "services": ["crafting_anvil", "blacksmith_vendor", "weapon_armor_vendor", "craft_upgrade"],
+      "quests_given": ["quarry_crisis", "missing_ore_shipment", "brotherhood_test"],
+      "dialogue": {
+        "greeting": "I can make it stronger, sharper, or heavier. You pick.",
+        "on_craft_success": "That'll hold. Maybe too well — I'm putting myself out of business.",
+        "after_arbiter": "You beat ARBITER? That golem was Brotherhood-built. Some of my best work. ...I'm not sure how I feel about that."
+      },
+      "lore": "Torven has been commissioned by every faction in the region. He is scrupulously neutral about who wins the war, but privately roots for the Ashforged because they pay on time."
+    },
+
+    {
+      "id": "sylvena_mosswhisper", "name": "Sylvena Mosswhisper", "zone": "ashfall_crossing",
+      "role": "quest_giver", "faction": "verdant_circle", "level": 35,
+      "archetype": "druid_warden",
+      "description": "Verdant Circle druid who maintains the small grove at the edge of Ashfall Crossing. Speaks slowly and precisely. Will not enter buildings if she can avoid it.",
+      "services": ["nature_spells_vendor", "herb_gathering_vendor", "skill_trainer_nature"],
+      "quests_given": ["the_dying_grove", "old_hollow_census", "marsh_survey"],
+      "dialogue": {
+        "greeting": "The ash is thinning over the grove. Good. Small victories matter.",
+        "after_woods": "Sister Vira's ritual sites were poisoning the root network. I felt it clear from here. Thank you.",
+        "late_game": "The land remembers kindness. It will take decades to see the change. I'll be here."
+      },
+      "lore": "Sylvena is three hundred years old. She was a sapling druid when the Sundering happened and she is one of the few people alive with personal memory of before."
+    },
+
+    {
+      "id": "captain_eldan_vael", "name": "Captain Eldan Vael", "zone": "ashfall_crossing",
+      "role": "quest_giver", "faction": "silver_wardens", "level": 38,
+      "archetype": "wounded_hero",
+      "description": "The dying Warden whose sigil you carry at the start of Act 1. He reaches Ashfall Crossing barely alive. His recovery across Act 1 is gradual — he becomes a secondary quest hub once stable.",
+      "services": ["quest_hub_warden", "faction_silver_wardens_reputation"],
+      "quests_given": ["a_wardens_errand", "the_secondary_gate", "warden_intelligence", "seal_the_gate"],
+      "availability": "injured_in_infirmary_until_main_quest_zone_4",
+      "dialogue": {
+        "intro": "The Gate... they found it. The Secondary Gate. Tell Halveth. Tell everyone. The Tide isn't raiding — they're excavating.",
+        "recovering": "I should be out there. ...I know I can't be. Not yet.",
+        "pre_citadel": "You're going to the Citadel. I should tell you to wait. I won't insult you by doing that. Come back."
+      },
+      "lore": "Eldan was the last Warden to know the location of the Secondary Gate from pre-Sundering records. The Tide had agents inside the Wardens for forty years, waiting for someone to find that file."
+    },
+
+    {
+      "id": "kessa_the_innkeeper", "name": "Kessa", "zone": "ashfall_crossing",
+      "role": "innkeeper", "faction": "ashforged", "level": 20,
+      "archetype": "town_heart",
+      "description": "Runs the Cinder & Crossroads inn. Has a map of the region on the wall that's covered in her own handwritten notes. Knows every rumor.",
+      "services": ["rest_save_point", "tavern_food_vendor", "local_rumors_dialogue", "notice_board_access"],
+      "quests_given": ["kessas_errand", "the_wandering_merchant"],
+      "dialogue": {
+        "greeting": "Sit. Eat. The world can wait five minutes.",
+        "rumors": "Heard the quarry went quiet three days ago. No ore shipments. Nobody coming or going. That's not normal."
+      }
+    },
+
+    {
+      "id": "aldric_junior", "name": "Aldric the Younger", "zone": "ashfall_crossing",
+      "role": "skill_trainer", "faction": "ashforged", "level": 22,
+      "archetype": "eager_apprentice",
+      "description": "Halveth's nephew. Wants desperately to fight and is being kept in the settlement by Halveth's very specific orders. Trains militia recruits and players in starter combat skills.",
+      "services": ["skill_trainer_combat_basic"],
+      "quests_given": ["prove_your_worth"],
+      "dialogue": {
+        "greeting": "Uncle says I'm not ready. He said that about the last five things I mastered. Show me something new.",
+        "after_training": "That's a technique I haven't seen. Where'd you learn it?"
+      }
+    },
+
+    {
+      "id": "pere_the_stashmaster", "name": "Pere Sundt", "zone": "ashfall_crossing",
+      "role": "stash_vendor", "faction": "neutral", "level": 25,
+      "archetype": "cautious_organizer",
+      "description": "Manages Ashfall Crossing's communal vault and the private stash boxes. Extremely organized, quietly judgmental about clutter.",
+      "services": ["stash_access", "stash_tab_purchase", "shared_stash_management"],
+      "dialogue": {
+        "greeting": "Your box is the third on the left. Don't put anything wet in the crates.",
+        "on_stash_full": "I'd recommend the expanded chest. It's only 500 gold. Less than whatever you're about to lose."
+      }
+    },
+
+    {
+      "id": "wren_the_fence", "name": "Wren", "zone": "ashfall_crossing",
+      "role": "vendor_sell_only", "faction": "neutral", "level": 18,
+      "archetype": "shifty_merchant",
+      "description": "Buys everything, asks nothing. Has a stall that technically sells 'reclaimed goods.' Has a very good relationship with Kessa and a complicated one with Halveth.",
+      "services": ["sell_items", "black_market_vendor"],
+      "quests_given": ["wrens_unusual_request"],
+      "dialogue": {
+        "greeting": "New face. I like new faces. They bring interesting things.",
+        "on_sell": "I'll give you half what it's worth. Which is still better than hauling it."
+      }
+    },
+
+    {
+      "id": "barrow_scout_thema", "name": "Thema Gale", "zone": "ashfall_crossing",
+      "role": "quest_giver", "faction": "silver_wardens", "level": 28,
+      "archetype": "scout",
+      "description": "Warden scout who studies the Forgotten Barrows. Nervous energy. Keeps a very detailed journal.",
+      "services": ["zone_info_forgotten_barrows"],
+      "quests_given": ["into_the_barrows", "barrow_cartography"],
+      "dialogue": {
+        "greeting": "If you're going into the Barrows, come see me first. No — I insist. This isn't social."
+      }
+    },
+
+    {
+      "id": "rowan_ashblight", "name": "Rowan Ashblight", "zone": "whispering_fields",
+      "role": "survivor_npc", "faction": "ashforged", "level": 12,
+      "archetype": "frightened_survivor",
+      "description": "A farmer barricaded in a ruined barn, waiting for the raids to stop. Has been waiting for six weeks.",
+      "quests_given": ["the_long_wait"],
+      "dialogue": {
+        "discovery": "Don't move! I— oh. You're not one of them. I haven't spoken to anyone in six weeks.",
+        "after_bale": "Bale is gone? Really? ...I keep expecting to wake up."
+      }
+    },
+
+    {
+      "id": "crimson_tide_patrol_defector", "name": "Soldas", "zone": "whispering_fields",
+      "role": "optional_questline_npc", "faction": "neutral", "level": 15,
+      "archetype": "reluctant_defector",
+      "description": "Former Crimson Tide footsoldier who is having severe doubts. Can be persuaded, threatened, or ignored. If persuaded, provides intelligence and a unique quest.",
+      "quests_given": ["a_question_of_faith"],
+      "dialogue": {
+        "discovery": "Don't— I'm not fighting anymore. I'm done. I'm just... thinking.",
+        "if_persuaded": "I signed up because they said they'd end the suffering. They never said whose."
+      },
+      "special": "choice_npc: persuade gives quest chain + faction intel; attack kills normally; ignore has no effect"
+    },
+
+    {
+      "id": "groundskeeper_holt", "name": "Old Holt", "zone": "whispering_fields",
+      "role": "lore_vendor", "faction": "neutral", "level": 60,
+      "archetype": "eccentric_elder",
+      "description": "Incredibly old farmer who refuses to leave his land no matter what. Has lived through the Sundering. Doesn't talk much, but what he says is usually correct.",
+      "services": ["lore_fragments_purchase", "farming_vendor_seeds"],
+      "quests_given": ["holts_favor"],
+      "dialogue": {
+        "greeting": "Still here. Same as ever. My family built this farm before the Scholars came. I'll be here when they're gone too.",
+        "on_lore": "You want to know about the old days? Cost you. Not gold. Time. Sit."
+      },
+      "lore": "Holt is 312 years old. He is the only person in the region who survived the original Sundering as an adult. He has never explained why he isn't dead."
+    },
+
+    {
+      "id": "sylvena_field_altar", "name": "Verdant Circle Altar — Whispering Fields", "zone": "whispering_fields",
+      "role": "interactable_vendor", "faction": "verdant_circle", "level": 1,
+      "archetype": "altar_object",
+      "description": "An unmanned Verdant Circle altar. Players can pray here for minor buffs or donate materials to improve faction standing.",
+      "services": ["faction_verdant_circle_donation", "temporary_buff_nature"]
+    },
+
+    {
+      "id": "sister_vira_before", "name": "Voice in the Trees", "zone": "old_hollow_woods",
+      "role": "environmental_voice", "faction": "crimson_tide", "level": 1,
+      "archetype": "antagonist_voice",
+      "description": "Before the boss fight, Vira's voice can be heard throughout the woods, offering her philosophy to the player as they explore.",
+      "special": "ambient_dialogue_triggers_at_zone_entry_milestones",
+      "dialogue": [
+        "You kill what you don't understand. I understand what I kill.",
+        "The Void is not destruction. It is resolution. There's a difference.",
+        "Come deeper. I want to show you something.",
+        "Still following? Good. That means you're curious. Curious people listen."
+      ]
+    },
+
+    {
+      "id": "lost_scholar_spirit", "name": "The Scholar's Echo", "zone": "old_hollow_woods",
+      "role": "lore_npc_spirit", "faction": "neutral", "level": 1,
+      "archetype": "ghost_lore",
+      "description": "The faint impression of a Void Scholar who died in the woods during the original Sundering. Barely coherent. Contains fragmented memories of before.",
+      "quests_given": ["memories_of_before"],
+      "dialogue": {
+        "appearance": "I... I was looking for the Gate. We all were. I found something else instead.",
+        "lore_1": "Ignathar... he was the best of us. We thought he died at the First Gate. We were... half right.",
+        "fade": "I can't hold together much longer. Tell me — is the sky still blue? I miss blue."
+      }
+    },
+
+    {
+      "id": "warden_post_remnant_npc", "name": "Keeper Doss", "zone": "old_hollow_woods",
+      "role": "vendor", "faction": "silver_wardens", "level": 20,
+      "archetype": "holdout_soldier",
+      "description": "Sole surviving member of the Warden post that was meant to monitor the woods. Has been alone for eight months. Very mentally stable about it, which is concerning.",
+      "services": ["silver_wardens_reputation", "vendor_arrows_bolts", "zone_checkpoint_unlock"],
+      "quests_given": ["the_warden_post"],
+      "dialogue": {
+        "greeting": "You cleared the ritual sites. I've been watching. I wasn't going to say anything, but — thank you.",
+        "on_vendor": "I've been living off the same supply cache since winter. Take what you need. I've got more than enough for one."
+      }
+    },
+
+    {
+      "id": "durk_before_corruption", "name": "Barrow Caretaker's Journal", "zone": "forgotten_barrows",
+      "role": "lore_object_npc", "faction": "neutral", "level": 1,
+      "archetype": "readable_lore",
+      "description": "A journal found in the Barrows entrance. It belongs to Durk before he joined the Tide. Optional reading that contextualizes the boss fight.",
+      "special": "readable_item_that_populates_as_lore_in_codex"
+    },
+
+    {
+      "id": "thema_at_barrows", "name": "Thema Gale", "zone": "forgotten_barrows",
+      "role": "zone_escort_optional", "faction": "silver_wardens", "level": 28,
+      "archetype": "scout",
+      "description": "Thema follows the player into the Barrows for a quest segment. Different dialogue than in Ashfall Crossing.",
+      "special": "escort_npc_during_barrow_cartography_quest",
+      "dialogue": {
+        "zone_entry": "The resonance here is wrong. The Risen aren't wandering randomly — they're organized.",
+        "near_boss": "Durk is here. I can smell the ritual components. Be ready for anything."
+      }
+    },
+
+    {
+      "id": "risen_survivor_nella", "name": "Nella the Lucky", "zone": "forgotten_barrows",
+      "role": "survivor_vendor", "faction": "neutral", "level": 14,
+      "archetype": "tomb_raider",
+      "description": "Treasure hunter who got trapped in the Barrows when Durk raised the dead. Has been surviving using her wits and the fact that undead don't seem to notice her specifically. Doesn't know why.",
+      "services": ["vendor_dungeon_supplies", "revive_if_dead_zone_only"],
+      "quests_given": ["nellas_haul"],
+      "dialogue": {
+        "discovery": "Oh thank— yes. Yes. Please tell me you're real. And not dead.",
+        "on_vendor": "I've had a lot of time to ransack the antechambers. Take something useful. I can't carry it all out."
+      }
+    },
+
+    {
+      "id": "merchant_convoy_leader", "name": "Aldus March", "zone": "the_broken_road",
+      "role": "quest_giver", "faction": "neutral", "level": 22,
+      "archetype": "merchant",
+      "description": "Leader of a merchant convoy that's been pinned down by Tide forces on the Broken Road for two days. Offers good payment for an escort.",
+      "quests_given": ["convoy_escort", "the_broken_road_problem"],
+      "dialogue": {
+        "discovery": "Don't suppose you're going east? Or know how to fight? Because we desperately need one of those and couldn't care less about the other.",
+        "after_convoy": "I'll remember this. The next time you're in Ironhaven, find me. Drinks are on the Merchant's Compact."
+      }
+    },
+
+    {
+      "id": "voss_informant", "name": "Maret", "zone": "the_broken_road",
+      "role": "optional_informant", "faction": "neutral", "level": 18,
+      "archetype": "hiding_spy",
+      "description": "Former Tide intelligence asset who has been in the cold for months. Has information on Commander Voss's patrol patterns and tactical habits.",
+      "quests_given": ["inside_information"],
+      "dialogue": {
+        "discovery": "Shh. There's a Tide captain two hundred meters north with fourteen soldiers. If you're planning to go through him, I can help.",
+        "on_info": "Voss circles back to the eastern camp every six hours. He's been doing it for two months. Creatures of habit die easier."
+      }
+    },
+
+    {
+      "id": "road_shrine_keeper", "name": "Brother Aldath", "zone": "the_broken_road",
+      "role": "vendor_healer", "faction": "neutral_holy", "level": 30,
+      "archetype": "traveling_priest",
+      "description": "Traveling priest who maintains a small shrine on the Broken Road. Stays because travelers need him. Has never explained which deity he serves.",
+      "services": ["healing_road_only", "blessing_temporary_buff", "identify_items"],
+      "dialogue": {
+        "greeting": "The road breaks and mends. So do people. Can I help you mend?",
+        "on_heal": "You're harder than you look. That's usually a good sign."
+      }
+    },
+
+    {
+      "id": "quarry_engineer_rolan", "name": "Chief Engineer Rolan Vaess", "zone": "the_iron_quarry",
+      "role": "quest_giver", "faction": "iron_brotherhood", "level": 35,
+      "archetype": "engineer",
+      "description": "The Iron Brotherhood's head engineer at the quarry, who survived the Tide's takeover by hiding in a maintenance shaft. Has intimate knowledge of ARBITER's construction.",
+      "quests_given": ["quarry_crisis", "buried_discovery", "arbiter_weakness"],
+      "dialogue": {
+        "discovery": "They triggered the emergency lockdown. ARBITER went into protection mode. I built it to protect the quarry — I didn't anticipate this.",
+        "pre_arbiter": "The third phase — ARBITER's berserk mode — it has a cooling vent that opens every thirty seconds. That's your window.",
+        "after_arbiter": "I don't know whether to be impressed or horrified. Both, probably."
+      }
+    },
+
+    {
+      "id": "quarry_worker_freed", "name": "Tessara", "zone": "the_iron_quarry",
+      "role": "survivor_vendor", "faction": "iron_brotherhood", "level": 16,
+      "archetype": "freed_prisoner",
+      "description": "One of the quarry workers who hasn't yet been corrupted. Was being held as labor. Has detailed knowledge of the quarry layout.",
+      "services": ["quarry_map_reveal", "vendor_tools"],
+      "quests_given": ["the_uncorrupted"],
+      "dialogue": {
+        "discovery": "The Tide came three weeks ago. The ones who fought back are... they're not themselves anymore. You saw them.",
+        "on_freed": "There are others deeper in. If you go further — please."
+      }
+    },
+
+    {
+      "id": "brotherhood_messenger", "name": "Denn", "zone": "the_iron_quarry",
+      "role": "minor_npc", "faction": "iron_brotherhood", "level": 12,
+      "archetype": "courier",
+      "description": "A courier who was en route to the quarry when the Tide arrived. Has been waiting outside for four days.",
+      "quests_given": ["message_for_torven"],
+      "dialogue": {
+        "greeting": "Is it safe? Even a little? I have a message for the chief engineer and I've been standing out here for four days.",
+        "after": "Right. Right. I'm going to send this by bird from now on."
+      }
+    },
+
+    {
+      "id": "bog_witch_friendly", "name": "Orra of the Marsh", "zone": "sunken_marsh",
+      "role": "quest_giver", "faction": "verdant_circle", "level": 32,
+      "archetype": "marsh_hermit",
+      "description": "A Verdant Circle herbalist who lives in the marsh and is, despite appearances, extremely friendly. Studies the Tide's mutation experiments from a safe distance.",
+      "services": ["alchemy_vendor", "poison_antidotes", "skill_trainer_alchemy"],
+      "quests_given": ["marsh_survey", "helrath_research_notes_delivery"],
+      "dialogue": {
+        "greeting": "You're not screaming. Most people scream. The trees — they startle people.",
+        "on_helrath": "I've been cataloguing what the Tide is doing here for a year. What Helrath was building is the furthest along yet. I need those notes."
+      }
+    },
+
+    {
+      "id": "fisherman_drowned_coast", "name": "Karvo", "zone": "sunken_marsh",
+      "role": "survivor_npc", "faction": "neutral", "level": 10,
+      "archetype": "stubborn_local",
+      "description": "Fisherman who refuses to leave the marsh because his boat is his livelihood and his livelihood is his life. Knows the waterways better than anyone.",
+      "services": ["boat_travel_marsh_shortcut"],
+      "quests_given": ["karvos_catch"],
+      "dialogue": {
+        "greeting": "Everyone left. I stayed. The fish didn't change. The fish don't care about the Tide.",
+        "on_boat": "I can get you to the deep basin. Twenty gold. Fuel costs, mostly."
+      }
+    },
+
+    {
+      "id": "tide_deserter_researcher", "name": "Pell", "zone": "sunken_marsh",
+      "role": "optional_questline_npc", "faction": "neutral", "level": 20,
+      "archetype": "remorseful_scientist",
+      "description": "Former Tide researcher who broke from the organization after seeing what Helrath was doing to volunteers. Wracked with guilt. Offers intelligence in exchange for protection.",
+      "quests_given": ["the_cost_of_research"],
+      "dialogue": {
+        "discovery": "I know what you're thinking. I was one of them. I know. I — I need you to know it went wrong. We told ourselves it was helping.",
+        "on_notes": "I wrote everything I know down before I ran. Helrath doesn't know how to stop it. He only knows how to make it worse."
+      }
+    },
+
+    {
+      "id": "aetherian_construct_awakened", "name": "WARDEN-7", "zone": "temple_of_echoes",
+      "role": "ambiguous_npc", "faction": "neutral", "level": 1,
+      "archetype": "ancient_ai",
+      "description": "A small Aetherian maintenance construct that awakens when the player enters the temple. It was designed to guide visitors. It is 300 years past its original purpose and is doing its best.",
+      "services": ["temple_map_reveal", "lore_aetherian_codex", "echo_sentinel_pacification_near_it"],
+      "quests_given": ["echo_codex", "architects_legacy"],
+      "dialogue": {
+        "greeting": "Visitor detected. Temple status: compromised. Intruder classification: ambiguous. You do not match Aetherian profile. However you are not hostile. Welcome.",
+        "on_lore": "The Architect's design intent was preservation. The Echo was not intended to fight. It was intended to wait.",
+        "pre_echo": "The Echo has identified you as a threat to temple integrity. I cannot override this. I am... sorry. That word was not in my original vocabulary. I learned it."
+      },
+      "lore": "WARDEN-7 has been alone for three hundred years. It has reorganized the temple archives fourteen times out of boredom."
+    },
+
+    {
+      "id": "echo_resonance_scholar", "name": "Scholar Emrin Tael", "zone": "temple_of_echoes",
+      "role": "lore_npc", "faction": "neutral", "level": 38,
+      "archetype": "academic_explorer",
+      "description": "Scholar studying Aetherian ruins who made it deep into the temple before getting stuck when the constructs activated. Has filled four notebooks.",
+      "services": ["lore_aetherian_codex_volume_2", "identify_items"],
+      "quests_given": ["emrins_notebooks"],
+      "dialogue": {
+        "discovery": "Oh, excellent. I was beginning to think I'd have to fight my way out. I am completely unqualified for that.",
+        "on_lore": "The Architect left notes. Actual notes. In the walls. I've been translating for three days. Are you interested in ancient Aetherian? No? I'll summarize."
+      }
+    },
+
+    {
+      "id": "warden_intelligence_contact", "name": "Ossin", "zone": "the_crimson_pass",
+      "role": "informant", "faction": "silver_wardens", "level": 28,
+      "archetype": "spy",
+      "description": "Silver Wardens intelligence operative who has been embedded with the Tide forces at the Crimson Pass for six months. Provides intelligence and can unlock a shortcut through the pass.",
+      "quests_given": ["warden_intelligence", "the_inside_route"],
+      "dialogue": {
+        "discovery": "Don't react. Don't look surprised. We're going to have a normal conversation and then you're going to walk away. I'm Ossin. Captain Vael sent me, eventually.",
+        "on_intel": "The Citadel has three outer gates. Dressa controls access to the middle one. If she's gone, that's a straight path in.",
+        "after_dressa": "Dressa is gone. The pass is in chaos. Now move — before Voss calls for reorganization."
+      }
+    },
+
+    {
+      "id": "ashclaw_trainer_defected", "name": "Trainer Kell", "zone": "the_crimson_pass",
+      "role": "optional_npc", "faction": "neutral", "level": 25,
+      "archetype": "prisoner",
+      "description": "The Tide's Ashclaw beast trainer, who is deeply uncomfortable with what the beasts are being used for and has been letting them roam free when possible.",
+      "quests_given": ["the_ashclaw_release"],
+      "dialogue": {
+        "discovery": "I train animals, not weapons. There's a difference. The Tide doesn't make the distinction.",
+        "on_quest": "If you go through the pass — the Ashclaws near the eastern wall, I've left their cages unlatched. They'll run if they get the chance. Please let them."
+      }
+    },
+
+    {
+      "id": "citadel_prisoner_npc", "name": "Archivist Selye", "zone": "citadel_of_ash",
+      "role": "lore_npc_prisoner", "faction": "neutral", "level": 40,
+      "archetype": "hostage_scholar",
+      "description": "A Gatewatch archivist who was captured because she found the same records Captain Vael found. Ignathar has been trying to convince her of his philosophy. She has not been convinced.",
+      "quests_given": ["selyes_files"],
+      "dialogue": {
+        "discovery": "He talks for hours. About the Sundering, about what the Void means, about inevitability. He's quite intelligent. That makes it worse.",
+        "on_ignathar": "He's not lying. That's the part that gets me. He believes every word. He has believed it for three hundred years and he is still wrong.",
+        "on_rescue": "He has detailed records of the other Gates. I've memorized what I could see. Let's get out of here first."
+      },
+      "lore": "Selye is the person who will unlock Act 2 by providing the intelligence on the remaining Gates that Ignathar inadvertently exposed her to."
+    },
+
+    {
+      "id": "tide_common_soldier_conversion", "name": "Solan", "zone": "citadel_of_ash",
+      "role": "optional_save_npc", "faction": "crimson_tide", "level": 20,
+      "archetype": "wavering_soldier",
+      "description": "A Crimson Tide soldier at the Citadel who, when confronted alone, admits he doesn't entirely believe anymore. Can be persuaded to stand down.",
+      "special": "choice_npc: persuade = stands aside, provides minor intel; attack = normal combat",
+      "dialogue": {
+        "if_spoken_to": "I joined because my village was going to starve. I'm still here because... I don't know anymore.",
+        "if_persuaded": "The east gate has a weakness in the mechanism. The Execitioner won't be watching it. That's all I can do."
+      }
+    },
+
+    {
+      "id": "faction_rep_ashforged_ashfall", "name": "Warden Recruit Tobin", "zone": "ashfall_crossing",
+      "role": "faction_vendor", "faction": "ashforged", "level": 18,
+      "archetype": "clerk",
+      "description": "Manages the Ashforged reputation rewards board.",
+      "services": ["faction_ashforged_reputation_rewards", "faction_ashforged_quests"]
+    },
+
+    {
+      "id": "faction_rep_wardens_ashfall", "name": "Emissary Veth", "zone": "ashfall_crossing",
+      "role": "faction_vendor", "faction": "silver_wardens", "level": 25,
+      "archetype": "clerk",
+      "description": "Silver Wardens faction liaison stationed at Ashfall Crossing.",
+      "services": ["faction_silver_wardens_reputation_rewards", "faction_wardens_quests"]
+    },
+
+    {
+      "id": "stash_waypoint_whispering", "name": "Waypoint Crystal — Whispering Fields", "zone": "whispering_fields",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_woods", "name": "Waypoint Crystal — Old Hollow Woods", "zone": "old_hollow_woods",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_barrows", "name": "Waypoint Crystal — Forgotten Barrows", "zone": "forgotten_barrows",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_road", "name": "Waypoint Crystal — The Broken Road", "zone": "the_broken_road",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_quarry", "name": "Waypoint Crystal — Iron Quarry", "zone": "the_iron_quarry",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_marsh", "name": "Waypoint Crystal — Sunken Marsh", "zone": "sunken_marsh",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_temple", "name": "Waypoint Crystal — Temple of Echoes", "zone": "temple_of_echoes",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_pass", "name": "Waypoint Crystal — Crimson Pass", "zone": "the_crimson_pass",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "stash_waypoint_citadel", "name": "Waypoint Crystal — Citadel of Ash", "zone": "citadel_of_ash",
+      "role": "waypoint_object", "faction": "neutral", "level": 1,
+      "archetype": "fast_travel_node",
+      "services": ["fast_travel_activation", "zone_checkpoint"]
+    },
+
+    {
+      "id": "skill_trainer_combat", "name": "Serel the Blade", "zone": "ashfall_crossing",
+      "role": "skill_trainer", "faction": "neutral", "level": 50,
+      "archetype": "wandering_master",
+      "description": "Wandering sword instructor who drifted into Ashfall Crossing and found it unexpectedly interesting. Trains combat skills.",
+      "services": ["skill_trainer_melee", "skill_trainer_offense"],
+      "dialogue": {
+        "greeting": "Technique is what keeps you alive when strength fails. Let's talk technique.",
+        "on_train": "Again. You know what you're doing wrong. Don't wait for me to say it."
+      }
+    },
+
+    {
+      "id": "skill_trainer_magic", "name": "Yara the Unburned", "zone": "ashfall_crossing",
+      "role": "skill_trainer", "faction": "verdant_circle", "level": 48,
+      "archetype": "pyromancer",
+      "description": "Embermoor specialist. Got her name from a specific incident she does not discuss. Teaches fire and Embermoor skills.",
+      "services": ["skill_trainer_embermoor", "skill_trainer_magic_offense"],
+      "dialogue": {
+        "greeting": "Embermoor isn't about fire. It's about transformation. Fire is just the most obvious example.",
+        "on_train": "Good control. The Aether follows intent. Your intent was unclear. Try again."
+      }
+    },
+
+    {
+      "id": "skill_trainer_support", "name": "Meren Coldbrook", "zone": "ashfall_crossing",
+      "role": "skill_trainer", "faction": "neutral", "level": 42,
+      "archetype": "healer_trainer",
+      "description": "Frostweave practitioner. Quiet, methodical. Specializes in defensive and support skills.",
+      "services": ["skill_trainer_frostweave", "skill_trainer_defense", "skill_trainer_support"],
+      "dialogue": {
+        "greeting": "Frostweave is patience. You'll learn patience or you'll learn nothing here.",
+        "on_train": "This skill doesn't deal damage. When you understand why that makes it powerful, you're ready."
+      }
+    },
+
+    {
+      "id": "skill_trainer_veilsong", "name": "The Threadkeeper", "zone": "ashfall_crossing",
+      "role": "skill_trainer", "faction": "neutral", "level": 55,
+      "archetype": "shadow_master",
+      "description": "A Veilsong practitioner who is so unassuming people often can't remember speaking to them after the fact. Teaches shadow and spirit skills. Their real name isn't offered.",
+      "services": ["skill_trainer_veilsong", "skill_trainer_stealth", "skill_trainer_spirit"],
+      "dialogue": {
+        "greeting": "You noticed me. Most people don't. That's a start.",
+        "on_train": "Veilsong isn't invisibility. It's choosing what people choose not to see. There's a difference."
+      }
+    },
+
+    {
+      "id": "notice_board_ashfall", "name": "Notice Board — Ashfall Crossing", "zone": "ashfall_crossing",
+      "role": "quest_board", "faction": "neutral", "level": 1,
+      "archetype": "notice_board",
+      "description": "The central notice board. Hosts rotating side quests and bounties.",
+      "services": ["side_quest_distribution", "bounty_board", "community_quests"],
+      "quests_given": ["notices_field_clearance", "notices_barrow_materials", "notices_herb_gathering"]
+    },
+
+    {
+      "id": "halfmask_questgiver", "name": "Halfmask", "zone": "ashfall_crossing",
+      "role": "optional_quest_giver", "faction": "neutral", "level": 35,
+      "archetype": "mysterious_contractor",
+      "description": "Someone who sits in the corner of the inn and never removes the half-mask. Offers contracts that don't quite fit any faction's agenda. May be working for multiple parties simultaneously.",
+      "quests_given": ["halfmask_contract_1", "halfmask_contract_2"],
+      "special": "questline_leads_to_act2_faction_teaser",
+      "dialogue": {
+        "greeting": "I heard you're good at solving problems. I have a problem that needs to be someone else's problem.",
+        "on_quest_done": "Exactly what I needed. You ask no unnecessary questions. That's rare."
+      }
+    },
+
+    {
+      "id": "ruined_shrine_spirit", "name": "The Warden's Last Post", "zone": "the_broken_road",
+      "role": "lore_npc_spirit", "faction": "silver_wardens", "level": 1,
+      "archetype": "ghost_lore",
+      "description": "The lingering impression of a Warden who died protecting a supply convoy on the road three months ago. Can tell the player what happened.",
+      "quests_given": ["the_last_post"],
+      "dialogue": {
+        "appearance": "The manifest. Did you find the manifest? It tells you what the convoy was carrying. The Tide didn't attack for the gold.",
+        "info": "They were after the maps. Survey maps. Of the coastline. Of every cave. Of the Secondary Gate's approach routes."
+      }
+    },
+
+    {
+      "id": "iron_brotherhood_patrol", "name": "Scout-Foreman Adel", "zone": "the_iron_quarry",
+      "role": "patrol_npc", "faction": "iron_brotherhood", "level": 28,
+      "archetype": "field_commander",
+      "description": "Iron Brotherhood patrol leader who was sent to investigate the quarry going silent. Arrived the same time the player did.",
+      "quests_given": ["iron_recon"],
+      "dialogue": {
+        "greeting": "Two of us approaching the same problem. Efficient. I'm Adel, Iron Brotherhood. Let's not waste time."
+      }
+    },
+
+    {
+      "id": "warden_post_marsh_ghost", "name": "Echo of Warden Lyssi", "zone": "sunken_marsh",
+      "role": "lore_npc_spirit", "faction": "silver_wardens", "level": 1,
+      "archetype": "ghost_lore",
+      "description": "Fading impression of the Warden who first documented the Tide's mutation experiments in the marsh. Died before getting the intelligence out.",
+      "quests_given": ["lyssis_report"],
+      "dialogue": {
+        "appearance": "I never made it back. I knew I wouldn't. Did you find what I was documenting?",
+        "info": "Helrath has a failsafe. If he thinks he's losing, he'll initiate the mass release — every mutant in the compound, every experiment. All at once."
+      }
+    },
+
+    {
+      "id": "aetherian_scholar_memory_temple", "name": "Memory — Architect Valdren", "zone": "temple_of_echoes",
+      "role": "lore_npc_memory", "faction": "neutral", "level": 1,
+      "archetype": "recorded_memory",
+      "description": "An Aetherian memory recording left by the Temple's Architect. Not a ghost — a recording. Plays when the player reaches the inner sanctum.",
+      "special": "triggered_cutscene_npc",
+      "dialogue": {
+        "recording": "This is Architect Valdren, speaking on the day of the First Gate. I have enclosed the ECHO combat system as a final deterrent. If you are seeing this, the deterrent has been triggered. I am sorry. The archive is worth protecting. I hope you agree.",
+        "final_message": "Whoever activated the ECHO: what you learned here belongs to all people, not one order, not one Gate. Take it forward. Use it well."
+      }
+    },
+
+    {
+      "id": "pass_refugee_leader", "name": "Elder Moret", "zone": "the_crimson_pass",
+      "role": "quest_giver", "faction": "neutral", "level": 15,
+      "archetype": "refugee_leader",
+      "description": "Leader of a group of civilians trying to get through the pass toward Ashfall Crossing but pinned down by Tide forces.",
+      "quests_given": ["clear_the_pass", "refugee_escort"],
+      "dialogue": {
+        "discovery": "We've been here for four days. We can't go back — there's nothing to go back to. Can you help us get through?",
+        "after": "My people owe you their lives. I don't say that lightly."
+      }
+    },
+
+    {
+      "id": "ignathar_pre_fight_vision", "name": "Ignathar the Ashen", "zone": "citadel_of_ash",
+      "role": "dialogue_npc_pre_boss", "faction": "crimson_tide", "level": 1,
+      "archetype": "antagonist_dialogue",
+      "description": "Ignathar speaks to the player in the Citadel before the final confrontation — a genuine attempt to explain his philosophy, not a taunt.",
+      "special": "triggered_cutscene_pre_boss_room",
+      "dialogue": {
+        "opening": "You came a long way to find me. I've been watching you since the Whispering Fields. You're more than I expected.",
+        "philosophy_1": "I was there when the First Gate opened. I felt what was on the other side. It wasn't destruction. It was... clarity. An end to the suffering that your world calls living.",
+        "philosophy_2": "The Sundering didn't break Aethermoor. It showed us what Aethermoor already was — something in pain. I have spent three hundred years trying to end that pain.",
+        "final_offer": "I'm not asking you to agree. I'm asking you to consider that the choice between living and not-living isn't as simple as survival suggests.",
+        "conclusion": "We're going to fight now. I know. So are you. Come, then. Let's see what you've learned."
+      }
+    },
+
+    {
+      "id": "act_1_completion_npc_halveth", "name": "Halveth Aldric", "zone": "ashfall_crossing",
+      "role": "act_completion_trigger", "faction": "ashforged", "level": 45,
+      "archetype": "veteran_leader",
+      "description": "Halveth's post-act completion dialogue. He is the final NPC of Act 1.",
+      "special": "triggers_act_1_completion_reward_sequence",
+      "dialogue": {
+        "on_return": "The Gate is sealed. Ignathar is dead. ...I've been waiting three hundred years to say that and I wasn't even alive for the original. Sit down. Let me get you something.",
+        "act_completion": "What he said at the end — three Gates remaining. You know we can't ignore that. You know what comes next.",
+        "transition": "Archivist Selye is already organizing everything she learned. The Wardens are reforming. And there are three more Gates out there. When you're ready — when you're ready — come find me."
+      }
+    }
+
+  ],
+
+  "_summary": {
+    "total_npcs": 56,
+    "story_critical": ["halveth_aldric", "mira_halveth", "torven_ironmark", "sylvena_mosswhisper", "captain_eldan_vael", "archivist_selye", "ignathar_pre_fight_vision", "aetherian_scholar_memory_temple"],
+    "quest_givers": 38,
+    "service_vendors": 18,
+    "choice_npcs": ["crimson_tide_patrol_defector", "solan"],
+    "optional_saves": ["solan", "crimson_tide_patrol_defector", "ashclaw_trainer_defected"],
+    "act_2_hooks": ["archivist_selye", "halfmask", "act_1_completion_npc_halveth"],
+    "zones_covered": ["ashfall_crossing", "whispering_fields", "old_hollow_woods", "forgotten_barrows", "the_broken_road", "the_iron_quarry", "sunken_marsh", "temple_of_echoes", "the_crimson_pass", "citadel_of_ash"]
+  }
+}

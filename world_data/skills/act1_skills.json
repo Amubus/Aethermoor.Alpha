@@ -1,0 +1,544 @@
+{
+  "_comment": "Aethermoor - Act 1 Skill Definitions (Phase 6, L1-20)",
+  "_act": "act_1",
+  "_aether_aspects": ["embermoor", "frostweave", "veilsong"],
+  "_classes": ["warrior", "mage", "rogue"],
+  "_skill_types": ["active", "passive", "aura", "toggle"],
+
+  "skill_tree_structure": {
+    "note": "Each class has a base skill tree (6 active + 3 passive) plus access to one Aether aspect tree (8 active + 2 passive). Support and utility skills are shared. Ascendancy at L10 unlocks a 3-node mini-tree per class.",
+    "unlock_method": "Skills unlock at specific levels or by spending Attribute Points",
+    "active_slots": 6,
+    "passive_slots": "unlimited (passive tree)",
+    "support_gems": 2
+  },
+
+  "skills": [
+
+    {
+      "id": "basic_strike", "name": "Basic Strike",
+      "class": "warrior", "type": "active", "category": "melee",
+      "level_unlock": 1, "resource": "stamina", "cost": 5, "cooldown_s": 0,
+      "description": "A direct melee strike. Deals 120% weapon damage.",
+      "scaling": {"weapon_damage_pct": 120},
+      "upgrades": [
+        {"at_level": 5, "effect": "Deals 140% weapon damage and has 10% chance to stun for 0.5s"},
+        {"at_level": 10, "effect": "Deals 160% weapon damage and generates 10 Stamina on kill"}
+      ]
+    },
+
+    {
+      "id": "war_cry", "name": "War Cry",
+      "class": "warrior", "type": "active", "category": "buff",
+      "level_unlock": 2, "resource": "none", "cooldown_s": 20,
+      "description": "Lets out a war cry that increases damage by 15% for 8 seconds.",
+      "aoe_radius": 5,
+      "upgrades": [
+        {"at_level": 7, "effect": "Increases damage by 20% and grants 10% armor for the duration"},
+        {"at_level": 14, "effect": "Also affects nearby allies. Duration extended to 12 seconds."}
+      ]
+    },
+
+    {
+      "id": "shield_bash", "name": "Shield Bash",
+      "class": "warrior", "type": "active", "category": "melee_control",
+      "level_unlock": 3, "resource": "stamina", "cost": 12, "cooldown_s": 8,
+      "requires": "equipped_shield",
+      "description": "Bash an enemy with your shield. Deals 80% weapon damage and stuns for 1.5 seconds.",
+      "upgrades": [
+        {"at_level": 8, "effect": "Knocks enemy back and stuns 2 seconds"},
+        {"at_level": 15, "effect": "All nearby enemies take 50% weapon damage. Main target stunned 2.5 seconds."}
+      ]
+    },
+
+    {
+      "id": "ground_slam", "name": "Ground Slam",
+      "class": "warrior", "type": "active", "category": "aoe_melee",
+      "level_unlock": 5, "resource": "stamina", "cost": 18, "cooldown_s": 6,
+      "description": "Slam your weapon into the ground, dealing 90% weapon damage to all enemies in a 4-unit cone.",
+      "aoe_shape": "cone", "aoe_range": 4,
+      "upgrades": [
+        {"at_level": 10, "effect": "Cone widens to 6 units and creates cracks that slow enemies by 30%"},
+        {"at_level": 16, "effect": "Deals 120% weapon damage and knocks all targets back"}
+      ]
+    },
+
+    {
+      "id": "battle_charge", "name": "Battle Charge",
+      "class": "warrior", "type": "active", "category": "mobility_melee",
+      "level_unlock": 7, "resource": "stamina", "cost": 15, "cooldown_s": 10,
+      "description": "Charge to a target location, dealing 130% weapon damage on impact.",
+      "range": 8,
+      "upgrades": [
+        {"at_level": 12, "effect": "Knocks back the target and deals 150% damage"},
+        {"at_level": 18, "effect": "Charge hits all enemies along the path. Target is stunned 1 second."}
+      ]
+    },
+
+    {
+      "id": "rallying_shout", "name": "Rallying Shout",
+      "class": "warrior", "type": "active", "category": "buff_survival",
+      "level_unlock": 10, "resource": "none", "cooldown_s": 45,
+      "description": "Shout that heals the warrior for 15% max HP and clears one negative effect.",
+      "upgrades": [
+        {"at_level": 15, "effect": "Heals for 25% max HP and clears all negative effects"},
+        {"at_level": 20, "effect": "Also grants immunity to crowd control for 3 seconds"}
+      ]
+    },
+
+    {
+      "id": "iron_skin", "name": "Iron Skin",
+      "class": "warrior", "type": "passive", "category": "defense",
+      "level_unlock": 4, "description": "Permanently increases armor by 15%.",
+      "upgrades": [{"at_level": 12, "effect": "Armor +20% and 5% chance to block without a shield"}]
+    },
+
+    {
+      "id": "relentless_assault", "name": "Relentless Assault",
+      "class": "warrior", "type": "passive", "category": "offense",
+      "level_unlock": 6, "description": "Each consecutive hit on the same target increases damage by 5%, stacking up to 4 times.",
+      "upgrades": [{"at_level": 14, "effect": "Stack cap increases to 6. Each stack also increases attack speed by 2%."}]
+    },
+
+    {
+      "id": "endurance_passive", "name": "Warrior's Endurance",
+      "class": "warrior", "type": "passive", "category": "stamina",
+      "level_unlock": 8, "description": "Max Stamina +30. Stamina regeneration +20%.",
+      "upgrades": [{"at_level": 16, "effect": "Stamina skills cost 10% less. Regen triggers 1 second faster after use."}]
+    },
+
+    {
+      "id": "ascendancy_warrior_berserker", "name": "Berserker Path",
+      "class": "warrior", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Berserker path: enter a Berserk state when below 40% HP. +30% damage, +20% speed, -20% armor for 10 seconds. 30s cooldown.",
+      "note": "Ascendancy choice 1 of 3 at L10 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_warrior_juggernaut", "name": "Juggernaut Path",
+      "class": "warrior", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Juggernaut path: become unmovable when channeling or using cooldown skills. +25% armor, +15% HP.",
+      "note": "Ascendancy choice 2 of 3 at L10 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_warrior_warlord", "name": "Warlord Path",
+      "class": "warrior", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Warlord path: War Cry now affects all nearby allies. Unlock 'Command Aura' which passively buffs party members within 8 units.",
+      "note": "Ascendancy choice 3 of 3 at L10 — mutually exclusive"
+    },
+
+    {
+      "id": "arcane_bolt", "name": "Arcane Bolt",
+      "class": "mage", "type": "active", "category": "ranged_spell",
+      "level_unlock": 1, "resource": "mana", "cost": 8, "cooldown_s": 0,
+      "description": "Fire a bolt of raw Aether energy. Deals 110% spell damage.",
+      "range": 12,
+      "upgrades": [
+        {"at_level": 5, "effect": "Fires three bolts in a tight spread. Total: 150% spell damage"},
+        {"at_level": 12, "effect": "Bolts pierce one target. +20% damage per target already hit"}
+      ]
+    },
+
+    {
+      "id": "mana_shield", "name": "Mana Shield",
+      "class": "mage", "type": "active", "category": "defense_spell",
+      "level_unlock": 2, "resource": "mana", "cost": 20, "cooldown_s": 30,
+      "description": "Creates a shield absorbing 200 damage. Excess damage reduces mana instead of HP.",
+      "duration_s": 15,
+      "upgrades": [
+        {"at_level": 8, "effect": "Shield absorbs 350 damage. Mana-to-damage conversion 2:1 instead of 1:1."},
+        {"at_level": 16, "effect": "Shield reflects 15% of absorbed damage as Arcane damage to attacker"}
+      ]
+    },
+
+    {
+      "id": "blink", "name": "Blink",
+      "class": "mage", "type": "active", "category": "mobility",
+      "level_unlock": 4, "resource": "mana", "cost": 25, "cooldown_s": 12,
+      "description": "Teleport to target location within 10 units.",
+      "range": 10,
+      "upgrades": [
+        {"at_level": 9, "effect": "Range extends to 14 units. Brief invisibility on arrival (0.5s)"},
+        {"at_level": 16, "effect": "Leave an arcane explosion at departure point dealing 100% spell damage"}
+      ]
+    },
+
+    {
+      "id": "arcane_nova", "name": "Arcane Nova",
+      "class": "mage", "type": "active", "category": "aoe_spell",
+      "level_unlock": 6, "resource": "mana", "cost": 35, "cooldown_s": 8,
+      "description": "Release an Aether explosion dealing 140% spell damage to all enemies in a 5-unit radius.",
+      "upgrades": [
+        {"at_level": 11, "effect": "Radius expands to 7 units. Enemies pushed back."},
+        {"at_level": 17, "effect": "Nova deals an additional 80% spell damage in the center. Secondary nova appears 1.5 seconds later."}
+      ]
+    },
+
+    {
+      "id": "spell_echo", "name": "Spell Echo",
+      "class": "mage", "type": "active", "category": "buff_spell",
+      "level_unlock": 8, "resource": "mana", "cost": 30, "cooldown_s": 25,
+      "description": "Your next spell is automatically cast a second time for free at 60% effectiveness.",
+      "upgrades": [
+        {"at_level": 14, "effect": "Echo fires at 80% effectiveness. Cooldown reduced to 18s."},
+        {"at_level": 19, "effect": "Echo fires twice. First echo at 100%, second at 60%."}
+      ]
+    },
+
+    {
+      "id": "time_stop_channel", "name": "Aether Concentration",
+      "class": "mage", "type": "active", "category": "channel_buff",
+      "level_unlock": 12, "resource": "mana", "cost": 50, "cooldown_s": 40, "channel_s": 2,
+      "description": "Channel for 2 seconds. Next spell deals +100% damage and has 100% critical strike chance.",
+      "upgrades": [
+        {"at_level": 17, "effect": "Channel reduced to 1 second. Bonus damage +130%."},
+        {"at_level": 20, "effect": "Also freezes nearby enemies for the channel duration."}
+      ]
+    },
+
+    {
+      "id": "mana_pool_passive", "name": "Deep Reserves",
+      "class": "mage", "type": "passive", "category": "mana",
+      "level_unlock": 3, "description": "Max Mana +50. Mana regeneration +25%.",
+      "upgrades": [{"at_level": 11, "effect": "Max Mana +80. Skills cost 8% less mana."}]
+    },
+
+    {
+      "id": "glass_cannon", "name": "Glass Cannon",
+      "class": "mage", "type": "passive", "category": "offense_defense_tradeoff",
+      "level_unlock": 7, "description": "Spell damage +25%. Max HP -15%.",
+      "upgrades": [{"at_level": 15, "effect": "Spell damage +35%. Max HP -15%. Critical spell chance +10%."}]
+    },
+
+    {
+      "id": "mage_mastery_passive", "name": "Aetheric Mastery",
+      "class": "mage", "type": "passive", "category": "general_offense",
+      "level_unlock": 9, "description": "All Aether aspect skill damage +15%. Spell critical strike multiplier +30%.",
+      "upgrades": [{"at_level": 18, "effect": "Aspect damage +20%. Spells have 5% chance to generate a free Mana Potion on cast."}]
+    },
+
+    {
+      "id": "ascendancy_mage_arcanist", "name": "Arcanist Path",
+      "class": "mage", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Arcanist path: Spell Echo fires at 100% effectiveness. Arcane Nova has no cooldown when combined with Spell Echo. Massive damage optimization.",
+      "note": "Ascendancy choice 1 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_mage_enchanter", "name": "Enchanter Path",
+      "class": "mage", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Enchanter path: Passive aura applies a debuff to all nearby enemies (-15% damage dealt). Mana Shield now also buffs an adjacent ally with 50% shield.",
+      "note": "Ascendancy choice 2 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_mage_voidcaller", "name": "Voidcaller Path",
+      "class": "mage", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Voidcaller path: Unlock Void Bolt (separate skill slot). All spells have 15% chance to inflict Void Corruption.",
+      "note": "Ascendancy choice 3 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "quick_strike", "name": "Quick Strike",
+      "class": "rogue", "type": "active", "category": "melee_fast",
+      "level_unlock": 1, "resource": "energy", "cost": 8, "cooldown_s": 0,
+      "description": "A fast melee attack dealing 100% weapon damage. Generates 15 Energy on hit.",
+      "upgrades": [
+        {"at_level": 5, "effect": "Hits twice. Each hit generates 10 Energy."},
+        {"at_level": 12, "effect": "Triple hit. Third hit automatically critical strikes if above 50 Energy."}
+      ]
+    },
+
+    {
+      "id": "shadow_step", "name": "Shadow Step",
+      "class": "rogue", "type": "active", "category": "mobility_stealth",
+      "level_unlock": 2, "resource": "energy", "cost": 15, "cooldown_s": 8,
+      "description": "Step through the shadows to a target within 10 units, becoming invisible for 0.5 seconds on arrival.",
+      "range": 10,
+      "upgrades": [
+        {"at_level": 7, "effect": "Invisibility extended to 1.5 seconds. Next attack from stealth +40% damage"},
+        {"at_level": 14, "effect": "Leaves a shadow clone at departure point that attacks once for 60% weapon damage"}
+      ]
+    },
+
+    {
+      "id": "poison_throw", "name": "Poison Flask",
+      "class": "rogue", "type": "active", "category": "ranged_debuff",
+      "level_unlock": 3, "resource": "energy", "cost": 20, "cooldown_s": 12,
+      "description": "Throw a poison flask that deals 30% weapon damage and applies Poison (DoT, 5 stacks) over 5 seconds.",
+      "range": 8,
+      "upgrades": [
+        {"at_level": 8, "effect": "Flask explodes in an AoE. Two stacks on each hit target."},
+        {"at_level": 15, "effect": "Leaves a poison cloud for 3 seconds. Enemies entering take 1 stack per second."}
+      ]
+    },
+
+    {
+      "id": "expose_weakness", "name": "Expose Weakness",
+      "class": "rogue", "type": "active", "category": "debuff",
+      "level_unlock": 5, "resource": "energy", "cost": 18, "cooldown_s": 15,
+      "description": "Mark a target, reducing their armor by 20% and their damage dealt by 10% for 8 seconds.",
+      "upgrades": [
+        {"at_level": 10, "effect": "Armor reduction 30%, damage reduction 15%. Mark spreads to adjacent enemy on target death."},
+        {"at_level": 17, "effect": "Marked enemy takes +25% damage from all sources for duration"}
+      ]
+    },
+
+    {
+      "id": "evade", "name": "Evasive Roll",
+      "class": "rogue", "type": "active", "category": "defense_mobility",
+      "level_unlock": 4, "resource": "none", "cooldown_s": 6,
+      "description": "Roll in a direction, becoming briefly invincible for 0.3 seconds. Maximum 2 charges.",
+      "upgrades": [
+        {"at_level": 9, "effect": "Invincibility window 0.5 seconds. Gain 3 charges."},
+        {"at_level": 16, "effect": "Rolling through an enemy applies Expose Weakness for free"}
+      ]
+    },
+
+    {
+      "id": "fan_of_blades", "name": "Fan of Blades",
+      "class": "rogue", "type": "active", "category": "aoe_ranged",
+      "level_unlock": 7, "resource": "energy", "cost": 25, "cooldown_s": 10,
+      "description": "Throw 5 blades in a wide arc, each dealing 70% weapon damage.",
+      "upgrades": [
+        {"at_level": 12, "effect": "7 blades. Each blade that hits applies 1 Poison stack."},
+        {"at_level": 18, "effect": "Blades bounce once to a nearby target for 40% damage"}
+      ]
+    },
+
+    {
+      "id": "energy_passive_rogue", "name": "Coiled Spring",
+      "class": "rogue", "type": "passive", "category": "energy",
+      "level_unlock": 6, "description": "Max Energy +30. All Energy-generating skills grant +5 Energy.",
+      "upgrades": [{"at_level": 13, "effect": "Energy skills cost 10% less. Killing blow generates 20 Energy."}]
+    },
+
+    {
+      "id": "critical_mastery", "name": "Critical Mastery",
+      "class": "rogue", "type": "passive", "category": "critical",
+      "level_unlock": 8, "description": "Critical strike chance +8%. Critical strike multiplier +25%.",
+      "upgrades": [{"at_level": 15, "effect": "Crit chance +12%. Crit multiplier +40%. Critical strikes apply 1 Poison stack."}]
+    },
+
+    {
+      "id": "shadow_arts_passive", "name": "Shadow Arts",
+      "class": "rogue", "type": "passive", "category": "stealth",
+      "level_unlock": 10, "description": "Stealth movement speed +20%. First strike from stealth +30% damage.",
+      "upgrades": [{"at_level": 17, "effect": "Stealth duration +3 seconds. Stealth no longer broken by minor movement."}]
+    },
+
+    {
+      "id": "ascendancy_rogue_assassin", "name": "Assassin Path",
+      "class": "rogue", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Assassin path: First strike from stealth always critical strikes. Shadow Step cooldown resets on kill.",
+      "note": "Ascendancy choice 1 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_rogue_trickster", "name": "Trickster Path",
+      "class": "rogue", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Trickster path: Evasive Roll becomes an extra active skill slot. Two shadow clones spawn every 30 seconds and auto-attack.",
+      "note": "Ascendancy choice 2 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "ascendancy_rogue_deadeye", "name": "Deadeye Path",
+      "class": "rogue", "type": "passive", "category": "ascendancy",
+      "level_unlock": 10, "ascendancy": true, "ascendancy_tier": 1,
+      "description": "Choose the Deadeye path: Bow skills +25% range and +20% damage. Fan of Blades becomes Fan of Arrows (more projectiles, longer range).",
+      "note": "Ascendancy choice 3 of 3 — mutually exclusive"
+    },
+
+    {
+      "id": "embermoor_fireball", "name": "Fireball",
+      "class": "mage", "type": "active", "category": "embermoor_spell",
+      "aspect": "embermoor", "level_unlock": 3, "resource": "mana", "cost": 22, "cooldown_s": 4,
+      "description": "Hurl a fireball that deals 130% spell damage and burns the target (20% base damage/second for 3s).",
+      "range": 14,
+      "upgrades": [
+        {"at_level": 8, "effect": "Fireball explodes on impact in a 3-unit radius. All targets burn."},
+        {"at_level": 15, "effect": "Leaves a flame patch for 4 seconds dealing 30% spell damage/second to those in it"}
+      ]
+    },
+
+    {
+      "id": "embermoor_ignite", "name": "Ignite",
+      "class": "all", "type": "active", "category": "embermoor_spell",
+      "aspect": "embermoor", "level_unlock": 6, "resource": "mana", "cost": 18, "cooldown_s": 2,
+      "description": "Touch attack that applies Ignite (50 fire damage/second for 5s). Each stack adds 50 damage/s.",
+      "upgrades": [
+        {"at_level": 11, "effect": "5 stacks max. Ignite spreads to adjacent enemy at 4+ stacks."},
+        {"at_level": 17, "effect": "Ignited enemies take +20% damage from all sources"}
+      ]
+    },
+
+    {
+      "id": "embermoor_meteor", "name": "Meteor",
+      "class": "mage", "type": "active", "category": "embermoor_spell",
+      "aspect": "embermoor", "level_unlock": 12, "resource": "mana", "cost": 60, "cooldown_s": 20,
+      "description": "Call a meteor from the sky onto a marked location after 1.5 seconds. Deals 300% spell damage in a 6-unit radius.",
+      "upgrades": [
+        {"at_level": 17, "effect": "Delay reduced to 1 second. Radius 8 units. Creates a burn field for 5 seconds."},
+        {"at_level": 20, "effect": "Two meteors fall simultaneously. Overlap zone deals double damage."}
+      ]
+    },
+
+    {
+      "id": "frostweave_ice_bolt", "name": "Ice Bolt",
+      "class": "mage", "type": "active", "category": "frostweave_spell",
+      "aspect": "frostweave", "level_unlock": 3, "resource": "mana", "cost": 18, "cooldown_s": 2,
+      "description": "Fire an ice bolt dealing 110% spell damage and slowing the target by 25% for 2 seconds.",
+      "range": 14,
+      "upgrades": [
+        {"at_level": 8, "effect": "Slow 35% for 3 seconds. Pierces one target."},
+        {"at_level": 15, "effect": "At max Frostweave stacks (3), next Ice Bolt freezes target for 1 second"}
+      ]
+    },
+
+    {
+      "id": "frostweave_blizzard", "name": "Blizzard",
+      "class": "mage", "type": "active", "category": "frostweave_spell",
+      "aspect": "frostweave", "level_unlock": 8, "resource": "mana", "cost": 45, "cooldown_s": 15, "channel_s": 3,
+      "description": "Channel to create a blizzard in a 5-unit radius that deals 60% spell damage per second and slows enemies.",
+      "upgrades": [
+        {"at_level": 14, "effect": "Radius 7 units. Slow 40%. Enemies in blizzard for 3+ seconds are frozen for 1.5s"},
+        {"at_level": 19, "effect": "Each second of channel reduces cooldown by 1 second on next cast"}
+      ]
+    },
+
+    {
+      "id": "frostweave_ice_armor", "name": "Ice Armor",
+      "class": "warrior", "type": "active", "category": "frostweave_buff",
+      "aspect": "frostweave", "level_unlock": 5, "resource": "mana", "cost": 30, "cooldown_s": 25,
+      "description": "Coat yourself in ice armor for 12 seconds, increasing armor by 30% and reflecting 10% of melee damage as cold.",
+      "upgrades": [
+        {"at_level": 11, "effect": "Armor +40%. Reflected damage 20%. Melee attackers are slowed by 20%."},
+        {"at_level": 17, "effect": "Ice Armor automatically reactivates once when it expires if HP below 40%"}
+      ]
+    },
+
+    {
+      "id": "veilsong_shadow_bolt", "name": "Shadow Bolt",
+      "class": "rogue", "type": "active", "category": "veilsong_spell",
+      "aspect": "veilsong", "level_unlock": 4, "resource": "energy", "cost": 15, "cooldown_s": 0,
+      "description": "Fire a bolt of shadow dealing 100% spell damage and reducing the target's damage by 10% for 3 seconds.",
+      "range": 12,
+      "upgrades": [
+        {"at_level": 9, "effect": "Damage reduction 15%. Bolt hits an additional nearby target."},
+        {"at_level": 16, "effect": "Shadow Bolt grants 20 Energy on hit"}
+      ]
+    },
+
+    {
+      "id": "veilsong_death_mark", "name": "Death Mark",
+      "class": "rogue", "type": "active", "category": "veilsong_debuff",
+      "aspect": "veilsong", "level_unlock": 8, "resource": "energy", "cost": 25, "cooldown_s": 18,
+      "description": "Mark an enemy. For 12 seconds, all attacks against them deal +30% damage and their healing is reduced by 50%.",
+      "upgrades": [
+        {"at_level": 13, "effect": "+40% damage. Healing -75%. Duration 15 seconds."},
+        {"at_level": 18, "effect": "If marked enemy dies, all nearby enemies receive a 3-second version of Death Mark"}
+      ]
+    },
+
+    {
+      "id": "veilsong_spirit_walk", "name": "Spirit Walk",
+      "class": "all", "type": "active", "category": "veilsong_utility",
+      "aspect": "veilsong", "level_unlock": 11, "resource": "mana", "cost": 40, "cooldown_s": 30,
+      "description": "Enter the spirit realm for 3 seconds. You are invisible, invincible, and 50% faster, but cannot attack.",
+      "upgrades": [
+        {"at_level": 16, "effect": "Duration 4 seconds. Speed +70%. Exiting the realm causes a short AoE fear."},
+        {"at_level": 20, "effect": "Spirit Walk cooldown resets if you kill an enemy within 2 seconds of re-entering the physical realm"}
+      ]
+    },
+
+    {
+      "id": "shared_battle_cry", "name": "Battle Standard",
+      "class": "warrior", "type": "active", "category": "support_aoe",
+      "level_unlock": 14, "resource": "none", "cooldown_s": 60,
+      "description": "Plant a war standard that lasts 20 seconds. All allies within 10 units deal +15% damage and take -10% damage.",
+      "upgrades": [
+        {"at_level": 19, "effect": "+20% damage, -15% damage taken, 30 second duration"}
+      ]
+    },
+
+    {
+      "id": "shared_regeneration_aura", "name": "Aether Regeneration",
+      "class": "mage", "type": "aura", "category": "support_passive",
+      "level_unlock": 10, "resource": "mana_reservation_20pct",
+      "description": "While active, you and nearby allies regenerate 2% HP per second.",
+      "upgrades": [{"at_level": 17, "effect": "HP regen 3%. Also regenerates 1% Mana/Energy per second."}]
+    },
+
+    {
+      "id": "shared_stealth_cloud", "name": "Smoke Cloak",
+      "class": "rogue", "type": "active", "category": "support_utility",
+      "level_unlock": 12, "resource": "energy", "cost": 30, "cooldown_s": 40,
+      "description": "Deploy a smoke cloak. All allies within 5 units are invisible for 4 seconds or until they attack.",
+      "upgrades": [
+        {"at_level": 18, "effect": "Invisibility duration 6 seconds. First attack from smoke cloak +25% damage for all allies."}
+      ]
+    },
+
+    {
+      "id": "utility_identify", "name": "Lore-Touch",
+      "class": "all", "type": "active", "category": "utility",
+      "level_unlock": 1, "resource": "none", "cooldown_s": 0,
+      "description": "Identify a Magic or Rare item without a scroll. Costs 5 seconds of channeling. Passive utility.",
+      "note": "Free passive utility unlocked at character creation"
+    },
+
+    {
+      "id": "utility_waypoint", "name": "Recall",
+      "class": "all", "type": "active", "category": "utility_travel",
+      "level_unlock": 1, "resource": "none", "cooldown_s": 120, "channel_s": 4,
+      "description": "Return to the last activated waypoint after 4 seconds of channeling. Interrupted by damage.",
+      "upgrades": [{"at_level": 10, "effect": "Channel reduced to 2 seconds. Cooldown reduced to 60 seconds."}]
+    },
+
+    {
+      "id": "utility_aether_sight", "name": "Aether Sight",
+      "class": "all", "type": "active", "category": "utility_exploration",
+      "level_unlock": 5, "resource": "none", "cooldown_s": 30,
+      "description": "Reveal hidden traps, secret doors, and Aetherian inscription within 15 units for 10 seconds.",
+      "upgrades": [{"at_level": 14, "effect": "Reveal lasts 20 seconds. Also reveals invisible enemies."}]
+    },
+
+    {
+      "id": "utility_first_aid", "name": "Field Dressing",
+      "class": "all", "type": "active", "category": "utility_survival",
+      "level_unlock": 3, "resource": "none", "cooldown_s": 45,
+      "description": "Out of combat only: bandage yourself to restore 30% HP over 10 seconds.",
+      "upgrades": [{"at_level": 10, "effect": "Restore 45% HP. Can be used in combat but interrupted by damage."}]
+    }
+
+  ],
+
+  "_summary": {
+    "total_skills": 52,
+    "warrior_active": 6,
+    "warrior_passive": 3,
+    "warrior_ascendancy": 3,
+    "mage_active": 6,
+    "mage_passive": 3,
+    "mage_ascendancy": 3,
+    "rogue_active": 6,
+    "rogue_passive": 3,
+    "rogue_ascendancy": 3,
+    "embermoor_skills": 3,
+    "frostweave_skills": 3,
+    "veilsong_skills": 3,
+    "shared_support": 3,
+    "utility": 4,
+    "ascendancy_count": 9,
+    "note": "3 ascendancy paths per class at L10 (mutually exclusive). Each class has a viable complete build: Warrior (Ground Slam + Battle Charge + Embermoor/Frostweave support), Mage (Fireball/Blizzard + Arcane Nova + Spell Echo), Rogue (Shadow Step + Fan of Blades + Veilsong). All L1-20 build paths viable."
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "_comment": "Aethermoor - Act 1 Quest Definitions (Phase 6, L1-20)",
+  "_act": "act_1",
+  "quest_categories": ["main_story", "side", "hidden", "boss", "dungeon", "faction", "class"],
+
+  "quests": [
+
+    {
+      "id": "first_contact", "category": "main_story", "name": "First Contact",
+      "giver": "halveth_aldric", "zone": "ashfall_crossing",
+      "level_req": 1, "level_rec": 1,
+      "summary": "The dying Warden you carried in speaks only two words before losing consciousness: 'Secondary Gate.' Halveth wants to know what that means.",
+      "objectives": [
+        "Speak to Captain Eldan Vael in Mira's infirmary",
+        "Deliver Vael's warning to Halveth Aldric",
+        "Gather basic supplies from Mira (tutorial merchant interaction)"
+      ],
+      "rewards": {"xp": 200, "gold": 50, "items": ["starter_potion_x3"], "faction": {"ashforged": 50}},
+      "unlocks": ["a_wardens_errand", "western_patrols"],
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "western_patrols", "category": "main_story", "name": "The Whispering Fields",
+      "giver": "halveth_aldric", "zone": "ashfall_crossing",
+      "level_req": 1, "level_rec": 2,
+      "summary": "The Crimson Tide has been raiding the western farmsteads. Push through the Whispering Fields and find out what they're looking for.",
+      "objectives": [
+        "Clear Crimson Tide raiders from the three farmsteads",
+        "Investigate the Tide camp east of the mill",
+        "Find and read the Tide patrol orders",
+        "Return to Halveth"
+      ],
+      "rewards": {"xp": 400, "gold": 80, "items": [], "faction": {"ashforged": 100, "silver_wardens": 25}},
+      "unlocks": ["bales_bounty", "into_the_old_woods"],
+      "completion_note": "The patrol orders reference 'the eastern excavation.' Halveth doesn't know what that means. Vael might.",
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "a_wardens_errand", "category": "main_story", "name": "A Warden's Errand",
+      "giver": "captain_eldan_vael", "zone": "ashfall_crossing",
+      "level_req": 3, "level_rec": 4,
+      "summary": "Captain Vael, now coherent, sends you into the Old Hollow Woods to recover a data cache — Warden intelligence on the Secondary Gate's location.",
+      "objectives": [
+        "Enter the Old Hollow Woods",
+        "Find the Warden cache at the ritual circle (locked chest, requires key from cultist drop)",
+        "Return the cache to Vael"
+      ],
+      "rewards": {"xp": 700, "gold": 120, "items": ["minor_silver_warden_badge"], "faction": {"silver_wardens": 150}},
+      "unlocks": ["purge_the_ritual_sites"],
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "purge_the_ritual_sites", "category": "main_story", "name": "Purge the Ritual Sites",
+      "giver": "captain_eldan_vael", "zone": "old_hollow_woods",
+      "level_req": 5, "level_rec": 6,
+      "summary": "The Warden data names Sister Vira as the Crimson Tide's local ritualist. Her ritual sites are actively corrupting the forest. Purge them and find her.",
+      "objectives": [
+        "Destroy three Crimson Tide ritual sites in Old Hollow Woods",
+        "Defeat Sister Vira, the Crimson Seer (boss)",
+        "Recover Vira's personal journal"
+      ],
+      "rewards": {"xp": 1200, "gold": 180, "items": ["rare_item_zone3"], "faction": {"silver_wardens": 200, "verdant_circle": 100}},
+      "unlocks": ["into_the_barrows"],
+      "boss_kill": "sister_vira_the_seer",
+      "lore_tag": "act1_main",
+      "lore_reveal": "Vira's journal references 'the Barrowmancer' and a 'ritual triangle' — three sites needed to partially open the Secondary Gate."
+    },
+
+    {
+      "id": "into_the_barrows", "category": "main_story", "name": "Into the Barrows",
+      "giver": "thema_gale", "zone": "forgotten_barrows",
+      "level_req": 8, "level_rec": 9,
+      "summary": "Thema Gale identifies the Forgotten Barrows as the second point of the ritual triangle. The Barrowmancer is performing rites to contribute to the Secondary Gate's opening.",
+      "objectives": [
+        "Escort Thema Gale into the Barrows",
+        "Fight through to the Barrow's inner sanctum",
+        "Defeat the Barrowmancer, Durk of the Hollow",
+        "Recover Durk's ritual components"
+      ],
+      "rewards": {"xp": 2000, "gold": 260, "items": ["magic_item_l10_11"], "faction": {"silver_wardens": 250}},
+      "unlocks": ["the_road_north", "barrowmancers_offer"],
+      "boss_kill": "barrowmancer_durk",
+      "lore_tag": "act1_main",
+      "special_choice": "If player found Durk's journal first, optional dialogue unlocks 'barrowmancers_offer' side quest instead of just killing him — moral weight, no gameplay gate."
+    },
+
+    {
+      "id": "the_road_north", "category": "main_story", "name": "The Road North",
+      "giver": "halveth_aldric", "zone": "ashfall_crossing",
+      "level_req": 10, "level_rec": 11,
+      "summary": "The ritual triangle's third point is somewhere along the Broken Road. Halveth also needs the Iron Quarry unlocked — it's the settlement's only iron source.",
+      "objectives": [
+        "Clear the Broken Road of Crimson Tide blockades",
+        "Defeat Commander Voss the Unyielding",
+        "Report to Halveth"
+      ],
+      "rewards": {"xp": 3000, "gold": 350, "items": [], "faction": {"ashforged": 300}},
+      "unlocks": ["quarry_crisis", "the_third_point"],
+      "boss_kill": "commander_voss",
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "quarry_crisis", "category": "main_story", "name": "The Quarry Crisis",
+      "giver": "torven_ironmark", "zone": "the_iron_quarry",
+      "level_req": 12, "level_rec": 14,
+      "summary": "The Iron Quarry has gone silent. The Brotherhood's ARBITER golem has entered emergency protection mode with Tide saboteurs inside.",
+      "objectives": [
+        "Find Chief Engineer Rolan Vaess",
+        "Clear Tide saboteurs from the quarry floors",
+        "Disable ARBITER's emergency protocols (optional shortcut via Rolan's code)",
+        "Defeat ARBITER — Golem Overseer",
+        "Free captured quarry workers"
+      ],
+      "rewards": {"xp": 4500, "gold": 450, "items": ["rare_item_l15"], "faction": {"iron_brotherhood": 400, "ashforged": 100}},
+      "unlocks": ["buried_discovery"],
+      "boss_kill": "arbiter_overseer_golem",
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "the_third_point", "category": "main_story", "name": "The Third Point",
+      "giver": "captain_eldan_vael", "zone": "sunken_marsh",
+      "level_req": 14, "level_rec": 15,
+      "summary": "Vira's journal places the ritual triangle's third point in the Sunken Marsh, where Overseer Helrath has been conducting corruption experiments — using them as Tide-funded cover for ritual work.",
+      "objectives": [
+        "Enter the Sunken Marsh",
+        "Find and destroy the ritual marker in the deep basin",
+        "Defeat Overseer Helrath the Mutant",
+        "Recover Helrath's research notes"
+      ],
+      "rewards": {"xp": 6000, "gold": 500, "items": ["rare_item_l17"], "faction": {"silver_wardens": 300, "verdant_circle": 150}},
+      "unlocks": ["echo_codex"],
+      "boss_kill": "helrath_the_mutant",
+      "lore_tag": "act1_main",
+      "lore_reveal": "Helrath's notes reference 'the Architect's override' — something in the Temple of Echoes that can seal a Gate if reached in time."
+    },
+
+    {
+      "id": "echo_codex", "category": "main_story", "name": "The Echo Codex",
+      "giver": "warden_7_construct", "zone": "temple_of_echoes",
+      "level_req": 16, "level_rec": 17,
+      "summary": "The Temple of Echoes holds the Architect's override — a ritual seal that can be used against the Secondary Gate. But the ECHO combat system has locked down the temple.",
+      "objectives": [
+        "Navigate the Temple of Echoes",
+        "Find WARDEN-7 (optional, unlocks ECHO weakpoint info)",
+        "Reach the Architect's inner sanctum",
+        "Defeat The Echo, Voice of the Architect",
+        "Retrieve the Gate Seal Protocol from the archive"
+      ],
+      "rewards": {"xp": 8000, "gold": 600, "items": ["epic_item_l18", "gate_seal_protocol_key_item"], "faction": {"silver_wardens": 400}},
+      "unlocks": ["architects_legacy", "citadel_assault"],
+      "boss_kill": "the_echo_voice",
+      "lore_tag": "act1_main",
+      "key_item": "gate_seal_protocol"
+    },
+
+    {
+      "id": "citadel_assault", "category": "main_story", "name": "The Citadel of Ash",
+      "giver": "captain_eldan_vael", "zone": "the_crimson_pass",
+      "level_req": 17, "level_rec": 18,
+      "summary": "The Crimson Pass leads to the Citadel of Ash — and Ignathar. The Tide's entire regional force is converging there. Push through.",
+      "objectives": [
+        "Break through the Crimson Pass blockade",
+        "Defeat Marshal Dressa the Iron Fist (optional: use Ossin's intelligence for shortcut)",
+        "Defeat the Ashen Executioner",
+        "Enter the Citadel of Ash"
+      ],
+      "rewards": {"xp": 5000, "gold": 350, "items": [], "faction": {"ashforged": 200, "silver_wardens": 200}},
+      "unlocks": ["seal_the_gate"],
+      "lore_tag": "act1_main"
+    },
+
+    {
+      "id": "seal_the_gate", "category": "main_story", "name": "Seal the Secondary Gate",
+      "giver": "captain_eldan_vael", "zone": "citadel_of_ash",
+      "level_req": 18, "level_rec": 20,
+      "summary": "The Secondary Gate is open. Ignathar stands between you and it. Use the Gate Seal Protocol. End this.",
+      "objectives": [
+        "Navigate the Citadel of Ash",
+        "Optional: rescue Archivist Selye",
+        "Reach the Gate Chamber",
+        "Defeat Ignathar the Ashen (3-phase act boss)",
+        "Activate the Gate Seal Protocol",
+        "Return to Ashfall Crossing"
+      ],
+      "rewards": {"xp": 15000, "gold": 500, "items": ["act1_completion_unique_roll", "title_ashen_coast_champion", "skill_respec_token"], "faction": {"ashforged": 500, "silver_wardens": 500, "iron_brotherhood": 200, "verdant_circle": 200}},
+      "unlocks": ["act_2_hook"],
+      "boss_kill": "ignathar_the_ashen",
+      "is_act_completion": true,
+      "lore_tag": "act1_main",
+      "completion_dialogue": "Ignathar's final words: 'Three Gates remain open. You sealed one. They will open them all. The Tide is everywhere.'"
+    },
+
+    {
+      "id": "bales_bounty", "category": "side", "name": "Bale's Bounty",
+      "giver": "halveth_aldric", "zone": "whispering_fields",
+      "level_req": 4, "level_rec": 5,
+      "summary": "Bale the Brute has been terrorizing farms in the western fields. Halveth wants him gone.",
+      "objectives": ["Find and defeat Bale the Brute"],
+      "rewards": {"xp": 500, "gold": 100, "items": ["magic_item_l4"]},
+      "boss_kill": "bale_the_brute"
+    },
+
+    {
+      "id": "the_long_wait", "category": "side", "name": "The Long Wait",
+      "giver": "rowan_ashblight", "zone": "whispering_fields",
+      "level_req": 2, "level_rec": 2,
+      "summary": "Rowan has been barricaded in his barn for six weeks. He wants to know if it's safe to come out.",
+      "objectives": ["Clear the Tide patrol near Rowan's farm", "Report back to Rowan"],
+      "rewards": {"xp": 250, "gold": 60, "items": ["food_buff_item_x5"]},
+      "followup": "Rowan moves to Ashfall Crossing and becomes a vendor (farm produce, basic food buffs)"
+    },
+
+    {
+      "id": "a_question_of_faith", "category": "side", "name": "A Question of Faith",
+      "giver": "crimson_tide_patrol_defector", "zone": "whispering_fields",
+      "level_req": 3, "level_rec": 3,
+      "summary": "A Tide soldier named Soldas is having doubts. He'll help you if you convince him — or you can leave him to his crisis.",
+      "objectives": ["Persuade Soldas to provide intelligence (dialogue check)", "Optional: escort Soldas to Ashfall Crossing"],
+      "rewards": {"xp": 350, "gold": 0, "items": [], "faction": {"ashforged": 50}},
+      "special": "If persuaded, Soldas arrives in Ashfall Crossing and provides a unique side quest chain about Tide internal structure."
+    },
+
+    {
+      "id": "holts_favor", "category": "side", "name": "Holt's Favor",
+      "giver": "groundskeeper_holt", "zone": "whispering_fields",
+      "level_req": 3, "level_rec": 4,
+      "summary": "Old Holt needs something done and isn't asking nicely. But he knows things about the fields that nobody else does.",
+      "objectives": ["Clear blighted rats from Holt's fields", "Bring Holt 5 ash wheat (gather item)"],
+      "rewards": {"xp": 300, "gold": 0, "items": ["holt_memory_fragment_codex_entry"], "faction": {"neutral": 0}},
+      "lore_tag": "sundering_memory"
+    },
+
+    {
+      "id": "field_medicine", "category": "side", "name": "Field Medicine",
+      "giver": "mira_halveth", "zone": "ashfall_crossing",
+      "level_req": 2, "level_rec": 3,
+      "summary": "Mira needs herbs from the Whispering Fields for her supply stock. The Tide has made gathering runs dangerous.",
+      "objectives": ["Gather 10 ashgrass from the fields", "Gather 5 bitter root (near Tide camps)", "Return to Mira"],
+      "rewards": {"xp": 250, "gold": 40, "items": ["potion_bundle_5"]},
+      "repeatable": false
+    },
+
+    {
+      "id": "missing_supply_runner", "category": "side", "name": "Missing Supply Runner",
+      "giver": "mira_halveth", "zone": "whispering_fields",
+      "level_req": 4, "level_rec": 5,
+      "summary": "A supply runner never returned from the fields. Mira fears the worst.",
+      "objectives": ["Find the supply runner", "Recover the supplies (or return the news to Mira)"],
+      "rewards": {"xp": 400, "gold": 80, "items": ["rare_material_x3"]},
+      "outcome_1": "Runner is dead: Mira gets the supplies and expresses quiet grief",
+      "outcome_2": "Runner is alive but injured: escort back, bonus XP"
+    },
+
+    {
+      "id": "the_dying_grove", "category": "side", "name": "The Dying Grove",
+      "giver": "sylvena_mosswhisper", "zone": "ashfall_crossing",
+      "level_req": 5, "level_rec": 6,
+      "summary": "The Verdant Circle grove at the edge of Ashfall Crossing is dying. Sylvena suspects Vira's ritual sites are poisoning the root network.",
+      "objectives": ["Destroy ritual components at 2 sites in Old Hollow Woods", "Return to Sylvena"],
+      "rewards": {"xp": 700, "gold": 100, "items": ["skill_book_nature_buff"], "faction": {"verdant_circle": 200}},
+      "note": "Shares objectives with main story purge_the_ritual_sites — credit stacks"
+    },
+
+    {
+      "id": "old_hollow_census", "category": "side", "name": "Old Hollow Census",
+      "giver": "sylvena_mosswhisper", "zone": "old_hollow_woods",
+      "level_req": 5, "level_rec": 7,
+      "summary": "Sylvena wants to know which Hollow Treants are still benign versus fully corrupted.",
+      "objectives": ["Examine 5 marked treants without fighting (proximity check)", "Defeat 2 fully corrupted treants"],
+      "rewards": {"xp": 600, "gold": 80, "items": ["verdant_circle_favor_token"]},
+      "lore_tag": "treant_memory"
+    },
+
+    {
+      "id": "memories_of_before", "category": "hidden", "name": "Memories of Before",
+      "giver": "lost_scholar_spirit", "zone": "old_hollow_woods",
+      "level_req": 5, "level_rec": 6,
+      "summary": "A barely-coherent Scholar spirit wants to share what it remembers. All it costs is time.",
+      "objectives": ["Find the Scholar's Echo in the deep woods (unmarked location)", "Listen to three memory fragments"],
+      "rewards": {"xp": 400, "gold": 0, "items": ["sundering_memory_codex_1"], "faction": {}},
+      "discovery_condition": "player_explores_marked_secret_area",
+      "lore_tag": "sundering_memory"
+    },
+
+    {
+      "id": "barrow_cartography", "category": "side", "name": "Barrow Cartography",
+      "giver": "thema_gale", "zone": "forgotten_barrows",
+      "level_req": 8, "level_rec": 9,
+      "summary": "Thema wants a complete map of the Barrows. She provides an empty map that fills in as you explore.",
+      "objectives": ["Explore all 8 chambers of the Barrows (map completion)"],
+      "rewards": {"xp": 800, "gold": 120, "items": ["complete_barrow_map_item", "magic_item_l9"]},
+      "note": "Exploration reward — can complete while doing main story"
+    },
+
+    {
+      "id": "barrowmancers_offer", "category": "side", "name": "The Barrowmancer's Offer",
+      "giver": "barrowmancer_durk", "zone": "forgotten_barrows",
+      "level_req": 9, "level_rec": 10,
+      "summary": "If you read Durk's journal before the fight, he offers a choice: let him finish his ritual (bring back his family's spirits permanently) in exchange for withdrawing from the Tide's ritual triangle.",
+      "objectives": ["Speak with Durk before attacking", "Make a choice: allow ritual, refuse, or negotiate"],
+      "rewards": {
+        "allow": {"xp": 1200, "gold": 0, "items": ["durk_gratitude_codex"], "faction": {"ashforged": -50, "note": "morally ambiguous, slight faction penalty"}},
+        "refuse_and_fight": {"xp": 2000, "gold": 260, "items": ["magic_item_l10_11"]},
+        "negotiate": {"xp": 1500, "gold": 100, "items": ["unique_ghost_pendant"], "requires": "player_level_10_and_charisma_dialogue_option"}
+      },
+      "discovery_condition": "read_barrow_caretakers_journal_before_boss_room",
+      "lore_tag": "moral_choice"
+    },
+
+    {
+      "id": "nellas_haul", "category": "side", "name": "Nella's Haul",
+      "giver": "risen_survivor_nella", "zone": "forgotten_barrows",
+      "level_req": 8, "level_rec": 9,
+      "summary": "Nella found something valuable while trapped. She needs help carrying it out — which means more fighting.",
+      "objectives": ["Escort Nella to 2 cache locations inside the Barrows", "Escort Nella to the exit"],
+      "rewards": {"xp": 700, "gold": 150, "items": ["magic_item_l9_shared_with_nella"]},
+      "note": "Nella takes 50% of the loot from cache locations as her cut"
+    },
+
+    {
+      "id": "convoy_escort", "category": "side", "name": "Convoy Escort",
+      "giver": "merchant_convoy_leader", "zone": "the_broken_road",
+      "level_req": 10, "level_rec": 11,
+      "summary": "Aldus March's convoy has been pinned down for two days. Escort them east through the Tide blockade.",
+      "objectives": ["Clear the blockade ahead of the convoy", "Escort convoy to the eastern camp", "Deal with the ambush at mile marker 7"],
+      "rewards": {"xp": 1200, "gold": 200, "items": ["merchant_compact_voucher"]},
+      "note": "Merchant Compact voucher gives 20% discount at Ironhaven vendors (Act 2 setup)"
+    },
+
+    {
+      "id": "the_broken_road_problem", "category": "side", "name": "The Broken Road Problem",
+      "giver": "merchant_convoy_leader", "zone": "the_broken_road",
+      "level_req": 11, "level_rec": 12,
+      "summary": "After the convoy, Aldus reveals the Tide has been taxing every merchant on this road for months. He wants the checkpoint destroyed.",
+      "objectives": ["Destroy the Tide customs post at Crossing Nine", "Defeat the sergeant in charge (tide_sergeant type)"],
+      "rewards": {"xp": 1000, "gold": 180, "items": []},
+      "unlocks": ["the_last_post"]
+    },
+
+    {
+      "id": "the_last_post", "category": "hidden", "name": "The Last Post",
+      "giver": "ruined_shrine_spirit", "zone": "the_broken_road",
+      "level_req": 10, "level_rec": 11,
+      "summary": "A Warden spirit haunts a destroyed post, fixated on a manifest he was carrying when he died.",
+      "objectives": ["Find the shrine (unmarked)", "Recover the spirit's manifest from a hidden cache", "Learn what the convoy was really carrying"],
+      "rewards": {"xp": 500, "gold": 0, "items": ["warden_manifest_codex_entry"]},
+      "discovery_condition": "explore_road_shrine_off_main_path",
+      "lore_reveal": "The convoy was carrying survey maps of the Secondary Gate's approaches. The Tide knew exactly what they were seizing."
+    },
+
+    {
+      "id": "inside_information", "category": "side", "name": "Inside Information",
+      "giver": "voss_informant", "zone": "the_broken_road",
+      "level_req": 11, "level_rec": 12,
+      "summary": "A Tide defector named Maret has tactical intelligence on Commander Voss. She'll give it to you if you protect her while she reaches safety.",
+      "objectives": ["Speak to Maret", "Escort Maret to Ashfall Crossing (optional — she provides intel either way)", "Receive Voss's patrol pattern"],
+      "rewards": {"xp": 700, "gold": 0, "items": ["voss_intelligence_codex"]},
+      "special": "If escorted: Maret provides additional Commander Voss weakpoint info that reduces boss fight to easier mode"
+    },
+
+    {
+      "id": "missing_ore_shipment", "category": "side", "name": "Missing Ore Shipment",
+      "giver": "torven_ironmark", "zone": "the_iron_quarry",
+      "level_req": 12, "level_rec": 13,
+      "summary": "An ore shipment from the quarry never arrived. Torven needs to know if there's anything to recover.",
+      "objectives": ["Find the ore wagon on the Broken Road (marked)", "Defeat the Tide salvage crew", "Return ore samples to Torven"],
+      "rewards": {"xp": 900, "gold": 150, "items": [], "faction": {"iron_brotherhood": 150}}
+    },
+
+    {
+      "id": "brotherhood_test", "category": "side", "name": "Brotherhood Test",
+      "giver": "torven_ironmark", "zone": "ashfall_crossing",
+      "level_req": 10, "level_rec": 12,
+      "summary": "The Iron Brotherhood has a tradition: before they work with someone seriously, they ask for proof of capability.",
+      "objectives": ["Defeat 10 Tide soldiers in the quarry region", "Bring Torven a Loader Golem Core Fragment", "Speak with Torven"],
+      "rewards": {"xp": 1000, "gold": 0, "items": [], "faction": {"iron_brotherhood": 300}},
+      "note": "Unlocks Iron Brotherhood reputation vendor tier 2"
+    },
+
+    {
+      "id": "iron_recon", "category": "side", "name": "Iron Recon",
+      "giver": "scout_foreman_adel", "zone": "the_iron_quarry",
+      "level_req": 12, "level_rec": 13,
+      "summary": "Scout-Foreman Adel wants a full assessment of the quarry floors before the Brotherhood commits to a full reclamation.",
+      "objectives": ["Reach all 3 quarry levels", "Document Tide forces on each level (proximity, no combat required)", "Report to Adel"],
+      "rewards": {"xp": 800, "gold": 100, "items": [], "faction": {"iron_brotherhood": 200}}
+    },
+
+    {
+      "id": "buried_discovery", "category": "side", "name": "Buried Discovery",
+      "giver": "chief_engineer_rolan", "zone": "the_iron_quarry",
+      "level_req": 13, "level_rec": 15,
+      "summary": "Rolan's survey crew found something the Tide was excavating that isn't ore. It matches descriptions of Aetherian infrastructure.",
+      "objectives": ["Reach the deepest quarry level", "Excavate the marked site (interact 3 times)", "Retrieve the sealed Aetherian container", "Return to Rolan"],
+      "rewards": {"xp": 1500, "gold": 200, "items": ["aetherian_component_material"]},
+      "lore_tag": "aetherian_infrastructure"
+    },
+
+    {
+      "id": "marsh_survey", "category": "side", "name": "Marsh Survey",
+      "giver": "orra_of_the_marsh", "zone": "sunken_marsh",
+      "level_req": 14, "level_rec": 15,
+      "summary": "Orra needs biological samples from three different areas of the marsh to understand how the Tide's mutations are affecting the ecosystem.",
+      "objectives": ["Collect 3 water samples from different sub-zones", "Kill a bog leech and collect the fluid", "Return to Orra"],
+      "rewards": {"xp": 900, "gold": 100, "items": ["alchemy_recipe_antivenom"], "faction": {"verdant_circle": 150}}
+    },
+
+    {
+      "id": "karvos_catch", "category": "side", "name": "Karvo's Catch",
+      "giver": "karvo_fisherman", "zone": "sunken_marsh",
+      "level_req": 14, "level_rec": 15,
+      "summary": "Karvo needs help with the razorfins, which have gotten aggressive enough that he can't fish his usual spots.",
+      "objectives": ["Kill 8 razorfins in the deep basin", "Return to Karvo"],
+      "rewards": {"xp": 600, "gold": 120, "items": ["fishing_boat_shortcut_unlocked"]},
+      "note": "Unlocks Karvo's boat service — shortcut to deep marsh zones"
+    },
+
+    {
+      "id": "the_cost_of_research", "category": "side", "name": "The Cost of Research",
+      "giver": "tide_deserter_researcher", "zone": "sunken_marsh",
+      "level_req": 15, "level_rec": 16,
+      "summary": "Pell, the Tide researcher, knows where Helrath's mutation records are stored and wants them destroyed before anyone else can use them.",
+      "objectives": ["Protect Pell while he copies key safety data", "Reach the records chamber", "Destroy the mutation archive", "Optional: let Pell copy safety data first (gives bonus items)"],
+      "rewards": {"xp": 1200, "gold": 0, "items": []},
+      "choice": "destroy_only vs copy_then_destroy — copy gives Mira a recipe that improves her antidote shop"
+    },
+
+    {
+      "id": "helrath_research_notes_delivery", "category": "side", "name": "Research Notes",
+      "giver": "orra_of_the_marsh", "zone": "sunken_marsh",
+      "level_req": 17, "level_rec": 18,
+      "summary": "After defeating Helrath, Orra wants his research notes for study — to understand the mutations, not replicate them.",
+      "objectives": ["Bring Helrath's Research Notes to Orra"],
+      "rewards": {"xp": 500, "gold": 80, "items": ["orra_antidote_stock_improved_shop_update"]},
+      "prerequisite": "helrath_the_mutant_defeated"
+    },
+
+    {
+      "id": "emrins_notebooks", "category": "side", "name": "Emrin's Notebooks",
+      "giver": "echo_resonance_scholar", "zone": "temple_of_echoes",
+      "level_req": 16, "level_rec": 17,
+      "summary": "Scholar Emrin has filled four notebooks with Aetherian temple research. He needs help getting them out safely.",
+      "objectives": ["Clear the path to the temple exit with Emrin following", "Reach the waypoint"],
+      "rewards": {"xp": 1000, "gold": 150, "items": ["aetherian_scholar_notes_codex"]}
+    },
+
+    {
+      "id": "architects_legacy", "category": "side", "name": "The Architect's Legacy",
+      "giver": "warden_7_construct", "zone": "temple_of_echoes",
+      "level_req": 16, "level_rec": 18,
+      "summary": "WARDEN-7 has three centuries of observations recorded. It wants them delivered to someone who will use them.",
+      "objectives": ["Speak with WARDEN-7 about the Archive's history", "Retrieve the memory core from the inner sanctum", "Optional: promise WARDEN-7 the Archive won't be forgotten"],
+      "rewards": {"xp": 1200, "gold": 0, "items": ["warden7_memory_core_codex_large"]},
+      "special": "if_promised: WARDEN-7 remotely assists in The Echo boss fight with a 15-second stagger window mid-Phase-2"
+    },
+
+    {
+      "id": "warden_intelligence", "category": "side", "name": "Warden Intelligence",
+      "giver": "captain_eldan_vael", "zone": "the_crimson_pass",
+      "level_req": 17, "level_rec": 18,
+      "summary": "Vael has an agent embedded in the Tide at the Crimson Pass — Ossin. Finding him will provide intelligence for the Citadel assault.",
+      "objectives": ["Find Ossin in the Crimson Pass", "Receive intelligence on the Citadel's entry points"],
+      "rewards": {"xp": 1000, "gold": 100, "items": ["citadel_entry_map"]},
+      "note": "Unlocks optional shortcut in citadel_assault quest"
+    },
+
+    {
+      "id": "the_inside_route", "category": "side", "name": "The Inside Route",
+      "giver": "ossin_warden_spy", "zone": "the_crimson_pass",
+      "level_req": 17, "level_rec": 18,
+      "summary": "Ossin knows a hidden route through the pass that bypasses the main Tide formation — but it's guarded by a small elite squad.",
+      "objectives": ["Clear the hidden route (6 tide_elite_soldiers)", "Report back to Ossin"],
+      "rewards": {"xp": 800, "gold": 150, "items": []},
+      "note": "Completing this makes citadel_assault easier — skips 1 Tide formation"
+    },
+
+    {
+      "id": "refugee_escort", "category": "side", "name": "Clear the Pass",
+      "giver": "elder_moret", "zone": "the_crimson_pass",
+      "level_req": 17, "level_rec": 18,
+      "summary": "A group of civilians is trapped at the southern pass entrance. Clear the blockade ahead of them.",
+      "objectives": ["Defeat the Tide patrol at the south checkpoint", "Escort the 12 refugees north"],
+      "rewards": {"xp": 700, "gold": 100, "items": [], "faction": {"ashforged": 200}},
+      "note": "Refugees settle in Ashfall Crossing — some become minor vendors or ambient NPCs"
+    },
+
+    {
+      "id": "selyes_files", "category": "side", "name": "The Archivist's Files",
+      "giver": "archivist_selye", "zone": "citadel_of_ash",
+      "level_req": 18, "level_rec": 20,
+      "summary": "Selye was studying files in the Citadel's archive before capture. She needs them retrieved before the Tide can move them.",
+      "objectives": ["Reach the Citadel archive (marked room)", "Collect Selye's research files (3 bundles)", "Return to Selye"],
+      "rewards": {"xp": 1000, "gold": 0, "items": ["gate_locations_codex_fragment"]},
+      "lore_tag": "act2_hook"
+    },
+
+    {
+      "id": "the_ashclaw_release", "category": "side", "name": "The Ashclaw Release",
+      "giver": "trainer_kell", "zone": "the_crimson_pass",
+      "level_req": 17, "level_rec": 18,
+      "summary": "Beast trainer Kell has been quietly sabotaging the war beasts' cages. He wants the pass cleared so they can escape.",
+      "objectives": ["Clear Tide handlers from the beast pens", "Open the Ashclaw cages (3 pens)"],
+      "rewards": {"xp": 600, "gold": 0, "items": []},
+      "lore_tag": "compassion_choice"
+    },
+
+    {
+      "id": "halfmask_contract_1", "category": "side", "name": "Halfmask's First Contract",
+      "giver": "halfmask", "zone": "ashfall_crossing",
+      "level_req": 6, "level_rec": 8,
+      "summary": "Halfmask needs something retrieved from a locked cache in the Forgotten Barrows. No questions asked — which is itself information.",
+      "objectives": ["Enter the Barrows", "Locate and open the cache (hidden location, marked only after quest accept)", "Return the sealed package to Halfmask"],
+      "rewards": {"xp": 800, "gold": 200, "items": []},
+      "note": "Package contents never revealed. Halfmask is pleased."
+    },
+
+    {
+      "id": "halfmask_contract_2", "category": "side", "name": "Halfmask's Second Contract",
+      "giver": "halfmask", "zone": "ashfall_crossing",
+      "level_req": 14, "level_rec": 16,
+      "summary": "Halfmask wants a Tide officer's records — specifically financial records from the Sunken Marsh research division. This is clearly intelligence work, not salvage.",
+      "objectives": ["Retrieve financial records from the Tide research camp in the marsh", "Return to Halfmask"],
+      "rewards": {"xp": 1200, "gold": 300, "items": ["halfmask_favor_token"]},
+      "unlocks_in_act_2": true,
+      "lore_tag": "act2_hook"
+    },
+
+    {
+      "id": "lyssis_report", "category": "hidden", "name": "Lyssi's Report",
+      "giver": "warden_post_marsh_ghost", "zone": "sunken_marsh",
+      "level_req": 14, "level_rec": 15,
+      "summary": "The spirit of Warden Lyssi haunts a collapsed observation post. She died before getting her intelligence out.",
+      "objectives": ["Find the observation post (unmarked, northeast marsh)", "Hear Lyssi's report", "Recover her physical notes from the ruins"],
+      "rewards": {"xp": 500, "gold": 0, "items": ["warden_lyssi_notes_codex"]},
+      "discovery_condition": "explore_marked_secret_area_marsh",
+      "lore_reveal": "Helrath has a mass-release failsafe. Provides a soft warning for the boss fight."
+    },
+
+    {
+      "id": "sundering_memory_chain_1", "category": "hidden", "name": "Three Hundred Years Ago",
+      "giver": "groundskeeper_holt", "zone": "whispering_fields",
+      "level_req": 8, "level_rec": 10,
+      "summary": "Old Holt, 312 years old, will tell you what he remembers of the Sundering — if you bring him something worth talking about.",
+      "objectives": ["Bring Holt a pre-Sundering Aetherian artifact (found in Barrows or Temple)", "Listen to Holt's account (5 dialogue sections)"],
+      "rewards": {"xp": 600, "gold": 0, "items": ["sundering_memory_codex_2"]},
+      "discovery_condition": "speak_with_holt_after_barrows",
+      "lore_tag": "sundering_memory"
+    },
+
+    {
+      "id": "the_warden_post", "category": "side", "name": "The Warden Post",
+      "giver": "keeper_doss", "zone": "old_hollow_woods",
+      "level_req": 6, "level_rec": 7,
+      "summary": "Keeper Doss has been holding the old Warden post alone for eight months. He has reports that need to reach Captain Vael.",
+      "objectives": ["Collect Doss's reports", "Deliver them to Captain Vael in Ashfall Crossing"],
+      "rewards": {"xp": 500, "gold": 80, "items": []},
+      "note": "Unlocks Doss's vendor inventory and zone checkpoint"
+    },
+
+    {
+      "id": "message_for_torven", "category": "side", "name": "Message for Torven",
+      "giver": "brotherhood_courier_denn", "zone": "the_iron_quarry",
+      "level_req": 12, "level_rec": 12,
+      "summary": "A courier named Denn has been standing outside the quarry for four days. He needs someone to take a message to Chief Engineer Rolan.",
+      "objectives": ["Take Denn's message into the quarry", "Find Rolan", "Deliver the message"],
+      "rewards": {"xp": 300, "gold": 40, "items": []},
+      "note": "Trivial connector quest — ties Denn's dialogue into the quarry narrative"
+    },
+
+    {
+      "id": "the_uncorrupted", "category": "side", "name": "The Uncorrupted",
+      "giver": "tessara_freed_worker", "zone": "the_iron_quarry",
+      "level_req": 13, "level_rec": 14,
+      "summary": "Tessara says there are other workers deeper in who haven't been corrupted yet. Get them out.",
+      "objectives": ["Rescue 5 quarry workers from the lower levels", "Escort workers to the surface"],
+      "rewards": {"xp": 1100, "gold": 100, "items": []},
+      "note": "Rescued workers appear in Ashfall Crossing as minor NPCs"
+    },
+
+    {
+      "id": "kessas_errand", "category": "side", "name": "Kessa's Errand",
+      "giver": "kessa_innkeeper", "zone": "ashfall_crossing",
+      "level_req": 1, "level_rec": 2,
+      "summary": "Kessa needs supplies from a farmstead in the fields — she's too busy to go herself.",
+      "objectives": ["Retrieve supply crate from the south farmstead", "Return to Kessa"],
+      "rewards": {"xp": 150, "gold": 30, "items": ["food_buff_item_x3"]},
+      "note": "Tutorial-level collection quest"
+    },
+
+    {
+      "id": "the_wandering_merchant", "category": "side", "name": "The Wandering Merchant",
+      "giver": "kessa_innkeeper", "zone": "whispering_fields",
+      "level_req": 3, "level_rec": 4,
+      "summary": "Kessa's usual supply merchant hasn't arrived. Someone should find out why.",
+      "objectives": ["Find the merchant on the road", "Deal with the Tide bandits blocking him", "Escort the merchant to Ashfall Crossing"],
+      "rewards": {"xp": 350, "gold": 60, "items": []},
+      "note": "Merchant arrives and adds a traveling vendor to the inn rotation"
+    },
+
+    {
+      "id": "prove_your_worth", "category": "side", "name": "Prove Your Worth",
+      "giver": "aldric_junior", "zone": "whispering_fields",
+      "level_req": 1, "level_rec": 2,
+      "summary": "Aldric the Younger wants to see what you can do before he shares what he knows.",
+      "objectives": ["Defeat 5 enemies in the Whispering Fields", "Return to Aldric"],
+      "rewards": {"xp": 200, "gold": 20, "items": ["skill_slot_unlock_tutorial"]},
+      "note": "Teaches skill slot mechanics"
+    },
+
+    {
+      "id": "wrens_unusual_request", "category": "hidden", "name": "Wren's Unusual Request",
+      "giver": "wren_the_fence", "zone": "ashfall_crossing",
+      "level_req": 5, "level_rec": 6,
+      "summary": "Wren wants something from the Tide encampment — won't say what. Pays well regardless.",
+      "objectives": ["Retrieve the 'package' from the Tide camp safe (specific container)"],
+      "rewards": {"xp": 400, "gold": 250, "items": []},
+      "note": "The package is the same sealed item from halfmask_contract_1. This is an easter egg — both questlines relate to the same mysterious buyer."
+    },
+
+    {
+      "id": "notices_field_clearance", "category": "side", "name": "Notice: Field Clearance",
+      "giver": "notice_board_ashfall", "zone": "whispering_fields",
+      "level_req": 2, "level_rec": 3,
+      "summary": "Ashfall Crossing residents want the west fields cleared of blighted wildlife.",
+      "objectives": ["Kill 15 rats or crows in the Whispering Fields"],
+      "rewards": {"xp": 200, "gold": 40},
+      "repeatable": true, "cooldown_hours": 24
+    },
+
+    {
+      "id": "notices_barrow_materials", "category": "side", "name": "Notice: Barrow Materials",
+      "giver": "notice_board_ashfall", "zone": "forgotten_barrows",
+      "level_req": 8, "level_rec": 10,
+      "summary": "Torven wants bone fragments for crafting experimentation.",
+      "objectives": ["Collect 20 bone fragments from the Forgotten Barrows"],
+      "rewards": {"xp": 400, "gold": 80, "items": ["crafting_material_bonus_x2"]},
+      "repeatable": true, "cooldown_hours": 48
+    },
+
+    {
+      "id": "notices_herb_gathering", "category": "side", "name": "Notice: Herb Gathering",
+      "giver": "notice_board_ashfall", "zone": "ashfall_crossing",
+      "level_req": 1, "level_rec": 4,
+      "summary": "Mira needs ongoing herb supplies.",
+      "objectives": ["Collect herbs from any zone (20 ashgrass or 10 bitter root or 5 marshweed)"],
+      "rewards": {"xp": 150, "gold": 50, "items": ["potion_x2"]},
+      "repeatable": true, "cooldown_hours": 12
+    },
+
+    {
+      "id": "class_quest_warrior_1", "category": "class", "name": "The Warrior's Edge",
+      "class": "warrior", "giver": "serel_the_blade", "zone": "ashfall_crossing",
+      "level_req": 5, "level_rec": 6,
+      "summary": "Serel asks a warrior to demonstrate their combat style — and then challenges them to adapt it.",
+      "objectives": ["Complete a specific combat trial near the settlement (kill 10 specific enemies using melee only)", "Return to Serel"],
+      "rewards": {"xp": 600, "gold": 0, "items": ["warrior_skill_book_tier2"]}
+    },
+
+    {
+      "id": "class_quest_warrior_2", "category": "class", "name": "The Second Edge",
+      "class": "warrior", "giver": "serel_the_blade", "zone": "forgotten_barrows",
+      "level_req": 12, "level_rec": 13,
+      "summary": "Serel asks you to test your combat evolution against undead — enemies that require adaptation.",
+      "objectives": ["Defeat 20 undead in the Forgotten Barrows without using potions", "Return to Serel"],
+      "rewards": {"xp": 1200, "gold": 0, "items": ["warrior_ascendancy_hint_scroll"]},
+      "note": "Provides lore for warrior ascendancy at L10 — references what's possible at Ascendancy"
+    },
+
+    {
+      "id": "class_quest_mage_1", "category": "class", "name": "The Embermoor Trial",
+      "class": "mage", "giver": "yara_the_unburned", "zone": "ashfall_crossing",
+      "level_req": 5, "level_rec": 6,
+      "summary": "Yara asks a mage to demonstrate controlled Aether use under combat conditions.",
+      "objectives": ["Kill 15 enemies using only Embermoor skills", "Return to Yara"],
+      "rewards": {"xp": 600, "gold": 0, "items": ["mage_skill_book_fire"]}
+    },
+
+    {
+      "id": "class_quest_mage_2", "category": "class", "name": "The Frostweave Counterpoint",
+      "class": "mage", "giver": "meren_coldbrook", "zone": "sunken_marsh",
+      "level_req": 14, "level_rec": 15,
+      "summary": "Meren challenges a mage to use Frostweave in a hostile element environment.",
+      "objectives": ["Survive 5 minutes in the deep marsh using only Frostweave skills", "Return to Meren"],
+      "rewards": {"xp": 1200, "gold": 0, "items": ["mage_ascendancy_hint_scroll"]}
+    },
+
+    {
+      "id": "class_quest_rogue_1", "category": "class", "name": "The Shadow Test",
+      "class": "rogue", "giver": "the_threadkeeper", "zone": "ashfall_crossing",
+      "level_req": 5, "level_rec": 6,
+      "summary": "The Threadkeeper asks a rogue to demonstrate stealth capability against live targets.",
+      "objectives": ["Clear the south Tide camp without being detected (stealth kill 8 enemies)", "Return to the Threadkeeper"],
+      "rewards": {"xp": 600, "gold": 0, "items": ["rogue_skill_book_stealth"]}
+    },
+
+    {
+      "id": "class_quest_rogue_2", "category": "class", "name": "The Veilsong Revelation",
+      "class": "rogue", "giver": "the_threadkeeper", "zone": "temple_of_echoes",
+      "level_req": 16, "level_rec": 17,
+      "summary": "The Threadkeeper sends a rogue into the Temple of Echoes to recover a specific Veilsong record — a style of shadow technique not practiced in three centuries.",
+      "objectives": ["Enter the Temple archive (side entrance)", "Recover the Veilsong codex", "Return to the Threadkeeper"],
+      "rewards": {"xp": 1200, "gold": 0, "items": ["rogue_ascendancy_hint_scroll"]}
+    }
+
+  ],
+
+  "_summary": {
+    "total_quests": 64,
+    "main_story": 11,
+    "side_quests": 35,
+    "hidden_quests": 7,
+    "class_quests": 6,
+    "repeatable_board_quests": 3,
+    "boss_unlock_quests": 5,
+    "moral_choice_quests": ["barrowmancers_offer", "a_question_of_faith", "the_cost_of_research", "solan"],
+    "act2_hooks": ["halfmask_contract_2", "selyes_files", "halfmask_contract_1"],
+    "lore_chains": ["sundering_memory_chain_1", "memories_of_before", "the_last_post", "lyssis_report"],
+    "zones_covered": ["ashfall_crossing", "whispering_fields", "old_hollow_woods", "forgotten_barrows", "the_broken_road", "the_iron_quarry", "sunken_marsh", "temple_of_echoes", "the_crimson_pass", "citadel_of_ash"]
+  }
+}

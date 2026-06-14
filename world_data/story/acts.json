@@ -1,8 +1,36 @@
 {
-  "_comment": "Aethermoor - Story Structure for All 4 Acts",
+  "_comment": "Aethermoor - Story Structure (Phase 6 canonical Act 1 added)",
   "acts": [
     {
       "id": "act_1",
+      "name": "The Sundering Reborn",
+      "subtitle": "Ashen Coast",
+      "canonical": true,
+      "phase": "phase_6",
+      "description": "A newcomer arrives in Ashfall Crossing bearing a dying Warden's sigil. What begins as a local investigation into Crimson Tide raids reveals an ancient threat: the Secondary Gate, one of seven Void Gates from the original Sundering, has been found and is being unsealed.",
+      "level_range": {"min": 1, "max": 20},
+      "zones": ["ashfall_crossing", "whispering_fields", "old_hollow_woods", "forgotten_barrows", "the_broken_road", "the_iron_quarry", "sunken_marsh", "temple_of_echoes", "the_crimson_pass", "citadel_of_ash"],
+      "zone_progression": ["ashfall_crossing", "whispering_fields", "old_hollow_woods", "forgotten_barrows", "the_broken_road", "the_iron_quarry", "sunken_marsh", "temple_of_echoes", "the_crimson_pass", "citadel_of_ash"],
+      "hub_zone": "ashfall_crossing",
+      "main_boss": {"monster_id": "ignathar_the_ashen", "name": "Ignathar the Ashen", "zone": "citadel_of_ash", "phases": 3},
+      "key_npcs": ["halveth_aldric", "mira_halveth", "sylvena_mosswhisper", "torven_ironmark"],
+      "primary_faction_antagonist": "crimson_tide",
+      "themes": ["corruption", "survival", "ancient_knowledge", "fanaticism"],
+      "rewards": {
+        "experience": 50000,
+        "gold": 500,
+        "unique_item_chance": true,
+        "unique_pool": ["ignathar_ember_crown", "the_ashen_tome", "voidheart"],
+        "crafting_material": "aether_core",
+        "title": "Ashen Coast Champion",
+        "skill_respec_token": 1,
+        "faction_unlocks": ["ashforged", "silver_wardens", "iron_brotherhood", "verdant_circle"]
+      },
+      "ending_hook": "Ignathar's dying words reveal three more Gates remain open across the continent. Act 2 begins.",
+      "unlock_requirements": null
+    },
+    {
+      "id": "act_1_legacy",
       "name": "The Forest Awakens",
       "description": "A corruption spreads through the Whispering Woods, threatening the coastal village. Discover its source and purge it before it spreads further.",
       "level_range": {"min": 1, "max": 12},

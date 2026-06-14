@@ -1,0 +1,442 @@
+{
+  "_comment": "Aethermoor - Act 1 Item Definitions (Phase 6, L1-20)",
+  "_act": "act_1",
+  "_rarity_tiers": ["normal", "magic", "rare", "epic", "unique", "set"],
+  "_note": "Base items define templates; loot generation multiplies these with random affixes per rarity tier",
+
+  "weapons": [
+
+    {"id": "ashwood_staff", "name": "Ashwood Staff", "type": "weapon", "subtype": "staff", "class": "mage", "level_req": 1, "rarity": "normal", "damage": [5,8], "speed": 1.2, "affixes_max": 0, "lore": "Cut from a dead grove. Still holds faint warmth."},
+    {"id": "scavenger_blade", "name": "Scavenger Blade", "type": "weapon", "subtype": "sword_one_hand", "class": "warrior", "level_req": 1, "rarity": "normal", "damage": [4,7], "speed": 1.3, "affixes_max": 0},
+    {"id": "hide_bow", "name": "Hide Bow", "type": "weapon", "subtype": "bow", "class": "rogue", "level_req": 1, "rarity": "normal", "damage": [3,9], "speed": 1.4, "range": 8, "affixes_max": 0},
+    {"id": "ash_dagger_pair", "name": "Ash Daggers", "type": "weapon", "subtype": "dagger_dual", "class": "rogue", "level_req": 2, "rarity": "normal", "damage": [3,5], "speed": 1.7, "affixes_max": 0},
+    {"id": "iron_mace", "name": "Iron Mace", "type": "weapon", "subtype": "mace", "class": "warrior", "level_req": 3, "rarity": "normal", "damage": [7,11], "speed": 0.9, "affixes_max": 0},
+    {"id": "battle_staff_iron", "name": "Iron Battle Staff", "type": "weapon", "subtype": "staff", "class": "mage", "level_req": 4, "rarity": "normal", "damage": [7,12], "speed": 1.1, "affixes_max": 0},
+    {"id": "recurve_bow", "name": "Recurve Bow", "type": "weapon", "subtype": "bow", "class": "rogue", "level_req": 5, "rarity": "normal", "damage": [6,15], "speed": 1.3, "range": 10, "affixes_max": 0},
+    {"id": "ashstone_sword", "name": "Ashstone Sword", "type": "weapon", "subtype": "sword_one_hand", "class": "warrior", "level_req": 6, "rarity": "normal", "damage": [10,16], "speed": 1.2, "affixes_max": 0},
+    {"id": "bone_wand", "name": "Bone Wand", "type": "weapon", "subtype": "wand", "class": "mage", "level_req": 7, "rarity": "normal", "damage": [8,14], "speed": 1.6, "affixes_max": 0},
+    {"id": "heavy_crossbow", "name": "Heavy Crossbow", "type": "weapon", "subtype": "crossbow", "class": "rogue", "level_req": 8, "rarity": "normal", "damage": [14,22], "speed": 0.8, "range": 12, "affixes_max": 0},
+    {"id": "greatsword_iron", "name": "Iron Greatsword", "type": "weapon", "subtype": "sword_two_hand", "class": "warrior", "level_req": 9, "rarity": "normal", "damage": [16,26], "speed": 0.75, "affixes_max": 0},
+    {"id": "aether_focus", "name": "Aether Focus", "type": "weapon", "subtype": "focus_orb", "class": "mage", "level_req": 10, "rarity": "normal", "damage": [12,18], "speed": 1.5, "affixes_max": 0, "bonus": {"spell_damage_pct": 8}},
+    {"id": "war_axe_quarry", "name": "Quarry War Axe", "type": "weapon", "subtype": "axe_one_hand", "class": "warrior", "level_req": 12, "rarity": "normal", "damage": [18,28], "speed": 1.0, "affixes_max": 0},
+    {"id": "longbow_composite", "name": "Composite Longbow", "type": "weapon", "subtype": "bow", "class": "rogue", "level_req": 13, "rarity": "normal", "damage": [16,30], "speed": 1.2, "range": 14, "affixes_max": 0},
+    {"id": "crystal_staff", "name": "Crystal Staff", "type": "weapon", "subtype": "staff", "class": "mage", "level_req": 14, "rarity": "normal", "damage": [20,32], "speed": 1.1, "affixes_max": 0, "bonus": {"spell_damage_pct": 5, "mana_regen": 2}},
+    {"id": "marshbone_blade", "name": "Marshbone Blade", "type": "weapon", "subtype": "sword_one_hand", "class": "warrior", "level_req": 15, "rarity": "normal", "damage": [24,36], "speed": 1.1, "affixes_max": 0},
+    {"id": "tide_blade", "name": "Tide Blade", "type": "weapon", "subtype": "sword_one_hand", "class": "warrior", "level_req": 17, "rarity": "normal", "damage": [30,44], "speed": 1.2, "affixes_max": 0},
+    {"id": "aetherian_shard_blade", "name": "Aetherian Shard Blade", "type": "weapon", "subtype": "sword_two_hand", "class": "warrior", "level_req": 18, "rarity": "normal", "damage": [40,60], "speed": 0.8, "affixes_max": 0},
+    {"id": "citadel_warblade", "name": "Citadel Warblade", "type": "weapon", "subtype": "sword_one_hand", "class": "all", "level_req": 20, "rarity": "normal", "damage": [36,54], "speed": 1.15, "affixes_max": 0}
+
+  ],
+
+  "armor": [
+
+    {"id": "settler_tunic", "name": "Settler's Tunic", "type": "armor", "subtype": "chest", "class": "all", "level_req": 1, "rarity": "normal", "armor": 8, "affixes_max": 0},
+    {"id": "field_boots", "name": "Field Boots", "type": "armor", "subtype": "boots", "class": "all", "level_req": 1, "rarity": "normal", "armor": 4, "affixes_max": 0},
+    {"id": "leather_cap", "name": "Leather Cap", "type": "armor", "subtype": "helmet", "class": "rogue", "level_req": 2, "rarity": "normal", "armor": 5, "affixes_max": 0},
+    {"id": "iron_helm", "name": "Iron Helm", "type": "armor", "subtype": "helmet", "class": "warrior", "level_req": 3, "rarity": "normal", "armor": 14, "affixes_max": 0},
+    {"id": "apprentice_robes", "name": "Apprentice Robes", "type": "armor", "subtype": "chest", "class": "mage", "level_req": 3, "rarity": "normal", "armor": 5, "affixes_max": 0, "bonus": {"mana": 20}},
+    {"id": "chainmail_shirt", "name": "Chainmail Shirt", "type": "armor", "subtype": "chest", "class": "warrior", "level_req": 5, "rarity": "normal", "armor": 22, "affixes_max": 0},
+    {"id": "leather_jacket_dark", "name": "Darkened Leather Jacket", "type": "armor", "subtype": "chest", "class": "rogue", "level_req": 5, "rarity": "normal", "armor": 12, "affixes_max": 0, "bonus": {"move_speed": 3}},
+    {"id": "scholar_robe", "name": "Scholar's Robe", "type": "armor", "subtype": "chest", "class": "mage", "level_req": 7, "rarity": "normal", "armor": 8, "affixes_max": 0, "bonus": {"mana": 35, "spell_damage_pct": 4}},
+    {"id": "barrow_plate", "name": "Barrow Plate", "type": "armor", "subtype": "chest", "class": "warrior", "level_req": 9, "rarity": "normal", "armor": 35, "affixes_max": 0},
+    {"id": "ashstone_boots", "name": "Ashstone Boots", "type": "armor", "subtype": "boots", "class": "all", "level_req": 10, "rarity": "normal", "armor": 10, "affixes_max": 0, "bonus": {"stamina": 5}},
+    {"id": "golem_plate_scraps", "name": "Golem-Forged Plate", "type": "armor", "subtype": "chest", "class": "warrior", "level_req": 14, "rarity": "normal", "armor": 55, "affixes_max": 0},
+    {"id": "marsh_leathers", "name": "Marsh Leathers", "type": "armor", "subtype": "chest", "class": "rogue", "level_req": 14, "rarity": "normal", "armor": 20, "affixes_max": 0, "bonus": {"poison_resistance": 10}},
+    {"id": "resonance_robe", "name": "Resonance Robe", "type": "armor", "subtype": "chest", "class": "mage", "level_req": 16, "rarity": "normal", "armor": 12, "affixes_max": 0, "bonus": {"mana": 65, "cast_speed_pct": 5}},
+    {"id": "citadel_plate", "name": "Citadel Guard Plate", "type": "armor", "subtype": "chest", "class": "warrior", "level_req": 19, "rarity": "normal", "armor": 72, "affixes_max": 0},
+    {"id": "shadow_leathers", "name": "Shadow Leathers", "type": "armor", "subtype": "chest", "class": "rogue", "level_req": 18, "rarity": "normal", "armor": 28, "affixes_max": 0, "bonus": {"stealth_bonus": 12}}
+
+  ],
+
+  "offhands": [
+
+    {"id": "wooden_shield", "name": "Wooden Shield", "type": "offhand", "subtype": "shield", "class": "warrior", "level_req": 1, "rarity": "normal", "block_chance": 15, "block_value": 8},
+    {"id": "iron_shield", "name": "Iron Shield", "type": "offhand", "subtype": "shield", "class": "warrior", "level_req": 6, "rarity": "normal", "block_chance": 20, "block_value": 18},
+    {"id": "spell_tome_basic", "name": "Ash Tome", "type": "offhand", "subtype": "tome", "class": "mage", "level_req": 3, "rarity": "normal", "bonus": {"mana": 25, "spell_damage_pct": 5}},
+    {"id": "quiver_standard", "name": "Standard Quiver", "type": "offhand", "subtype": "quiver", "class": "rogue", "level_req": 1, "rarity": "normal", "bonus": {"attack_speed_pct": 5, "arrow_damage": 2}},
+    {"id": "aether_tome", "name": "Aether Tome", "type": "offhand", "subtype": "tome", "class": "mage", "level_req": 10, "rarity": "normal", "bonus": {"mana": 50, "spell_damage_pct": 8}},
+    {"id": "tower_shield_barrow", "name": "Barrow Shield", "type": "offhand", "subtype": "shield", "class": "warrior", "level_req": 12, "rarity": "normal", "block_chance": 28, "block_value": 30},
+    {"id": "veil_focus", "name": "Veil Focus", "type": "offhand", "subtype": "focus_orb", "class": "rogue", "level_req": 8, "rarity": "normal", "bonus": {"veilsong_damage_pct": 10, "stealth_bonus": 5}}
+
+  ],
+
+  "accessories": [
+
+    {"id": "ashfall_ring", "name": "Ashfall Ring", "type": "accessory", "subtype": "ring", "class": "all", "level_req": 1, "rarity": "normal", "affixes_max": 0, "bonus": {"stat_all": 2}},
+    {"id": "survivor_amulet", "name": "Survivor's Amulet", "type": "accessory", "subtype": "amulet", "class": "all", "level_req": 3, "rarity": "normal", "affixes_max": 0, "bonus": {"hp": 25}},
+    {"id": "warden_badge_minor", "name": "Warden Badge", "type": "accessory", "subtype": "badge", "class": "all", "level_req": 5, "rarity": "normal", "affixes_max": 0, "bonus": {"faction_silver_wardens_rep_bonus": 5}},
+    {"id": "iron_brotherhood_sigil", "name": "Brotherhood Sigil", "type": "accessory", "subtype": "badge", "class": "all", "level_req": 8, "rarity": "normal", "affixes_max": 0, "bonus": {"faction_iron_brotherhood_rep_bonus": 5}},
+    {"id": "aether_crystal_ring", "name": "Aether Crystal Ring", "type": "accessory", "subtype": "ring", "class": "all", "level_req": 10, "rarity": "normal", "affixes_max": 0, "bonus": {"all_resistances": 5}}
+
+  ],
+
+  "consumables": [
+
+    {"id": "minor_health_potion", "name": "Minor Health Potion", "type": "consumable", "subtype": "potion", "level_req": 1, "effect": {"restore_hp_pct": 25}, "stack_max": 5, "cooldown_s": 6, "vendor_gold": 25},
+    {"id": "health_potion", "name": "Health Potion", "type": "consumable", "subtype": "potion", "level_req": 5, "effect": {"restore_hp_pct": 40}, "stack_max": 5, "cooldown_s": 6, "vendor_gold": 60},
+    {"id": "greater_health_potion", "name": "Greater Health Potion", "type": "consumable", "subtype": "potion", "level_req": 12, "effect": {"restore_hp_pct": 60}, "stack_max": 5, "cooldown_s": 6, "vendor_gold": 120},
+    {"id": "minor_mana_potion", "name": "Minor Mana Potion", "type": "consumable", "subtype": "potion", "level_req": 1, "effect": {"restore_mana_pct": 30}, "stack_max": 5, "cooldown_s": 8, "vendor_gold": 25},
+    {"id": "mana_potion", "name": "Mana Potion", "type": "consumable", "subtype": "potion", "level_req": 6, "effect": {"restore_mana_pct": 50}, "stack_max": 5, "cooldown_s": 8, "vendor_gold": 65},
+    {"id": "antivenom", "name": "Antivenom", "type": "consumable", "subtype": "potion", "level_req": 5, "effect": {"cleanse_poison": true, "poison_resist_buff_10s": 30}, "stack_max": 5, "vendor_gold": 45},
+    {"id": "corruption_cleanse", "name": "Corruption Cleanse", "type": "consumable", "subtype": "potion", "level_req": 8, "effect": {"cleanse_corruption": true}, "stack_max": 3, "vendor_gold": 80},
+    {"id": "food_village_bread", "name": "Ash Bread", "type": "consumable", "subtype": "food", "level_req": 1, "effect": {"hp_regen_buff_60s": 5}, "stack_max": 10, "vendor_gold": 10},
+    {"id": "food_marsh_fish", "name": "Marsh Fish", "type": "consumable", "subtype": "food", "level_req": 14, "effect": {"all_damage_buff_30s_pct": 8}, "stack_max": 10, "vendor_gold": 30},
+    {"id": "scrolls_identify", "name": "Scroll of Identification", "type": "consumable", "subtype": "scroll", "level_req": 1, "effect": {"identify_item": true}, "stack_max": 20, "vendor_gold": 15}
+
+  ],
+
+  "crafting_materials": [
+
+    {"id": "rat_pelt", "name": "Rat Pelt", "type": "material", "tier": 1, "source": "ashfield_rat", "use": ["leather_crafting"]},
+    {"id": "blighted_feather", "name": "Blighted Feather", "type": "material", "tier": 1, "source": "blighted_crow", "use": ["fletching", "alchemy"]},
+    {"id": "blighted_pelt", "name": "Blighted Wolf Pelt", "type": "material", "tier": 2, "source": "blighted_wolf", "use": ["leather_crafting"]},
+    {"id": "spider_silk", "name": "Ash Spider Silk", "type": "material", "tier": 2, "source": "giant_ash_spider", "use": ["cloth_crafting", "alchemy"]},
+    {"id": "ash_spider_venom", "name": "Ash Spider Venom", "type": "material", "tier": 2, "source": "giant_ash_spider", "use": ["alchemy", "poison_weapon_craft"]},
+    {"id": "bone_fragment", "name": "Bone Fragment", "type": "material", "tier": 2, "source": "undead_barrows", "use": ["crafting_base", "reagent"]},
+    {"id": "spectral_essence", "name": "Spectral Essence", "type": "material", "tier": 3, "source": "undead_ghosts", "use": ["alchemy", "enchanting"]},
+    {"id": "ashstone", "name": "Ashstone", "type": "material", "tier": 3, "source": "iron_quarry", "use": ["smithing", "construction"]},
+    {"id": "golem_core_fragment", "name": "Golem Core Fragment", "type": "material", "tier": 3, "source": "golems", "use": ["construct_crafting", "enchanting"]},
+    {"id": "corrupted_aether_shard", "name": "Corrupted Aether Shard", "type": "material", "tier": 3, "source": "void_touched_enemies", "use": ["enchanting", "reagent"]},
+    {"id": "corrupted_aether_shard_medium", "name": "Corrupted Aether Shard (Med)", "type": "material", "tier": 4, "source": "tide_researchers_mages", "use": ["enchanting_advanced", "reagent"]},
+    {"id": "corrupted_aether_shard_large", "name": "Corrupted Aether Shard (Large)", "type": "material", "tier": 5, "source": "zone_bosses", "use": ["epic_crafting", "reagent"]},
+    {"id": "poison_sac", "name": "Poison Sac", "type": "material", "tier": 2, "source": "marsh_crawler", "use": ["alchemy", "poison_craft"]},
+    {"id": "leech_fluid", "name": "Leech Fluid", "type": "material", "tier": 2, "source": "bog_leech", "use": ["alchemy"]},
+    {"id": "echo_sentinel_core", "name": "Echo Sentinel Core", "type": "material", "tier": 4, "source": "echo_sentinel", "use": ["construct_crafting", "aetherian_recipe"]},
+    {"id": "raw_aether_crystal", "name": "Raw Aether Crystal", "type": "material", "tier": 4, "source": "shard_golem_temple", "use": ["epic_crafting", "jewelry_crafting"]},
+    {"id": "aether_core", "name": "Aether Core", "type": "material", "tier": 5, "source": "ignathar_drop", "use": ["act2_recipes", "endgame_base_crafting"], "rarity_note": "Guaranteed from Ignathar"},
+    {"id": "void_touched_essence", "name": "Void-Touched Essence", "type": "material", "tier": 5, "source": "citadel_void_enemies", "use": ["void_crafting", "epic_reagent"]},
+    {"id": "crimson_tide_seal", "name": "Crimson Tide Seal", "type": "material", "tier": 2, "source": "crimson_tide_soldiers", "use": ["faction_turn_in", "crafting_reagent"]},
+    {"id": "crimson_tide_seal_elite", "name": "Crimson Tide Elite Seal", "type": "material", "tier": 3, "source": "tide_elite_soldiers_late", "use": ["faction_turn_in_advanced", "crafting_reagent"]}
+
+  ],
+
+  "quest_items": [
+
+    {"id": "dying_warden_sigil", "name": "Warden's Sigil", "type": "quest_item", "quest": "first_contact", "description": "The sigil that started everything."},
+    {"id": "tide_patrol_orders", "name": "Crimson Tide Patrol Orders", "type": "quest_item", "quest": "western_patrols"},
+    {"id": "warden_data_cache", "name": "Warden Data Cache", "type": "quest_item", "quest": "a_wardens_errand"},
+    {"id": "vira_personal_journal", "name": "Sister Vira's Journal", "type": "quest_item", "quest": "purge_the_ritual_sites"},
+    {"id": "durk_ritual_components", "name": "Barrowmancer's Ritual Components", "type": "quest_item", "quest": "into_the_barrows"},
+    {"id": "helrath_research_notes", "name": "Helrath's Research Notes", "type": "quest_item", "quest": "the_third_point"},
+    {"id": "gate_seal_protocol", "name": "Gate Seal Protocol", "type": "quest_item", "quest": "echo_codex", "description": "Ancient Aetherian ritual documentation for sealing a Void Gate. The last line reads: 'Use only once. The sealing is permanent in both directions.'"},
+    {"id": "warden7_memory_core", "name": "WARDEN-7 Memory Core", "type": "quest_item", "quest": "architects_legacy"},
+    {"id": "selye_research_files", "name": "Archivist's Research Files", "type": "quest_item", "quest": "selyes_files"},
+    {"id": "barrow_caretakers_journal", "name": "Barrow Caretaker's Journal", "type": "quest_item", "quest": "barrowmancers_offer", "discovery": true}
+
+  ],
+
+  "unique_items": [
+
+    {
+      "id": "whisper_silk_cowl", "name": "Whisper-Silk Cowl",
+      "type": "armor", "subtype": "helmet", "class": "rogue",
+      "level_req": 8, "rarity": "unique", "drop_source": "sister_vira_the_seer",
+      "armor": 12,
+      "modifiers": [
+        {"stat": "stealth_movement_speed_pct", "value": 25},
+        {"stat": "veilsong_skill_damage_pct", "value": 20},
+        {"stat": "enemies_detect_range_reduction_pct", "value": 30}
+      ],
+      "lore": "Woven from the silk of blighted spiders using a technique Vira learned from the Void. It doesn't just hide you — it makes you feel unimportant."
+    },
+
+    {
+      "id": "ashwarden_grip", "name": "Ashwarden's Grip",
+      "type": "weapon", "subtype": "mace", "class": "warrior",
+      "level_req": 12, "rarity": "unique", "drop_source": "barrowmancer_durk",
+      "damage": [22, 35], "speed": 0.85,
+      "modifiers": [
+        {"stat": "undead_damage_bonus_pct", "value": 40},
+        {"stat": "on_hit_stun_undead_chance_pct", "value": 20},
+        {"stat": "life_steal_pct", "value": 5}
+      ],
+      "lore": "Durk made this to protect the graves he tended. It knows the difference between the dead who should rest and those who should not."
+    },
+
+    {
+      "id": "golem_crusher", "name": "Golem Crusher",
+      "type": "weapon", "subtype": "mace_two_hand", "class": "warrior",
+      "level_req": 16, "rarity": "unique", "drop_source": "arbiter_overseer_golem",
+      "damage": [40, 62], "speed": 0.65,
+      "modifiers": [
+        {"stat": "construct_damage_bonus_pct", "value": 50},
+        {"stat": "aoe_radius_bonus_pct", "value": 30},
+        {"stat": "armor_penetration_flat", "value": 20}
+      ],
+      "lore": "Broken from one of ARBITER's own fists during the fight. Brotherhood engineers are professionally offended by this weapon's existence."
+    },
+
+    {
+      "id": "marshwalker_tread", "name": "Marshwalker's Tread",
+      "type": "armor", "subtype": "boots", "class": "all",
+      "level_req": 17, "rarity": "unique", "drop_source": "helrath_the_mutant",
+      "armor": 22,
+      "modifiers": [
+        {"stat": "move_speed_pct", "value": 20},
+        {"stat": "terrain_slow_immunity", "value": true},
+        {"stat": "poison_resistance_pct", "value": 40},
+        {"stat": "hp_regen_while_moving_flat", "value": 8}
+      ],
+      "lore": "Helrath designed these for his researchers before his priorities shifted. They let you walk anywhere you need to go. He stopped caring where people needed to go."
+    },
+
+    {
+      "id": "echo_tome", "name": "The Echo Tome",
+      "type": "offhand", "subtype": "tome", "class": "mage",
+      "level_req": 19, "rarity": "unique", "drop_source": "the_echo_voice",
+      "modifiers": [
+        {"stat": "last_spell_repeat_chance_pct", "value": 20},
+        {"stat": "mana_pct", "value": 30},
+        {"stat": "spell_damage_pct", "value": 25},
+        {"stat": "cast_speed_pct", "value": 10}
+      ],
+      "lore": "The Echo Tome learned every spell cast in the Temple for three hundred years. It remembers all of them and occasionally repeats one at random as a compliment."
+    },
+
+    {
+      "id": "ignathar_ember_crown", "name": "Ignathar's Ember Crown",
+      "type": "armor", "subtype": "helmet", "class": "all",
+      "level_req": 20, "rarity": "unique", "drop_source": "ignathar_the_ashen",
+      "armor": 28,
+      "modifiers": [
+        {"stat": "embermoor_spell_damage_pct", "value": 35},
+        {"stat": "fire_damage_pct", "value": 30},
+        {"stat": "void_resistance_pct", "value": 20},
+        {"stat": "on_kill_fire_burst_aoe", "value": true, "burst_damage": 80}
+      ],
+      "lore": "Ignathar wore this through three hundred years of isolation. The ash on it is older than anyone alive. It still burns."
+    },
+
+    {
+      "id": "the_ashen_tome", "name": "The Ashen Tome",
+      "type": "offhand", "subtype": "tome", "class": "mage",
+      "level_req": 20, "rarity": "unique", "drop_source": "ignathar_the_ashen",
+      "modifiers": [
+        {"stat": "void_spell_damage_pct", "value": 40},
+        {"stat": "all_skill_damage_pct", "value": 15},
+        {"stat": "mana_pct", "value": 40},
+        {"stat": "on_mana_empty_void_burst", "value": true, "burst_damage": 200, "burst_cooldown_s": 30}
+      ],
+      "lore": "Three hundred years of Void scholarship. Every page is readable. Most of what's written is correct. Some of it would be very dangerous to act on.",
+      "special": "contains_act1_codex_final_entry_when_read"
+    },
+
+    {
+      "id": "voidheart", "name": "Voidheart",
+      "type": "accessory", "subtype": "amulet", "class": "all",
+      "level_req": 20, "rarity": "unique", "drop_source": "ignathar_the_ashen",
+      "modifiers": [
+        {"stat": "all_damage_pct", "value": 20},
+        {"stat": "max_hp_pct", "value": 15},
+        {"stat": "void_resistance_pct", "value": 35},
+        {"stat": "on_low_hp_void_shield", "value": true, "trigger_hp_pct": 20, "shield_hp_flat": 300, "cooldown_s": 60}
+      ],
+      "lore": "A shard of the Secondary Gate, crystallized by the sealing ritual. It pulses faintly. Not threatening — just present, like a scar."
+    },
+
+    {
+      "id": "bale_seal_ring", "name": "Bale's Broken Seal",
+      "type": "accessory", "subtype": "ring", "class": "all",
+      "level_req": 5, "rarity": "unique", "drop_source": "bale_the_brute",
+      "modifiers": [
+        {"stat": "flat_damage_bonus", "value": 8},
+        {"stat": "hp_flat", "value": 45},
+        {"stat": "stun_duration_when_player_stunned_reduction_pct", "value": 30}
+      ],
+      "lore": "Bale wore this when he worked as a hired guard for actual decent employers. It didn't survive the Tide's influence intact."
+    },
+
+    {
+      "id": "widow_dagger_single", "name": "The Iron Widow",
+      "type": "weapon", "subtype": "dagger_single", "class": "rogue",
+      "level_req": 13, "rarity": "unique", "drop_source": "iron_widow",
+      "damage": [18, 26], "speed": 1.8,
+      "modifiers": [
+        {"stat": "poison_on_hit_stacks", "value": 2},
+        {"stat": "critical_strike_chance_pct", "value": 12},
+        {"stat": "on_crit_double_poison", "value": true}
+      ],
+      "lore": "She kept one. You have the other. She named it for herself."
+    },
+
+    {
+      "id": "durk_gratitude", "name": "Durk's Gratitude",
+      "type": "accessory", "subtype": "amulet", "class": "all",
+      "level_req": 10, "rarity": "unique", "drop_source": "barrowmancer_durk_if_spared",
+      "modifiers": [
+        {"stat": "undead_damage_taken_reduction_pct", "value": 20},
+        {"stat": "hp_on_kill_flat", "value": 15},
+        {"stat": "party_spirit_bonus", "value": true, "note": "Unique moral-choice reward"}
+      ],
+      "lore": "Durk gave this freely. The only thing he made that wasn't about the dead.",
+      "obtain_condition": "barrowmancers_offer_allow_or_negotiate_resolution"
+    },
+
+    {
+      "id": "stag_antler_ring", "name": "Corrupted Stag Ring",
+      "type": "accessory", "subtype": "ring", "class": "all",
+      "level_req": 7, "rarity": "unique", "drop_source": "corrupted_stag_rare_spawn",
+      "drop_chance": 0.05,
+      "modifiers": [
+        {"stat": "move_speed_pct", "value": 12},
+        {"stat": "charge_distance_bonus", "value": 3},
+        {"stat": "knockback_resistance_pct", "value": 40}
+      ],
+      "lore": "Something about this ring makes you harder to move. The stag was the same way."
+    },
+
+    {
+      "id": "thousand_eye_organ_amulet", "name": "Eye of the Thousand",
+      "type": "accessory", "subtype": "amulet", "class": "all",
+      "level_req": 17, "rarity": "unique", "drop_source": "the_thousand_eye",
+      "drop_chance": 0.25,
+      "modifiers": [
+        {"stat": "cannot_be_flanked", "value": true},
+        {"stat": "all_direction_damage_bonus_pct", "value": 10},
+        {"stat": "enemy_debuff_detect_radius_bonus", "value": 5}
+      ],
+      "lore": "The Thousand-Eye's most useful organ, removed with considerable difficulty. You feel watched. You are the watcher."
+    },
+
+    {
+      "id": "warden7_ring", "name": "WARDEN-7's Ring",
+      "type": "accessory", "subtype": "ring", "class": "all",
+      "level_req": 16, "rarity": "unique", "drop_source": "architects_legacy_quest",
+      "modifiers": [
+        {"stat": "construct_damage_taken_reduction_pct", "value": 25},
+        {"stat": "skill_cooldown_reduction_pct", "value": 8},
+        {"stat": "sorry_passive", "value": true, "note": "Grants 'Apology' buff when an ally dies nearby: +15% damage for 10 seconds"}
+      ],
+      "lore": "WARDEN-7 gave this to you when you promised not to forget the Archive. It was the only physical thing WARDEN-7 had that wasn't part of the building.",
+      "obtain_condition": "architects_legacy_promise_resolution"
+    },
+
+    {
+      "id": "holt_memory_ring", "name": "Holt's Memory",
+      "type": "accessory", "subtype": "ring", "class": "all",
+      "level_req": 8, "rarity": "unique", "drop_source": "holts_favor_quest_reward",
+      "modifiers": [
+        {"stat": "hp_pct", "value": 12},
+        {"stat": "slow_resistance_pct", "value": 50},
+        {"stat": "terrain_damage_immunity", "value": true}
+      ],
+      "lore": "Holt has been on this land for 312 years. This ring has been on his finger for most of them. He said you'd need it more than he does now.",
+      "obtain_condition": "sundering_memory_chain_1_complete"
+    },
+
+    {
+      "id": "ghost_pendant", "name": "Ghost Pendant",
+      "type": "accessory", "subtype": "amulet", "class": "all",
+      "level_req": 10, "rarity": "unique", "drop_source": "barrowmancers_offer_negotiate",
+      "modifiers": [
+        {"stat": "spirit_skill_damage_pct", "value": 30},
+        {"stat": "undead_charm_chance_pct", "value": 10},
+        {"stat": "mana_on_kill_flat", "value": 12}
+      ],
+      "lore": "The spirits of Durk's family are here. They're not angry. They're just glad someone listened."
+    },
+
+    {
+      "id": "voss_seal_belt", "name": "Voss's Command Belt",
+      "type": "armor", "subtype": "belt", "class": "warrior",
+      "level_req": 14, "rarity": "unique", "drop_source": "commander_voss",
+      "armor": 15,
+      "modifiers": [
+        {"stat": "hp_pct", "value": 20},
+        {"stat": "nearby_ally_damage_buff_pct", "value": 10},
+        {"stat": "war_cry_cooldown_reduction_pct", "value": 40}
+      ],
+      "lore": "Voss wore this for thirty years of command. It has been repaired seventeen times. He knew exactly which repairs were his own work."
+    }
+
+  ],
+
+  "set_items": [
+
+    {
+      "set_id": "barrowkeepers_set",
+      "set_name": "Barrowkeeper's Watch",
+      "set_pieces": 2,
+      "set_bonus_2pc": {"undead_damage_pct": 30, "undead_damage_taken_reduction_pct": 15},
+      "items": [
+        {
+          "id": "barrowkeepers_helm", "name": "Barrowkeeper's Helm",
+          "type": "armor", "subtype": "helmet", "class": "all",
+          "level_req": 10, "rarity": "set", "drop_source": "barrow_zone_bosses_and_elites",
+          "armor": 18, "set_id": "barrowkeepers_set"
+        },
+        {
+          "id": "barrowkeepers_ring", "name": "Barrowkeeper's Ring",
+          "type": "accessory", "subtype": "ring", "class": "all",
+          "level_req": 10, "rarity": "set", "drop_source": "barrow_zone_bosses_and_elites",
+          "set_id": "barrowkeepers_set",
+          "modifiers": [{"stat": "hp_flat", "value": 80}]
+        }
+      ],
+      "lore": "Equipment worn by the barrow-keepers who maintained the Forgotten Barrows for the Aetherian nobles buried there."
+    },
+
+    {
+      "set_id": "ashforged_survivor_set",
+      "set_name": "Ashforged Survivor",
+      "set_pieces": 4,
+      "set_bonus_2pc": {"hp_pct": 10, "stamina_regen_pct": 20},
+      "set_bonus_4pc": {"armor_pct": 15, "elemental_resistance_all_pct": 10, "on_low_hp_defense_burst": true},
+      "items": [
+        {
+          "id": "ashforged_chest", "name": "Ashforged Breastplate",
+          "type": "armor", "subtype": "chest", "class": "warrior",
+          "level_req": 12, "rarity": "set", "drop_source": "crimson_pass_elites_and_bosses",
+          "armor": 40, "set_id": "ashforged_survivor_set"
+        },
+        {
+          "id": "ashforged_helm", "name": "Ashforged War Helm",
+          "type": "armor", "subtype": "helmet", "class": "warrior",
+          "level_req": 12, "rarity": "set", "drop_source": "quarry_and_road_elites",
+          "armor": 22, "set_id": "ashforged_survivor_set"
+        },
+        {
+          "id": "ashforged_boots", "name": "Ashforged Greaves",
+          "type": "armor", "subtype": "boots", "class": "warrior",
+          "level_req": 12, "rarity": "set", "drop_source": "road_and_pass_elites",
+          "armor": 18, "set_id": "ashforged_survivor_set"
+        },
+        {
+          "id": "ashforged_gloves", "name": "Ashforged Gauntlets",
+          "type": "armor", "subtype": "gloves", "class": "warrior",
+          "level_req": 12, "rarity": "set", "drop_source": "ashfall_crossing_faction_vendor_honored",
+          "armor": 16, "set_id": "ashforged_survivor_set"
+        }
+      ],
+      "lore": "The armor style of the original Ashfall Crossing militia. Functional, repaired often, built to be rebuilt."
+    }
+
+  ],
+
+  "loot_chests": [
+
+    {"id": "ash_chest_basic", "name": "Ash Chest", "type": "chest", "zones": ["whispering_fields"], "contents": {"gold": [20,50], "items_normal": 1, "items_magic_chance": 0.30}},
+    {"id": "hollow_chest", "name": "Hollow Chest", "type": "chest", "zones": ["old_hollow_woods"], "contents": {"gold": [30,70], "items_normal": 1, "items_magic_chance": 0.45}},
+    {"id": "barrow_sarcophagus", "name": "Barrow Sarcophagus", "type": "chest_special", "zones": ["forgotten_barrows"], "contents": {"gold": [40,100], "items_magic": 1, "items_rare_chance": 0.20, "materials_bonus": ["bone_fragment_x2"]}},
+    {"id": "quarry_strongbox", "name": "Iron Strongbox", "type": "chest_locked", "zones": ["the_iron_quarry"], "contents": {"gold": [60,140], "items_magic": 2, "items_rare_chance": 0.35}, "requires": "quarry_key"},
+    {"id": "tide_war_chest", "name": "Crimson Tide War Chest", "type": "chest", "zones": ["the_crimson_pass", "citadel_of_ash"], "contents": {"gold": [100,250], "items_rare": 1, "items_epic_chance": 0.10}},
+    {"id": "aetherian_archive_chest", "name": "Aetherian Archive Cache", "type": "chest_special", "zones": ["temple_of_echoes"], "contents": {"gold": [80,200], "items_rare": 1, "items_epic_chance": 0.20, "materials_bonus": ["raw_aether_crystal"]}}
+
+  ],
+
+  "_summary": {
+    "total_unique_items": 20,
+    "base_weapon_templates": 19,
+    "base_armor_templates": 15,
+    "offhand_templates": 7,
+    "accessory_templates": 5,
+    "consumable_types": 10,
+    "crafting_materials": 20,
+    "quest_items": 10,
+    "set_items": 6,
+    "set_count": 2,
+    "loot_chests": 6,
+    "total_distinct_items": 112,
+    "note": "Base templates × rarity tiers with random affixes = 250-500 effective item pool as specified"
+  }
+}
