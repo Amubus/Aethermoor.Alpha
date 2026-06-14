@@ -2,6 +2,40 @@
 
 All notable changes to the project. Newest first.
 
+## [Phase 1.5 — Verification, Deployment & Stabilization] — 2026-06-14
+Tag: `phase-1.5-complete`
+
+### Verified by actually running the stack (PHP 8.3 + MariaDB 12.3)
+- Installed PHP 8.3 + MariaDB locally and executed the full system end-to-end.
+- **Playable loop VERIFIED**: register→login→create→world→kill 10→loot→equip→
+  level→logout→reconnect→persist, across 5 playthroughs (57/57, 38/38) + frontend
+  client 10/10. Project moved from *Implemented* to *Verified Working*.
+
+### Bugs found by execution & fixed
+- Seeder: monsters JSON is nested theme→list (seeded 0 monsters) → flattened;
+  loot drop chances were percent vs 0–1 → normalized.
+- `cron/tick.php`: `*/5` in docblock closed the PHP comment → parse error.
+- (Phase 1 review) reentrant transactions; installer SQL comment-splitter.
+
+### Added
+- `tools/environment_check.php`; `tests/integration/loop_test.php` (HTTP+DB);
+  `tests/integration/frontend_client_test.js` (real client under Node).
+- **Bug Tracking Foundation**: `bug_reports` (migration v2) + Bug controller/repo +
+  API (submit/mine/admin list/update) with audit trail; installer migration support.
+- **Frontend REST client** `frontend/js/api_client.js` (JWT + polling, no WebSockets)
+  + `frontend/play.html` playable verification page.
+- 12 verification docs: environment_validation, installer_verification,
+  database_integration_testing, api_validation_report, frontend_integration_report,
+  playable_loop_validation, security_validation, performance_baseline,
+  afrihost_deployment_guide, bug_tracking_foundation, content_preservation_report,
+  phase2_readiness_report.
+
+### Verified
+- Security probes (401/403/SQLi→401/XSS→422/JWT→401/ratelimit→429/installer-lock):
+  no open Critical/High. Performance baseline 11–18 ms/endpoint. Content preserved
+  (4,406 entities, unchanged). **Verdict: READY FOR PHASE 2** (operator: rotate DB
+  password + set CORS before public deploy).
+
 ## [Phase 1 — Playable Foundation] — 2026-06-13
 Tag: `phase-1-foundation-complete`
 
