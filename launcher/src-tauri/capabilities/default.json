@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "default",
+  "description": "Default Aethermoor Launcher capabilities",
+  "windows": ["launcher", "game"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-create",
+    "core:window:allow-set-size",
+    "core:window:allow-center",
+    "core:window:allow-start-dragging",
+    "core:app:allow-version",
+    "core:app:allow-name",
+    "shell:allow-open",
+    "http:default",
+    "fs:allow-app-read-recursive",
+    "fs:allow-app-write-recursive",
+    "fs:allow-appdata-read-recursive",
+    "fs:allow-appdata-write-recursive",
+    "store:allow-load",
+    "store:allow-set",
+    "store:allow-get",
+    "store:allow-delete",
+    "store:allow-save",
+    "process:allow-exit",
+    "opener:allow-open-url"
+  ]
+}

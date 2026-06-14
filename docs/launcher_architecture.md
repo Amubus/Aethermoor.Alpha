@@ -1,94 +1,75 @@
-# Aethermoor — Launcher Architecture (Phase 2 · System 8b)
+# Launcher Architecture (Phase 5.5)
 
-> **Status:** Specified. Implementation is Phase 3 (Electron client work).
+## Overview
 
-## Purpose
+The Aethermoor Launcher is a native Windows desktop application built with **Tauri 2.x**.
+It is the primary distribution and update mechanism: players download it once, then it
+handles all future game and asset updates automatically.
 
-The Aethermoor Launcher is an Electron wrapper that handles version management,
-patching, server selection, and login before handing off to the game renderer.
+## Technology
 
-## Windows (UI layout)
+| Factor | Tauri 2.x (chosen) | Electron (original spec) |
+|---|---|---|
+| Binary size | ~5 MB | ~150 MB |
+| Chromium bundled | No — system WebView2 | Yes |
+| Backend language | Rust | Node.js |
+| Win 10/11 prerequisite | WebView2 pre-installed | None |
+| Security model | Explicit `invoke` allowlist | Broad renderer access |
 
-### Launcher window (800×600, no frame)
+Electron was specified in earlier phases but never implemented. Tauri was chosen during
+the Phase 5.5 audit because the game is pure HTML/JS and renders identically in WebView2.
+
+## File layout
 
 ```
-┌──────────────────────────────────┐
-│  [Logo]     AETHERMOOR           │
-│                                  │
-│  Server: [aethermoor.com    ▼]   │
-│                                  │
-│  ┌──────────────────────────┐   │
-│  │  Patch Notes             │   │
-│  │  v0.3.1 — Party system   │   │
-│  │  v0.3.0 — Instances      │   │
-│  └──────────────────────────┘   │
-│                                  │
-│  [──────────── 100% ──────────]  │
-│  Status: Up to date              │
-│                                  │
-│  Username: [____________]        │
-│  Password: [____________]        │
-│                       [PLAY]     │
-└──────────────────────────────────┘
+launcher/
+├── src/                      ← HTML/JS frontend (WebView2)
+│   ├── index.html            ← Login, main, and settings screens
+│   ├── styles.css            ← Dark game-themed CSS
+│   ├── launcher.js           ← State machine + API calls
+│   ├── updater.js            ← Incremental asset sync
+│   └── settings.js           ← tauri-plugin-store wrapper
+└── src-tauri/
+    ├── Cargo.toml            ← Rust deps: tauri 2, sha2, reqwest, tokio
+    ├── build.rs
+    ├── tauri.conf.json       ← App config, window, bundle, CSP
+    ├── capabilities/
+    │   └── default.json      ← Permission allowlist
+    └── src/
+        └── main.rs           ← 10 Tauri commands
 ```
 
-### Game window (1280×720, resizable)
+## Tauri commands
 
-Loads `frontend/play.html` after successful login. Token is passed via
-`window.__AETHERMOOR_TOKEN__` so the client skips the login step.
+| Command | Description |
+|---|---|
+| `get_asset_cache_dir` | `%AppData%\Aethermoor\assets` (created if absent) |
+| `file_checksum` | SHA-256 hex of a local file |
+| `verify_file_checksum` | True if file matches expected SHA-256 |
+| `download_file` | HTTP GET → local path, returns bytes written |
+| `verify_installation` | Bulk manifest check → `{missing, corrupt, ok_count}` |
+| `asset_local_path` | Resolve relative path to absolute cache path |
+| `asset_is_cached` | File exists AND checksum matches |
+| `clear_asset_cache` | Delete + recreate cache dir (repair) |
+| `get_launcher_version` | Read version from `tauri.conf.json` |
+| `open_game_window` | Open `{serverUrl}/game#launcher_token={jwt}` |
 
-## Launcher process flow
+## State machine
 
-```javascript
-// main.js (pseudo-code)
-app.on('ready', async () => {
-  const launcher = createWindow('launcher.html', {width:800, height:600});
-  
-  const serverUrl = getPreference('serverUrl', 'https://aethermoor.com');
-  const remote = await fetch(`${serverUrl}/api/launcher/version`).json();
-  const local  = require('./package.json').version;
-  
-  if (semver.gt(remote.version, local)) {
-    await downloadPatch(remote.download_url, remote.checksum);
-    app.relaunch();
-    app.quit();
-  }
-  
-  // User clicks PLAY after login
-  ipcMain.on('login-success', (e, {token}) => {
-    createGameWindow(token);
-    launcher.close();
-  });
-});
+```
+LOGIN ──(auth ok)──► CHECKING ──(all current)──► READY ──(Play)──► PLAYING
+                         │
+                    (changes found)
+                         │
+                      UPDATING ──(done)──► READY
 ```
 
-## IPC channels
+## Build artifacts
 
-| Channel | Direction | Payload | Purpose |
-|---|---|---|---|
-| `login-success` | renderer → main | `{token, character_id}` | Open game window |
-| `set-server` | renderer → main | `{url}` | Persist server preference |
-| `check-update` | renderer → main | — | Trigger update check |
-| `update-progress` | main → renderer | `{pct, status}` | Show download progress |
-| `patch-complete` | main → renderer | — | Relaunch after patch |
+After `npm run tauri build`:
 
-## Server list
+- `src-tauri/target/release/bundle/nsis/AethermoorLauncher_*.exe` — NSIS installer
+- `src-tauri/target/release/bundle/msi/AethermoorLauncher_*.msi` — MSI installer
 
-The launcher ships with a bundled server list (hardcoded in the release build):
-```json
-[
-  {"name": "Aethermoor Official", "url": "https://aethermoor.com"},
-  {"name": "Local Dev", "url": "http://localhost:8099"}
-]
-```
-
-Players can add custom servers (private hosting). This is stored in Electron
-`app.getPath('userData')/preferences.json`.
-
-## Preferences stored
-
-- `serverUrl` — last used server
-- `rememberUsername` — boolean
-- `username` — last used (if remember enabled)
-- `windowBounds` — game window size/position
-- `graphicsQuality` — low/medium/high (Phase 3 renderer settings)
+See [installer_architecture.md](installer_architecture.md) for installer details.
+See [client_security.md](client_security.md) for the JWT handoff mechanism.

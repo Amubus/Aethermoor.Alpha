@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aethermoor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ── Login Screen ──────────────────────────────────────── -->
+  <div id="screen-login" class="screen active">
+    <div class="login-wrap">
+      <div class="logo-area">
+        <h1 class="logo-text">AETHERMOOR</h1>
+        <p class="logo-sub">Fantasy MMORPG</p>
+      </div>
+      <form id="form-login" class="login-form" autocomplete="off">
+        <div class="field">
+          <label for="inp-username">Username</label>
+          <input id="inp-username" type="text" placeholder="Username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="inp-password">Password</label>
+          <input id="inp-password" type="password" placeholder="Password" autocomplete="current-password" required>
+        </div>
+        <label class="remember-label">
+          <input id="chk-remember" type="checkbox" checked> Remember me
+        </label>
+        <button id="btn-login" type="submit" class="btn btn-primary">Login</button>
+        <p id="login-error" class="error-text hidden"></p>
+      </form>
+      <div id="login-status" class="login-status">Checking server…</div>
+      <div class="login-footer">
+        <a href="#" id="link-register">Create Account</a>
+        <span>·</span>
+        <a href="#" id="link-settings">Settings</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main / Update Screen ──────────────────────────────── -->
+  <div id="screen-main" class="screen">
+    <div class="main-wrap">
+      <!-- Left: News -->
+      <div class="news-panel">
+        <div class="panel-header">News &amp; Updates</div>
+        <div id="news-list" class="news-list">
+          <div class="news-loading">Loading news…</div>
+        </div>
+      </div>
+
+      <!-- Right: Status + Launch -->
+      <div class="launch-panel">
+        <div class="user-bar">
+          <span class="user-icon">⚔</span>
+          <span id="lbl-username" class="user-name">—</span>
+          <button id="btn-logout" class="btn btn-ghost btn-sm">Logout</button>
+        </div>
+
+        <div class="version-info">
+          <div class="version-row">
+            <span class="ver-label">Installed</span>
+            <span id="lbl-installed-ver" class="ver-value">—</span>
+          </div>
+          <div class="version-row">
+            <span class="ver-label">Latest</span>
+            <span id="lbl-latest-ver" class="ver-value">—</span>
+          </div>
+        </div>
+
+        <div id="patch-notes-box" class="patch-notes hidden">
+          <div class="panel-header small">Patch Notes</div>
+          <pre id="patch-notes-text" class="patch-text"></pre>
+        </div>
+
+        <!-- Progress bar (hidden when not syncing) -->
+        <div id="sync-box" class="sync-box hidden">
+          <div class="sync-label">
+            <span id="sync-status-text">Checking files…</span>
+            <span id="sync-percent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill" style="width:0%"></div>
+          </div>
+          <div id="sync-detail" class="sync-detail"></div>
+        </div>
+
+        <!-- Launch / Update button -->
+        <div class="launch-row">
+          <button id="btn-play" class="btn btn-play" disabled>Loading…</button>
+          <button id="btn-repair" class="btn btn-ghost btn-sm" title="Re-verify and re-download all assets">Repair</button>
+        </div>
+
+        <div id="status-bar" class="status-bar">Ready.</div>
+
+        <div class="launch-footer">
+          <button id="btn-settings-main" class="btn btn-ghost btn-xs">Settings</button>
+          <span class="launcher-ver" id="lbl-launcher-ver">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Settings Screen ───────────────────────────────────── -->
+  <div id="screen-settings" class="screen">
+    <div class="settings-wrap">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button id="btn-settings-back" class="btn btn-ghost">← Back</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-group">
+          <label>Server URL</label>
+          <input id="set-server-url" type="text" placeholder="https://aethermoor.tech">
+          <small>Only change this for private/test servers.</small>
+        </div>
+        <div class="settings-group">
+          <label>Telemetry</label>
+          <label class="remember-label">
+            <input id="set-telemetry" type="checkbox"> Send anonymous crash reports (opt-in)
+          </label>
+          <small>No personal data is collected. Helps us fix bugs faster.</small>
+        </div>
+        <div class="settings-group">
+          <label>Asset Cache</label>
+          <div id="lbl-cache-path" class="monospace small">—</div>
+          <button id="btn-clear-cache" class="btn btn-ghost btn-sm">Clear Cache</button>
+        </div>
+        <div class="settings-actions">
+          <button id="btn-settings-save" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="launcher.js" type="module"></script>
+</body>
+</html>

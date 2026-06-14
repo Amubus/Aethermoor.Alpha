@@ -1,94 +1,68 @@
-# Aethermoor — Client Distribution Architecture (Phase 2 · System 8)
-
-> **Status:** Architecture defined. Browser client verified working (Phase 1.5).
-> Electron client and launcher are specified here for Phase 3 implementation.
+# Client Architecture (Phase 5.5)
 
 ## Overview
 
-Aethermoor supports two client delivery modes:
+Aethermoor uses a **browser-embedded client** model. The game itself is pure HTML/JS
+(`frontend/play.html`) served by the PHP backend. The Tauri launcher embeds this page in
+a native window using the system WebView2 runtime — no separate game executable is needed.
 
-| Mode | Technology | Target | Status |
-|---|---|---|---|
-| **Browser client** | HTML/JS served from Apache | Any modern browser | ✅ Working (Phase 1.5) |
-| **Electron client** | Electron wrapper + launcher | Windows (primary) | 📋 Specified (Phase 3) |
-
-Both modes target the **same PHP REST API** — the client is purely presentational.
-No server changes are needed to support Electron.
-
-## Browser client (current)
+## Distribution path (player perspective)
 
 ```
-Player ──► https://aethermoor.com/play.html
-              └─► frontend/js/api_client.js (AethermoorAPI class)
-                    └─► POST /api/* (JWT Bearer)
-                          └─► backend_php/ (PHP + MariaDB)
+Download AethermoorLauncher.exe
+        │
+        ▼
+NSIS installer → %ProgramFiles%\Aethermoor\
+        │
+        ▼
+Launcher opens → Login → Version check → Asset sync
+        │
+        ▼
+Play clicked → WebviewWindow loads {serverUrl}/game#launcher_token={jwt}
+        │
+        ▼
+launcher_bridge.js reads fragment → stores JWT in sessionStorage → plays game
 ```
 
-`frontend/js/api_client.js` provides:
-- JWT auth (localStorage, with Node.js fallback for testing)
-- `pollZone()` — 500ms polling loop replacing WebSockets
-- Automatic token refresh and re-login prompt
+## Components
 
-## Electron client architecture (Phase 3)
+| Component | File | Role |
+|---|---|---|
+| Launcher executable | `launcher/src-tauri/` | Native host process (Rust) |
+| Launcher UI | `launcher/src/` | Login/news/update/settings (HTML/JS) |
+| Game client | `frontend/play.html` | The actual game (existing, reused) |
+| Auth bridge | `frontend/js/launcher_bridge.js` | Reads JWT from URL fragment |
+| API backend | `backend_php/` | All game logic (existing, reused) |
 
-```
-client/
-  main.js              — Electron main process
-  preload.js           — Context bridge (ipcRenderer → renderer)
-  renderer/            — Copy/symlink of frontend/ (browser client)
-  launcher/
-    launcher.html      — Launcher window (server select, patch notes, login)
-    update.js          — Auto-update logic (downloads new versions)
-  assets/              — Local asset cache (textures, sounds)
-  package.json         — Electron app config
-```
+## What was reused (REUSE FIRST policy)
 
-### Main process responsibilities
-- Display the launcher window on startup
-- Check for updates via `GET /api/launcher/version`
-- Download and apply patches (delta or full)
-- Open the game window after login
-- Persist user preferences (server URL, window position, graphics settings)
+| Asset | Reused from | Notes |
+|---|---|---|
+| `frontend/play.html` | Phase 1 | Unchanged |
+| `backend_php/` REST API | Phase 1–5 | All endpoints unchanged |
+| `GET /api/auth/login` | Phase 1 | Launcher uses this for player auth |
+| `GET /api/assets/manifest` | Phase 5 | Asset manifest for sync |
+| `POST /api/publishing/latest` | Phase 3 | Version information |
+| `setup/install.php` | Phase 1 | First-run DB installer |
 
-### Launcher flow
+## What was added (Phase 5.5)
 
-```
-Electron starts
-  ├─ Show launcher.html
-  ├─ GET /api/launcher/version → compare to app version
-  │     ├─ Up to date: proceed to login
-  │     └─ Outdated:   download update → apply → restart
-  ├─ User enters credentials → POST /api/auth/login
-  └─ Open game window → load frontend/play.html (same as browser)
-```
+- `GET /api/launcher/status` — server status for launcher login screen
+- `GET /api/launcher/version-check` — current vs latest version comparison
+- `GET /api/launcher/news` — news feed for launcher home screen
+- `GET /api/launcher/manifest` — asset manifest with download URLs added
+- `GET /api/launcher/patch-info` — incremental patch availability
+- `POST /api/launcher/telemetry` — opt-in anonymous crash reporting
+- `GET/POST /api/admin/releases/*` — admin release management
+- `GET/POST /api/admin/launcher/news/*` — admin news management
 
-## Launcher architecture (Phase 3)
+## Shared hosting compatibility
 
-See [`docs/launcher_architecture.md`](launcher_architecture.md).
+All components run on Afrihost PHP/MySQL/Apache:
 
-## Patching architecture (Phase 3)
+- Launcher binary is downloaded once and runs client-side
+- Backend is standard PHP with no long-running processes
+- Asset files served as static files from `world_data/assets/`
+- No Node.js, Python, WebSockets, or VPS required
 
-See [`docs/patching_architecture.md`](patching_architecture.md).
-
-## Asset distribution (Phase 3)
-
-See [`docs/asset_distribution.md`](asset_distribution.md).
-
-## Version endpoint (Phase 2)
-
-Added to support the launcher's version check:
-
-```
-GET /api/admin/version
-→ { schema_version: 3, applied_at: "...", php_version: "8.3.x", history: [...] }
-```
-
-A public `/api/version` endpoint (no auth) will be added in Phase 3 for the
-launcher to check without a JWT token.
-
-## Security considerations
-
-- The Electron client communicates over HTTPS only (cert pinning optional).
-- The API server is the same as the browser version — no separate game server.
-- Electron's `nodeIntegration` must be disabled; use `contextBridge` for IPC.
-- Auto-update downloads must be verified with a SHA256 checksum before applying.
+See [shared_hosting_distribution.md](shared_hosting_distribution.md) for deployment details.
