@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aethermoor — Playable Loop (REST client)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background:#10131a; color:#dfe6f0; }
+  header { background:#1b2030; padding:12px 16px; font-weight:600; border-bottom:1px solid #2a3145; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:12px; padding:12px; }
+  .panel { background:#181d29; border:1px solid #2a3145; border-radius:8px; padding:12px; }
+  h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:#8aa0c0; }
+  input, button { font:inherit; padding:6px 8px; border-radius:6px; border:1px solid #2a3145; background:#0e1118; color:#dfe6f0; }
+  button { cursor:pointer; background:#27314a; border-color:#3a4straight; margin:2px 0; }
+  button { border-color:#3a456a; }
+  button:hover { background:#324063; }
+  button.primary { background:#3b6; border-color:#3b6; color:#05210f; font-weight:600; }
+  #log { font-family:ui-monospace,monospace; font-size:12px; white-space:pre-wrap; background:#0b0e14; border-radius:6px; padding:10px; height:340px; overflow:auto; }
+  .mon { display:flex; justify-content:space-between; align-items:center; padding:4px 6px; border-bottom:1px solid #222a3a; font-size:13px; }
+  .stat { font-size:13px; line-height:1.6; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  .ok{color:#5fd38d}.err{color:#ff7b72}.dim{color:#8aa0c0}
+</style>
+</head>
+<body>
+<header>⚔️ Aethermoor — REST/Polling client (Phase 1.5 verification)</header>
+<main>
+  <div>
+    <div class="panel">
+      <h3>Server</h3>
+      <div class="row"><input id="base" style="flex:1" value="http://127.0.0.1:8099"></div>
+      <button id="autoBtn" class="primary" style="width:100%;margin-top:8px">▶ Run full playable loop</button>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3>Manual</h3>
+      <div class="row">
+        <button id="regBtn">Register+Login (random)</button>
+        <button id="charBtn">Create character</button>
+      </div>
+      <div class="row">
+        <button id="worldBtn">Enter world</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3>Character</h3>
+      <div id="charInfo" class="stat dim">Not created.</div>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h3>World — monsters (click to attack)</h3>
+      <div id="monsters" class="dim">Enter the world to see monsters.</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3>Log</h3>
+      <div id="log"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api_client.js"></script>
+<script>
+let api = new AethermoorAPI(document.getElementById('base').value);
+let charId = null;
+const $ = id => document.getElementById(id);
+function log(msg, cls='') { const el=$('log'); el.innerHTML += `<span class="${cls}">`+msg+'</span>\n'; el.scrollTop=el.scrollHeight; }
+function setApi(){ api = new AethermoorAPI($('base').value); }
+
+async function renderChar() {
+  if (!charId) return;
+  const c = await api.getCharacter(charId);
+  $('charInfo').innerHTML =
+    `<b>${c.name}</b> (${c.class})<br>Level ${c.level} — XP ${c.experience}/${c.xp_to_next}<br>`+
+    `HP ${c.hp}/${c.max_hp} · Gold ${c.gold}<br>Zone: ${c.zone} @ (${c.pos.x},${c.pos.y})`;
+}
+async function renderWorld() {
+  const z = await api.loadZone(charId);
+  const m = z.monsters || [];
+  $('monsters').innerHTML = m.length ? m.map(x =>
+    `<div class="mon"><span>${x.name} <span class="dim">L${x.level} · ${x.hp}/${x.max_hp}hp</span></span>`+
+    `<button onclick="doAttack(${x.spawn_id})">Attack</button></div>`).join('')
+    : '<span class="dim">No living monsters (respawning).</span>';
+}
+async function doAttack(spawnId) {
+  try {
+    const r = await api.attack(charId, spawnId);
+    if (r.kill) log(`☠ Killed ${r.kill.monster} (+${r.kill.xp_gained}xp +${r.kill.gold_gained}g, loot:${r.kill.loot.length}${r.kill.levels_gained?`, LEVEL UP -> ${r.kill.new_level}`:''})`,'ok');
+    else if (r.monster_attack && r.monster_attack.player_died) { log('💀 You died — respawning...','err'); await api.respawn(charId); }
+    else log(`Hit for ${r.player_attack.damage}${r.player_attack.crit?' (CRIT)':''}; took ${r.monster_attack?r.monster_attack.damage:0} back`);
+    await renderChar(); await renderWorld();
+  } catch(e){ log('attack error: '+e.message,'err'); }
+}
+
+$('base').onchange = setApi;
+$('regBtn').onclick = async () => { setApi(); const u='web_'+Math.random().toString(36).slice(2,9);
+  try { await api.register(u, u+'@a.test', 'WebPass123'); log('Registered+logged in as '+u,'ok'); } catch(e){ log('register: '+e.message,'err'); } };
+$('charBtn').onclick = async () => {
+  try { let cls='warrior'; let c; try { c=await api.createCharacter('Hero'+Math.floor(Math.random()*9999), cls); }
+    catch(e){ if(e.available){ c=await api.createCharacter('Hero'+Math.floor(Math.random()*9999), e.available[0]); } else throw e; }
+    charId=c.id; log('Created character '+c.name+' (id '+c.id+')','ok'); await renderChar(); } catch(e){ log('char: '+e.message,'err'); } };
+$('worldBtn').onclick = async () => { try { await renderWorld(); log('Entered world.','ok'); } catch(e){ log('world: '+e.message,'err'); } };
+$('logoutBtn').onclick = async () => { try { await api.logout(); log('Logged out (token revoked).','ok'); } catch(e){ log('logout: '+e.message,'err'); } };
+
+// Full automated loop (mirrors the integration test, in-browser)
+$('autoBtn').onclick = async () => {
+  setApi(); $('log').innerHTML=''; charId=null;
+  const u='auto_'+Math.random().toString(36).slice(2,9);
+  try {
+    await api.register(u, u+'@a.test', 'WebPass123'); log('1. registered+login '+u,'ok');
+    let cls='warrior', c;
+    try { c=await api.createCharacter('Auto'+Math.floor(Math.random()*9999), cls); }
+    catch(e){ c=await api.createCharacter('Auto'+Math.floor(Math.random()*9999), e.available[0]); }
+    charId=c.id; log('2. character created (id '+c.id+')','ok'); await renderChar();
+    let kills=0, guard=0;
+    while (kills<5 && guard++<200) {
+      const z = await api.loadZone(charId);
+      const killable=(z.monsters||[]).filter(m=>m.level<=(c.level+3)).sort((a,b)=>a.level-b.level||a.hp-b.hp);
+      if(!killable.length){ log('  (no killable monsters; respawning wait)','dim'); break; }
+      const r = await api.attack(charId, killable[0].spawn_id);
+      if(r.kill){ kills++; log(`3.${kills} killed ${r.kill.monster} (+${r.kill.xp_gained}xp)`); }
+      else if(r.monster_attack&&r.monster_attack.player_died){ await api.respawn(charId); log('   died+respawned','dim'); }
+      c = await api.getCharacter(charId);
+    }
+    log('   total kills: '+kills,'ok');
+    const inv = await api.getInventory(charId);
+    log('4. inventory items: '+inv.inventory.length+', equipment: '+inv.equipment.length);
+    const eqItem = inv.inventory.find(i=>i.equip_slot);
+    if (eqItem){ try{ await api.equip(charId, eqItem.item_id); log('5. equipped '+eqItem.name,'ok'); }catch(e){ log('5. equip: '+e.message,'dim'); } }
+    else log('5. no equippable drop this run (equip path covered by integration test)','dim');
+    await renderChar();
+    const before = await api.getCharacter(charId);
+    await api.logout(); log('6. logged out','ok');
+    let denied=false; try{ await api.me(); }catch(e){ denied=(e.status===401); }
+    log('   token revoked after logout: '+(denied?'YES':'NO'), denied?'ok':'err');
+    await api.login(u,'WebPass123'); log('7. logged back in','ok');
+    const after = await api.getCharacter(charId);
+    const persisted = after.level===before.level && after.experience===before.experience && after.gold===before.gold;
+    log('8. progress persisted across re-login: '+(persisted?'YES':'NO'), persisted?'ok':'err');
+    await renderChar(); await renderWorld();
+    log('\\n=== LOOP COMPLETE ==='+(persisted&&denied?' ✅ ALL CHECKS PASSED':' ⚠ see above'), persisted&&denied?'ok':'err');
+  } catch(e){ log('LOOP ERROR: '+e.message+' ('+e.code+')','err'); }
+};
+</script>
+</body>
+</html>

@@ -47,3 +47,6 @@ Game/**/publish/
 
 # Local verification database (Phase 1.5; never commit)
 .localdb/
+
+# Local dev preview config (machine-specific paths)
+.claude/launch.json
