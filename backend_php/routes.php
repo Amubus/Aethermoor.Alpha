@@ -20,6 +20,15 @@ use Aethermoor\Controllers\BugController;
 use Aethermoor\Controllers\SkillController;
 use Aethermoor\Controllers\PartyController;
 use Aethermoor\Controllers\InstanceController;
+use Aethermoor\Controllers\WorldBuilderController;
+use Aethermoor\Controllers\NpcBuilderController;
+use Aethermoor\Controllers\MonsterBuilderController;
+use Aethermoor\Controllers\QuestBuilderController;
+use Aethermoor\Controllers\ItemBuilderController;
+use Aethermoor\Controllers\SkillBuilderController;
+use Aethermoor\Controllers\ContentVersionController;
+use Aethermoor\Controllers\ClientPublishingController;
+use Aethermoor\Controllers\ContentApiController;
 
 $r = new Router();
 
@@ -107,5 +116,168 @@ $r->post('/api/admin/instances/cleanup',[AdminController::class, 'cleanInstances
 $r->get('/api/admin/loot/{monster_key}', [AdminController::class, 'lootTable'],  ['admin' => 2]);
 $r->get('/api/admin/entities/{zone_key}',[AdminController::class, 'entities'],   ['admin' => 2]);
 $r->get('/api/admin/version',          [AdminController::class, 'version'],      ['admin' => 2]);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Phase 3 — Content Tooling & World Administration
+// ─────────────────────────────────────────────────────────────────────────────
+
+// --- Content API (read-only, auth required) ---
+$r->get('/api/content/world',            [ContentApiController::class, 'world'],    ['auth' => true]);
+$r->get('/api/content/world/zones/{key}',[ContentApiController::class, 'zone'],     ['auth' => true]);
+$r->get('/api/content/npcs',             [ContentApiController::class, 'npcs'],     ['auth' => true]);
+$r->get('/api/content/npcs/{key}',       [ContentApiController::class, 'npc'],      ['auth' => true]);
+$r->get('/api/content/monsters',         [ContentApiController::class, 'monsters'], ['auth' => true]);
+$r->get('/api/content/monsters/{key}',   [ContentApiController::class, 'monster'],  ['auth' => true]);
+$r->get('/api/content/items',            [ContentApiController::class, 'items'],    ['auth' => true]);
+$r->get('/api/content/items/{key}',      [ContentApiController::class, 'item'],     ['auth' => true]);
+$r->get('/api/content/skills',           [ContentApiController::class, 'skills'],   ['auth' => true]);
+$r->get('/api/content/skills/{key}',     [ContentApiController::class, 'skill'],    ['auth' => true]);
+$r->get('/api/content/quests',           [ContentApiController::class, 'quests'],   ['auth' => true]);
+$r->get('/api/content/quests/{key}',     [ContentApiController::class, 'quest'],    ['auth' => true]);
+$r->get('/api/content/events',           [ContentApiController::class, 'events'],   ['auth' => true]);
+$r->get('/api/content/version',          [ContentApiController::class, 'version'],  ['auth' => true]);
+
+// Public launcher endpoint (no auth — launcher calls before login)
+$r->get('/api/publishing/latest', [ClientPublishingController::class, 'latestPublic']);
+
+// --- System 1: World Builder ---
+$r->get('/api/admin/builder/regions',           [WorldBuilderController::class, 'listRegions'],  ['admin' => 2]);
+$r->post('/api/admin/builder/regions',          [WorldBuilderController::class, 'createRegion'], ['admin' => 2]);
+$r->get('/api/admin/builder/regions/{key}',     [WorldBuilderController::class, 'showRegion'],   ['admin' => 2]);
+$r->put('/api/admin/builder/regions/{key}',     [WorldBuilderController::class, 'updateRegion'], ['admin' => 2]);
+$r->delete('/api/admin/builder/regions/{key}',  [WorldBuilderController::class, 'deleteRegion'], ['admin' => 2]);
+$r->post('/api/admin/builder/regions/{key}/clone', [WorldBuilderController::class, 'cloneRegion'], ['admin' => 2]);
+
+$r->get('/api/admin/builder/zones',             [WorldBuilderController::class, 'listZones'],    ['admin' => 2]);
+$r->post('/api/admin/builder/zones',            [WorldBuilderController::class, 'createZone'],   ['admin' => 2]);
+$r->put('/api/admin/builder/zones/{key}',       [WorldBuilderController::class, 'updateZone'],   ['admin' => 2]);
+$r->post('/api/admin/builder/zones/{key}/clone',[WorldBuilderController::class, 'cloneZone'],    ['admin' => 2]);
+$r->post('/api/admin/builder/zones/{key}/weather', [WorldBuilderController::class, 'setZoneWeather'], ['admin' => 2]);
+
+$r->get('/api/admin/builder/events',            [WorldBuilderController::class, 'listEvents'],   ['admin' => 2]);
+$r->post('/api/admin/builder/events',           [WorldBuilderController::class, 'createEvent'],  ['admin' => 2]);
+$r->get('/api/admin/builder/events/{key}',      [WorldBuilderController::class, 'showEvent'],    ['admin' => 2]);
+$r->put('/api/admin/builder/events/{key}',      [WorldBuilderController::class, 'updateEvent'],  ['admin' => 2]);
+$r->delete('/api/admin/builder/events/{key}',   [WorldBuilderController::class, 'deleteEvent'],  ['admin' => 2]);
+
+$r->get('/api/admin/builder/weather',           [WorldBuilderController::class, 'listWeather'],  ['admin' => 2]);
+$r->post('/api/admin/builder/weather',          [WorldBuilderController::class, 'createWeather'],['admin' => 2]);
+$r->put('/api/admin/builder/weather/{key}',     [WorldBuilderController::class, 'updateWeather'],['admin' => 2]);
+$r->delete('/api/admin/builder/weather/{key}',  [WorldBuilderController::class, 'deleteWeather'],['admin' => 2]);
+
+$r->get('/api/admin/builder/spawn-rules',       [WorldBuilderController::class, 'listSpawnRules'],  ['admin' => 2]);
+$r->post('/api/admin/builder/spawn-rules',      [WorldBuilderController::class, 'createSpawnRule'], ['admin' => 2]);
+$r->put('/api/admin/builder/spawn-rules/{id}',  [WorldBuilderController::class, 'updateSpawnRule'], ['admin' => 2]);
+$r->delete('/api/admin/builder/spawn-rules/{id}',[WorldBuilderController::class,'deleteSpawnRule'], ['admin' => 2]);
+
+// --- System 2: NPC Builder ---
+$r->get('/api/admin/builder/npcs',              [NpcBuilderController::class, 'listNpcs'],       ['admin' => 2]);
+$r->post('/api/admin/builder/npcs',             [NpcBuilderController::class, 'createNpc'],      ['admin' => 2]);
+$r->get('/api/admin/builder/npcs/{key}',        [NpcBuilderController::class, 'showNpc'],        ['admin' => 2]);
+$r->put('/api/admin/builder/npcs/{key}',        [NpcBuilderController::class, 'updateNpc'],      ['admin' => 2]);
+$r->delete('/api/admin/builder/npcs/{key}',     [NpcBuilderController::class, 'deleteNpc'],      ['admin' => 2]);
+$r->post('/api/admin/builder/npcs/{key}/publish',[NpcBuilderController::class, 'publishNpc'],    ['admin' => 2]);
+
+$r->get('/api/admin/builder/dialogues',          [NpcBuilderController::class, 'listDialogues'],  ['admin' => 2]);
+$r->post('/api/admin/builder/dialogues',         [NpcBuilderController::class, 'createDialogue'], ['admin' => 2]);
+$r->get('/api/admin/builder/dialogues/{key}',    [NpcBuilderController::class, 'showDialogue'],   ['admin' => 2]);
+$r->put('/api/admin/builder/dialogues/{key}',    [NpcBuilderController::class, 'updateDialogue'], ['admin' => 2]);
+$r->delete('/api/admin/builder/dialogues/{key}', [NpcBuilderController::class, 'deleteDialogue'], ['admin' => 2]);
+
+$r->get('/api/admin/builder/shops',              [NpcBuilderController::class, 'listShops'],     ['admin' => 2]);
+$r->post('/api/admin/builder/shops',             [NpcBuilderController::class, 'createShop'],    ['admin' => 2]);
+$r->get('/api/admin/builder/shops/{key}',        [NpcBuilderController::class, 'showShop'],      ['admin' => 2]);
+$r->put('/api/admin/builder/shops/{key}',        [NpcBuilderController::class, 'updateShop'],    ['admin' => 2]);
+$r->delete('/api/admin/builder/shops/{key}',     [NpcBuilderController::class, 'deleteShop'],    ['admin' => 2]);
+$r->post('/api/admin/builder/shops/{key}/items',              [NpcBuilderController::class, 'addShopItem'],    ['admin' => 2]);
+$r->delete('/api/admin/builder/shops/{key}/items/{item_key}', [NpcBuilderController::class, 'removeShopItem'], ['admin' => 2]);
+
+$r->get('/api/admin/builder/factions',           [NpcBuilderController::class, 'listFactions'],  ['admin' => 2]);
+$r->post('/api/admin/builder/factions',          [NpcBuilderController::class, 'createFaction'], ['admin' => 2]);
+$r->get('/api/admin/builder/factions/{key}',     [NpcBuilderController::class, 'showFaction'],   ['admin' => 2]);
+$r->put('/api/admin/builder/factions/{key}',     [NpcBuilderController::class, 'updateFaction'], ['admin' => 2]);
+$r->delete('/api/admin/builder/factions/{key}',  [NpcBuilderController::class, 'deleteFaction'], ['admin' => 2]);
+
+// --- System 3: Monster Builder ---
+$r->get('/api/admin/builder/monsters',           [MonsterBuilderController::class, 'list'],          ['admin' => 2]);
+$r->post('/api/admin/builder/monsters',          [MonsterBuilderController::class, 'create'],        ['admin' => 2]);
+$r->get('/api/admin/builder/monsters/{key}',     [MonsterBuilderController::class, 'show'],          ['admin' => 2]);
+$r->put('/api/admin/builder/monsters/{key}',     [MonsterBuilderController::class, 'update'],        ['admin' => 2]);
+$r->delete('/api/admin/builder/monsters/{key}',  [MonsterBuilderController::class, 'delete'],        ['admin' => 2]);
+$r->post('/api/admin/builder/monsters/{key}/clone',     [MonsterBuilderController::class, 'clone'],        ['admin' => 2]);
+$r->post('/api/admin/builder/monsters/{key}/publish',   [MonsterBuilderController::class, 'publish'],      ['admin' => 2]);
+$r->put('/api/admin/builder/monsters/{key}/ai',         [MonsterBuilderController::class, 'assignAi'],     ['admin' => 2]);
+$r->get('/api/admin/builder/monsters/{key}/skills',     [MonsterBuilderController::class, 'listSkills'],   ['admin' => 2]);
+$r->post('/api/admin/builder/monsters/{key}/skills',    [MonsterBuilderController::class, 'assignSkill'],  ['admin' => 2]);
+$r->delete('/api/admin/builder/monsters/{key}/skills/{skill_key}', [MonsterBuilderController::class, 'removeSkill'], ['admin' => 2]);
+$r->put('/api/admin/builder/monsters/{key}/loot',       [MonsterBuilderController::class, 'setLootTable'], ['admin' => 2]);
+$r->put('/api/admin/builder/monsters/{key}/difficulty', [MonsterBuilderController::class, 'scaleDifficulty'], ['admin' => 2]);
+$r->put('/api/admin/builder/monsters/{key}/boss',       [MonsterBuilderController::class, 'configureBoss'], ['admin' => 2]);
+
+// --- System 4: Quest Builder ---
+$r->get('/api/admin/builder/quest-chains',             [QuestBuilderController::class, 'listChains'],  ['admin' => 2]);
+$r->post('/api/admin/builder/quest-chains',            [QuestBuilderController::class, 'createChain'], ['admin' => 2]);
+$r->get('/api/admin/builder/quest-chains/{key}',       [QuestBuilderController::class, 'showChain'],   ['admin' => 2]);
+$r->put('/api/admin/builder/quest-chains/{key}',       [QuestBuilderController::class, 'updateChain'], ['admin' => 2]);
+$r->delete('/api/admin/builder/quest-chains/{key}',    [QuestBuilderController::class, 'deleteChain'], ['admin' => 2]);
+
+$r->get('/api/admin/builder/quests',                   [QuestBuilderController::class, 'listQuests'],       ['admin' => 2]);
+$r->post('/api/admin/builder/quests',                  [QuestBuilderController::class, 'createQuest'],      ['admin' => 2]);
+$r->get('/api/admin/builder/quests/{key}',             [QuestBuilderController::class, 'showQuest'],        ['admin' => 2]);
+$r->put('/api/admin/builder/quests/{key}',             [QuestBuilderController::class, 'updateQuest'],      ['admin' => 2]);
+$r->delete('/api/admin/builder/quests/{key}',          [QuestBuilderController::class, 'deleteQuest'],      ['admin' => 2]);
+$r->post('/api/admin/builder/quests/{key}/publish',    [QuestBuilderController::class, 'publishQuest'],     ['admin' => 2]);
+$r->get('/api/admin/builder/quests/{key}/objectives',  [QuestBuilderController::class, 'listObjectives'],   ['admin' => 2]);
+$r->post('/api/admin/builder/quests/{key}/objectives', [QuestBuilderController::class, 'addObjective'],     ['admin' => 2]);
+$r->delete('/api/admin/builder/quests/{key}/objectives/{id}', [QuestBuilderController::class, 'removeObjective'], ['admin' => 2]);
+$r->get('/api/admin/builder/quests/{key}/rewards',     [QuestBuilderController::class, 'listRewards'],      ['admin' => 2]);
+$r->post('/api/admin/builder/quests/{key}/rewards',    [QuestBuilderController::class, 'addReward'],        ['admin' => 2]);
+$r->delete('/api/admin/builder/quests/{key}/rewards/{id}', [QuestBuilderController::class, 'removeReward'], ['admin' => 2]);
+$r->get('/api/admin/builder/quests/{key}/prerequisites',   [QuestBuilderController::class, 'listPrerequisites'], ['admin' => 2]);
+$r->post('/api/admin/builder/quests/{key}/prerequisites',  [QuestBuilderController::class, 'addPrerequisite'],   ['admin' => 2]);
+$r->delete('/api/admin/builder/quests/{key}/prerequisites/{req_key}', [QuestBuilderController::class, 'removePrerequisite'], ['admin' => 2]);
+
+// --- System 5: Item Builder ---
+$r->get('/api/admin/builder/items',              [ItemBuilderController::class, 'list'],       ['admin' => 2]);
+$r->post('/api/admin/builder/items',             [ItemBuilderController::class, 'create'],     ['admin' => 2]);
+$r->get('/api/admin/builder/items/{key}',        [ItemBuilderController::class, 'show'],       ['admin' => 2]);
+$r->put('/api/admin/builder/items/{key}',        [ItemBuilderController::class, 'update'],     ['admin' => 2]);
+$r->delete('/api/admin/builder/items/{key}',     [ItemBuilderController::class, 'delete'],     ['admin' => 2]);
+$r->post('/api/admin/builder/items/{key}/clone', [ItemBuilderController::class, 'clone'],      ['admin' => 2]);
+$r->post('/api/admin/builder/items/{key}/publish',[ItemBuilderController::class, 'publish'],   ['admin' => 2]);
+$r->post('/api/admin/builder/items/{key}/drop',  [ItemBuilderController::class, 'assignDrop'], ['admin' => 2]);
+$r->get('/api/admin/builder/affixes/{item_type}',[ItemBuilderController::class, 'affixPool'],  ['admin' => 2]);
+
+// --- System 6: Skill Builder ---
+$r->get('/api/admin/builder/skills',              [SkillBuilderController::class, 'list'],        ['admin' => 2]);
+$r->post('/api/admin/builder/skills',             [SkillBuilderController::class, 'create'],      ['admin' => 2]);
+$r->get('/api/admin/builder/skills/{key}',        [SkillBuilderController::class, 'show'],        ['admin' => 2]);
+$r->put('/api/admin/builder/skills/{key}',        [SkillBuilderController::class, 'update'],      ['admin' => 2]);
+$r->delete('/api/admin/builder/skills/{key}',     [SkillBuilderController::class, 'delete'],      ['admin' => 2]);
+$r->post('/api/admin/builder/skills/{key}/publish',  [SkillBuilderController::class, 'publish'],   ['admin' => 2]);
+$r->put('/api/admin/builder/skills/{key}/effects',   [SkillBuilderController::class, 'setEffects'], ['admin' => 2]);
+$r->put('/api/admin/builder/skills/{key}/scaling',   [SkillBuilderController::class, 'setScaling'], ['admin' => 2]);
+$r->put('/api/admin/builder/skills/{key}/cooldown',  [SkillBuilderController::class, 'setCooldown'],['admin' => 2]);
+$r->put('/api/admin/builder/skills/{key}/mana-cost', [SkillBuilderController::class, 'setManaCost'],['admin' => 2]);
+
+// --- System 7: Content Versioning ---
+$r->get('/api/admin/content/versions',              [ContentVersionController::class, 'list'],               ['admin' => 2]);
+$r->post('/api/admin/content/versions',             [ContentVersionController::class, 'createDraft'],        ['admin' => 2]);
+$r->get('/api/admin/content/versions/{id}',         [ContentVersionController::class, 'show'],               ['admin' => 2]);
+$r->post('/api/admin/content/versions/{id}/transition', [ContentVersionController::class, 'transition'],     ['admin' => 2]);
+$r->get('/api/admin/content/versions/{id}/transitions', [ContentVersionController::class, 'allowedTransitions'], ['admin' => 2]);
+$r->get('/api/admin/content/{type}/{key}/history',  [ContentVersionController::class, 'history'],            ['admin' => 2]);
+
+// --- System 8: Client Publishing Pipeline ---
+$r->get('/api/admin/publishing/versions',              [ClientPublishingController::class, 'list'],           ['admin' => 2]);
+$r->post('/api/admin/publishing/versions',             [ClientPublishingController::class, 'create'],         ['admin' => 2]);
+$r->get('/api/admin/publishing/versions/{id}',         [ClientPublishingController::class, 'show'],           ['admin' => 2]);
+$r->put('/api/admin/publishing/versions/{id}',         [ClientPublishingController::class, 'update'],         ['admin' => 2]);
+$r->delete('/api/admin/publishing/versions/{id}',      [ClientPublishingController::class, 'delete'],         ['admin' => 2]);
+$r->post('/api/admin/publishing/versions/{id}/publish',[ClientPublishingController::class, 'publish'],        ['admin' => 2]);
+$r->get('/api/admin/publishing/versions/{id}/manifest',[ClientPublishingController::class, 'manifest'],       ['admin' => 2]);
+$r->get('/api/admin/publishing/versions/{id}/patch-notes', [ClientPublishingController::class, 'getPatchNotes'], ['admin' => 2]);
+$r->put('/api/admin/publishing/versions/{id}/patch-notes', [ClientPublishingController::class, 'setPatchNotes'], ['admin' => 2]);
+$r->put('/api/admin/publishing/versions/{id}/assets',  [ClientPublishingController::class, 'setAssets'],      ['admin' => 2]);
 
 return $r;

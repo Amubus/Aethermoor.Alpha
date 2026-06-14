@@ -2,6 +2,96 @@
 
 All notable changes to the project. Newest first.
 
+## [Phase 3 — Content Tooling and World Administration] — 2026-06-14
+Tag: `phase-3-complete`
+
+### Added — 9 admin content systems
+
+**1. World Builder** (`WorldBuilderService`, `WorldBuilderController`, `RegionRepository`)
+- Full CRUD for regions, zones, weather templates, world events, and spawn rules.
+- Zone-weather assignment; region cloning.
+- All operations audit-logged; content version draft auto-created on entity creation.
+- Routes: `/api/admin/builder/regions/*`, `/api/admin/builder/zones/*`, `/api/admin/builder/events/*`, `/api/admin/builder/weather/*`, `/api/admin/builder/spawn-rules/*`
+
+**2. NPC Builder** (`NpcBuilderService`, `NpcBuilderController`, `NpcBuilderRepository`)
+- NPC templates with type, zone placement, interaction flags.
+- Dialogue tree editor (node-based JSON structure).
+- Shop management with per-item price and stock control.
+- Faction system with reputation tier configuration.
+- Routes: `/api/admin/builder/npcs/*`, `/api/admin/builder/dialogues/*`, `/api/admin/builder/shops/*`, `/api/admin/builder/factions/*`
+- Published NPCs immediately visible via `EntityService::npcs()` (merged with JSON-backed world_data NPCs).
+
+**3. Monster Builder** (`MonsterBuilderService`, `MonsterBuilderController`)
+- Monster template CRUD with AI assignment, skill assignment, and loot table editing.
+- Difficulty scaling (HP/damage/XP multiplier), boss configuration (phases, respawn, announce).
+- Clone support (copies monster_skills).
+- Routes: `/api/admin/builder/monsters/*` (14 endpoints)
+
+**4. Quest Builder** (`QuestBuilderService`, `QuestBuilderController`, `QuestRepository`)
+- Quest chains, individual quests, objectives (kill/collect/talk/reach/escort), rewards (xp/gold/item/faction_rep), prerequisites.
+- Self-reference guard on prerequisites; chain ordering.
+- Routes: `/api/admin/builder/quest-chains/*`, `/api/admin/builder/quests/*` (13 endpoints)
+
+**5. Item Builder** (`ItemBuilderService`, `ItemBuilderController`)
+- Item template CRUD with stats, rarity, equip slot, level requirement.
+- Affix pool inspection from game data JSON files.
+- Drop assignment to monster loot tables.
+- Clone support; version history.
+- Routes: `/api/admin/builder/items/*`, `/api/admin/builder/affixes/*`
+
+**6. Skill Builder** (`SkillBuilderService`, `SkillBuilderController`)
+- Skill template CRUD with tags, element, damage effectiveness.
+- Dedicated endpoints for effects, scaling rules, cooldown, mana cost.
+- Routes: `/api/admin/builder/skills/*` (10 endpoints)
+
+**7. Content Versioning** (`ContentVersioningService`, `ContentVersionController`, `ContentVersionRepository`)
+- Snapshot-based versioning for all content types: zone, region, monster, item, skill, npc, quest, event, weather, shop.
+- Workflow: draft → review → approved → published → archived.
+- `syncLiveTable()` on publish: upserts into authoritative DB table so content appears in-game immediately.
+- Routes: `/api/admin/content/versions/*` (6 endpoints + per-entity history)
+
+**8. Client Publishing Pipeline** (`ClientPublishingService`, `ClientPublishingController`, `ClientVersionRepository`)
+- Versioned client releases with semantic versioning (MAJOR.MINOR.PATCH).
+- Auto-generated asset manifests with SHA-256 checksums (scans `frontend/assets/` recursively).
+- Patch notes in Markdown.
+- Public launcher endpoint (no auth): `GET /api/publishing/latest`
+- Routes: `/api/admin/publishing/versions/*` (10 endpoints)
+
+**9. Content API** (`ContentApiService`, `ContentApiController`)
+- Read-only, auth-required API for all published content.
+- Endpoints: world, zones, NPCs, monsters, items, skills, quests, events, latest version.
+- Routes: `/api/content/*` (14 endpoints)
+
+### Modified
+
+- **`EntityService::npcs()`** — Now merges JSON-backed world_data NPCs with DB-backed NPC builder NPCs (published only).
+- **`routes.php`** — 100+ new routes across all 9 systems.
+- **`monster_templates`, `item_templates`, `skill_templates`** — ALTERed to add `status` column.
+- **`zones`** — ALTERed to add `region_key`, `status`, `weather_enabled`.
+
+### Database
+
+- Migration `v4_phase3_content_tools.sql` — adds 13+ new tables; additive and idempotent; bumps `schema_version` to 4.
+- New tables: `content_versions`, `regions`, `weather_templates`, `zone_weather`, `world_events`, `spawn_rules`, `npc_templates`, `dialogue_trees`, `shops`, `shop_items`, `factions`, `character_factions`, `monster_skills`, `quest_chains`, `quests`, `quest_objectives`, `quest_rewards`, `quest_prerequisites`, `character_quests`, `client_versions`.
+
+### Documentation
+
+- `docs/world_builder_manual.md`
+- `docs/npc_builder_manual.md`
+- `docs/monster_builder_manual.md`
+- `docs/quest_builder_manual.md`
+- `docs/item_builder_manual.md`
+- `docs/skill_builder_manual.md`
+- `docs/content_versioning.md`
+- `docs/client_publishing.md`
+- `docs/phase3_completion_report.md`
+
+### Tests
+
+- `tests/integration/phase3_smoke_test.php` — covers all 9 Phase 3 systems end-to-end.
+
+---
+
 ## [Phase 2 — Core Gameplay Systems] — 2026-06-14
 Tag: `phase-2-complete`
 

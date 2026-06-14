@@ -114,10 +114,12 @@ final class EntityService
 
     public static function npcs(string $zoneKey): array
     {
+        $npcs = [];
+
+        // 1. JSON-backed content (existing world_data NPCs)
         $allNpcs = ContentService::load('npcs/merchant_npcs')
                    ?? ContentService::load('npcs/npcs')
                    ?? [];
-        $npcs = [];
         foreach ($allNpcs as $npc) {
             if (($npc['zone'] ?? null) !== $zoneKey) {
                 continue;
@@ -130,8 +132,31 @@ final class EntityService
                 'pos_x'       => (int)($npc['pos_x'] ?? $npc['x'] ?? 0),
                 'pos_y'       => (int)($npc['pos_y'] ?? $npc['y'] ?? 0),
                 'interact'    => $npc['interact_type'] ?? 'talk',
+                'source'      => 'world_data',
             ];
         }
+
+        // 2. DB-backed NPCs created via the NPC builder (published only)
+        $dbNpcs = Database::fetchAll(
+            "SELECT * FROM npc_templates WHERE zone_key = ? AND status = 'published' ORDER BY name",
+            [$zoneKey]
+        );
+        foreach ($dbNpcs as $npc) {
+            $npcs[] = [
+                'entity_type' => 'npc',
+                'id'          => $npc['npc_key'],
+                'name'        => $npc['name'],
+                'role'        => $npc['npc_type'],
+                'pos_x'       => (int)$npc['pos_x'],
+                'pos_y'       => (int)$npc['pos_y'],
+                'interact'    => $npc['shop_key'] ? 'shop' : ($npc['dialogue_key'] ? 'talk' : 'generic'),
+                'shop_key'    => $npc['shop_key'],
+                'dialogue_key'=> $npc['dialogue_key'],
+                'faction_key' => $npc['faction_key'],
+                'source'      => 'db',
+            ];
+        }
+
         return $npcs;
     }
 
