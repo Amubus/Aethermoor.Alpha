@@ -127,6 +127,28 @@ final class ContentApiController
         Response::ok(['events' => ContentApiService::events($zoneKey)]);
     }
 
+    /** GET /api/content/lore */
+    public function lore(Request $req, ?array $auth = null): void
+    {
+        $type   = $req->query['lore_type']  ?? null;
+        $region = $req->query['region_key'] ?? null;
+        $limit  = min((int)($req->query['limit'] ?? 50), 200);
+        $entries = \Aethermoor\Repositories\LoreRepository::list($type, $region, 'published', $limit);
+        Response::ok(['lore' => $entries]);
+    }
+
+    /** GET /api/content/lore/{key} */
+    public function loreEntry(Request $req, ?array $auth = null): void
+    {
+        $key   = $req->params['key'] ?? '';
+        $entry = \Aethermoor\Repositories\LoreRepository::find($key);
+        if (!$entry || $entry['status'] !== 'published') {
+            Response::error('not_found', "Lore '$key' not found", 404);
+            return;
+        }
+        Response::ok(['lore' => $entry]);
+    }
+
     /** GET /api/content/version — latest published client version */
     public function version(Request $req, ?array $auth = null): void
     {

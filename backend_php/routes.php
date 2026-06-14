@@ -280,4 +280,55 @@ $r->get('/api/admin/publishing/versions/{id}/patch-notes', [ClientPublishingCont
 $r->put('/api/admin/publishing/versions/{id}/patch-notes', [ClientPublishingController::class, 'setPatchNotes'], ['admin' => 2]);
 $r->put('/api/admin/publishing/versions/{id}/assets',  [ClientPublishingController::class, 'setAssets'],      ['admin' => 2]);
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Phase 4 — AI Content Generation Platform
+// ─────────────────────────────────────────────────────────────────────────────
+
+use Aethermoor\Controllers\AIGeneratorController;
+use Aethermoor\Controllers\AIWorkspaceController;
+use Aethermoor\Controllers\AIProviderController;
+use Aethermoor\Controllers\LoreBuilderController;
+
+// --- System 1: AI Provider Management (superadmin = 3 for enable/disable) ---
+$r->get('/api/admin/ai/providers',               [AIProviderController::class, 'index'],          ['admin' => 2]);
+$r->get('/api/admin/ai/providers/{key}/health',  [AIProviderController::class, 'healthCheck'],    ['admin' => 2]);
+$r->post('/api/admin/ai/providers/health',       [AIProviderController::class, 'healthCheckAll'], ['admin' => 2]);
+$r->put('/api/admin/ai/providers/{key}/enabled', [AIProviderController::class, 'setEnabled'],     ['admin' => 3]);
+$r->get('/api/admin/ai/providers/usage',         [AIProviderController::class, 'usage'],          ['admin' => 2]);
+
+// --- Systems 3-7: AI Generators (generate any content type) ---
+$r->post('/api/admin/ai/generate/{type}',           [AIGeneratorController::class, 'generate'],       ['admin' => 2, 'rate' => 'ai']);
+
+// --- System 2 & 10: Draft workflow + AI Content API ---
+$r->get('/api/admin/ai/drafts',                     [AIGeneratorController::class, 'listDrafts'],     ['admin' => 2]);
+$r->get('/api/admin/ai/drafts/{id}',                [AIGeneratorController::class, 'showDraft'],      ['admin' => 2]);
+$r->put('/api/admin/ai/drafts/{id}',                [AIGeneratorController::class, 'updateDraft'],    ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/review',        [AIGeneratorController::class, 'reviewDraft'],    ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/approve',       [AIGeneratorController::class, 'approveDraft'],   ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/reject',        [AIGeneratorController::class, 'rejectDraft'],    ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/publish',       [AIGeneratorController::class, 'publishDraft'],   ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/archive',       [AIGeneratorController::class, 'archiveDraft'],   ['admin' => 2]);
+$r->post('/api/admin/ai/drafts/{id}/rollback',      [AIGeneratorController::class, 'rollbackDraft'],  ['admin' => 2, 'rate' => 'ai']);
+$r->get('/api/admin/ai/history/{type}/{key}',       [AIGeneratorController::class, 'versionHistory'], ['admin' => 2]);
+
+// --- System 8: AI Workspace ---
+$r->get('/api/admin/ai/workspace',                  [AIWorkspaceController::class, 'overview'],        ['admin' => 2]);
+$r->get('/api/admin/ai/workspace/queue/{status}',   [AIWorkspaceController::class, 'queue'],           ['admin' => 2]);
+$r->get('/api/admin/ai/workspace/compare',          [AIWorkspaceController::class, 'compare'],         ['admin' => 2]);
+$r->get('/api/admin/ai/workspace/history',          [AIWorkspaceController::class, 'history'],         ['admin' => 2]);
+$r->get('/api/admin/ai/workspace/providers',        [AIWorkspaceController::class, 'providerDashboard'],['admin' => 2]);
+$r->post('/api/admin/ai/workspace/qc',              [AIWorkspaceController::class, 'runQc'],           ['admin' => 2]);
+
+// --- Lore Builder (manual + AI-assisted) ---
+$r->get('/api/admin/builder/lore',                  [LoreBuilderController::class, 'index'],   ['admin' => 2]);
+$r->post('/api/admin/builder/lore',                 [LoreBuilderController::class, 'create'],  ['admin' => 2]);
+$r->get('/api/admin/builder/lore/{key}',            [LoreBuilderController::class, 'show'],    ['admin' => 2]);
+$r->put('/api/admin/builder/lore/{key}',            [LoreBuilderController::class, 'update'],  ['admin' => 2]);
+$r->delete('/api/admin/builder/lore/{key}',         [LoreBuilderController::class, 'delete'],  ['admin' => 2]);
+$r->post('/api/admin/builder/lore/{key}/publish',   [LoreBuilderController::class, 'publish'], ['admin' => 2]);
+
+// Published lore accessible to authenticated players
+$r->get('/api/content/lore',                        [ContentApiController::class, 'lore'],     ['auth' => true]);
+$r->get('/api/content/lore/{key}',                  [ContentApiController::class, 'loreEntry'],['auth' => true]);
+
 return $r;

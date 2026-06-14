@@ -41,5 +41,17 @@ return [
     'rate_limits' => [
         'default' => ['limit' => 120, 'window' => 60],
         'auth'    => ['limit' => 10,  'window' => 60],
+        'ai'      => ['limit' => 20,  'window' => 60],   // AI generation (heavier requests)
+    ],
+
+    // ── AI Provider Keys ──────────────────────────────────────────────────────
+    // Set these in config.php (gitignored) or via environment variables.
+    // All providers default to disabled until a key is provided and the provider
+    // is enabled via PUT /api/admin/ai/providers/{key}/enabled.
+    'ai' => [
+        'openai_key'     => getenv('OPENAI_API_KEY')     ?: '',
+        'anthropic_key'  => getenv('ANTHROPIC_API_KEY')  ?: '',
+        'google_key'     => getenv('GOOGLE_API_KEY')     ?: '',
+        'local_base_url' => getenv('LOCAL_AI_URL')       ?: 'http://localhost:11434/v1',
     ],
 ];
