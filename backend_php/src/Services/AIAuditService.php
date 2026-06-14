@@ -73,6 +73,10 @@ final class AIAuditService
             $result = self::callProvider($provider, $request, $actorId, $contentType);
             if ($result['ok']) {
                 $draft = self::createDraft($result, $contentType, $title, $inputs, $actorId);
+                if (!$draft) {
+                    $lastError = 'Draft record could not be retrieved after creation';
+                    continue;
+                }
                 AuditRepository::log($actorId, "ai.generate.$contentType", $request->jobKey,
                     ['provider' => $provider->providerKey(), 'draft_id' => $draft['id']], '');
                 return ['ok' => true, 'draft' => $draft, 'job' => $result['job']];
@@ -266,7 +270,7 @@ final class AIAuditService
         return ['ok' => true, 'response' => $response, 'job' => $job];
     }
 
-    private static function createDraft(array $callResult, string $contentType, string $title, array $inputs, int $actorId): array
+    private static function createDraft(array $callResult, string $contentType, string $title, array $inputs, int $actorId): ?array
     {
         $response    = $callResult['response'];
         $job         = $callResult['job'];
@@ -274,8 +278,13 @@ final class AIAuditService
         $parsedData  = json_decode($rawText, true);
         $draftData   = $parsedData ?? ['raw_text' => $rawText];
 
-        // Run QC checks immediately at generation time (advisory only)
-        $warnings = ContentQualityService::check($contentType, $draftData);
+        // Run QC checks immediately at generation time (advisory only — never fatal)
+        try {
+            $warnings = ContentQualityService::check($contentType, $draftData);
+        } catch (\Throwable $e) {
+            $warnings = [['code' => 'WARN_QC_ERROR', 'severity' => 'info',
+                          'message' => 'Quality check skipped: ' . $e->getMessage()]];
+        }
 
         $draftKey = self::uuid4();
         $draftId  = AIGenerationRepository::createDraft([

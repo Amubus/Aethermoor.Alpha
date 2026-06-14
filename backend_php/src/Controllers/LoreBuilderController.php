@@ -40,7 +40,7 @@ final class LoreBuilderController
             return;
         }
         LoreRepository::create($data);
-        AuditRepository::log((int)$auth['sub'], 'lore.create', $data['lore_key'], $data, '');
+        AuditRepository::log((int)$auth['account_id'], 'lore.create', $data['lore_key'], $data, '');
         Response::created(['lore' => LoreRepository::find($data['lore_key'])]);
     }
 
@@ -52,7 +52,7 @@ final class LoreBuilderController
             return;
         }
         LoreRepository::update($key, $req->all());
-        AuditRepository::log((int)$auth['sub'], 'lore.update', $key, $req->all(), '');
+        AuditRepository::log((int)$auth['account_id'], 'lore.update', $key, $req->all(), '');
         Response::ok(['lore' => LoreRepository::find($key)]);
     }
 
@@ -64,7 +64,7 @@ final class LoreBuilderController
             return;
         }
         LoreRepository::delete($key);
-        AuditRepository::log((int)$auth['sub'], 'lore.delete', $key, [], '');
+        AuditRepository::log((int)$auth['account_id'], 'lore.delete', $key, [], '');
         Response::ok(['deleted' => $key]);
     }
 
@@ -76,7 +76,7 @@ final class LoreBuilderController
             return;
         }
         LoreRepository::update($key, ['status' => 'published']);
-        AuditRepository::log((int)$auth['sub'], 'lore.publish', $key, [], '');
+        AuditRepository::log((int)$auth['account_id'], 'lore.publish', $key, [], '');
         Response::ok(['lore' => LoreRepository::find($key)]);
     }
 }

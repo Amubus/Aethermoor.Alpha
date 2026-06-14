@@ -69,8 +69,8 @@ function section(string $title): void
 
 section('Auth');
 [$body, $code] = req('POST', '/api/auth/login', ['username' => 'admin', 'password' => 'Admin@Test123!']);
-test('Admin login succeeds', $code === 200 && !empty($body['token']));
-$TOKEN = $body['token'] ?? '';
+test('Admin login succeeds', $code === 200 && !empty($body['data']['token']));
+$TOKEN = $body['data']['token'] ?? '';
 if (empty($TOKEN)) {
     echo "\nFATAL: Cannot get admin token. Aborting.\n";
     exit(1);
@@ -80,9 +80,10 @@ if (empty($TOKEN)) {
 
 section('System 1: AI Provider Management');
 [$body, $code] = req('GET', '/api/admin/ai/providers', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('List providers returns 200',           $code === 200);
-test('Providers array present',              is_array($body['providers'] ?? null));
-$providerKeys = array_column($body['providers'] ?? [], 'provider_key');
+test('Providers array present',              is_array($d['providers'] ?? null));
+$providerKeys = array_column($d['providers'] ?? [], 'provider_key');
 test('Null provider present',                in_array('null', $providerKeys, true));
 test('OpenAI provider present',              in_array('openai', $providerKeys, true));
 test('Anthropic provider present',           in_array('anthropic', $providerKeys, true));
@@ -91,13 +92,15 @@ test('Local provider present',               in_array('local', $providerKeys, tr
 
 // Health check (null provider)
 [$body, $code] = req('GET', '/api/admin/ai/providers/null/health', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Null provider health check 200',       $code === 200);
-test('Null provider is healthy',             ($body['health']['status'] ?? '') === 'healthy');
+test('Null provider is healthy',             ($d['health']['status'] ?? '') === 'healthy');
 
 // Usage stats
 [$body, $code] = req('GET', '/api/admin/ai/providers/usage', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Usage endpoint returns 200',           $code === 200);
-test('Totals array present',                 isset($body['totals']));
+test('Totals array present',                 isset($d['totals']));
 
 // Enable/disable requires admin_level 3
 [$body, $code] = req('PUT', '/api/admin/ai/providers/null/enabled', ['enabled' => true], $TOKEN);
@@ -119,14 +122,15 @@ $npcInputs = [
     'provider_key'=> 'null',
 ];
 [$body, $code] = req('POST', '/api/admin/ai/generate/npc', $npcInputs, $TOKEN);
+$d = $body['data'] ?? [];
 test('NPC generation returns 201',           $code === 201, $body);
-test('NPC draft created',                    isset($body['draft']['id']));
-test('NPC draft status is generated',        ($body['draft']['status'] ?? '') === 'generated');
-test('NPC draft has job data',               isset($body['job']['id']));
-test('NPC draft has provider info',          ($body['draft']['provider_key'] ?? '') === 'null');
-test('NPC draft has inputs snapshot',        is_array($body['draft']['inputs_snapshot'] ?? null));
-$npcDraftId = $body['draft']['id'] ?? 0;
-test('NPC quality warnings present',         isset($body['draft']['quality_warnings']));
+test('NPC draft created',                    isset($d['draft']['id']));
+test('NPC draft status is generated',        ($d['draft']['status'] ?? '') === 'generated');
+test('NPC draft has job data',               isset($d['job']['id']));
+test('NPC draft has provider info',          ($d['draft']['provider_key'] ?? '') === 'null');
+test('NPC draft has inputs snapshot',        is_array($d['draft']['inputs_snapshot'] ?? null));
+$npcDraftId = $d['draft']['id'] ?? 0;
+test('NPC quality warnings present',         isset($d['draft']['quality_warnings']));
 
 // ─── System 4: Quest Generator ────────────────────────────────────────────────
 
@@ -142,10 +146,11 @@ $questInputs = [
     'provider_key' => 'null',
 ];
 [$body, $code] = req('POST', '/api/admin/ai/generate/quest', $questInputs, $TOKEN);
+$d = $body['data'] ?? [];
 test('Quest generation returns 201',         $code === 201, $body);
-test('Quest draft created',                  isset($body['draft']['id']));
-test('Quest draft status is generated',      ($body['draft']['status'] ?? '') === 'generated');
-$questDraftId = $body['draft']['id'] ?? 0;
+test('Quest draft created',                  isset($d['draft']['id']));
+test('Quest draft status is generated',      ($d['draft']['status'] ?? '') === 'generated');
+$questDraftId = $d['draft']['id'] ?? 0;
 
 // ─── System 5: Item Generator ─────────────────────────────────────────────────
 
@@ -160,9 +165,10 @@ $itemInputs = [
     'provider_key' => 'null',
 ];
 [$body, $code] = req('POST', '/api/admin/ai/generate/item', $itemInputs, $TOKEN);
+$d = $body['data'] ?? [];
 test('Item generation returns 201',          $code === 201, $body);
-test('Item draft created',                   isset($body['draft']['id']));
-$itemDraftId = $body['draft']['id'] ?? 0;
+test('Item draft created',                   isset($d['draft']['id']));
+$itemDraftId = $d['draft']['id'] ?? 0;
 
 // ─── System 6: Skill Generator ────────────────────────────────────────────────
 
@@ -176,9 +182,10 @@ $skillInputs = [
     'provider_key' => 'null',
 ];
 [$body, $code] = req('POST', '/api/admin/ai/generate/skill', $skillInputs, $TOKEN);
+$d = $body['data'] ?? [];
 test('Skill generation returns 201',         $code === 201, $body);
-test('Skill draft created',                  isset($body['draft']['id']));
-$skillDraftId = $body['draft']['id'] ?? 0;
+test('Skill draft created',                  isset($d['draft']['id']));
+$skillDraftId = $d['draft']['id'] ?? 0;
 
 // ─── System 7: Lore Generator ─────────────────────────────────────────────────
 
@@ -192,9 +199,10 @@ $loreInputs = [
     'provider_key' => 'null',
 ];
 [$body, $code] = req('POST', '/api/admin/ai/generate/lore', $loreInputs, $TOKEN);
+$d = $body['data'] ?? [];
 test('Lore generation returns 201',          $code === 201, $body);
-test('Lore draft created',                   isset($body['draft']['id']));
-$loreDraftId = $body['draft']['id'] ?? 0;
+test('Lore draft created',                   isset($d['draft']['id']));
+$loreDraftId = $d['draft']['id'] ?? 0;
 
 // ─── System 2: Audit + review workflow ───────────────────────────────────────
 
@@ -202,31 +210,35 @@ section('System 2: Audit Trail & Workflow (using NPC draft)');
 
 // Show draft detail (contains full audit info)
 [$body, $code] = req('GET', "/api/admin/ai/drafts/$npcDraftId", [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Draft detail returns 200',             $code === 200);
-test('Draft contains job_id',                isset($body['draft']['job_id']));
-test('Draft contains system_prompt',         isset($body['draft']['system_prompt']));
-test('Draft contains user_prompt',           isset($body['draft']['user_prompt']));
-test('Draft contains provider_key',          isset($body['draft']['provider_key']));
-test('Draft contains model',                 isset($body['draft']['model']));
-test('Draft contains tokens_in',             isset($body['draft']['tokens_in']));
-test('Draft contains actor_username',        isset($body['draft']['actor_username']));
+test('Draft contains job_id',                isset($d['draft']['job_id']));
+test('Draft contains system_prompt',         isset($d['draft']['system_prompt']));
+test('Draft contains user_prompt',           isset($d['draft']['user_prompt']));
+test('Draft contains provider_key',          isset($d['draft']['provider_key']));
+test('Draft contains model',                 isset($d['draft']['model']));
+test('Draft contains tokens_in',             isset($d['draft']['tokens_in']));
+test('Draft contains actor_username',        isset($d['draft']['actor_username']));
 
 // Edit draft data
 $editedData = ['name' => 'Theron Ashvale (Edited)', 'role' => 'blacksmith'];
 [$body, $code] = req('PUT', "/api/admin/ai/drafts/$npcDraftId", $editedData, $TOKEN);
+$d = $body['data'] ?? [];
 test('Edit draft returns 200',               $code === 200);
-test('Edit persisted in draft',              str_contains(json_encode($body['draft']['draft_data'] ?? ''), 'Edited'));
+test('Edit persisted in draft',              str_contains(json_encode($d['draft']['draft_data'] ?? ''), 'Edited'));
 
 // Review
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$npcDraftId/review", ['notes' => 'Looks good, minor edit made'], $TOKEN);
+$d = $body['data'] ?? [];
 test('Review draft returns 200',             $code === 200);
-test('Draft status is reviewed',             ($body['draft']['status'] ?? '') === 'reviewed');
-test('Reviewer recorded',                    !empty($body['draft']['reviewed_by']));
+test('Draft status is reviewed',             ($d['draft']['status'] ?? '') === 'reviewed');
+test('Reviewer recorded',                    !empty($d['draft']['reviewed_by']));
 
 // Approve
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$npcDraftId/approve", [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Approve draft returns 200',            $code === 200);
-test('Draft status is approved',             ($body['draft']['status'] ?? '') === 'approved');
+test('Draft status is approved',             ($d['draft']['status'] ?? '') === 'approved');
 
 // Invalid transition (approved → reviewed should fail)
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$npcDraftId/review", [], $TOKEN);
@@ -234,23 +246,26 @@ test('Invalid transition blocked (approved→reviewed)', $code === 422);
 
 // Reject quest draft (skip publish — we have no matching quest chain)
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$questDraftId/reject", ['reason' => 'Needs rework — objectives too vague'], $TOKEN);
+$d = $body['data'] ?? [];
 test('Reject draft returns 200',             $code === 200);
-test('Draft status is rejected',             ($body['draft']['status'] ?? '') === 'rejected');
-test('Rejection reason stored',              !empty($body['draft']['rejection_reason']));
+test('Draft status is rejected',             ($d['draft']['status'] ?? '') === 'rejected');
+test('Rejection reason stored',              !empty($d['draft']['rejection_reason']));
 
 // ─── System 8: Admin AI Workspace ────────────────────────────────────────────
 
 section('System 8: AI Workspace');
 [$body, $code] = req('GET', '/api/admin/ai/workspace', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Workspace overview returns 200',       $code === 200);
-test('Queue counts present',                 isset($body['queue_counts']));
-test('Queue counts has npc key',             isset($body['queue_counts']['npc']));
-test('Provider status present',              isset($body['provider_status']));
+test('Queue counts present',                 isset($d['queue_counts']));
+test('Queue counts has npc key',             isset($d['queue_counts']['npc']));
+test('Provider status present',              isset($d['provider_status']));
 
 // Queue view
 [$body, $code] = req('GET', '/api/admin/ai/workspace/queue/generated', ['content_type' => 'skill'], $TOKEN);
+$d = $body['data'] ?? [];
 test('Workspace queue returns 200',          $code === 200);
-test('Queue drafts array present',           isset($body['drafts']));
+test('Queue drafts array present',           isset($d['drafts']));
 
 // Comparison
 [$body, $code] = req('GET', '/api/admin/ai/workspace/compare', ['a' => $itemDraftId, 'b' => $skillDraftId], $TOKEN);
@@ -259,14 +274,16 @@ test('Cross-type compare returns 422',       $code === 422);
 
 // History / prompt viewer
 [$body, $code] = req('GET', '/api/admin/ai/workspace/history', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Generation history returns 200',       $code === 200);
-test('Jobs array present',                   isset($body['jobs']));
+test('Jobs array present',                   isset($d['jobs']));
 
 // Provider usage dashboard
 [$body, $code] = req('GET', '/api/admin/ai/workspace/providers', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Provider dashboard returns 200',       $code === 200);
-test('Dashboard health key present',         isset($body['health']));
-test('Dashboard totals key present',         isset($body['totals']));
+test('Dashboard health key present',         isset($d['health']));
+test('Dashboard totals key present',         isset($d['totals']));
 
 // ─── System 9: Content Quality Control ────────────────────────────────────────
 
@@ -281,26 +298,29 @@ section('System 9: Content Quality Control');
         'rewards'    => ['xp' => 0, 'gold' => 0],
     ],
 ], $TOKEN);
+$d = $body['data'] ?? [];
 test('QC endpoint returns 200',              $code === 200);
-test('QC warnings array present',            is_array($body['warnings'] ?? null));
-test('QC found level range error',           count(array_filter($body['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_LEVEL_RANGE')) > 0);
-test('QC found no-objectives error',         count(array_filter($body['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_NO_OBJECTIVES')) > 0);
-test('QC found no-reward warning',           count(array_filter($body['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_NO_REWARD')) > 0);
+test('QC warnings array present',            is_array($d['warnings'] ?? null));
+test('QC found level range error',           count(array_filter($d['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_LEVEL_RANGE')) > 0);
+test('QC found no-objectives error',         count(array_filter($d['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_NO_OBJECTIVES')) > 0);
+test('QC found no-reward warning',           count(array_filter($d['warnings'] ?? [], fn($w) => $w['code'] === 'WARN_QUEST_NO_REWARD')) > 0);
 
 // Item QC
 [$body, $code] = req('POST', '/api/admin/ai/workspace/qc', [
     'content_type' => 'item',
     'data'         => ['template_key' => 'qc_test_sword', 'item_type' => 'weapon', 'rarity' => 'rare', 'level_req' => 5, 'base_stats' => []],
 ], $TOKEN);
-test('Item QC warns on missing affixes for rare',   in_array('WARN_ITEM_NO_AFFIXES', array_column($body['warnings'] ?? [], 'code')));
-test('Item QC warns on missing weapon damage',       in_array('WARN_WEAPON_NO_DAMAGE', array_column($body['warnings'] ?? [], 'code')));
+$d = $body['data'] ?? [];
+test('Item QC warns on missing affixes for rare',   in_array('WARN_ITEM_NO_AFFIXES', array_column($d['warnings'] ?? [], 'code')));
+test('Item QC warns on missing weapon damage',       in_array('WARN_WEAPON_NO_DAMAGE', array_column($d['warnings'] ?? [], 'code')));
 
 // ─── System 10: AI Content API ────────────────────────────────────────────────
 
 section('System 10: AI Content API (draft list / history)');
 [$body, $code] = req('GET', '/api/admin/ai/drafts', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('List all drafts returns 200',          $code === 200);
-test('Drafts count > 0',                     count($body['drafts'] ?? []) > 0);
+test('Drafts count > 0',                     count($d['drafts'] ?? []) > 0);
 
 // Filter by content type
 [$body, $code] = req('GET', '/api/admin/ai/drafts', ['content_type' => 'npc'], $TOKEN);
@@ -308,7 +328,8 @@ test('Filtered drafts by npc returns 200',   $code === 200);
 
 // Version history
 [$body, $code] = req('GET', '/api/admin/ai/history/npc/nonexistent_key', [], $TOKEN);
-test('Version history empty for new key',    $code === 200 && is_array($body['history']));
+$d = $body['data'] ?? [];
+test('Version history empty for new key',    $code === 200 && is_array($d['history']));
 
 // ─── System 12 & 13: Lore Builder + Storage ────────────────────────────────────
 
@@ -322,9 +343,10 @@ $ts = time();
     'tags'       => 'history,ironhold,war',
     'region_key' => 'ironhold',
 ], $TOKEN);
+$d = $body['data'] ?? [];
 test('Manual lore create returns 201',       $code === 201, $body);
-test('Lore entry created',                   isset($body['lore']['lore_key']));
-$loreKey = $body['lore']['lore_key'] ?? '';
+test('Lore entry created',                   isset($d['lore']['lore_key']));
+$loreKey = $d['lore']['lore_key'] ?? '';
 
 // Show
 [$body, $code] = req('GET', "/api/admin/builder/lore/$loreKey", [], $TOKEN);
@@ -336,44 +358,51 @@ test('Lore update returns 200',              $code === 200);
 
 // Publish
 [$body, $code] = req('POST', "/api/admin/builder/lore/$loreKey/publish", [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Lore publish returns 200',             $code === 200);
-test('Lore status is published',             ($body['lore']['status'] ?? '') === 'published');
+test('Lore status is published',             ($d['lore']['status'] ?? '') === 'published');
 
 // Published lore accessible to auth player via Content API
 [$body, $code] = req('GET', '/api/content/lore', [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Content API lore list returns 200',    $code === 200);
-test('Published lore appears in API',        count($body['lore'] ?? []) > 0);
+test('Published lore appears in API',        count($d['lore'] ?? []) > 0);
 
 [$body, $code] = req('GET', "/api/content/lore/$loreKey", [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Content API single lore returns 200',  $code === 200);
-test('Lore content present',                 !empty($body['lore']['content'] ?? ''));
+test('Lore content present',                 !empty($d['lore']['content'] ?? ''));
 
 // ─── System 11: Future Asset Compatibility (structure check) ──────────────────
 
 section('System 11: Future Asset Generation Compatibility');
 // The null provider supports "image" mode — verify the contract is honoured
 [$body, $code] = req('GET', '/api/admin/ai/providers', [], $TOKEN);
-$nullProvider = array_values(array_filter($body['providers'] ?? [], fn($p) => $p['provider_key'] === 'null'))[0] ?? null;
+$d = $body['data'] ?? [];
+$nullProvider = array_values(array_filter($d['providers'] ?? [], fn($p) => $p['provider_key'] === 'null'))[0] ?? null;
 $caps = json_decode($nullProvider['capabilities'] ?? '[]', true) ?? [];
 test('Null provider declares text capability',  in_array('text', $caps));
 test('Null provider declares image capability', in_array('image', $caps));
 
 // Validate draft storage includes inputs_snapshot (required for rollback + asset gen parity)
 [$body, $code] = req('GET', "/api/admin/ai/drafts/$itemDraftId", [], $TOKEN);
-test('Draft stores inputs_snapshot',            is_array($body['draft']['inputs_snapshot'] ?? null));
-test('Draft stores quality_warnings',           isset($body['draft']['quality_warnings']));
+$d = $body['data'] ?? [];
+test('Draft stores inputs_snapshot',            is_array($d['draft']['inputs_snapshot'] ?? null));
+test('Draft stores quality_warnings',           isset($d['draft']['quality_warnings']));
 
 // ─── Rollback ─────────────────────────────────────────────────────────────────
 
 section('Rollback (re-generate from same inputs)');
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$itemDraftId/rollback", ['provider_key' => 'null'], $TOKEN);
+$d = $body['data'] ?? [];
 test('Rollback returns 201',                 $code === 201, $body);
-test('Rollback created a new draft',         isset($body['draft']['id']) && $body['draft']['id'] !== $itemDraftId);
+test('Rollback created a new draft',         isset($d['draft']['id']) && $d['draft']['id'] !== $itemDraftId);
 
 // Archive original item draft
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$itemDraftId/archive", [], $TOKEN);
+$d = $body['data'] ?? [];
 test('Archive draft returns 200',            $code === 200);
-test('Draft status is archived',             ($body['draft']['status'] ?? '') === 'archived');
+test('Draft status is archived',             ($d['draft']['status'] ?? '') === 'archived');
 
 // Cannot further transition an archived draft
 [$body, $code] = req('POST', "/api/admin/ai/drafts/$itemDraftId/approve", [], $TOKEN);

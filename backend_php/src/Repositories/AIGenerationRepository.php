@@ -10,7 +10,7 @@ final class AIGenerationRepository
 
     public static function createJob(array $fields): int
     {
-        Database::run(
+        return Database::insert(
             'INSERT INTO ai_generation_jobs
                (job_key, content_type, provider_key, model, system_prompt, user_prompt,
                 status, actor_id, generation_metadata)
@@ -26,7 +26,6 @@ final class AIGenerationRepository
                 isset($fields['generation_metadata']) ? json_encode($fields['generation_metadata']) : null,
             ]
         );
-        return (int)Database::fetch('SELECT LAST_INSERT_ID() AS id')['id'];
     }
 
     public static function completeJob(int $jobId, array $fields): void
@@ -87,7 +86,7 @@ final class AIGenerationRepository
 
     public static function createDraft(array $fields): int
     {
-        Database::run(
+        return Database::insert(
             'INSERT INTO ai_generated_drafts
                (draft_key, job_id, content_type, content_key, title, draft_data,
                 inputs_snapshot, status, version_number, parent_draft_id, quality_warnings)
@@ -105,7 +104,6 @@ final class AIGenerationRepository
                 isset($fields['quality_warnings']) ? json_encode($fields['quality_warnings']) : null,
             ]
         );
-        return (int)Database::fetch('SELECT LAST_INSERT_ID() AS id')['id'];
     }
 
     public static function findDraft(int $draftId): ?array

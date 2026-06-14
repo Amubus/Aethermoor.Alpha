@@ -65,10 +65,11 @@ final class ContentQualityService
                 "A $contentType with key '$key' already exists. Edit the key before publishing.");
         }
 
-        // Name collision (best-effort; many tables have 'name' column)
-        $name = $data['name'] ?? $data['title'] ?? null;
-        if ($name) {
-            $existing = Database::fetch("SELECT $keyField FROM $table WHERE name = ? LIMIT 1", [$name]);
+        // Name collision (best-effort; tables vary on whether name column is 'name' or 'title')
+        $nameCol = self::nameColumn($contentType);
+        $name    = $data['name'] ?? $data['title'] ?? null;
+        if ($name && $nameCol) {
+            $existing = Database::fetch("SELECT $keyField FROM $table WHERE $nameCol = ? LIMIT 1", [$name]);
             if ($existing && ($existing[$keyField] ?? null) !== $key) {
                 $warnings[] = self::warn('WARN_DUPLICATE_NAME', 'warn',
                     "Another $contentType named '$name' already exists (key: {$existing[$keyField]}). Consider a different name.");
@@ -263,6 +264,15 @@ final class ContentQualityService
     private static function warn(string $code, string $severity, string $message): array
     {
         return ['code' => $code, 'severity' => $severity, 'message' => $message];
+    }
+
+    private static function nameColumn(string $contentType): ?string
+    {
+        return match ($contentType) {
+            'lore'  => 'title',   // lore_entries has no 'name' column
+            'npc', 'quest', 'item', 'skill' => 'name',
+            default => null,
+        };
     }
 
     private static function keyField(string $contentType): ?string

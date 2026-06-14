@@ -54,7 +54,7 @@ final class AIGeneratorController
             $prompt['title'],
             $prompt['user_prompt'],
             $data,
-            (int)$auth['sub'],
+            (int)$auth['account_id'],
             'text',
             $prompt['system_prompt'] ?? '',
             $options
@@ -96,7 +96,7 @@ final class AIGeneratorController
         $result = AIAuditService::updateDraftData(
             (int)$req->params['id'],
             $req->all(),
-            (int)$auth['sub']
+            (int)$auth['account_id']
         );
         $this->respond($result);
     }
@@ -104,39 +104,39 @@ final class AIGeneratorController
     public function reviewDraft(Request $req, ?array $auth = null): void
     {
         $notes  = $req->body['notes'] ?? '';
-        $result = AIAuditService::markReviewed((int)$req->params['id'], (int)$auth['sub'], $notes);
+        $result = AIAuditService::markReviewed((int)$req->params['id'], (int)$auth['account_id'], $notes);
         $this->respond($result);
     }
 
     public function approveDraft(Request $req, ?array $auth = null): void
     {
-        $result = AIAuditService::approve((int)$req->params['id'], (int)$auth['sub']);
+        $result = AIAuditService::approve((int)$req->params['id'], (int)$auth['account_id']);
         $this->respond($result);
     }
 
     public function rejectDraft(Request $req, ?array $auth = null): void
     {
         $reason = $req->body['reason'] ?? 'No reason given';
-        $result = AIAuditService::reject((int)$req->params['id'], (int)$auth['sub'], $reason);
+        $result = AIAuditService::reject((int)$req->params['id'], (int)$auth['account_id'], $reason);
         $this->respond($result);
     }
 
     public function publishDraft(Request $req, ?array $auth = null): void
     {
-        $result = AIAuditService::publish((int)$req->params['id'], (int)$auth['sub']);
+        $result = AIAuditService::publish((int)$req->params['id'], (int)$auth['account_id']);
         $this->respond($result);
     }
 
     public function archiveDraft(Request $req, ?array $auth = null): void
     {
-        $result = AIAuditService::archive((int)$req->params['id'], (int)$auth['sub']);
+        $result = AIAuditService::archive((int)$req->params['id'], (int)$auth['account_id']);
         $this->respond($result);
     }
 
     public function rollbackDraft(Request $req, ?array $auth = null): void
     {
         $overrides = array_intersect_key($req->all(), array_flip(['provider_key','model','temperature','max_tokens']));
-        $result    = AIAuditService::rollback((int)$req->params['id'], (int)$auth['sub'], $overrides);
+        $result    = AIAuditService::rollback((int)$req->params['id'], (int)$auth['account_id'], $overrides);
         if ($result['ok'] ?? false) {
             Response::created($result);
         } else {
