@@ -128,19 +128,41 @@ final class Seeder
     }
 
     // ---- Monsters: world_data/templates/monsters.json ----
+    // The "monsters" node is nested theme->list (e.g. {"forest":[...],"desert":[...]}),
+    // and may also appear as a flat list; flatten both into a single list of monsters.
+    private static function flattenMonsters($node): array
+    {
+        $out = [];
+        if (!is_array($node)) {
+            return $out;
+        }
+        // A monster object (has an id) — take it directly.
+        if (isset($node['id'])) {
+            return [$node];
+        }
+        foreach ($node as $value) {
+            if (is_array($value)) {
+                $out = array_merge($out, self::flattenMonsters($value));
+            }
+        }
+        return $out;
+    }
+
     private static function seedMonsters(): int
     {
-        $monsters = ContentService::load('templates/monsters.json')['monsters']
-                 ?? ContentService::load('templates/monsters.json');
-        if (!is_array($monsters)) return 0;
+        $root = ContentService::load('templates/monsters.json');
+        $monsters = self::flattenMonsters($root['monsters'] ?? $root);
         $n = 0;
         foreach ($monsters as $m) {
             if (!is_array($m) || empty($m['id'])) continue;
             $level = (int)($m['base_level'] ?? 1);
             $drops = [];
             foreach (($m['drops'] ?? []) as $d) {
+                // Source chances are percentages (0-100); LootService wants 0..1.
                 if (!empty($d['item_id'])) {
-                    $drops[] = ['template_key' => $d['item_id'], 'chance' => (float)($d['chance'] ?? 0.1)];
+                    $chance = (float)($d['chance'] ?? 10);
+                    if ($chance > 1.0) { $chance /= 100.0; }
+                    $drops[] = ['template_key' => $d['item_id'], 'chance' => round($chance, 4)];
                 }
             }
             Database::run(

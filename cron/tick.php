@@ -3,7 +3,9 @@
  * Aethermoor world tick — run by cron on the smallest allowed interval (<=5 min).
  * Replaces the old always-on Python realm loop. Idempotent and fast.
  *
- * cPanel cron example:  */5 * * * * /usr/bin/php /home/USER/aethermoor/cron/tick.php
+ * cPanel cron: run every 5 minutes with schedule "[slash]5 * * * *" then:
+ *   /usr/bin/php /home/USER/aethermoor/cron/tick.php
+ * (see docs/afrihost_deployment_guide.md for the exact crontab line)
  */
 
 declare(strict_types=1);

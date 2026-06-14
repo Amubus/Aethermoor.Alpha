@@ -44,3 +44,6 @@ Game/.vs/
 Game/**/bin/
 Game/**/obj/
 Game/**/publish/
+
+# Local verification database (Phase 1.5; never commit)
+.localdb/

@@ -119,6 +119,24 @@ foreach ($statements as $stmt) {
 }
 out('  Schema applied (' . count($statements) . ' statements).');
 
+// --- 6b. Apply incremental migrations (database/migrations/*.sql, sorted) ---
+$migDir = $ROOT . '/database/migrations';
+if (is_dir($migDir)) {
+    $migrations = glob($migDir . '/*.sql');
+    sort($migrations);
+    foreach ($migrations as $mig) {
+        $msql = preg_replace('/^\s*--.*$/m', '', (string)file_get_contents($mig));
+        foreach (array_filter(array_map('trim', explode(';', $msql)), static fn($s) => $s !== '') as $stmt) {
+            try {
+                $pdo->exec($stmt);
+            } catch (PDOException $e) {
+                fail('Migration failed (' . basename($mig) . '): ' . $e->getMessage());
+            }
+        }
+        out('  Migration applied: ' . basename($mig));
+    }
+}
+
 // --- 7. Write config.php (so app classes can seed) ---
 out('Writing config.php ...');
 $jwtSecret = bin2hex(random_bytes(32));
