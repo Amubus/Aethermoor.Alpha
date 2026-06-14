@@ -28,6 +28,11 @@ class ClientCompiler {
         
         try {
             const data = await window.adminApi('/compiler/status');
+            if (data.available === false) {
+                this.updateStatus('Compiler unavailable', 0);
+                this.updateBuildLog(`Compiler not available on this hosting platform.\n\n${data.reason || ''}\n\nThe game launcher is a .bat file in downloads/ — no compilation needed.`);
+                return;
+            }
             this.updateStatus('Compiler ready', 100);
             this.updateBuildLog(`Compiler Status:\n- Python: ${data.python_version || 'Not found'}\n- PyInstaller: ${data.pyinstaller_available ? 'Available' : 'Not found'}\n- Last build: ${data.last_build || 'Never'}`);
             

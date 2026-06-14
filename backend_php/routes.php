@@ -416,6 +416,7 @@ $r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSumma
 
 use Aethermoor\Controllers\LauncherApiController;
 use Aethermoor\Controllers\ReleaseManagementController;
+use Aethermoor\Controllers\CompilerController;
 
 // --- Public Launcher API (no auth — called by desktop launcher before login) ---
 $r->get('/api/launcher/status',   [LauncherApiController::class, 'status']);
@@ -435,6 +436,11 @@ $r->put('/api/admin/releases/{id}',                 [ReleaseManagementController
 $r->post('/api/admin/releases/{id}/publish',        [ReleaseManagementController::class, 'publishRelease'],  ['admin' => 3]);
 $r->post('/api/admin/releases/{id}/rollback',       [ReleaseManagementController::class, 'rollbackRelease'], ['admin' => 3]);
 $r->post('/api/admin/releases/patches',             [ReleaseManagementController::class, 'registerPatch'],   ['admin' => 2]);
+
+// --- Admin Client Compiler (stub — PyInstaller not available on shared hosting) ---
+$r->get('/api/admin/compiler/status',           [CompilerController::class, 'status'],          ['admin' => 2]);
+$r->post('/api/admin/compiler/build',           [CompilerController::class, 'build'],           ['admin' => 3]);
+$r->post('/api/admin/compiler/build-installer', [CompilerController::class, 'buildInstaller'],  ['admin' => 3]);
 
 // --- Admin Launcher News ---
 $r->get('/api/admin/launcher/news',                 [ReleaseManagementController::class, 'listNews'],   ['admin' => 2]);
