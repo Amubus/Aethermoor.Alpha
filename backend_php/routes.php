@@ -417,6 +417,12 @@ $r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSumma
 use Aethermoor\Controllers\LauncherApiController;
 use Aethermoor\Controllers\ReleaseManagementController;
 use Aethermoor\Controllers\CompilerController;
+use Aethermoor\Controllers\AdminDashboardController;
+use Aethermoor\Controllers\AdminCharacterController;
+use Aethermoor\Controllers\AdminReportController;
+use Aethermoor\Controllers\AdminChatController;
+use Aethermoor\Controllers\AdminRealmController;
+use Aethermoor\Controllers\AdminSettingsController;
 
 // --- Public Launcher API (no auth — called by desktop launcher before login) ---
 $r->get('/api/launcher/status',   [LauncherApiController::class, 'status']);
@@ -436,6 +442,84 @@ $r->put('/api/admin/releases/{id}',                 [ReleaseManagementController
 $r->post('/api/admin/releases/{id}/publish',        [ReleaseManagementController::class, 'publishRelease'],  ['admin' => 3]);
 $r->post('/api/admin/releases/{id}/rollback',       [ReleaseManagementController::class, 'rollbackRelease'], ['admin' => 3]);
 $r->post('/api/admin/releases/patches',             [ReleaseManagementController::class, 'registerPatch'],   ['admin' => 2]);
+
+// --- Admin Dashboard ---
+$r->get('/api/admin/dashboard/stats',          [AdminDashboardController::class, 'stats'],         ['admin' => 2]);
+$r->get('/api/admin/dashboard/charts',         [AdminDashboardController::class, 'charts'],        ['admin' => 2]);
+$r->get('/api/admin/dashboard/recent-actions', [AdminDashboardController::class, 'recentActions'], ['admin' => 2]);
+
+// --- Admin Characters ---
+$r->get('/api/admin/characters',                      [AdminCharacterController::class, 'index'],       ['admin' => 2]);
+$r->get('/api/admin/characters/classes',              [AdminCharacterController::class, 'classes'],     ['admin' => 2]);
+$r->get('/api/admin/characters/{id}',                 [AdminCharacterController::class, 'show'],        ['admin' => 2]);
+$r->put('/api/admin/characters/{id}/stats',           [AdminCharacterController::class, 'updateStats'], ['admin' => 2]);
+$r->post('/api/admin/characters/{id}/teleport',       [AdminCharacterController::class, 'teleport'],    ['admin' => 2]);
+$r->post('/api/admin/characters/{id}/reset-skills',   [AdminCharacterController::class, 'resetSkills'], ['admin' => 2]);
+$r->get('/api/admin/characters/{id}/deaths',          [AdminCharacterController::class, 'deaths'],      ['admin' => 2]);
+$r->get('/api/admin/characters/{id}/combat',          [AdminCharacterController::class, 'combat'],      ['admin' => 2]);
+$r->post('/api/admin/characters/{id}/items',          [AdminCharacterController::class, 'addItem'],     ['admin' => 2]);
+$r->delete('/api/admin/characters/{id}/items/{index}',[AdminCharacterController::class, 'removeItem'],  ['admin' => 2]);
+
+// --- Admin Reports (maps to bug_reports) ---
+$r->get('/api/admin/reports',              [AdminReportController::class, 'index'],        ['admin' => 2]);
+$r->get('/api/admin/reports/search',       [AdminReportController::class, 'search'],       ['admin' => 2]);
+$r->get('/api/admin/reports/{id}',         [AdminReportController::class, 'show'],         ['admin' => 2]);
+$r->put('/api/admin/reports/{id}/assign',  [AdminReportController::class, 'assign'],       ['admin' => 2]);
+$r->put('/api/admin/reports/{id}/status',  [AdminReportController::class, 'updateStatus'], ['admin' => 2]);
+$r->post('/api/admin/reports/{id}/notes',  [AdminReportController::class, 'addNote'],      ['admin' => 2]);
+$r->put('/api/admin/reports/{id}/links',   [AdminReportController::class, 'updateLinks'],  ['admin' => 2]);
+
+// --- Admin Chat Moderation ---
+$r->get('/api/admin/chat/messages',              [AdminChatController::class, 'messages'],        ['admin' => 2]);
+$r->post('/api/admin/chat/messages/{id}/flag',   [AdminChatController::class, 'flagMessage'],     ['admin' => 2]);
+$r->get('/api/admin/chat/profanity',             [AdminChatController::class, 'profanityConfig'], ['admin' => 2]);
+$r->put('/api/admin/chat/profanity',             [AdminChatController::class, 'updateProfanity'], ['admin' => 3]);
+$r->post('/api/admin/users/{id}/mute',           [AdminChatController::class, 'muteUser'],        ['admin' => 2]);
+$r->post('/api/admin/users/{id}/ban',            [AdminChatController::class, 'banUser'],         ['admin' => 2]);
+
+// --- Admin Logs ---
+$r->get('/api/admin/logs',        [AdminController::class, 'logs'],       ['admin' => 2]);
+$r->get('/api/admin/logs/stream', [AdminController::class, 'logsStream'], ['admin' => 2]);
+
+// --- Admin Notifications ---
+$r->get('/api/admin/notifications', [AdminController::class, 'notifications'], ['admin' => 2]);
+
+// --- Admin Realm Control ---
+$r->get('/api/admin/realm/status',               [AdminRealmController::class, 'status'],             ['admin' => 2]);
+$r->post('/api/admin/realm/start-all',           [AdminRealmController::class, 'startAll'],           ['admin' => 3]);
+$r->post('/api/admin/realm/stop-all',            [AdminRealmController::class, 'stopAll'],            ['admin' => 3]);
+$r->post('/api/admin/realm/zone/{id}/start',     [AdminRealmController::class, 'startZone'],          ['admin' => 2]);
+$r->post('/api/admin/realm/zone/{id}/stop',      [AdminRealmController::class, 'stopZone'],           ['admin' => 2]);
+$r->get('/api/admin/realm/zone/{id}/settings',   [AdminRealmController::class, 'zoneSettings'],       ['admin' => 2]);
+$r->put('/api/admin/realm/zone/{id}/settings',   [AdminRealmController::class, 'updateZoneSettings'], ['admin' => 2]);
+$r->put('/api/admin/realm/settings',             [AdminRealmController::class, 'updateSettings'],     ['admin' => 3]);
+
+// --- Admin Settings ---
+$r->get('/api/admin/settings',                     [AdminSettingsController::class, 'index'],        ['admin' => 2]);
+$r->put('/api/admin/settings/game-balance',        [AdminSettingsController::class, 'gameBalance'],  ['admin' => 3]);
+$r->put('/api/admin/settings/maintenance',         [AdminSettingsController::class, 'maintenance'],  ['admin' => 3]);
+$r->post('/api/admin/settings/broadcast',          [AdminSettingsController::class, 'broadcast'],    ['admin' => 2]);
+$r->put('/api/admin/settings/rate-limiting',       [AdminSettingsController::class, 'rateLimiting'], ['admin' => 3]);
+$r->post('/api/admin/settings/events',             [AdminSettingsController::class, 'createEvent'],  ['admin' => 2]);
+$r->put('/api/admin/settings/events/{id}',         [AdminSettingsController::class, 'updateEvent'],  ['admin' => 2]);
+$r->delete('/api/admin/settings/events/{id}',      [AdminSettingsController::class, 'deleteEvent'],  ['admin' => 3]);
+$r->post('/api/admin/settings/database/backup',    [AdminSettingsController::class, 'backup'],       ['admin' => 3]);
+
+// --- Admin Skins (stub — no skin system yet) ---
+$r->get('/api/admin/skins',             [CompilerController::class, 'skinsList'],   ['admin' => 2]);
+$r->post('/api/admin/skins',            [CompilerController::class, 'skinsCreate'], ['admin' => 3]);
+$r->get('/api/admin/skins/{id}',        [CompilerController::class, 'skinsShow'],   ['admin' => 2]);
+$r->put('/api/admin/skins/{id}',        [CompilerController::class, 'skinsUpdate'], ['admin' => 3]);
+$r->delete('/api/admin/skins/{id}',     [CompilerController::class, 'skinsDelete'], ['admin' => 3]);
+$r->post('/api/admin/skins/{id}/assign',[CompilerController::class, 'skinsAssign'], ['admin' => 2]);
+$r->put('/api/admin/skins/{id}/unlock', [CompilerController::class, 'skinsUnlock'], ['admin' => 3]);
+$r->get('/api/admin/skins/{id}/export', [CompilerController::class, 'skinsExport'], ['admin' => 2]);
+
+// --- Admin Sprites / Model Generator (stub) ---
+$r->get('/api/admin/sprites/status',                          [CompilerController::class, 'spritesStatus'],   ['admin' => 2]);
+$r->post('/api/admin/sprites/generate',                       [CompilerController::class, 'generateSprites'], ['admin' => 3]);
+$r->put('/api/admin/model-generator/classes/{class}/sprite',  [CompilerController::class, 'updateClassSprite'], ['admin' => 3]);
+$r->post('/api/admin/model-generator/templates',              [CompilerController::class, 'createTemplate'],  ['admin' => 3]);
 
 // --- Admin Client Compiler (stub — PyInstaller not available on shared hosting) ---
 $r->get('/api/admin/compiler/status',           [CompilerController::class, 'status'],          ['admin' => 2]);

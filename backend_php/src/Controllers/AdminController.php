@@ -262,6 +262,81 @@ final class AdminController
     }
 
     // -------------------------------------------------------------------------
+    //  Logs (rich alias for audit-log, with filters)
+    // -------------------------------------------------------------------------
+
+    /** GET /api/admin/logs?adminId=&action=&from=&to=&search=&limit=&offset= */
+    public function logs(Request $req, ?array $auth = null): void
+    {
+        $limit   = min(500, max(1, (int)$req->input('limit', 50)));
+        $offset  = max(0, (int)$req->input('offset', 0));
+        $adminId = (int)$req->input('adminId', 0) ?: null;
+        $action  = $req->input('action');
+        $from    = $req->input('from');
+        $to      = $req->input('to');
+        $search  = $req->input('search');
+
+        $sql    = 'SELECT al.id, al.created_at AS timestamp, al.action, al.target,
+                          al.detail AS details, al.ip AS ipAddress, a.username AS admin
+                   FROM audit_logs al LEFT JOIN accounts a ON a.id = al.actor_id WHERE 1=1';
+        $params = [];
+        if ($adminId) { $sql .= ' AND al.actor_id = ?'; $params[] = $adminId; }
+        if ($action)  { $sql .= ' AND al.action LIKE ?'; $params[] = "%$action%"; }
+        if ($from)    { $sql .= ' AND al.created_at >= ?'; $params[] = $from; }
+        if ($to)      { $sql .= ' AND al.created_at <= ?'; $params[] = $to; }
+        if ($search)  { $sql .= ' AND (al.action LIKE ? OR al.target LIKE ?)'; $params[] = "%$search%"; $params[] = "%$search%"; }
+
+        $countSql    = str_replace('SELECT al.id, al.created_at AS timestamp, al.action, al.target,
+                          al.detail AS details, al.ip AS ipAddress, a.username AS admin', 'SELECT COUNT(*) AS c', $sql);
+        $total       = (int)(Database::fetch($countSql, $params)['c'] ?? 0);
+
+        $sql .= ' ORDER BY al.created_at DESC LIMIT ? OFFSET ?';
+        $params[] = $limit;
+        $params[] = $offset;
+        $rows  = Database::fetchAll($sql, $params);
+
+        foreach ($rows as &$r) {
+            $r['details']   = $r['details'] ? json_decode($r['details'], true) : null;
+            $r['requestId'] = null;
+        }
+        unset($r);
+
+        Response::ok(['logs' => $rows, 'total' => $total]);
+    }
+
+    /** GET /api/admin/logs/stream?limit=10 */
+    public function logsStream(Request $req, ?array $auth = null): void
+    {
+        $limit = min(50, max(1, (int)$req->input('limit', 10)));
+        $rows  = Database::fetchAll(
+            'SELECT al.id, al.created_at AS timestamp, al.action, al.target,
+                    al.detail AS details, al.ip AS ipAddress, a.username AS admin
+             FROM audit_logs al LEFT JOIN accounts a ON a.id = al.actor_id
+             ORDER BY al.created_at DESC LIMIT ?',
+            [$limit]
+        );
+        foreach ($rows as &$r) {
+            $r['details']   = $r['details'] ? json_decode($r['details'], true) : null;
+            $r['requestId'] = null;
+        }
+        unset($r);
+        Response::ok(['logs' => array_reverse($rows)]);
+    }
+
+    // -------------------------------------------------------------------------
+    //  Notifications
+    // -------------------------------------------------------------------------
+
+    /** GET /api/admin/notifications */
+    public function notifications(Request $req, ?array $auth = null): void
+    {
+        $openBugs = (int)(Database::fetch(
+            "SELECT COUNT(*) AS c FROM bug_reports WHERE status NOT IN ('resolved','closed')"
+        )['c'] ?? 0);
+        Response::ok(['count' => $openBugs, 'bugs' => $openBugs]);
+    }
+
+    // -------------------------------------------------------------------------
     //  Phase 2 — Version Manager
     // -------------------------------------------------------------------------
 
