@@ -8,6 +8,10 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+    # Never rewrite the setup/ wizard — it has its own index.php
+    RewriteCond %{REQUEST_URI} ^/setup(/|$) [NC]
+    RewriteRule ^ - [L]
+
     # Serve real files directly; everything else -> index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

@@ -1,0 +1,15 @@
+# Aethermoor setup wizard — direct access to index.php only.
+# Block access once install.lock exists (belt-and-suspenders on top of PHP check).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{DOCUMENT_ROOT}/../config/install.lock -f
+    RewriteRule ^ - [R=403,L]
+</IfModule>
+
+# Never list directory contents.
+Options -Indexes
+
+# Block direct access to anything that isn't index.php
+<FilesMatch "^(?!index\.php$)">
+    Require all denied
+</FilesMatch>

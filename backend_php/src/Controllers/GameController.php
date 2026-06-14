@@ -91,6 +91,10 @@ final class GameController
             CharacterRepository::save($charId, ['mana' => $mana]);
         }
 
+        // Pseudo-cron: run world tick (monster respawns etc.) if >5 min since last tick.
+        // Fallback for shared hosts without cron access.
+        self::maybeTick();
+
         $res->json([
             'ok'       => true,
             'tick'     => time(),
@@ -159,6 +163,27 @@ final class GameController
             'magic'   => '#4a9be8', // blue
             default   => '#aaaaaa', // grey
         };
+    }
+
+    /**
+     * Pseudo-cron: run world tick if the last tick was more than 5 minutes ago.
+     * Writes a lightweight timestamp file rather than hitting the DB on every poll.
+     * When a real cron job exists, this is a no-op (tick file is always fresh).
+     */
+    private static function maybeTick(): void
+    {
+        $tickFile = \Aethermoor\Core\Bootstrap::config('paths.storage') . '/world_tick.txt';
+        $last = is_file($tickFile) ? (int)file_get_contents($tickFile) : 0;
+        if (time() - $last < 300) {
+            return;
+        }
+        // Update the file first to prevent concurrent requests from double-ticking.
+        @file_put_contents($tickFile, (string)time());
+        try {
+            WorldRepository::respawnDue();
+        } catch (\Throwable) {
+            // Never let the tick crash the poll response.
+        }
     }
 
     private static function entitySnapshot(array $spawns): array

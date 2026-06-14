@@ -31,6 +31,7 @@ use Aethermoor\Controllers\ContentVersionController;
 use Aethermoor\Controllers\ClientPublishingController;
 use Aethermoor\Controllers\ContentApiController;
 use Aethermoor\Controllers\QuestController;
+use Aethermoor\Controllers\SystemController;
 
 $r = new Router();
 
@@ -115,6 +116,17 @@ $r->get('/api/admin/items',      [AdminController::class, 'items'],     ['admin'
 $r->get('/api/admin/audit-log',  [AdminController::class, 'auditLog'],  ['admin' => 2]);
 $r->post('/api/admin/world/respawn', [AdminController::class, 'forceRespawn'], ['admin' => 2]);
 $r->post('/api/admin/world/seed',    [AdminController::class, 'seedWorldData'], ['admin' => 2]);
+
+// --- System: migrations + per-category seed + validation ---
+$r->get('/api/admin/system/migrations',         [SystemController::class, 'migrations'],       ['admin' => 2]);
+$r->post('/api/admin/system/migrations/apply',  [SystemController::class, 'applyMigrations'],  ['admin' => 2]);
+$r->get('/api/admin/world/validate',            [SystemController::class, 'validateWorld'],     ['admin' => 2]);
+$r->post('/api/admin/world/seed/zones',         [SystemController::class, 'seedZones'],         ['admin' => 2]);
+$r->post('/api/admin/world/seed/monsters',      [SystemController::class, 'seedMonsters'],      ['admin' => 2]);
+$r->post('/api/admin/world/seed/npcs',          [SystemController::class, 'seedNpcs'],          ['admin' => 2]);
+$r->post('/api/admin/world/seed/items',         [SystemController::class, 'seedItems'],         ['admin' => 2]);
+$r->post('/api/admin/world/seed/skills',        [SystemController::class, 'seedSkills'],        ['admin' => 2]);
+$r->post('/api/admin/world/seed/quests',        [SystemController::class, 'seedQuests'],        ['admin' => 2]);
 $r->get('/api/admin/bugs',       [BugController::class, 'adminList'],   ['admin' => 2]);
 $r->put('/api/admin/bugs/{id}',  [BugController::class, 'adminUpdate'], ['admin' => 2]);
 

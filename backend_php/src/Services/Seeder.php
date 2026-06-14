@@ -19,14 +19,35 @@ final class Seeder
 {
     public static function run(): array
     {
-        $results = [];
-        $results['zones']             = self::seedZones();
-        $results['monster_templates'] = self::seedMonsters();
-        $results['monster_spawns']    = self::seedSpawns();
-        $results['npc_templates']     = self::seedNpcs();
-        $results['item_templates']    = self::seedItems();
-        $results['skill_templates']   = self::seedSkills();
-        return $results;
+        return [
+            'zones'             => self::seedZones(),
+            'monster_templates' => self::seedMonsters(),
+            'monster_spawns'    => self::seedSpawns(),
+            'npc_templates'     => self::seedNpcs(),
+            'item_templates'    => self::seedItems(),
+            'skill_templates'   => self::seedSkills(),
+        ];
+    }
+
+    // Public per-category entry points (used by SystemController / web installer).
+    public static function runZones(): int    { return self::seedZones(); }
+    public static function runMonsters(): int { return self::seedMonsters() + self::seedSpawns(); }
+    public static function runNpcs(): int     { return self::seedNpcs(); }
+    public static function runItems(): int    { return self::seedItems(); }
+    public static function runSkills(): int   { return self::seedSkills(); }
+    public static function runQuests(): int   { return self::seedQuests(); }
+
+    /** Validate world: returns per-table row counts for integrity checking. */
+    public static function validate(): array
+    {
+        $tables = ['zones', 'monster_templates', 'monster_spawns', 'npc_templates',
+                   'item_templates', 'skill_templates', 'quests'];
+        $out = [];
+        foreach ($tables as $t) {
+            $row = Database::fetch("SELECT COUNT(*) AS c FROM `$t`");
+            $out[$t] = $row ? (int)$row['c'] : 0;
+        }
+        return $out;
     }
 
     // ─── Zones ──────────────────────────────────────────────────────────────────
@@ -484,6 +505,41 @@ final class Seeder
         }
 
         Logger::info("Seeder: skill_templates={$n}");
+        return $n;
+    }
+
+    private static function seedQuests(): int
+    {
+        $n = 0;
+        $data = ContentService::load('quests/act1_quests.json');
+        foreach ($data['quests'] ?? [] as $q) {
+            $key = $q['id'] ?? null;
+            if (!$key) continue;
+            Database::run(
+                'INSERT INTO quests
+                 (quest_key, chain_key, chain_order, name, description, level_min,
+                  giver_npc_key, turn_in_npc_key, status, data_json)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE
+                   name=VALUES(name), description=VALUES(description),
+                   level_min=VALUES(level_min), giver_npc_key=VALUES(giver_npc_key),
+                   data_json=VALUES(data_json)',
+                [
+                    $key,
+                    $q['lore_tag'] ?? $q['category'] ?? 'act1_main',
+                    (int)($q['chain_order'] ?? 0),
+                    $q['name'] ?? $key,
+                    $q['summary'] ?? $q['description'] ?? null,
+                    (int)($q['level_req'] ?? 1),
+                    $q['giver'] ?? $q['giver_npc'] ?? null,
+                    $q['turn_in'] ?? $q['giver'] ?? null,
+                    'published',
+                    json_encode($q),
+                ]
+            );
+            $n++;
+        }
+        Logger::info("Seeder: quests={$n}");
         return $n;
     }
 
