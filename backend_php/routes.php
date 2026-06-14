@@ -331,4 +331,57 @@ $r->post('/api/admin/builder/lore/{key}/publish',   [LoreBuilderController::clas
 $r->get('/api/content/lore',                        [ContentApiController::class, 'lore'],     ['auth' => true]);
 $r->get('/api/content/lore/{key}',                  [ContentApiController::class, 'loreEntry'],['auth' => true]);
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Phase 5 — AI Asset Generation Platform
+// ─────────────────────────────────────────────────────────────────────────────
+
+use Aethermoor\Controllers\AssetGeneratorController;
+use Aethermoor\Controllers\AssetWorkspaceController;
+use Aethermoor\Controllers\AssetProviderController;
+
+// --- Asset Provider Management (enable/disable requires superadmin = 3) ---
+$r->get('/api/admin/assets/providers',                [AssetProviderController::class, 'listProviders'],  ['admin' => 2]);
+$r->get('/api/admin/assets/providers/{key}/health',   [AssetProviderController::class, 'healthCheck'],    ['admin' => 2]);
+$r->post('/api/admin/assets/providers/health',        [AssetProviderController::class, 'healthCheckAll'], ['admin' => 2]);
+$r->put('/api/admin/assets/providers/{key}/enabled',  [AssetProviderController::class, 'setEnabled'],     ['admin' => 3]);
+$r->get('/api/admin/assets/providers/{key}/usage',    [AssetProviderController::class, 'usageSummary'],   ['admin' => 2]);
+
+// --- Asset Generators (one route per asset type, rate-limited) ---
+$r->post('/api/admin/assets/generate/sprite',         [AssetGeneratorController::class, 'generateSprite'],     ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/portrait',       [AssetGeneratorController::class, 'generatePortrait'],   ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/item-icon',      [AssetGeneratorController::class, 'generateItemIcon'],   ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/equipment',      [AssetGeneratorController::class, 'generateEquipment'],  ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/monster',        [AssetGeneratorController::class, 'generateMonster'],    ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/npc-art',        [AssetGeneratorController::class, 'generateNpcArt'],     ['admin' => 2, 'rate' => 'ai']);
+$r->post('/api/admin/assets/generate/world-asset',    [AssetGeneratorController::class, 'generateWorldAsset'], ['admin' => 2, 'rate' => 'ai']);
+
+// --- Asset Draft management ---
+$r->get('/api/admin/assets/drafts',                   [AssetGeneratorController::class, 'listDrafts'],     ['admin' => 2]);
+$r->get('/api/admin/assets/drafts/{id}',              [AssetGeneratorController::class, 'getDraft'],       ['admin' => 2]);
+$r->get('/api/admin/assets/drafts/by-key/{key}',      [AssetGeneratorController::class, 'getDraftByKey'],  ['admin' => 2]);
+
+// --- Asset Workspace (review/approve/publish/rollback queue) ---
+$r->get('/api/admin/assets/workspace/queues',         [AssetWorkspaceController::class, 'queues'],        ['admin' => 2]);
+$r->get('/api/admin/assets/workspace/overview',       [AssetWorkspaceController::class, 'statusOverview'],['admin' => 2]);
+$r->get('/api/admin/assets/workspace/search',         [AssetWorkspaceController::class, 'search'],        ['admin' => 2]);
+$r->get('/api/admin/assets/workspace/history',        [AssetWorkspaceController::class, 'versionHistory'],['admin' => 2]);
+$r->get('/api/admin/assets/workspace/compare',        [AssetWorkspaceController::class, 'compare'],       ['admin' => 2]);
+$r->get('/api/admin/assets/workspace/usage',          [AssetWorkspaceController::class, 'usageSummary'],  ['admin' => 2]);
+
+// --- Asset workflow transitions ---
+$r->post('/api/admin/assets/drafts/{id}/review',      [AssetWorkspaceController::class, 'review'],  ['admin' => 2]);
+$r->post('/api/admin/assets/drafts/{id}/approve',     [AssetWorkspaceController::class, 'approve'], ['admin' => 2]);
+$r->post('/api/admin/assets/drafts/{id}/reject',      [AssetWorkspaceController::class, 'reject'],  ['admin' => 2]);
+$r->post('/api/admin/assets/drafts/{id}/publish',     [AssetWorkspaceController::class, 'publish'], ['admin' => 2]);
+$r->post('/api/admin/assets/drafts/{id}/archive',     [AssetWorkspaceController::class, 'archive'], ['admin' => 2]);
+$r->post('/api/admin/assets/rollback',                [AssetWorkspaceController::class, 'rollback'],['admin' => 2]);
+
+// --- Manifest / distribution ---
+$r->get('/api/admin/assets/manifest',                 [AssetWorkspaceController::class, 'manifestSummary'],['admin' => 2]);
+$r->get('/api/admin/assets/active',                   [AssetWorkspaceController::class, 'activeAssets'],   ['admin' => 2]);
+$r->post('/api/admin/assets/package-patch',           [AssetWorkspaceController::class, 'packagePatch'],   ['admin' => 2]);
+
+// Public asset manifest endpoint (launcher calls before login)
+$r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSummary']);
+
 return $r;
