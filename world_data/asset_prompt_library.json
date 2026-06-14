@@ -1,0 +1,266 @@
+{
+  "_version": "1.0",
+  "_style_base": "pixel art, dark fantasy ARPG, Diablo II aesthetic, 32x48 sprite sheet, 8 directions (N NE E SE S SW W NW), black outline, transparent background, top-down isometric view, high contrast, readable silhouette",
+  "_quality_suffix": "professional game art, consistent lighting from top-left, no anti-aliasing, limited color palette, crisp edges",
+
+  "players": {
+    "warrior": {
+      "prompt": "pixel art warrior character, heavy plate armor with pauldrons, great sword or axe, red cape, muscular build, battle-worn, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#4a4a6a", "accent": "#c0a000", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "mage": {
+      "prompt": "pixel art mage character, flowing robes with arcane runes, staff with glowing crystal, tall pointed hat, mystical aura, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#1a1a5a", "accent": "#6600cc", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "rogue": {
+      "prompt": "pixel art rogue character, dark leather armor, twin daggers, hooded cloak, nimble build, smoke trail, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#2a1a3a", "accent": "#8b0000", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "ranger": {
+      "prompt": "pixel art ranger character, green leather armor with leaf motifs, longbow, quiver of arrows, forest hunter stance, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#1a4a1a", "accent": "#8b4513", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "paladin": {
+      "prompt": "pixel art paladin character, gleaming holy plate armor, warhammer and tower shield with sun emblem, holy aura glow, righteous stance, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#8b8b3a", "accent": "#ffd700", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "necromancer": {
+      "prompt": "pixel art necromancer character, tattered dark robes with bone decorations, skull staff, skeletal minions nearby, hood obscuring face, sinister aura, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#1a3a1a", "accent": "#00ff44", "skin": "#c4b090" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "druid": {
+      "prompt": "pixel art druid character, animal-skin robes with wooden staff, nature magic vines and leaves swirling, bear pelt cape, weathered appearance, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#4a3a1a", "accent": "#228b22", "skin": "#d4a574" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    },
+    "monk": {
+      "prompt": "pixel art monk character, wrapped cloth armor with golden trim, bare fists with ki energy glow, shaved head, martial arts stance, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "colors": { "primary": "#8b6914", "accent": "#ffd700", "skin": "#8d5524" },
+      "variants": ["idle", "walk", "attack", "death", "cast"]
+    }
+  },
+
+  "monsters": {
+    "skeleton_warrior": {
+      "prompt": "pixel art skeleton warrior monster, ancient rusted armor, sword and shield, glowing red eye sockets, cracked bones, undead enemy, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "skeleton",
+      "colors": { "primary": "#c4c4c4", "accent": "#8b0000", "bone": "#e8e0c0" },
+      "tier": 1
+    },
+    "skeleton_archer": {
+      "prompt": "pixel art skeleton archer monster, tattered cloak, shortbow drawn, hollow eye sockets, skeletal frame with quiver of arrows, undead enemy, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "skeleton",
+      "colors": { "primary": "#c4c4c4", "accent": "#8b6914", "bone": "#e8e0c0" },
+      "tier": 1
+    },
+    "skeleton_mage": {
+      "prompt": "pixel art skeleton mage monster, tattered robes with glowing runes, staff topped with skull, dark energy emanating from eye sockets, ancient undead spellcaster, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "skeleton",
+      "colors": { "primary": "#c4c4c4", "accent": "#6600cc", "bone": "#e8e0c0" },
+      "tier": 2
+    },
+    "skeleton_champion": {
+      "prompt": "pixel art skeleton champion boss monster, ornate corrupted plate armor, massive sword, glowing crown, aura of death energy, imposing undead general, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "skeleton",
+      "colors": { "primary": "#c4c4c4", "accent": "#ffd700", "bone": "#e8e0c0" },
+      "tier": 4
+    },
+    "zombie": {
+      "prompt": "pixel art zombie monster, rotting flesh with exposed bones, tattered clothing, lurching posture, dripping ichor, festering wounds, horrific undead enemy, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "undead",
+      "colors": { "primary": "#4a7a3a", "accent": "#8b4513", "flesh": "#6a8a5a" },
+      "tier": 1
+    },
+    "demon_grunt": {
+      "prompt": "pixel art demon grunt monster, red skin with horns, clawed hands, leather harness, glowing yellow eyes, demonic rune tattoos, snarling mouth, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "demon",
+      "colors": { "primary": "#8b0000", "accent": "#ff4400", "horn": "#3a2a1a" },
+      "tier": 2
+    },
+    "demon_lord": {
+      "prompt": "pixel art demon lord boss monster, massive frame with wings folded, black obsidian armor, two great swords, crown of flames, aura of hellfire, imposing demon king, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "demon",
+      "colors": { "primary": "#4a0000", "accent": "#ff6600", "horn": "#1a1a1a" },
+      "tier": 5
+    },
+    "slime": {
+      "prompt": "pixel art slime monster, translucent green gelatinous blob with dark nucleus, dripping acid, wobbling movement, simple but threatening enemy, top-down ARPG sprite, Diablo II style, 32x32 pixels, 8-directional, dark fantasy",
+      "family": "slime",
+      "colors": { "primary": "#3a8a3a", "accent": "#00ff44", "nucleus": "#1a4a1a" },
+      "tier": 1
+    },
+    "forest_beast": {
+      "prompt": "pixel art forest beast monster, large wolf-like creature with matted grey fur, glowing red eyes, fanged maw, muscular build, predatory crouch, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "beast",
+      "colors": { "primary": "#5a5a5a", "accent": "#8b0000", "fur": "#4a4a4a" },
+      "tier": 1
+    },
+    "giant_spider": {
+      "prompt": "pixel art giant spider monster, black and red chitin armor, eight legs, multiple red eyes, web spinnerets, venomous fangs, lurking posture, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "insect",
+      "colors": { "primary": "#1a1a1a", "accent": "#8b0000", "eyes": "#ff0000" },
+      "tier": 2
+    },
+    "fire_elemental": {
+      "prompt": "pixel art fire elemental monster, swirling column of flames with burning core, ember particles, molten rock feet, intense orange-red glow, elemental creature, top-down ARPG sprite, Diablo II style, 32x48 pixels, 8-directional, dark fantasy",
+      "family": "elemental",
+      "colors": { "primary": "#ff4400", "accent": "#ffcc00", "core": "#ffffff" },
+      "tier": 3
+    }
+  },
+
+  "npcs": {
+    "merchant": {
+      "prompt": "pixel art merchant NPC, rotund friendly figure in colorful traveling clothes, wide-brimmed hat, large satchel full of goods, welcoming smile, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "vendor",
+      "colors": { "primary": "#8b5e3c", "accent": "#ffd700", "hat": "#5c3a1e" }
+    },
+    "blacksmith": {
+      "prompt": "pixel art blacksmith NPC, muscular figure in leather apron, hammer in hand, soot-stained face, rolled-up sleeves, professional craftsman, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "vendor",
+      "colors": { "primary": "#4a4a4a", "accent": "#8b8b8b", "apron": "#5a3a1a" }
+    },
+    "quest_giver": {
+      "prompt": "pixel art quest giver NPC, noble figure in fine clothing with gold trim, exclamation mark above head, concerned expression, important bearing, quest available indicator glowing, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "quest",
+      "colors": { "primary": "#1a3a5c", "accent": "#c0a060", "marker": "#ffd700" }
+    },
+    "innkeeper": {
+      "prompt": "pixel art innkeeper NPC, jovial round figure in white apron, holding tray or mug, friendly demeanor, tavern keeper appearance, welcoming gesture, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "service",
+      "colors": { "primary": "#7a5c3a", "accent": "#c8a060", "apron": "#f0e8d0" }
+    },
+    "town_guard": {
+      "prompt": "pixel art town guard NPC, armored soldier with spear and shield bearing town crest, vigilant stance, official uniform, reliable protector appearance, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "guard",
+      "colors": { "primary": "#3a4a5a", "accent": "#8090a0", "crest": "#ffd700" }
+    },
+    "healer": {
+      "prompt": "pixel art healer NPC, robed figure with holy symbol, gentle demeanor, glowing white aura of healing energy, kind face, carrying medicinal herbs, top-down ARPG sprite, Diablo II style, 32x48 pixels, 4-directional, dark fantasy",
+      "role": "service",
+      "colors": { "primary": "#e8e0d0", "accent": "#ffd700", "glow": "#ffffff" }
+    }
+  },
+
+  "items": {
+    "sword_common": {
+      "prompt": "pixel art inventory icon, iron longsword, simple crossguard, worn leather grip, common quality item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "weapon", "rarity": "common"
+    },
+    "sword_rare": {
+      "prompt": "pixel art inventory icon, enchanted longsword with glowing blue runes, ornate crossguard with sapphires, superior quality, rare item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "weapon", "rarity": "rare"
+    },
+    "helm_common": {
+      "prompt": "pixel art inventory icon, iron combat helmet with cheek guards, dented and battle-worn, common quality item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "head", "rarity": "common"
+    },
+    "armor_common": {
+      "prompt": "pixel art inventory icon, iron plate chest armor with rivets, scratched and dented from combat, common quality item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "body", "rarity": "common"
+    },
+    "potion_health": {
+      "prompt": "pixel art inventory icon, red glass flask with swirling health potion liquid, cork stopper, glowing red light, consumable item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "consumable", "rarity": "common"
+    },
+    "potion_mana": {
+      "prompt": "pixel art inventory icon, blue glass flask with swirling mana potion liquid, cork stopper, glowing blue light, consumable item, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "consumable", "rarity": "common"
+    },
+    "ring_magic": {
+      "prompt": "pixel art inventory icon, silver ring with small enchanted gem, faint magical glow, arcane inscription on band, magic quality ring, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "finger", "rarity": "magic"
+    },
+    "amulet_rare": {
+      "prompt": "pixel art inventory icon, golden amulet with large gemstone, intricate chain, radiating power aura, rare quality accessory, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "neck", "rarity": "rare"
+    },
+    "scroll": {
+      "prompt": "pixel art inventory icon, rolled parchment scroll with red wax seal, glowing runes visible through paper, magical scroll, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "consumable", "rarity": "common"
+    },
+    "gem_ruby": {
+      "prompt": "pixel art inventory icon, faceted ruby gemstone, brilliant red with internal light, precious crafting material, dark fantasy ARPG, 32x32 pixels, isometric view, Diablo II item style",
+      "slot": "material", "rarity": "common"
+    }
+  },
+
+  "environment": {
+    "tree_oak": {
+      "prompt": "pixel art environment object, large oak tree top-down view, dark green layered canopy, brown trunk visible at base, casts shadow, world object, dark fantasy ARPG map tile, Diablo II style, 32x48 pixels",
+      "category": "vegetation"
+    },
+    "rock_boulder": {
+      "prompt": "pixel art environment object, large mossy boulder, grey stone with cracks, slightly rounded, casts shadow, impassable terrain marker, dark fantasy ARPG map tile, Diablo II style, 32x32 pixels",
+      "category": "terrain"
+    },
+    "chest_wooden": {
+      "prompt": "pixel art environment object, old wooden treasure chest, iron bands and lock, aged wood texture, interactive loot container, dark fantasy ARPG map tile, Diablo II style, 32x32 pixels",
+      "category": "interactive"
+    },
+    "door_stone": {
+      "prompt": "pixel art environment object, ancient stone door with iron hinges, carved runes, imposing and dark, dungeon entrance, dark fantasy ARPG map tile, Diablo II style, 32x48 pixels",
+      "category": "interactive"
+    },
+    "portal_arcane": {
+      "prompt": "pixel art environment object, swirling arcane portal, purple and blue vortex energy, magical stone frame with runes, particle effects, glowing edges, dark fantasy ARPG map tile, Diablo II style, 32x48 pixels",
+      "category": "special"
+    },
+    "ruins_wall": {
+      "prompt": "pixel art environment object, crumbling ancient stone wall section, moss-covered, partially collapsed, rubble at base, atmospheric ruin, dark fantasy ARPG map tile, Diablo II style, 32x48 pixels",
+      "category": "terrain"
+    },
+    "barrel_wooden": {
+      "prompt": "pixel art environment object, wooden barrel with iron bands, dark stained wood, interactive container, tavern or dungeon prop, dark fantasy ARPG map tile, Diablo II style, 32x32 pixels",
+      "category": "interactive"
+    }
+  },
+
+  "tiles": {
+    "dungeon_floor": {
+      "prompt": "pixel art floor tile, dark stone dungeon floor with subtle cracks, worn smooth by centuries of footsteps, dark grey, seamlessly tiling, dark fantasy ARPG, Diablo II style, 32x32 pixels",
+      "category": "floor"
+    },
+    "grass_plain": {
+      "prompt": "pixel art floor tile, lush green grass with small flowers and variations, outdoor terrain tile, seamlessly tiling, dark fantasy ARPG, Diablo II style, 32x32 pixels",
+      "category": "floor"
+    },
+    "stone_path": {
+      "prompt": "pixel art floor tile, cobblestone path, worn grey stones with mortar gaps, town road texture, seamlessly tiling, dark fantasy ARPG, Diablo II style, 32x32 pixels",
+      "category": "floor"
+    },
+    "swamp_mud": {
+      "prompt": "pixel art floor tile, dark swamp mud with puddles and dead leaves, murky water patches, oppressive atmosphere, seamlessly tiling, dark fantasy ARPG, Diablo II style, 32x32 pixels",
+      "category": "floor"
+    },
+    "desert_sand": {
+      "prompt": "pixel art floor tile, hot desert sand with ripple patterns and small rocks, warm orange-tan color, seamlessly tiling, dark fantasy ARPG, Diablo II style, 32x32 pixels",
+      "category": "floor"
+    }
+  },
+
+  "ui": {
+    "health_bar": {
+      "prompt": "pixel art UI element, health bar orb or bar, deep red with darker edge, glowing blood-red energy, Diablo II style UI, dark fantasy ARPG, transparent background",
+      "category": "hud"
+    },
+    "mana_bar": {
+      "prompt": "pixel art UI element, mana bar orb or bar, deep blue with lighter shimmer, glowing arcane energy, Diablo II style UI, dark fantasy ARPG, transparent background",
+      "category": "hud"
+    },
+    "skill_icon_fireball": {
+      "prompt": "pixel art skill icon, fireball spell, orange-red flaming sphere with sparks, dramatic glow effect, dark fantasy ARPG skill icon, 32x32 pixels, transparent background",
+      "category": "skill"
+    },
+    "skill_icon_slash": {
+      "prompt": "pixel art skill icon, sword slash attack, motion blur effect, gleaming blade arc, silver and white energy trail, dark fantasy ARPG skill icon, 32x32 pixels, transparent background",
+      "category": "skill"
+    }
+  }
+}

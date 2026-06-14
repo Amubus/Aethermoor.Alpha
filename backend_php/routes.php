@@ -364,6 +364,7 @@ $r->get('/api/content/lore/{key}',                  [ContentApiController::class
 use Aethermoor\Controllers\AssetGeneratorController;
 use Aethermoor\Controllers\AssetWorkspaceController;
 use Aethermoor\Controllers\AssetProviderController;
+use Aethermoor\Controllers\AssetManifestController;
 
 // --- Asset Provider Management (enable/disable requires superadmin = 3) ---
 $r->get('/api/admin/assets/providers',                [AssetProviderController::class, 'listProviders'],  ['admin' => 2]);
@@ -409,6 +410,13 @@ $r->post('/api/admin/assets/package-patch',           [AssetWorkspaceController:
 
 // Public asset manifest endpoint (launcher calls before login)
 $r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSummary']);
+
+// --- Entity asset lookup (public: client needs this to decide procedural vs PNG) ---
+$r->get('/api/assets/entity/{type}/{key}', [AssetManifestController::class, 'entityAsset']);
+$r->get('/api/assets/entities',            [AssetManifestController::class, 'entityAssets']);
+
+// --- Admin: link approved asset paths back to entity tables (requires v11 migration) ---
+$r->post('/api/admin/assets/entity/{type}/{key}/link', [AssetManifestController::class, 'linkEntityAsset'], ['admin' => 2]);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 5.5 — Launcher, Client Distribution & Release Management

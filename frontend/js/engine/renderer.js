@@ -648,6 +648,26 @@ class Renderer {
             }
         }
 
+        // Try procedural sprite generation before falling back to colored placeholder
+        if (window.SpriteGenerator) {
+            var generated = window.SpriteGenerator.resolveSprite(spriteId, { direction: direction, frame: frame });
+            if (generated) {
+                if (tint) {
+                    ctx.save();
+                    ctx.drawImage(generated, x, y, width, height);
+                    ctx.globalCompositeOperation = 'source-atop';
+                    ctx.globalAlpha = 0.4;
+                    ctx.fillStyle = tint;
+                    ctx.fillRect(x, y, width, height);
+                    ctx.restore();
+                } else {
+                    ctx.drawImage(generated, x, y, width, height);
+                }
+                return;
+            }
+        }
+
+        // Absolute last resort: colored rectangle with label
         var color = '#888888';
         if (spriteId) {
             var lower = spriteId.toLowerCase();
