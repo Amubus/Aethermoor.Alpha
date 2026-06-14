@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             try {
-                const response = await fetch('https://localhost:5002/api/forum/threads', {
+                const response = await fetch('/api/forum/threads', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('aethermoor_session')}` },
                     body: JSON.stringify(data)
