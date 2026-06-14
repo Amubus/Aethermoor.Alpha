@@ -70,9 +70,9 @@ if (empty($path)) {
     exit;
 }
 
-// Setup
+// Setup — normally intercepted by .htaccess RewriteRule before reaching here
 if ($path === 'setup' || strpos($path, 'setup/') === 0) {
-    include __DIR__ . '/setup/index.php';
+    require __DIR__ . '/setup/index.php';
     exit;
 }
 
