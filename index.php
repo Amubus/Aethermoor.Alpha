@@ -23,6 +23,9 @@ if ($path === 'js/website.js' || $path === 'js/website.js/') {
 // General static files - css/
 if (strpos($path, 'css/') === 0) {
     $file = __DIR__ . '/website/' . $path;
+    if (!is_file($file)) {
+        $file = __DIR__ . '/frontend/' . $path;
+    }
     if (is_file($file)) {
         header('Content-Type: text/css');
         readfile($file);
@@ -35,6 +38,9 @@ if (strpos($path, 'css/') === 0) {
 // General static files - js/
 if (strpos($path, 'js/') === 0) {
     $file = __DIR__ . '/website/' . $path;
+    if (!is_file($file)) {
+        $file = __DIR__ . '/frontend/' . $path;
+    }
     if (is_file($file)) {
         header('Content-Type: application/javascript');
         readfile($file);
@@ -117,20 +123,23 @@ if (strpos($path, 'admin/') === 0) {
     exit;
 }
 
-// API - Backend handles this
-// NOTE: If API requests reach here, LiteSpeed Python routing is not configured
-// In LiteSpeed control panel, set "Application URL" to "/" for the Python app
+// API - routed by .htaccess to backend_php/public/index.php before reaching here
 if (strpos($path, 'api/') === 0) {
-    header('HTTP/1.1 200 OK');
+    header('HTTP/1.1 503 Service Unavailable');
     header('Content-Type: application/json');
-    $response = array(
-        "status" => "error",
-        "message" => "API routes should be handled by Flask. Check LiteSpeed Python App configuration.",
-        "help" => "In LiteSpeed control panel, ensure Application URL is set to '/' not '/backend'"
-    );
-    echo json_encode($response);
+    echo json_encode(["status" => "error", "message" => "API unavailable — backend not configured."]);
     exit;
 }
 
-// Default - Frontend
+// Website static pages (login.html, download.html, forum.html, etc.)
+$websiteFile = __DIR__ . '/website/' . $path;
+if (is_file($websiteFile)) {
+    $ext = pathinfo($path, PATHINFO_EXTENSION);
+    $types = ['html' => 'text/html', 'css' => 'text/css', 'js' => 'application/javascript'];
+    if (isset($types[$ext])) header('Content-Type: ' . $types[$ext]);
+    readfile($websiteFile);
+    exit;
+}
+
+// Default - Game client
 include __DIR__ . '/frontend/index.html';

@@ -1,22 +1,67 @@
-# Aethermoor - Apache Configuration
-# ==========================================
-# This file is a fallback - index.php handles routing now
-# ==========================================
+# Aethermoor — Apache root configuration
+# Place entire project in public_html/ and this file becomes the document-root .htaccess.
+# Alternative deployment: set document root to backend_php/public/ (then only that
+# directory's .htaccess applies and this file is unused).
 
-# If PHP is working, this file is mostly ignored
-# But we keep it for security headers and blocking sensitive files
-
-# Disable directory listing
 Options -Indexes
 
+# -----------------------------------------------------------------------
 # Security headers
+# -----------------------------------------------------------------------
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
-# Block sensitive files from web access
-<FilesMatch "\.(py|db|sql|env|log)$">
-    Order allow,deny
-    Deny from all
+# -----------------------------------------------------------------------
+# Block direct access to sensitive file types
+# -----------------------------------------------------------------------
+<FilesMatch "\.(py|db|sql|env|log|lock|md)$">
+    Require all denied
 </FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Pass JWT Authorization header through FastCGI/CGI wrappers that strip it.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # -------------------------------------------------------------------
+    # Block direct web access to server-side directories.
+    # Anyone who guesses the path still gets a 403, not a file listing.
+    # -------------------------------------------------------------------
+    RewriteRule ^(backend_php/(src|config|storage|vendor)|world_data|database|tests|cron)(/.*)?$ - [F,L]
+
+    # -------------------------------------------------------------------
+    # /setup/ — web installer wizard
+    # -------------------------------------------------------------------
+    # Once install.lock exists the installer is permanently disabled.
+    RewriteCond %{DOCUMENT_ROOT}/backend_php/config/install.lock -f
+    RewriteRule ^setup(/.*)?$ - [R=403,L]
+
+    # Route to the Phase 6.35 installer (not the legacy setup/ at root).
+    RewriteRule ^setup(/.*)?$ backend_php/public/setup/index.php [QSA,L]
+
+    # -------------------------------------------------------------------
+    # /api/ — PHP backend front controller
+    # All game, auth, and admin API endpoints live here.
+    # REQUEST_URI is preserved so the PHP router sees the original path.
+    # -------------------------------------------------------------------
+    RewriteRule ^api(/.*)?$ backend_php/public/index.php [QSA,L]
+
+    # -------------------------------------------------------------------
+    # Static assets — serve directly, skip PHP entirely.
+    # -------------------------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # -------------------------------------------------------------------
+    # Everything else (/, /game, /admin, /website/, etc.)
+    # Falls through to the root PHP router (index.php).
+    # -------------------------------------------------------------------
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

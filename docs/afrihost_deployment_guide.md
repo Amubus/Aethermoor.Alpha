@@ -16,26 +16,48 @@
 
 ## Step 1 — Upload files via File Manager
 
+Choose **Option A** (simplest — no cPanel domain changes) or **Option B** (cleanest separation).
+
+---
+
+### Option A — Upload directly into public_html/ (recommended for most users)
+
 1. In cPanel, open **File Manager**.
-2. Navigate to your home directory (e.g. `/home/USERNAME/`).
-3. Create a folder called `aethermoor/`.
-4. Upload **all project files** into `aethermoor/`. The folder structure must be preserved:
+2. Navigate to `public_html/`.
+3. Upload **all project files** into `public_html/`. The folder structure must look like:
    ```
-   aethermoor/
+   public_html/
+     .htaccess          ← the root routing file (already included in the project)
+     index.php          ← root PHP router
      backend_php/
      frontend/
      world_data/
      database/
      ...
    ```
+4. That's it — no document-root change needed. The root `.htaccess` routes `/api/` and
+   `/setup/` to the correct PHP entry points, and blocks all sensitive server-side directories.
+
+> `world_data/`, `backend_php/config/`, `backend_php/src/`, and `database/` are blocked by
+> the root `.htaccess` with a 403 even though they sit inside public_html. No one can access
+> them via a browser.
+
+---
+
+### Option B — Upload outside public_html/ and set a custom document root
+
+1. In cPanel, open **File Manager**.
+2. Navigate to your home directory (e.g. `/home/USERNAME/`).
+3. Create a folder called `aethermoor/`.
+4. Upload **all project files** into `aethermoor/`.
 5. In cPanel → **Domains**, find your domain and change its **Document Root** to:
    ```
    /home/USERNAME/aethermoor/backend_php/public
    ```
-   (This is the only folder that should be publicly accessible.)
+   Files outside `backend_php/public/` are completely outside the web root and cannot be
+   accessed at all — no `.htaccess` block needed.
 
-> Files outside `backend_php/public/` — including `world_data/`, `backend_php/config/`,
-> `backend_php/src/` — are never served to the web. This is by design.
+---
 
 ---
 
@@ -106,7 +128,10 @@ You should see:
 {"ok": true, "data": {"db": "ok", "schema_version": 10, ...}}
 ```
 
-If you see a 404: your document root is not pointing at `backend_php/public`.  
+If you see a 404:
+- **Option A (public_html):** The root `.htaccess` isn't routing `/api/` correctly. Check that `.htaccess` is at `public_html/.htaccess` and that `mod_rewrite` is active on your host.
+- **Option B (custom doc root):** Your document root is not pointing at `backend_php/public`.
+
 If you see `"db": "unavailable"`: your database credentials in `config.php` are wrong.
 
 ---
@@ -186,9 +211,12 @@ When a new version is released:
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `/api/health` returns 404 | Document root not set to `backend_php/public` | cPanel → Domains → change document root |
+| `/api/health` returns 404 (Option A) | `mod_rewrite` not enabled or `.htaccess` not at public_html root | Confirm `.htaccess` is at `public_html/.htaccess` (not inside a subfolder). Contact host to confirm `AllowOverride All`. |
+| `/api/health` returns 404 (Option B) | Document root not set to `backend_php/public` | cPanel → Domains → change document root |
 | `/api/health` returns `"db":"unavailable"` | Wrong DB credentials | Re-run installer or edit `config.php` via File Manager |
-| `/setup/` shows 403 after install | `install.lock` exists — correct! | Installer is locked. If you need to reinstall, delete `install.lock` and `config.php`. |
+| `/setup/` routes to old setup page | Old `setup/` folder at root overriding the rewrite | Ensure root `.htaccess` is present and `mod_rewrite` is active. The rewrite intercepts `/setup/` before `index.php` sees it. |
+| `/setup/` shows 403 after install | `install.lock` exists — correct! | Installer is locked. If you need to reinstall, delete `backend_php/config/install.lock` and `backend_php/config/config.php`. |
+| Sensitive directories return files instead of 403 | `.htaccess` missing or `AllowOverride None` on host | Confirm `.htaccess` is at public_html root. Ask host to enable `AllowOverride All` for your account. |
 | Monsters never respawn | No cron, no recent player activity | Pseudo-cron fires on next game poll. Or add cPanel cron. |
 | "PHP version fails" in installer | Wrong PHP selected | cPanel → MultiPHP Manager → select PHP 8.1+ |
 | Session errors in installer | `session.save_path` not writable | cPanel → PHP Settings → set `session.save_path` to a writable folder |
