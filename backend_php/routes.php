@@ -365,6 +365,7 @@ use Aethermoor\Controllers\AssetGeneratorController;
 use Aethermoor\Controllers\AssetWorkspaceController;
 use Aethermoor\Controllers\AssetProviderController;
 use Aethermoor\Controllers\AssetManifestController;
+use Aethermoor\Controllers\AdminAssetDiagnosticsController;
 
 // --- Asset Provider Management (enable/disable requires superadmin = 3) ---
 $r->get('/api/admin/assets/providers',                [AssetProviderController::class, 'listProviders'],  ['admin' => 2]);
@@ -412,11 +413,22 @@ $r->post('/api/admin/assets/package-patch',           [AssetWorkspaceController:
 $r->get('/api/assets/manifest', [AssetWorkspaceController::class, 'manifestSummary']);
 
 // --- Entity asset lookup (public: client needs this to decide procedural vs PNG) ---
+$r->get('/api/assets/manifest/client',     [AssetManifestController::class, 'clientManifest']);
 $r->get('/api/assets/entity/{type}/{key}', [AssetManifestController::class, 'entityAsset']);
 $r->get('/api/assets/entities',            [AssetManifestController::class, 'entityAssets']);
+$r->get('/api/assets/monster/{id}',        [AssetManifestController::class, 'monsterAsset']);
+$r->get('/api/assets/npc/{id}',            [AssetManifestController::class, 'npcAsset']);
+$r->get('/api/assets/item/{id}',           [AssetManifestController::class, 'itemAsset']);
+$r->get('/api/assets/equipment/{id}',      [AssetManifestController::class, 'equipmentAsset']);
+$r->get('/api/assets/skill/{id}',          [AssetManifestController::class, 'skillAsset']);
 
 // --- Admin: link approved asset paths back to entity tables (requires v11 migration) ---
 $r->post('/api/admin/assets/entity/{type}/{key}/link', [AssetManifestController::class, 'linkEntityAsset'], ['admin' => 2]);
+
+// --- Asset Diagnostics (admin_level >= 2) ---
+$r->get('/api/admin/assets/diagnostics',         [AdminAssetDiagnosticsController::class, 'diagnostics'],   ['admin' => 2]);
+$r->get('/api/admin/assets/diagnostics/missing', [AdminAssetDiagnosticsController::class, 'missingAssets'], ['admin' => 2]);
+$r->post('/api/admin/assets/diagnostics/repair', [AdminAssetDiagnosticsController::class, 'repair'],        ['admin' => 2]);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Phase 5.5 — Launcher, Client Distribution & Release Management
