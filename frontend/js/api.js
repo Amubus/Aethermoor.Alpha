@@ -101,17 +101,24 @@ class GameAPI {
     // Session Management
     // ============================================================
 
-    /** Load session from localStorage */
+    /** Load session from localStorage — handles both game-client format {expiry} and website format {expires_at} */
     loadSession() {
         try {
             const data = JSON.parse(localStorage.getItem('aethermoor_session'));
-            if (data && data.token && data.expiry > Date.now()) {
-                this.sessionToken = data.token;
-                this.sessionExpiry = data.expiry;
-                this.refreshToken = data.refreshToken;
-                this.playerId = data.playerId;
-                this.characterId = data.characterId;
-                return true;
+            if (data && data.token) {
+                // Normalise expiry: game format uses epoch ms; website format uses ISO string
+                let expiry = data.expiry;
+                if (!expiry && data.expires_at) {
+                    expiry = new Date(data.expires_at).getTime();
+                }
+                if (expiry && expiry > Date.now()) {
+                    this.sessionToken = data.token;
+                    this.sessionExpiry = expiry;
+                    this.refreshToken = data.refreshToken || null;
+                    this.playerId = data.playerId || (data.account && data.account.id) || null;
+                    this.characterId = data.characterId || null;
+                    return true;
+                }
             }
         } catch (e) {
             // Session invalid or corrupted
@@ -206,12 +213,21 @@ class GameAPI {
                 throw new Error('Session expired');
             }
 
-            // Handle errors
-            if (!response.ok) {
-                throw new Error(decryptedData.error || `HTTP ${response.status}`);
+            // Handle errors — PHP API returns { ok: false, error: { code, message } }
+            if (!response.ok || decryptedData?.ok === false) {
+                const errObj = decryptedData?.error;
+                const msg = (errObj && errObj.message) ? errObj.message
+                          : (typeof errObj === 'string')  ? errObj
+                          : `HTTP ${response.status}`;
+                const err = new Error(msg);
+                if (errObj && errObj.code) err.code = errObj.code;
+                throw err;
             }
 
-            return decryptedData;
+            // Unwrap PHP API envelope { ok: true, data: {...} }
+            return (decryptedData && decryptedData.ok === true && decryptedData.data !== undefined)
+                ? decryptedData.data
+                : decryptedData;
         } catch (error) {
             this.errorHandler?.capture(error, { context: { url, method, requestId } });
             throw error;
@@ -447,6 +463,32 @@ class GameAPI {
     }
 
     /**
+     * POST /api/world/zone/enter — move to a different zone (portal or fast travel).
+     * @param {string|object} zoneIdOrData - zone key string, or {zoneId, cost, waypointId}
+     * @param {string} [waypointId] - optional waypoint override (two-arg form)
+     * @returns {object} { zone_key, zoneData, pos }
+     */
+    async fastTravel(zoneIdOrData, waypointId) {
+        const payload = { character_id: this.characterId };
+        if (typeof zoneIdOrData === 'object') {
+            payload.zone_key    = zoneIdOrData.zoneId || zoneIdOrData.zone_key;
+            payload.waypoint_id = zoneIdOrData.waypointId || null;
+        } else {
+            payload.zone_key    = zoneIdOrData;
+            payload.waypoint_id = waypointId || null;
+        }
+        const result = await this.request('POST', this._gameUrl('/world/zone/enter'), payload);
+        // Reload zone in the game engine after a successful transition
+        if (result && result.zoneData && window.GameEngine) {
+            window.GameEngine.loadZone(result.zoneData);
+        }
+        if (result && result.pos && window.GameState) {
+            window.GameState.updatePlayerPosition(result.pos.x, result.pos.y);
+        }
+        return result;
+    }
+
+    /**
      * POST /api/game/save
      * Save game state (auto-save)
      * @param {object} gameState
@@ -492,7 +534,17 @@ class GameAPI {
      * @returns {object} { success, stats }
      */
     async equipItem(data) {
-        return this.request('POST', this._gameUrl('/game/inventory/equip'), data);
+        return this.request('POST', this._gameUrl('/inventory/equip'), {
+            character_id: this.characterId,
+            item_id: data.itemId ?? data.item_id,
+        });
+    }
+
+    async unequipItem(data) {
+        return this.request('POST', this._gameUrl('/inventory/unequip'), {
+            character_id: this.characterId,
+            slot: data.slot,
+        });
     }
 
     /**
@@ -618,27 +670,21 @@ class GameAPI {
      * @returns {object} { active, completed, failed }
      */
     async getQuests() {
-        return this.request('GET', this._gameUrl('/game/quests'));
+        return this.request('GET', this._gameUrl('/quests'));
     }
 
     /**
-     * POST /api/game/quests/accept
-     * Accept a quest
-     * @param {string} questId
-     * @returns {object} { success, quest }
+     * POST /api/quests/start — accept a quest
      */
     async acceptQuest(questId) {
-        return this.request('POST', this._gameUrl('/game/quests/accept'), { questId });
+        return this.request('POST', this._gameUrl('/quests/start'), { questId });
     }
 
     /**
-     * POST /api/game/quests/turnin
-     * Turn in a completed quest
-     * @param {string} questId
-     * @returns {object} { success, rewards }
+     * POST /api/quests/complete — turn in a completed quest
      */
     async turnInQuest(questId) {
-        return this.request('POST', this._gameUrl('/game/quests/turnin'), { questId });
+        return this.request('POST', this._gameUrl('/quests/complete'), { questId });
     }
 
     /**
@@ -935,17 +981,27 @@ class GameAPI {
      * @returns {object} { success, position, zone, hp, max_hp, mana, max_mana }
      */
     async respawn(data) {
-        return this.request('POST', this._gameUrl('/game/respawn'), data);
+        return this.request('POST', this._gameUrl('/combat/respawn'), data);
     }
 
     /**
-     * POST /api/game/respawn-at
+     * POST /api/combat/respawn-at
      * Respawn at a specific waypoint
      * @param {object} data { character_id, waypoint_id }
-     * @returns {object} { success, position, zone }
      */
     async respawnAt(data) {
-        return this.request('POST', this._gameUrl('/game/respawn-at'), data);
+        return this.request('POST', this._gameUrl('/combat/respawn'), data);
+    }
+
+    /**
+     * POST /api/combat/attack — server-authoritative attack round.
+     * @param {number} spawnId  Server spawn_id of the target monster.
+     */
+    async attackMonster(spawnId) {
+        return this.request('POST', this._gameUrl('/combat/attack'), {
+            character_id: this.characterId,
+            spawn_id: spawnId,
+        });
     }
 
     /**
@@ -1211,13 +1267,13 @@ class GameAPI {
     /** Sync player position via HTTP POST /api/world/move */
     syncPosition() {
         if (!this.isConnected || !this.characterId) return;
-        const player = window.GamePlayer;
-        if (!player) return;
+        const pos = window.GameState?.player;
+        if (!pos || pos.x == null) return;
         // Fire-and-forget; errors are non-fatal during play
         this.request('POST', this._gameUrl('/world/move'), {
             character_id: this.characterId,
-            x: Math.round(player.x),
-            y: Math.round(player.y),
+            x: Math.round(pos.x),
+            y: Math.round(pos.y),
         }).catch(() => {});
     }
 

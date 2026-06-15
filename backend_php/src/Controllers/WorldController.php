@@ -82,6 +82,43 @@ final class WorldController
         ]);
     }
 
+    /**
+     * POST /api/world/zone/enter {character_id, zone_key} — fast travel / portal transition.
+     * Changes the character's zone and resets position to the zone's spawn point.
+     */
+    public function enterZone(Request $req, ?array $auth = null): void
+    {
+        $char    = self::ownedChar($req, $auth);
+        $zoneKey = trim($req->input('zone_key', ''));
+
+        if (!$zoneKey) {
+            Response::error('invalid_zone', 'zone_key is required', 422);
+        }
+
+        $zone = WorldRepository::zone($zoneKey);
+        if (!$zone) {
+            Response::error('zone_not_found', "Zone '$zoneKey' not found", 404);
+        }
+
+        // Generate runtime zone for spawn point
+        WorldDataService::ensureSeeded();
+        $zoneData = ZoneRuntimeGenerator::generate($zoneKey, $char);
+        $spawnX   = $zoneData['spawnPoint']['x'] ?? 1024;
+        $spawnY   = $zoneData['spawnPoint']['y'] ?? 1024;
+
+        CharacterRepository::save((int)$char['id'], [
+            'zone_key' => $zoneKey,
+            'pos_x'    => $spawnX,
+            'pos_y'    => $spawnY,
+        ]);
+
+        Response::ok([
+            'zone_key' => $zoneKey,
+            'zoneData' => $zoneData,
+            'pos'      => ['x' => $spawnX, 'y' => $spawnY],
+        ]);
+    }
+
     /** POST /api/world/move {character_id,x,y} -> validated reposition. */
     public function move(Request $req, ?array $auth = null): void
     {

@@ -92,6 +92,71 @@ class AuthManager {
         this.bindNav('forgot-password-link', () => this.showForm('forgot'));
         this.bindNav('back-to-login', () => this.showForm('login'));
         this.bindNav('back-to-login-2fa', () => this.showForm('login'));
+
+        // Character selection
+        const enterBtn = document.getElementById('enter-game-btn');
+        if (enterBtn) enterBtn.addEventListener('click', () => this.enterGame());
+
+        // "Create New Character" button (opens modal)
+        const createBtn = document.getElementById('create-character-btn');
+        if (createBtn) createBtn.addEventListener('click', () => {
+            document.getElementById('create-character-modal')?.classList.remove('hidden');
+            document.getElementById('char-name')?.focus();
+        });
+
+        // Cancel button in modal
+        const cancelBtn = document.getElementById('char-cancel-btn');
+        if (cancelBtn) cancelBtn.addEventListener('click', () => {
+            document.getElementById('create-character-modal')?.classList.add('hidden');
+        });
+
+        // Submit character creation
+        const charCreateBtn = document.getElementById('char-create-btn');
+        if (charCreateBtn) charCreateBtn.addEventListener('click', () => this.handleCreateCharacter());
+
+        // Enter key in char name field submits
+        const charNameInput = document.getElementById('char-name');
+        if (charNameInput) charNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.handleCreateCharacter();
+        });
+    }
+
+    /** Handle character creation form submission */
+    async handleCreateCharacter() {
+        const name      = document.getElementById('char-name')?.value?.trim();
+        const classKey  = document.getElementById('char-class')?.value;
+        const errorEl   = document.getElementById('char-create-error');
+        const submitBtn = document.getElementById('char-create-btn');
+
+        if (errorEl) { errorEl.textContent = ''; errorEl.classList.add('hidden'); }
+
+        if (!name || name.length < 3) {
+            if (errorEl) { errorEl.textContent = 'Name must be at least 3 characters.'; errorEl.classList.remove('hidden'); }
+            return;
+        }
+        if (!classKey) {
+            if (errorEl) { errorEl.textContent = 'Please select a class.'; errorEl.classList.remove('hidden'); }
+            return;
+        }
+
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating…'; }
+
+        try {
+            const api = window.GameAPI;
+            await api.createCharacter({ name, class: classKey });
+
+            // Close modal and refresh character list
+            document.getElementById('create-character-modal')?.classList.add('hidden');
+            if (document.getElementById('char-name')) document.getElementById('char-name').value = '';
+            await this.loadCharacters();
+        } catch (err) {
+            if (errorEl) {
+                errorEl.textContent = err.message || 'Failed to create character.';
+                errorEl.classList.remove('hidden');
+            }
+        } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Create'; }
+        }
     }
 
     /** Bind a navigation link to a callback */
@@ -232,13 +297,18 @@ class AuthManager {
                 return;
             }
 
-            // Save session
+            // Save session — normalise PHP format { token, account, expires_at } to game format
+            const expiry = result.expires_at
+                ? new Date(result.expires_at).getTime()
+                : result.expiresIn
+                    ? Date.now() + result.expiresIn * 1000
+                    : Date.now() + 30 * 24 * 3600 * 1000; // 30 days fallback
             api.saveSession({
                 token: result.token,
-                expiry: Date.now() + (result.expiresIn * 1000),
-                refreshToken: result.refreshToken,
-                playerId: result.playerId,
-                characterId: result.characterId
+                expiry,
+                refreshToken: result.refreshToken || null,
+                playerId: result.playerId || (result.account && result.account.id) || null,
+                characterId: result.characterId || null,
             });
 
             // Perform encryption handshake
@@ -386,7 +456,7 @@ class AuthManager {
                 listEl.innerHTML = result.characters.map(char => `
                     <div class="character-card" data-id="${char.id}" onclick="window.AuthManager.selectCharacter('${char.id}')">
                         <div class="char-name">${this.escapeHtml(char.name)}</div>
-                        <div class="char-class">${this.escapeHtml(char.classPrimary || 'Unknown')}</div>
+                        <div class="char-class">${this.escapeHtml(char.class || char.classPrimary || 'Unknown')}</div>
                         <div class="char-level">Level ${char.level}</div>
                         <div class="char-zone">${this.escapeHtml(char.currentZone || 'New Game')}</div>
                     </div>
@@ -401,13 +471,14 @@ class AuthManager {
     }
 
     selectCharacter(characterId) {
-        // Highlight selected character
         document.querySelectorAll('.character-card').forEach(card => {
             card.classList.toggle('selected', card.dataset.id === characterId);
         });
 
-        // Store selected character ID
         this.selectedCharacterId = characterId;
+
+        const enterBtn = document.getElementById('enter-game-btn');
+        if (enterBtn) enterBtn.disabled = false;
     }
 
     /** Enter the game with selected character */

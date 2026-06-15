@@ -48,6 +48,7 @@ $r->post('/api/auth/check-email',     [AuthController::class, 'checkEmail'],    
 $r->post('/api/auth/forgot-password', [AuthController::class, 'forgotPassword'],['rate' => 'auth']);
 $r->post('/api/auth/reset-password',  [AuthController::class, 'resetPassword'], ['rate' => 'auth']);
 $r->post('/api/auth/recover',         [AuthController::class, 'recover'],       ['rate' => 'auth']);
+$r->get('/api/auth/verify-session',   [AuthController::class, 'verifySession'], ['auth' => true]);
 
 // --- Characters ---
 $r->get('/api/characters',              [CharacterController::class, 'index'],  ['auth' => true]);
@@ -70,9 +71,10 @@ $r->get('/api/game/poll',  [GameController::class, 'poll'], ['auth' => true]);
 $r->post('/api/game/sync', [GameController::class, 'sync'], ['auth' => true]);
 
 // --- World ---
-$r->get('/api/world/zones',      [WorldController::class, 'zones'],    ['auth' => true]);
-$r->post('/api/world/zone/load', [WorldController::class, 'loadZone'], ['auth' => true]);
-$r->post('/api/world/move',      [WorldController::class, 'move'],     ['auth' => true]);
+$r->get('/api/world/zones',       [WorldController::class, 'zones'],    ['auth' => true]);
+$r->post('/api/world/zone/load',  [WorldController::class, 'loadZone'], ['auth' => true]);
+$r->post('/api/world/zone/enter', [WorldController::class, 'enterZone'],['auth' => true]);
+$r->post('/api/world/move',       [WorldController::class, 'move'],     ['auth' => true]);
 
 // --- Combat ---
 $r->post('/api/combat/attack',  [CombatController::class, 'attack'],  ['auth' => true]);

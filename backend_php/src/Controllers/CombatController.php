@@ -99,13 +99,19 @@ final class CombatController
             Response::error('not_found', 'Character not found', 404);
         }
         CharacterRepository::save((int)$char['id'], [
-            'is_dead' => 0,
-            'hp' => (int)$char['max_hp'],
-            'mana' => (int)$char['max_mana'],
+            'is_dead'  => 0,
+            'hp'       => (int)$char['max_hp'],
+            'mana'     => (int)$char['max_mana'],
             'zone_key' => 'ashfall_crossing',
-            'pos_x' => 1024, 'pos_y' => 1024,
+            'pos_x'    => 1024,
+            'pos_y'    => 1024,
         ]);
-        Response::ok(['respawned' => true, 'hp' => (int)$char['max_hp']]);
+        Response::ok([
+            'respawned' => true,
+            'hp'        => (int)$char['max_hp'],
+            'position'  => ['x' => 1024, 'y' => 1024],
+            'zone'      => 'ashfall_crossing',
+        ]);
     }
 
     /** Apply kill rewards atomically: XP (+level ups), gold, loot into bag. */

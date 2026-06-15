@@ -187,6 +187,15 @@ class GameEngine {
     }
 
     _initializeSystems() {
+        // Resolve naming mismatches: main.js references legacy names that differ from each
+        // module's actual window export. Aliases are set here so all downstream code works.
+        window.GameInventory    = window.InventoryUI;
+        window.GameSkills       = window.SkillTreeUI;
+        window.GamePlayer       = window.PlayerController;
+        window.MinimapRenderer  = window.MinimapUI;
+        window.NPCInteraction   = window.NPCUI;
+        window.NotificationSystem = window.NotificationManager;
+
         // Cache system references
         this.camera = window.Camera;
         this.physics = window.PhysicsEngine;

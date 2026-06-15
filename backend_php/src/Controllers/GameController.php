@@ -54,7 +54,8 @@ final class GameController
             'ok'         => true,
             'playerData' => self::buildPlayerData($char, $equipment),
             'zoneData'   => $zoneData,
-            'inventory'  => $inventory,
+            // Normalised shape: { items: [...], gold: N } — matches startGame() in main.js
+            'inventory'  => ['items' => $inventory, 'gold' => (int)($char['gold'] ?? 0)],
             'equipment'  => $equipment,
             'skills'     => $skills,
             'hotbar'     => $hotbar,

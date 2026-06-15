@@ -331,7 +331,7 @@ class NavigationUI {
 
     try {
       const response = await window.GameAPI.fastTravel(zoneId, waypointId);
-      if (response && response.success) {
+      if (response && response.zone_key) {
         if (window.GameState) {
           window.GameState.gold = playerGold - cost;
         }

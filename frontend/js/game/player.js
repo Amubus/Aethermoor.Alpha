@@ -98,10 +98,26 @@ class PlayerController {
         // 1. Update all cooldowns
         this._updateCooldowns(dt);
 
-        // 2. Process input into movement direction
+        // 2. Process input into movement direction (keyboard takes priority over click-to-move)
         if (!this.isDashing) {
             const input = window.InputManager?.getMovementDirection();
-            if (input) {
+            const hasKeyInput = input && (Math.abs(input.dx) > 0.1 || Math.abs(input.dy) > 0.1);
+            if (hasKeyInput) {
+                this.moveTarget = null; // keyboard cancels click-to-move
+                this.handleMovementInput(input.dx, input.dy);
+            } else if (this.moveTarget) {
+                const player = window.GameState?.player;
+                if (player) {
+                    const dx = this.moveTarget.x - player.x;
+                    const dy = this.moveTarget.y - player.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist > 10) {
+                        this.handleMovementInput(dx / dist, dy / dist);
+                    } else {
+                        this.moveTarget = null;
+                    }
+                }
+            } else if (input) {
                 this.handleMovementInput(input.dx, input.dy);
             }
         }
@@ -167,6 +183,11 @@ class PlayerController {
     // ============================================================
     // Movement
     // ============================================================
+
+    /** Right-click / click-to-move: walk toward (x, y) world coordinates */
+    moveTo(x, y) {
+        this.moveTarget = { x, y };
+    }
 
     handleMovementInput(dx, dy) {
         // If dashing, ignore normal movement input
@@ -318,14 +339,34 @@ class PlayerController {
         this.animationFrame = 0;
         this.attackCooldown = 0.5; // 500ms base cooldown
 
-        // Send attack request to server
-        if (window.GameAPI?.gameSocketReady) {
-            const targetId = window.GameState?.ui.selectedTarget;
-            window.GameAPI.sendGameMessage({
-                type: 'attack',
-                targetId: targetId || null,
-                direction: this.direction
-            });
+        // Send attack to server and handle result
+        const targetId = window.GameState?.ui.selectedTarget;
+        if (targetId && window.GameAPI) {
+            window.GameAPI.attackMonster(targetId).then(result => {
+                if (!result) return;
+                const ma = result.monster_attack;
+                if (ma) {
+                    window.GameState?.takeDamage?.(ma.damage, 'physical');
+                }
+                if (result.kill) {
+                    const k = result.kill;
+                    if (window.GameState?.player) {
+                        window.GameState.player.gold = (window.GameState.player.gold || 0) + (k.gold_gained || 0);
+                        if (k.xp_gained && window.GameState.player.xp !== undefined) {
+                            window.GameState.player.xp += k.xp_gained;
+                        }
+                        if (k.levels_gained > 0) {
+                            window.GameState.player.level = k.new_level;
+                            window.NotificationManager?.show(`Level Up! Now level ${k.new_level}`, 'level');
+                        }
+                    }
+                    if (k.xp_gained) window.NotificationManager?.show(`+${k.xp_gained} XP`, 'xp');
+                    if (k.gold_gained) window.NotificationManager?.show(`+${k.gold_gained} Gold`, 'gold');
+                    if (k.loot?.length && window.GameInventory) {
+                        for (const item of k.loot) window.GameInventory.addItem?.(item);
+                    }
+                }
+            }).catch(() => {});
         }
 
         // Play attack sound

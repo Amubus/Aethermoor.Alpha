@@ -38,6 +38,31 @@ class InventoryUI {
         this.loadFromServer();
     }
 
+    /** Load items from server join response array [{slot_index, item_id, name, ...}] */
+    setItems(items) {
+        if (!Array.isArray(items)) return;
+        this.items = new Array(this.slots).fill(null);
+        for (const item of items) {
+            const slot = item.slot_index ?? item.slot;
+            if (slot >= 0 && slot < this.slots) {
+                this.items[slot] = item;
+            }
+        }
+        this.renderGrid?.();
+    }
+
+    /** Update displayed gold amount */
+    setGold(gold) {
+        this.gold = gold ?? 0;
+        const el = document.getElementById('inventory-gold');
+        if (el) el.textContent = (this.gold || 0).toLocaleString();
+    }
+
+    /** Return a serialisable snapshot for auto-save */
+    getState() {
+        return { items: this.items.filter(Boolean), gold: this.gold ?? 0 };
+    }
+
     /**
      * Build the 60-slot inventory grid in the DOM
      */
@@ -907,7 +932,7 @@ class InventoryUI {
                 itemId: item.id
             });
 
-            if (response.success) {
+            if (response && (response.equipped || response.success)) {
                 // Update local state - mark as equipped
                 item.equipped = true;
                 this.items[slotIndex] = item;
@@ -955,7 +980,7 @@ class InventoryUI {
                 itemId: item.id
             });
 
-            if (response.success) {
+            if (response && (response.unequipped !== undefined || response.success)) {
                 item.equipped = false;
                 this.items[emptySlot] = item;
                 this.items[slotIndex] = null;

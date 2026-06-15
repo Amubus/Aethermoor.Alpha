@@ -86,7 +86,10 @@
     <div id="character-select" class="character-select hidden">
         <h1>Choose Your Champion</h1>
         <div id="character-list" class="character-list"></div>
-        <button id="create-character-btn" class="btn-primary">Create New Character</button>
+        <div class="char-select-actions">
+            <button id="enter-game-btn" class="btn-primary btn-enter-world" disabled>Enter World</button>
+            <button id="create-character-btn" class="btn-secondary">Create New Character</button>
+        </div>
         <div id="character-select-error" class="auth-error hidden"></div>
     </div>
 
@@ -97,14 +100,14 @@
             <input type="text" id="char-name" placeholder="Character Name" maxlength="20">
             <select id="char-class">
                 <option value="">Select Class</option>
-                <option value="marauder">Marauder</option>
-                <option value="witch">Witch</option>
-                <option value="occultist">Occultist</option>
-                <option value="healer">Healer</option>
-                <option value="fighter">Fighter</option>
-                <option value="necromancer">Necromancer</option>
+                <option value="warrior">Warrior</option>
+                <option value="mage">Mage</option>
                 <option value="ranger">Ranger</option>
-                <option value="shadow">Shadow</option>
+                <option value="rogue">Rogue</option>
+                <option value="paladin">Paladin</option>
+                <option value="necromancer">Necromancer</option>
+                <option value="druid">Druid</option>
+                <option value="monk">Monk</option>
             </select>
             <select id="char-difficulty">
                 <option value="normal">Normal</option>

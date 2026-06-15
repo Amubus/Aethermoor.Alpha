@@ -322,6 +322,13 @@ html, body {
     justify-content: center;
 }
 
+.char-select-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    justify-content: center;
+}
+
 .character-card {
     background: var(--panel-bg);
     border: 2px solid var(--color-primary);

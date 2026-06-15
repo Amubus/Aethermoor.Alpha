@@ -41,6 +41,25 @@ class SkillTreeUI {
     this._classStartPositions = {};
   }
 
+  /** Load skill data from the server join response */
+  loadData(skills) {
+    if (!skills) return;
+    this._serverSkills = skills;
+    // Apply allocated nodes from server state
+    const learned = Array.isArray(skills) ? skills : (skills.learned || []);
+    this.allocatedNodes = new Set(learned.map(s => s.skill_key || s));
+    // If tree is already rendered, refresh it
+    if (this._isInitialized) this._requestRender?.();
+  }
+
+  /** Return serialisable skill state for auto-save */
+  getState() {
+    return {
+      allocated: Array.from(this.allocatedNodes),
+      jewels: this.insertedJewels
+    };
+  }
+
   /**
    * Initialize the skill tree panel. Sets up canvas, loads data, binds events.
    * Called once when the panel is first opened.

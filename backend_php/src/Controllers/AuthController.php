@@ -85,6 +85,15 @@ final class AuthController
         Response::ok(['account' => self::publicAccount($account)]);
     }
 
+    /** GET /api/auth/verify-session — confirm the Bearer token is still valid. */
+    public function verifySession(Request $req, ?array $auth = null): void
+    {
+        Response::ok([
+            'valid'    => true,
+            'playerId' => (int)$auth['account_id'],
+        ]);
+    }
+
     /**
      * POST /api/auth/check-username
      * Real-time availability check used by the registration form.

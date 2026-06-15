@@ -604,8 +604,8 @@ class MapUI {
     if (window.GameAPI) {
       try {
         const result = await window.GameAPI.fastTravel({ zoneId: zone.id, cost });
-        if (result) {
-          this.currentZone = zone.id;
+        if (result && result.zone_key) {
+          this.currentZone = result.zone_key;
           if (window.NotificationManager) {
             window.NotificationManager.show(`Traveled to ${zone.name}`, 'success');
           }
