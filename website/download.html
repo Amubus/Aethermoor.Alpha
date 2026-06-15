@@ -3,40 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download - Aethermoor</title>
+    <title>Download Aethermoor</title>
     <link rel="stylesheet" href="css/website.css">
+    <style>
+        .download-hero { text-align:center; padding:3rem 1rem 2rem; }
+        .download-hero h1 { font-size:2.2rem; color:#c9a84c; margin:0 0 .5rem; }
+        .download-hero p  { color:#a090b0; max-width:540px; margin:0 auto 2rem; }
+        .dl-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; max-width:900px; margin:0 auto 3rem; padding:0 1rem; }
+        .dl-card  { background:#1a1a2e; border:1px solid #2a2a4a; border-radius:12px; padding:1.5rem; }
+        .dl-card h2 { color:#c9a84c; margin:0 0 .4rem; font-size:1.2rem; }
+        .dl-card .dl-meta { font-size:.82rem; color:#8888aa; margin-bottom:1rem; }
+        .dl-card .btn { display:block; margin-top:.6rem; text-align:center; }
+        .dl-card .checksum { font-family:monospace; font-size:.75rem; color:#666; word-break:break-all; margin-top:.5rem; }
+        .requirements { max-width:900px; margin:0 auto 2rem; padding:0 1rem; }
+        .requirements h2 { color:#c9a84c; }
+        .req-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .req-card { background:#1a1a2e; border:1px solid #2a2a4a; border-radius:8px; padding:1rem; }
+        .req-card h3 { margin:0 0 .6rem; color:#ddd; font-size:.95rem; }
+        .req-card ul { margin:0; padding-left:1.2rem; color:#a090b0; font-size:.88rem; line-height:1.7; }
+        .steps { max-width:700px; margin:0 auto 3rem; padding:0 1rem; }
+        .steps h2 { color:#c9a84c; }
+        .steps ol { color:#a090b0; line-height:2; }
+        .patch-notes { max-width:700px; margin:0 auto 3rem; padding:0 1rem; }
+        .patch-notes h2 { color:#c9a84c; }
+        #patch-list { color:#a090b0; line-height:1.9; padding-left:1.2rem; }
+        .loading-placeholder { color:#666; font-style:italic; }
+        .badge { display:inline-block; padding:.15rem .5rem; border-radius:4px; font-size:.75rem; font-weight:600; margin-left:.4rem; }
+        .badge-alpha { background:#6633aa; color:#fff; }
+        .badge-stable { background:#1a6633; color:#fff; }
+        @media(max-width:600px) { .req-grid { grid-template-columns:1fr; } }
+    </style>
 </head>
 <body>
-    <nav class="website-nav"><div class="nav-container"><a href="index.html" class="nav-logo">AETHERMOOR</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="login.html">Login</a></li></ul></div></nav>
-    <div class="page-content">
-        <div class="container">
-            <h1 class="page-title">Download Aethermoor</h1>
-            <div class="download-section">
-                <a href="downloads/Aethermoor/Play-Aethermoor.bat" class="btn btn-gold btn-lg" download>Download Windows Launcher</a>
-                <a href="login.html" class="btn btn-purple btn-lg">Play in Browser</a>
-            </div>
-            <div class="requirements-section">
-                <h2>System Requirements</h2>
-                <div class="req-grid">
-                    <div class="req-card"><h3>Minimum</h3><ul><li>OS: Windows 10</li><li>Browser: Chrome, Firefox, Edge</li><li>RAM: 4 GB</li><li>Storage: 100 MB</li><li>Network: Broadband</li></ul></div>
-                    <div class="req-card"><h3>Recommended</h3><ul><li>OS: Windows 11</li><li>Browser: Chrome, Firefox, Edge</li><li>RAM: 8 GB</li><li>Storage: 200 MB</li><li>Network: Broadband</li></ul></div>
-                </div>
-            </div>
-            <div class="install-guide">
-                <h2>Quick Start</h2>
-                <ol>
-                    <li>Download the Windows Launcher (a small .bat file)</li>
-                    <li>Double-click to run - opens game in your browser</li>
-                    <li>Log in with your account or register</li>
-                    <li>Create a character and begin your adventure!</li>
-                </ol>
-            </div>
-            <div class="patch-notes">
-                <h2>Latest Patch Notes - v0.1.0 Alpha</h2>
-                <ul><li>Initial alpha release with 5 zones</li><li>3 playable classes: Warrior, Mage, Ranger</li><li>Full skill tree system with 200+ nodes</li><li>Inventory system with 60 slots</li><li>Crafting with 8 proficiency types</li><li>Guild system with missions and stash</li><li>Housing system with decoration placement</li><li>Fishing and cooking mini-games</li><li>Chat system with multiple channels</li><li>Trading and exchange system</li></ul>
-            </div>
+<nav class="website-nav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">AETHERMOOR</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html" class="active">Download</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="forum/index.html">Forum</a></li>
+            <li><a href="support/index.html">Support</a></li>
+            <li><a href="login.html" class="nav-btn">Play Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="download-hero">
+    <h1>Download Aethermoor</h1>
+    <p>Install the desktop launcher for automatic updates, or play instantly in your browser.</p>
+    <div id="version-badge" style="color:#888;font-size:.9rem">Loading latest version…</div>
+</div>
+
+<div class="dl-cards">
+    <!-- Windows Installer -->
+    <div class="dl-card">
+        <h2>🖥 Windows Installer <span class="badge badge-alpha">Alpha</span></h2>
+        <div class="dl-meta" id="installer-meta">Checking for latest release…</div>
+        <a id="installer-btn" href="#" class="btn btn-gold btn-lg" style="pointer-events:none;opacity:.5">
+            Download Installer (.exe)
+        </a>
+        <div class="checksum" id="installer-checksum"></div>
+    </div>
+
+    <!-- Portable ZIP -->
+    <div class="dl-card">
+        <h2>📦 Portable ZIP</h2>
+        <div class="dl-meta" id="portable-meta">No installation required</div>
+        <a id="portable-btn" href="#" class="btn btn-purple btn-lg" style="pointer-events:none;opacity:.5">
+            Download Portable (.zip)
+        </a>
+        <div class="checksum" id="portable-checksum"></div>
+    </div>
+
+    <!-- Play in Browser -->
+    <div class="dl-card">
+        <h2>🌐 Play in Browser</h2>
+        <div class="dl-meta">No download needed — runs in Chrome, Firefox, Edge</div>
+        <a href="login.html" class="btn btn-outline btn-lg">Open in Browser</a>
+        <p style="font-size:.82rem;color:#666;margin-top:.8rem">
+            Same gameplay as the desktop launcher. Requires a modern browser.
+        </p>
+    </div>
+</div>
+
+<div class="requirements">
+    <h2>System Requirements</h2>
+    <div class="req-grid">
+        <div class="req-card">
+            <h3>Minimum</h3>
+            <ul>
+                <li>OS: Windows 10 (64-bit)</li>
+                <li>Browser: Chrome 90+, Firefox 88+, Edge 90+</li>
+                <li>RAM: 4 GB</li>
+                <li>Storage: 200 MB</li>
+                <li>Network: Broadband (5 Mbps)</li>
+            </ul>
+        </div>
+        <div class="req-card">
+            <h3>Recommended</h3>
+            <ul>
+                <li>OS: Windows 11 (64-bit)</li>
+                <li>Browser: Chrome 120+</li>
+                <li>RAM: 8 GB</li>
+                <li>Storage: 500 MB</li>
+                <li>Network: Broadband (25 Mbps)</li>
+            </ul>
         </div>
     </div>
-    <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+</div>
+
+<div class="steps">
+    <h2>Quick Start</h2>
+    <ol>
+        <li>Download the Windows Installer above</li>
+        <li>Run <strong>AethermoorSetup.exe</strong> — click "Install"</li>
+        <li>Launch Aethermoor from the desktop shortcut or Start Menu</li>
+        <li>Sign in with your account (or create one at <a href="register.html">register.html</a>)</li>
+        <li>The launcher downloads the latest game files automatically</li>
+        <li>Click <strong>Play Aethermoor</strong> and enter the world!</li>
+    </ol>
+</div>
+
+<div class="patch-notes">
+    <h2>Latest Patch Notes</h2>
+    <ul id="patch-list">
+        <li class="loading-placeholder">Loading patch notes…</li>
+    </ul>
+</div>
+
+<footer class="website-footer">
+    <div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div>
+</footer>
+
+<script>
+(async function() {
+    const API = '/api';
+
+    function fmt(bytes) {
+        if (!bytes) return '';
+        if (bytes > 1e6) return (bytes/1e6).toFixed(1) + ' MB';
+        return (bytes/1e3).toFixed(0) + ' KB';
+    }
+
+    function truncHash(h) { return h ? h.substring(0,16) + '…' : ''; }
+
+    try {
+        const r = await fetch(API + '/launcher/version');
+        const body = await r.json();
+        const data = body.data || body;
+
+        const ver = data.version_string || data.version || '0.1.0-alpha';
+        const type = (data.release_type || 'alpha').toUpperCase();
+
+        document.getElementById('version-badge').textContent = `Latest: v${ver} (${type})`;
+
+        // Installer
+        if (data.download_url) {
+            const size = fmt(data.installer_size || 0);
+            document.getElementById('installer-meta').textContent =
+                `v${ver} · Windows 10/11 · ${size || 'Size TBD'}`;
+            const btn = document.getElementById('installer-btn');
+            btn.href = data.download_url;
+            btn.style.pointerEvents = '';
+            btn.style.opacity = '';
+            if (data.installer_checksum) {
+                document.getElementById('installer-checksum').textContent =
+                    'SHA-256: ' + truncHash(data.installer_checksum);
+            }
+        } else {
+            document.getElementById('installer-meta').textContent =
+                'v' + ver + ' · Launcher build in progress — check back soon';
+        }
+
+        // Portable
+        if (data.portable_url) {
+            const size = fmt(data.portable_size || 0);
+            document.getElementById('portable-meta').textContent =
+                `v${ver} · No installation required · ${size || ''}`;
+            const btn = document.getElementById('portable-btn');
+            btn.href = data.portable_url;
+            btn.style.pointerEvents = '';
+            btn.style.opacity = '';
+            if (data.portable_checksum) {
+                document.getElementById('portable-checksum').textContent =
+                    'SHA-256: ' + truncHash(data.portable_checksum);
+            }
+        } else {
+            document.getElementById('portable-meta').textContent = 'Portable build coming soon';
+        }
+
+        // Patch notes
+        if (data.patch_notes) {
+            const list = document.getElementById('patch-list');
+            list.innerHTML = '';
+            data.patch_notes.split('\n').filter(l => l.trim()).forEach(line => {
+                const li = document.createElement('li');
+                li.textContent = line.replace(/^[-*•]\s*/, '');
+                list.appendChild(li);
+            });
+        }
+    } catch (e) {
+        document.getElementById('version-badge').textContent = 'v0.1.0-alpha';
+        document.getElementById('installer-meta').textContent = 'Build pipeline not yet configured — download coming soon';
+        document.getElementById('patch-list').innerHTML =
+            '<li>Initial alpha release — Act 1 (Zones 1-5)</li>' +
+            '<li>8 playable classes: Warrior, Mage, Rogue, Ranger, Paladin, Necromancer, Druid, Monk</li>' +
+            '<li>Full quest system with 50+ quests</li>' +
+            '<li>250+ items across 5 rarity tiers</li>' +
+            '<li>Complete skill system with 100+ skills</li>' +
+            '<li>Play in browser at login.html</li>';
+    }
+})();
+</script>
 </body>
 </html>

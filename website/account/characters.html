@@ -19,5 +19,12 @@
         </div>
     </div>
     <footer class="website-footer"><div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div></footer>
+    <script src="../js/auth.js"></script>
+    <script>
+    (function() {
+        var s = window.AmAuth ? window.AmAuth.getSession() : JSON.parse(localStorage.getItem('aethermoor_session') || 'null');
+        if (!s || !s.token) { location.href = '../login.html?redirect=account%2Fcharacters.html'; }
+    })();
+    </script>
 </body>
 </html>

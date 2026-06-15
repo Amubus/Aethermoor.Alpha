@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+    <style>
+        .contact-page { max-width:680px; margin:3rem auto; padding:0 1.5rem 4rem; }
+        .contact-page h1 { color:#c9a84c; margin-bottom:.5rem; }
+        .contact-page .sub { color:#a090b0; margin-bottom:2rem; }
+        .contact-card { background:#1a1a2e; border:1px solid #2a2a4a; border-radius:10px; padding:1.5rem; margin-bottom:1rem; }
+        .contact-card h2 { color:#eee; font-size:1.05rem; margin:0 0 .4rem; }
+        .contact-card p  { color:#b0a0c0; margin:0; font-size:.9rem; }
+        .contact-card a  { color:#c9a84c; }
+        .contact-form .input-group { margin-bottom:1rem; }
+        .contact-form label { display:block; color:#ddd; font-size:.88rem; margin-bottom:.3rem; }
+        .contact-form textarea { resize:vertical; min-height:120px; }
+        #contact-success { color:#5fd38d; margin-top:1rem; display:none; }
+        #contact-error   { color:#ff7b72; margin-top:1rem; display:none; }
+    </style>
+</head>
+<body>
+<nav class="website-nav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">AETHERMOOR</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="support/index.html">Support</a></li>
+            <li><a href="login.html" class="nav-btn">Play Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="contact-page">
+    <h1>Contact Us</h1>
+    <p class="sub">Get in touch with the Aethermoor team. For bug reports and technical support, please use the <a href="support/index.html" style="color:#c9a84c">Support Centre</a>.</p>
+
+    <div class="contact-card">
+        <h2>Bug Reports &amp; Technical Support</h2>
+        <p>Use the in-game bug reporter or visit the <a href="support/index.html">Support Centre</a> for the fastest response.</p>
+    </div>
+
+    <div class="contact-card">
+        <h2>Account Issues</h2>
+        <p>Locked out? Use <a href="login.html">Forgot Password</a> on the login page, or submit a recovery request below.</p>
+    </div>
+
+    <div class="contact-card">
+        <h2>General Enquiries</h2>
+        <form class="contact-form" id="contact-form">
+            <div class="input-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" class="input" placeholder="Your name" required>
+            </div>
+            <div class="input-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" class="input" placeholder="your@email.com" required>
+            </div>
+            <div class="input-group">
+                <label for="contact-subject">Subject</label>
+                <select id="contact-subject" class="input">
+                    <option value="general">General Enquiry</option>
+                    <option value="partnership">Partnership / Press</option>
+                    <option value="legal">Legal / DMCA</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" class="input" placeholder="How can we help?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold">Send Message</button>
+            <p id="contact-success">Message sent! We'll reply within 2-3 business days.</p>
+            <p id="contact-error">Failed to send. Please try again or email us directly.</p>
+        </form>
+    </div>
+</div>
+
+<footer class="website-footer">
+    <div class="footer-bottom">
+        <p>&copy; 2026 Aethermoor. All rights reserved. &mdash; <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+    </div>
+</footer>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    document.getElementById('contact-success').style.display = 'none';
+    document.getElementById('contact-error').style.display = 'none';
+    try {
+        const r = await fetch('/api/auth/recover', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                type: document.getElementById('contact-subject').value,
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                message: document.getElementById('contact-message').value,
+            }),
+        });
+        const data = await r.json();
+        if (data.ok) {
+            document.getElementById('contact-success').style.display = 'block';
+            this.reset();
+        } else {
+            document.getElementById('contact-error').style.display = 'block';
+        }
+    } catch {
+        document.getElementById('contact-error').style.display = 'block';
+    }
+    btn.disabled = false;
+    btn.textContent = 'Send Message';
+});
+</script>
+</body>
+</html>

@@ -457,6 +457,16 @@ body {
 .status-badge.free { background: var(--dark-lightest); color: var(--text-dim); border: 1px solid var(--primary); }
 .payment-methods { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
 
+/* === Form availability / real-time status === */
+.input-status          { display:block; font-size:.8rem; margin-top:.25rem; min-height:1.1em; }
+.input-status.available{ color:#5fd38d; }
+.input-status.taken    { color:#ff7b72; }
+.input-status.checking { color:#8aa0c0; }
+.input-hint            { display:block; font-size:.8rem; color:#7a7a9a; margin-top:.2rem; }
+
+/* === Navigation active state === */
+.nav-links a.active { color: var(--gold); }
+
 /* === Utility === */
 .hidden { display: none !important; }
 

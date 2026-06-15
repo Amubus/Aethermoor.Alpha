@@ -32,31 +32,42 @@ final class LauncherApiController
     }
 
     /**
-     * Version check: given the current client version, should we update?
-     * GET /api/launcher/version?current=1.0.0
+     * Version check / latest release info.
+     * GET /api/launcher/version           — returns latest release details (used by download page)
+     * GET /api/launcher/version?current=x — also returns update_available flag
      */
     public static function versionCheck(Request $req, array $auth): void
     {
-        $current = trim($req->query()['current'] ?? '0.0.0');
+        $query   = $req->query();
+        $current = isset($query['current']) ? trim($query['current']) : null;
         $latest  = ReleaseManagementService::latestPublished();
         if (!$latest) {
             Response::ok([
                 'update_available' => false,
-                'latest_version'   => null,
+                'version'          => null,
+                'version_string'   => null,
                 'current_version'  => $current,
             ]);
             return;
         }
-        $needsUpdate = version_compare($current, $latest['version_string'], '<');
+        $needsUpdate = $current !== null
+            ? version_compare($current, $latest['version_string'], '<')
+            : null;
         Response::ok([
             'update_available'   => $needsUpdate,
             'current_version'    => $current,
-            'latest_version'     => $latest['version_string'],
-            'is_mandatory'       => (bool)$latest['is_mandatory'],
-            'patch_notes'        => $latest['patch_notes'],
-            'installer_url'      => $latest['download_url'],
-            'installer_checksum' => $latest['installer_checksum'],
-            'installer_size'     => (int)$latest['installer_size'],
+            'version'            => $latest['version_string'],
+            'version_string'     => $latest['version_string'],
+            'release_type'       => $latest['release_type']       ?? 'alpha',
+            'is_mandatory'       => (bool)($latest['is_mandatory'] ?? false),
+            'patch_notes'        => $latest['patch_notes']         ?? null,
+            'download_url'       => $latest['download_url']        ?? null,
+            'installer_checksum' => $latest['installer_checksum']  ?? null,
+            'installer_size'     => isset($latest['installer_size']) ? (int)$latest['installer_size'] : null,
+            'portable_url'       => $latest['portable_url']        ?? null,
+            'portable_checksum'  => $latest['portable_checksum']   ?? null,
+            'portable_size'      => isset($latest['portable_size']) ? (int)$latest['portable_size'] : null,
+            'manifest_url'       => $latest['manifest_url']        ?? null,
         ]);
     }
 

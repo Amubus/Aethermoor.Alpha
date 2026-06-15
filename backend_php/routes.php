@@ -39,10 +39,15 @@ $r = new Router();
 $r->get('/api/health', [HealthController::class, 'status']);
 
 // --- Auth (stricter rate limit) ---
-$r->post('/api/auth/register', [AuthController::class, 'register'], ['rate' => 'auth']);
-$r->post('/api/auth/login',    [AuthController::class, 'login'],    ['rate' => 'auth']);
-$r->post('/api/auth/logout',   [AuthController::class, 'logout'],   ['auth' => true]);
-$r->get('/api/auth/me',        [AuthController::class, 'me'],       ['auth' => true]);
+$r->post('/api/auth/register',        [AuthController::class, 'register'],      ['rate' => 'auth']);
+$r->post('/api/auth/login',           [AuthController::class, 'login'],         ['rate' => 'auth']);
+$r->post('/api/auth/logout',          [AuthController::class, 'logout'],        ['auth' => true]);
+$r->get('/api/auth/me',               [AuthController::class, 'me'],            ['auth' => true]);
+$r->post('/api/auth/check-username',  [AuthController::class, 'checkUsername'], ['rate' => 'auth']);
+$r->post('/api/auth/check-email',     [AuthController::class, 'checkEmail'],    ['rate' => 'auth']);
+$r->post('/api/auth/forgot-password', [AuthController::class, 'forgotPassword'],['rate' => 'auth']);
+$r->post('/api/auth/reset-password',  [AuthController::class, 'resetPassword'], ['rate' => 'auth']);
+$r->post('/api/auth/recover',         [AuthController::class, 'recover'],       ['rate' => 'auth']);
 
 // --- Characters ---
 $r->get('/api/characters',              [CharacterController::class, 'index'],  ['auth' => true]);
@@ -551,5 +556,35 @@ $r->get('/api/admin/launcher/news',                 [ReleaseManagementController
 $r->post('/api/admin/launcher/news',                [ReleaseManagementController::class, 'createNews'], ['admin' => 2]);
 $r->put('/api/admin/launcher/news/{id}',            [ReleaseManagementController::class, 'updateNews'], ['admin' => 2]);
 $r->delete('/api/admin/launcher/news/{id}',         [ReleaseManagementController::class, 'deleteNews'], ['admin' => 2]);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Phase 6.35 — Build Queue, Agent API, Release Management
+// ─────────────────────────────────────────────────────────────────────────────
+
+use Aethermoor\Controllers\BuildQueueController;
+use Aethermoor\Controllers\BuildAgentApiController;
+
+// --- Build Agent API (no admin auth — uses X-Agent-Key header instead) ---
+$r->post('/api/agent/auth',                    [BuildAgentApiController::class, 'auth']);
+$r->get('/api/agent/jobs/next',                [BuildAgentApiController::class, 'nextJob']);
+$r->post('/api/agent/jobs/{id}/claim',         [BuildAgentApiController::class, 'claimJob']);
+$r->post('/api/agent/jobs/{id}/start',         [BuildAgentApiController::class, 'startJob']);
+$r->post('/api/agent/jobs/{id}/log',           [BuildAgentApiController::class, 'appendLog']);
+$r->post('/api/agent/jobs/{id}/artifact',      [BuildAgentApiController::class, 'registerArtifact']);
+$r->post('/api/agent/jobs/{id}/complete',      [BuildAgentApiController::class, 'completeJob']);
+
+// --- Admin Build Queue (admin_level >= 2) ---
+$r->get('/api/admin/builds',                   [BuildQueueController::class, 'index'],        ['admin' => 2]);
+$r->post('/api/admin/builds',                  [BuildQueueController::class, 'create'],       ['admin' => 2]);
+$r->get('/api/admin/builds/history',           [BuildQueueController::class, 'history'],      ['admin' => 2]);
+$r->get('/api/admin/builds/agents',            [BuildQueueController::class, 'listAgents'],   ['admin' => 2]);
+$r->post('/api/admin/builds/agents',           [BuildQueueController::class, 'registerAgent'],['admin' => 3]);
+$r->delete('/api/admin/builds/agents/{id}',    [BuildQueueController::class, 'revokeAgent'],  ['admin' => 3]);
+$r->post('/api/admin/builds/agents/{id}/rotate-key', [BuildQueueController::class, 'rotateAgentKey'], ['admin' => 3]);
+$r->get('/api/admin/builds/{id}',              [BuildQueueController::class, 'show'],         ['admin' => 2]);
+$r->get('/api/admin/builds/{id}/artifacts',    [BuildQueueController::class, 'artifacts'],    ['admin' => 2]);
+$r->post('/api/admin/builds/{id}/cancel',      [BuildQueueController::class, 'cancel'],       ['admin' => 2]);
+$r->post('/api/admin/builds/{id}/retry',       [BuildQueueController::class, 'retry'],        ['admin' => 2]);
+$r->post('/api/admin/builds/{id}/publish',     [BuildQueueController::class, 'publish'],      ['admin' => 2]);
 
 return $r;

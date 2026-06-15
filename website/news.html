@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News — Aethermoor</title>
+    <link rel="stylesheet" href="css/website.css">
+    <style>
+        .news-header { text-align:center; padding:3rem 1rem 2rem; }
+        .news-header h1 { font-size:2rem; color:#c9a84c; margin:0 0 .5rem; }
+        .news-header p  { color:#a090b0; }
+        .news-container { max-width:780px; margin:0 auto; padding:0 1rem 3rem; }
+        .news-article   { background:#1a1a2e; border:1px solid #2a2a4a; border-radius:10px; padding:1.5rem; margin-bottom:1.4rem; }
+        .news-article h2 { margin:0 0 .3rem; color:#eee; font-size:1.15rem; }
+        .news-meta { font-size:.8rem; color:#7a7a9a; margin-bottom:.8rem; }
+        .news-meta .category { display:inline-block; padding:.1rem .5rem; border-radius:4px; font-weight:600; font-size:.75rem; }
+        .cat-news        { background:#1d3a6e; color:#7aaeff; }
+        .cat-update      { background:#1a4a1a; color:#6ecc6e; }
+        .cat-maintenance { background:#4a2a0a; color:#cc994e; }
+        .cat-event       { background:#3a0a4a; color:#cc6eff; }
+        .news-body { color:#b0a0c0; line-height:1.7; white-space:pre-wrap; }
+        .pinned-badge { display:inline-block; padding:.1rem .5rem; background:#6a4a00; color:#c9a84c; border-radius:4px; font-size:.72rem; font-weight:700; margin-right:.4rem; }
+        .news-empty { text-align:center; color:#555; padding:3rem; }
+    </style>
+</head>
+<body>
+<nav class="website-nav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">AETHERMOOR</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="news.html" class="active">News</a></li>
+            <li><a href="forum/index.html">Forum</a></li>
+            <li><a href="support/index.html">Support</a></li>
+            <li><a href="login.html" class="nav-btn">Play Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="news-header">
+    <h1>News &amp; Updates</h1>
+    <p>Latest announcements, patch notes, and events from the Aethermoor team.</p>
+</div>
+
+<div class="news-container" id="news-container">
+    <div class="news-article">
+        <div class="news-meta">
+            <span class="pinned-badge">📌 Pinned</span>
+            <span class="category cat-news">NEWS</span>
+            &nbsp;Loading…
+        </div>
+        <div class="news-body">Fetching latest news…</div>
+    </div>
+</div>
+
+<footer class="website-footer">
+    <div class="footer-bottom"><p>&copy; 2026 Aethermoor. All rights reserved.</p></div>
+</footer>
+
+<script>
+(async function() {
+    const container = document.getElementById('news-container');
+
+    function catClass(c) {
+        return { news: 'cat-news', update: 'cat-update', maintenance: 'cat-maintenance', event: 'cat-event' }[c] || 'cat-news';
+    }
+
+    function fmtDate(d) {
+        if (!d) return '';
+        return new Date(d).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    }
+
+    try {
+        const r    = await fetch('/api/launcher/news');
+        const body = await r.json();
+        const news = body.data?.news || body.data || [];
+
+        if (!news.length) {
+            container.innerHTML = '<div class="news-empty"><p>No news posts yet. Check back soon!</p></div>';
+            return;
+        }
+
+        container.innerHTML = news.map(item => `
+            <article class="news-article">
+                <h2>${escHtml(item.title)}${item.pinned ? '&nbsp;<span class="pinned-badge">📌 Pinned</span>' : ''}</h2>
+                <div class="news-meta">
+                    <span class="category ${catClass(item.category)}">${(item.category||'news').toUpperCase()}</span>
+                    &nbsp;${fmtDate(item.published_at || item.created_at)}
+                </div>
+                <div class="news-body">${escHtml(item.body || '')}</div>
+            </article>
+        `).join('');
+    } catch (e) {
+        container.innerHTML = `
+            <article class="news-article">
+                <h2>Welcome to Aethermoor! 📌</h2>
+                <div class="news-meta"><span class="category cat-news">NEWS</span> &nbsp;June 2026</div>
+                <div class="news-body">Aethermoor Alpha is live! Create your character, explore Act 1, and battle monsters across 5 unique zones.
+
+Phase 6.35 complete: launcher distribution, build pipeline, and visual asset system all deployed.
+
+Visit the Download page to get the Windows launcher, or play instantly in your browser.</div>
+            </article>`;
+    }
+
+    function escHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+})();
+</script>
+</body>
+</html>
